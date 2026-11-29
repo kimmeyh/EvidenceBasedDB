@@ -298,3 +298,49 @@ combined list?"; the revised entry is the one answered.
 - Applied as recommended (2026-11-28, under "do as recommended"): card
   F157 is written in `docs/ALL_SPRINTS_MASTER_PLAN.md`. One letter
   overrides it.
+
+## q10. Sprint 18's 30 papers name the wrong reader prompt in the store
+- Asked: 2026-11-28
+- What it is: `scripts/f117_review.py` picks each read's tag and reader
+  prompt from fixed group lists that stop at Sprint 17. Every later group
+  fell through to Sprint 15's. So Sprint 18's 28 reviewed groups were
+  finalized as "Sprint 15 Task H" reads under
+  `manifests/sprint15_f114_reads/READER_PROMPT.md`, and the apply wrote
+  that into the update note of about 2,713 records on 2026-11-21 (a
+  snapshot as of 2026-11-28). Their reads ran under
+  `manifests/sprint18_f114_reads/READER_PROMPT.md`. The values and quotes
+  are not affected; the note names the wrong instructions. Sprint 19's
+  groups are fixed in the script now, before any of them is finalized.
+- What it prevents and/or catches: it prevents a record that cannot say
+  where its value came from, the defect this store exists against.
+- Prevention or control: control (the fix to the script is the
+  prevention).
+- Long-term value: a later reader can trace each Sprint 18 assertion to
+  the prompt that produced it.
+- Evidence: `manifests/sprint13_g_reviews/g511.json` and the 7 other
+  Sprint 18 review files checked all carry "Sprint 15 Task H"; a store
+  query on 2026-11-28 counted 2,713 records updated 2026-11-21 with that
+  tag in their note.
+- Extends: F117's review script, Sprint 18 Task D.
+- Effort: a. about 45m; b. about 10m; c. about 15m.
+- Options:
+  - **a. (Recommendation)** A one-time script, after a verified backup,
+    adds a dated correction to each affected record's update note naming
+    Sprint 18's prompt and tag; the old text stays, as an amendment does.
+    The 28 review files get the same correction, and a test fails if a
+    reviewed group after Sprint 17 falls through to Sprint 15's tag.
+    - Pro: every record names its real prompt; the history stays.
+    - Con: about 2,700 rows written, each a note only.
+  - **b.** The error is recorded in `docs/INTAKE_WORKFLOW.md` only; the
+    store is not changed.
+    - Pro: no store write.
+    - Con: each record still names the wrong prompt; a reader must know
+      to look in the docs.
+  - **c.** Only the test and the script fix, with no record of the
+    error beyond git.
+    - Pro: the least work.
+    - Con: the 2,713 notes stay wrong with nothing pointing at them.
+- Applied as recommended (2026-11-28, under "do as recommended"): the
+  script fix and its test come first; the store correction runs after
+  Task D's reads, so it does not overlap the 60-paper apply (one apply
+  at a time). One letter overrides it.

@@ -65,6 +65,13 @@ S16_GROUPS = ("g133-r1", "g154-r1", "g155", "g156", "g333", "g334")
 S17_TAG = "Sprint 17 Task E, F114 (local read)"
 S17_READER = "Claude Sonnet 5.5 (F114 local reader, manifests/sprint17_f114_reads/READER_PROMPT.md)"
 S17_GROUPS = ("g230", "g295", "g296", "g348")
+# Sprint 19 Task D (INTAKE section 82): its reads ran under Sprint 19's prompt; its groups are the selection's briefs.
+# Before this, every group after Sprint 17's fell through to Sprint 15's tag: Sprint 18's 28 reviewed groups were
+# finalized as "Sprint 15 Task H" reads (found 2026-11-28; Sprint 19 q10).
+S19_TAG = "Sprint 19 Task D, F114 (local read)"
+S19_READER = "Claude Sonnet 5.5 (F114 local reader, manifests/sprint19_f114_reads/READER_PROMPT.md)"
+S19_GROUPS = tuple(s["brief"] for s in json.loads(
+    (ROOT / "manifests" / "sprint19_reading_ranking.json").read_text(encoding="utf-8"))["selected"])
 UNRECORDED = "Claude (F114 cloud session; the model is not in the result's commits, the launcher's default was Sonnet)"
 CHANGED = {"corrected", "narrowed", "widened", "contradicted"}
 
@@ -88,6 +95,12 @@ def stored_text(ids: list[str]) -> dict[str, tuple[str, str]]:
             f"WHERE r.id IN ({','.join('?' * len(ids))})", ids)}
     finally:
         conn.close()
+
+
+def later_prompt(g: str) -> tuple[str, str]:
+    """(tag, reader) for a read under a Sprint 15 or later local prompt (it carries figure_count), by group."""
+    return ((S19_TAG, S19_READER) if g in S19_GROUPS else (S17_TAG, S17_READER) if g in S17_GROUPS
+            else (S16_TAG, S16_READER) if g in S16_GROUPS else (S15_TAG, S15_READER))
 
 
 def signoff(g: str) -> dict:
@@ -309,8 +322,7 @@ def finalize(g: str, reviewed_on: str, stored: dict[str, str] | None = None) -> 
     # Sprint 15 Task H: a read under Sprint 15's prompt carries figure_count (its check requires it); it names that
     # sprint's prompt, not Sprint 14's (g062-r1 was first finalized as a Sprint 14 read)
     s15 = {p["record_id"] for p in papers(g) if "figure_count" in p}
-    later = ((S17_TAG, S17_READER) if g in S17_GROUPS else (S16_TAG, S16_READER) if g in S16_GROUPS
-             else (S15_TAG, S15_READER))
+    later = later_prompt(g)
     tag_of = {r: later if r in s15 else (LOCAL_TAG, LOCAL_READER) for r in local}
     whole = local and local == held and len(set(tag_of.values())) == 1  # read wholly by one sprint's local readers
     if whole:

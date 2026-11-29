@@ -15,6 +15,15 @@ this project keeps having to replace with a step.
 
 ### 2026-11-24 onward (Sprint 19, in progress)
 
+- **fix**: `scripts/f117_review.py` names Sprint 19's reads by their own
+  prompt (`later_prompt`, the selection's 60 briefs). Every group after
+  Sprint 17's fell through to Sprint 15's tag, so Sprint 18's reviewed
+  groups were finalized and applied as Sprint 15 reads (about 2,713
+  records' notes, a snapshot as of 2026-11-28): q10.
+  `tests/test_review_prompt_tag.py` proven red. Task D reads 31 to 44
+  checked; g266-r1 sent back for the pages and claims it left out
+  (INTAKE section 82)
+
 - **feat**: Task E (F152, #196). 18 of the 20 "not held" HIGH items
   requoted from their papers (`scripts/sprint19_f152_requotes.py`,
   `manifests/sprint19_f152_requotes.json`, verified backup first; a
