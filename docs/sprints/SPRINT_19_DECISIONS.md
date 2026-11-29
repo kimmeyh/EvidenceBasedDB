@@ -256,6 +256,7 @@ combined list?"; the revised entry is the one answered.
 - Applied as recommended (2026-11-28, under "do as recommended"): the
   store is not changed for either item; card F156 is written in
   `docs/ALL_SPRINTS_MASTER_PLAN.md`. One letter overrides it.
+- **Answer** (team lead, 2026-11-29): "q8. a Note: the opencyc repository is local and could be found in "D:\Data\Harold\EvidenceBasedDB\GitHubRepos\cyc-archive-docs" or "D:\Data\Harold\EvidenceBasedDB\GitHubRepos\larkc-cyc-engine-source" or "D:\Data\Harold\EvidenceBasedDB\GitHubRepos\opencyc-0.7.0" or "D:\Data\Harold\EvidenceBasedDB\GitHubRepos\opencyc-4.0Linux" or "D:\Data\Harold\EvidenceBasedDB\GitHubRepos\opencyc-4.0W11" or "D:\Data\Harold\github\opencycasanchez75"". The six folders are added to card F156.
 
 ## q9. What follows F153's measurement of "held in part"
 - Asked: 2026-11-28
@@ -298,6 +299,7 @@ combined list?"; the revised entry is the one answered.
 - Applied as recommended (2026-11-28, under "do as recommended"): card
   F157 is written in `docs/ALL_SPRINTS_MASTER_PLAN.md`. One letter
   overrides it.
+- **Answer** (team lead, 2026-11-29): "q9. a"
 
 ## q10. Sprint 18's 30 papers name the wrong reader prompt in the store
 - Asked: 2026-11-28
@@ -344,6 +346,7 @@ combined list?"; the revised entry is the one answered.
   script fix and its test come first; the store correction runs after
   Task D's reads, so it does not overlap the 60-paper apply (one apply
   at a time). One letter overrides it.
+- **Answer** (team lead, 2026-11-29): "q10. a"
 
 ## q11. 22 of Task D's 60 papers could not be finalized or applied
 - Asked: 2026-11-29
@@ -391,6 +394,7 @@ combined list?"; the revised entry is the one answered.
   part map and its tests are in; the same change also stops a re-apply
   re-checking the 18 rows Task E requoted (F136's guard was red). One
   letter overrides it.
+- **Answer** (team lead, 2026-11-29): "q11. a"
 
 ## q12. 39 stored certainties that Task D's reviews would lower
 - Asked: 2026-11-29
@@ -478,3 +482,48 @@ combined list?"; the revised entry is the one answered.
 - Not applied: finalize writes the team lead's decision into each
   record's history, so this waits for your answer. Task D's apply of all
   60 papers waits on it.
+- **Answer** (team lead, 2026-11-29): "q12. for all the 39 that were high, move them to MODERATE. Move the MODERATE to LOW". Read as: the 36 stored HIGH go to MODERATE, the 3 stored MODERATE (dirac3-integer-cost-per-level-line-falsified, qml-squeezing-map-linearly-separable, dirac3s-dimacs-best-known-33-of-75) go to LOW. Option a's split card for g251-r3, g690 and g810 is not written, since a was not chosen.
+
+## q13. One of q12's 36 is a vendor's own claim, which the store never grades MODERATE
+- Asked: 2026-11-29
+- What it is: q12's answer sets the 36 stored HIGH items to MODERATE.
+  One of them, `phase1-closed-sept-15-jury-review` (g920), reads "Phase 1
+  submissions closed on Sept. 15, after which the jury and enterprise
+  partners review proposals and select finalists for the proof-of-concept
+  sprint." Its source is a news article by the challenge's organizer.
+  The store holds its claim type as "positive", but its Sprint 19 read
+  calls it a vendor's own claim. A standing rule writes every vendor's
+  own claim LOW (`store/grading.py`, VENDOR_LOW), so the applier refuses
+  a MODERATE for it. The other 35 have no such conflict.
+- What it prevents and/or catches: it prevents one grade from silently
+  differing from your answer, and a standing rule from being bent
+  without your decision.
+- Prevention or control: control.
+- Long-term value: the store's precedent for an organizer's account of
+  its own competition stays consistent: 2 stored rows read "Started
+  MODERATE: the organiser's own account of its own competition. Not
+  upgraded: its counts are not checkable from outside" (Sprint 12).
+- Evidence: the g920 item in
+  `D:\Data\Harold\EvidenceBasedDB\work\f114\review\escalations\g920.pending.json`;
+  the refusal from `scripts/f117_review.py` finalize on 2026-11-29; the 2
+  organizer rows from `scripts/sprint12_f103_intake.py`.
+- Extends: q12, the vendor rule in `store/grading.py`.
+- Effort: a. about 20m; b. about 5m; c. about 5m now, and a second
+  apply of g920 later.
+- Options:
+  - **a. (Recommendation)** MODERATE, as q12 says. Its claim type is
+    corrected from the read's "vendor-self-claim" to "positive", as the
+    store already holds it, by a new review table (`claim_type_fix`, in
+    the shape of `result_type_fix`). The reason names the organizer
+    precedent and q12. The vendor rule is not changed.
+    - Pro: matches your answer and the Sprint 12 precedent for an
+      organizer's account of its own competition.
+    - Con: one more review table; a closing date stated by the
+      organizer is graded above a vendor's claim about its product.
+  - **b.** LOW, under the vendor rule. The reason names q12 and the
+    rule.
+    - Pro: no exception and no new table.
+    - Con: differs from your answer for this one item.
+  - **c.** g920 is left out of this apply, and decided later.
+    - Pro: the other 59 groups apply now with no exception.
+    - Con: Task D is not applied once; g920 waits for a second apply.

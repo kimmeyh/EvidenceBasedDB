@@ -1125,7 +1125,7 @@ and in git. Remaining items below.
   against a copy of its group file and given a free id.
 - Depends on: nothing.
 
-**F156. A resolver for the values read from code: the 2 Cyc HIGH items computed from their sources, not stored (~120m) Priority 40** (NEW 2026-11-28, Sprint 19 q8 = a, taken as recommended under the team lead's "do as recommended")
+**F156. A resolver for the values read from code: the 2 Cyc HIGH items computed from their sources, not stored (~120m) Priority 40** (NEW 2026-11-28, Sprint 19 q8 = a, taken as recommended under the team lead's "do as recommended"; confirmed by the team lead 2026-11-29, "q8. a")
 - Phase: Platform
 - Value: a determinate fact is computed, never stored (CLAUDE.md
   standing rule); the quote audit can then skip these items with a
@@ -1139,6 +1139,17 @@ and in git. Remaining items below.
   HLPredicate instances in `opencyc-latest.owl.gz`. Both were checked by
   hand on 2026-11-25 and match. Neither can pass the quote check: it
   reads one document's text, and a count is never in a quote.
+- Local sources (team lead, q8 = a, 2026-11-29: "the opencyc repository
+  is local and could be found in" one of these), read-only and never
+  copied into this repository:
+  `D:\Data\Harold\EvidenceBasedDB\GitHubRepos\cyc-archive-docs`,
+  `D:\Data\Harold\EvidenceBasedDB\GitHubRepos\larkc-cyc-engine-source`,
+  `D:\Data\Harold\EvidenceBasedDB\GitHubRepos\opencyc-0.7.0`,
+  `D:\Data\Harold\EvidenceBasedDB\GitHubRepos\opencyc-4.0Linux`,
+  `D:\Data\Harold\EvidenceBasedDB\GitHubRepos\opencyc-4.0W11`, and
+  `D:\Data\Harold\github\opencycasanchez75`. The resolver finds which of
+  them holds the Java file and the OWL export first, and names the folder
+  and file it read.
 - Platform: a resolver per value that reads its source (the Java file;
   the OWL export) and returns the value; the record holds the resolver,
   not a copy; F146's audit lists resolver-backed items, never sends them.

@@ -15,6 +15,13 @@ this project keeps having to replace with a step.
 
 ### 2026-11-24 onward (Sprint 19, in progress)
 
+- **feat**: a grade the team lead sets, MODERATE included (Sprint 19
+  q12). `f117_review` takes a settled `{"grade", "decided", "why"}`;
+  `full_read_apply` writes the reviewer's LOW cause with the decision
+  appended, and writes a confirmed stored row's grade from the store,
+  never from the read. q8 to q12 answered; card F156 names the six
+  local Cyc folders; q13 asked (one vendor's claim). Four injections
+  proven red (#195)
 - **process**: F158 (team lead, 2026-11-29: "always present the sprint
   plan for approval" and "always re-ask the full
   questions/decisions/improvements before asking for their answers").

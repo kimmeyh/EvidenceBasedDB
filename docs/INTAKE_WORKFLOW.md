@@ -5002,6 +5002,45 @@ added to as the release runs.
   re-decided LOW, as g348's did in Sprint 18. An in-memory finalize of
   all 60: 38 clean, 22 waiting on 39 stored certainty changes for the
   team lead (Sprint 19 q12).
+- **q12's answer, and how it is written (2026-11-29).** Team lead: "for
+  all the 39 that were high, move them to MODERATE. Move the MODERATE to
+  LOW": the 36 stored HIGH go to MODERATE, the 3 stored MODERATE to LOW.
+  The review pipeline had no MODERATE path, so a settled decision now
+  also takes `{"grade", "decided", "why"}`. The reviewer's LOW cause
+  stays the base of the stored reason, and the decision is appended in
+  the Sprint 15 form ("Set MODERATE, the team lead's decision at Sprint
+  19 (q12), 2026-11-29: ..."), so the applier's TEAM_LEAD_GRADE rule
+  sees it. That mattered for `dirac3s-dimacs-best-known-33-of-75`,
+  whose stored reason held an earlier team-lead grade: a plain settled
+  LOW would have been kept MODERATE without a word. A confirmed stored
+  row is never rebuilt from the read for this: only its grade and reason
+  change, from the stored row (`anchor_moves`). The first dry run showed
+  why: rebuilt values their quotes did not hold, and 7 read entries with
+  no quotes. Guards proven red by four injections.
+- **Stored quotes corrected on the way (2026-11-29, a snapshot).** A
+  grade-only write checks the stored quotes again, and 10 of the 36
+  failed; each predates the figure rule. 8 rows gained one or two
+  passages from their own paper, under their stored anchor, for a
+  figure the value states (HHL's "O(1)-sparse" and "1/ǫ", McClean's
+  "2-design", Mitarai's "±π/2", Wang's Lemma 1 and "Tr[O]/2n", Liu's
+  Theorem 1, Amin's Fig. 4 "11 qubits divided into 8 inputs and 3
+  outputs", Huang's Theorem 2 "order 2^(n/2)"). One stored quote had
+  dropped the source's markdown bold and is corrected to the exact text
+  (`dirac3-matches-exact-optimum-on-convex-cvqboost`). One row held no
+  quotes at all (`dirac3-integer-cost-tracks-variables-not-levels`,
+  stored 2026-10-03) and is rebuilt from the read's two quotes and the
+  section heading that names Dirac-3. Each in the group's
+  `work\f114\review\signoff\<g>.json`; each checked verbatim with its
+  value before it was written.
+- **One of the 36 conflicts with the vendor rule (Sprint 19 q13).**
+  `phase1-closed-sept-15-jury-review` (g920) is a vendor's own claim in
+  its read, which the store never grades MODERATE. Dry run of the other
+  59 groups: 3,308 assertions, 35 of the 36 MODERATE, every quote
+  verbatim.
+- **A process break by the coordinator (2026-11-29).** q13 was appended
+  to `docs/sprints/SPRINT_19_DECISIONS.md` with a shell `cat >>`, not the
+  Edit tool: the same break as on 2026-11-25. The text is right and was
+  kept.
 
 ## 83. F152: the 20 HIGH items whose quotes did not hold them (Sprint 19 Task E)
 

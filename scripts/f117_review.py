@@ -232,7 +232,23 @@ def _settled(aid: str, v) -> tuple[str, str, str]:
         return "low", "", v[1]
     if isinstance(v, list) and len(v) == 3 and v[0] == "high" and v[1] in BASES and str(v[2]).strip():
         return "high", v[1], v[2]
-    raise ValueError(f"{aid}: a settled decision is \"low\", [\"low\", why] or [\"high\", basis, why], not {v!r}")
+    if _team_lead_set(v):
+        return v["grade"], "", ""
+    raise ValueError(f"{aid}: a settled decision is \"low\", [\"low\", why], [\"high\", basis, why] or "
+                     f"{{\"grade\": \"moderate\" | \"low\", \"decided\", \"why\"}}, not {v!r}")
+
+
+def _team_lead_set(v) -> bool:
+    """Sprint 19 q12 (team lead, 2026-11-29): a grade the team lead sets, MODERATE included, which the reviewer did
+    not propose. The reviewer's cause stays the base of the stored reason, and the decision is appended to it in the
+    Sprint 15 form ("Set MODERATE, the team lead's decision at Sprint 15 Manual Validation (Q4), 2026-11-04: ..."),
+    so the applier's TEAM_LEAD_GRADE rule sees it."""
+    return (isinstance(v, dict) and set(v) == {"grade", "decided", "why"} and v["grade"] in ("moderate", "low")
+            and all(isinstance(v[k], str) and v[k].strip() for k in ("decided", "why")))
+
+
+def settled_note(v: dict) -> str:
+    return f"Set {v['grade'].upper()}, the team lead's decision at {v['decided'].strip()}: {v['why'].strip()}"
 
 
 def decisions_of(g: str) -> dict:
@@ -291,6 +307,22 @@ def finalize(g: str, reviewed_on: str, stored: dict[str, str] | None = None) -> 
                 continue
             proposed = grade
             grade, s_basis, s_why = _settled(item["id"], settled[item["id"]])
+            if _team_lead_set(settled[item["id"]]):
+                if proposed != "low":  # the reviewer's cause is the base of the stored reason, so it must be a LOW's
+                    raise ValueError(f"{item['id']}: a grade the team lead sets stands on the reviewer's LOW cause, "
+                                     f"and the reviewer proposed {proposed}")
+                if grade == "moderate" and item.get("claim_type") == "vendor-self-claim":
+                    raise ValueError(f"{item['id']}: settled MODERATE, but a vendor's own claim is LOW "
+                                     "(store.grading)")
+                note = settled_note(settled[item["id"]])
+                review.setdefault("settled", {})[item["id"]] = [grade, note]
+                if item["result_type"] == "theoretical":
+                    review["theory_low"][item["id"]] = why
+                # A stored HIGH the reader confirmed is never rebuilt from the read for a grade the team lead set: its
+                # value, provenance and quotes stay as stored, and only the grade and its reason change
+                # (full_read_apply.anchor_moves). The 2026-11-29 dry run: a rebuild from the read wrote values its
+                # quotes do not hold, and 7 read entries held no quotes at all.
+                continue
             if grade == "high":
                 if item.get("claim_type") == "vendor-self-claim":  # the applier refuses it (review of aabdd49)
                     raise ValueError(f"{item['id']}: settled HIGH, but a vendor's own claim is LOW (store.grading)")
@@ -377,12 +409,18 @@ def _check_written(g: str, review: dict, ps: list[dict], own_requotes: set[str],
             problems.append(f"requote {i}: not a confirmed stored entry the applier rebuilds")
     written = ({i for i in new if i not in review.get("drop", {})}
                | {i for i, x in old.items() if i not in keep and (x["verdict"] in CHANGED or i in review["requote"])})
+    # A stored row the team lead regraded is written from the store (full_read_apply.anchor_moves), which applies only
+    # quote_edits and extra_quotes to its stored quotes (Sprint 19 q12).
+    regraded = {i for i in review.get("settled", {}) if i in old and old[i]["verdict"] not in CHANGED}
     for table in EDIT_TABLES:
-        problems += [f"{table} {i}: an id the applier does not write" for i in review.get(table, {}) if i not in written]
+        problems += [f"{table} {i}: an id the applier does not write" for i in review.get(table, {})
+                     if i not in written and not (table in ("quote_edits", "extra_quotes") and i in regraded)]
     signed = [i for i in review["requote"] if i not in own_requotes and i in old]
     if signed and stored is None:
         stored = stored_certainty(signed)
     for i in signed:
+        if i in review.get("settled", {}):  # its grade is the team lead's, decided as an item (Sprint 19 q12)
+            continue
         will = "high" if i in review["graded_high"] else "low"
         was = (stored.get(i) or "").lower()
         if was and was != will:

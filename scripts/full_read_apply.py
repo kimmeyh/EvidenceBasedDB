@@ -135,6 +135,9 @@ VENDOR_DESCRIPTIONS: set[str] = set()
 FIELD_STATEMENTS: set[str] = set()
 
 THEORY_LOW: dict[str, str] = {}  # a theoretical result kept LOW, with its cause
+# Sprint 19 q12 (team lead, 2026-11-29): id -> [grade, note], a grade the team lead set over the reviewer's LOW cause
+# (f117_review.settled_note). The note is appended to the LOW reason, and names the decision for TEAM_LEAD_GRADE.
+SETTLED: dict[str, list[str]] = {}
 MEASURED_DESPITE: dict[str, str] = {}  # a measured result whose words name a proof or a bound, with why
 RESULT_TYPE_FIX: dict[str, str] = {}  # the coordinator's result type where it differs from the reader's
 EXTENT_FIX: dict[str, list[str]] = {}  # record id -> [extent, detail]: the coordinator's reading of a read's extent
@@ -163,7 +166,7 @@ _TABLES = {"quote_edits": QUOTE_EDITS, "extra_quotes": EXTRA_QUOTES, "value_repl
            "context_fix": CONTEXT_FIX, "anchor_fix": ANCHOR_FIX, "drop": DROP, "keep_stored": KEEP_STORED,
            "requote": REQUOTE, "not_in_paper": NOT_IN_PAPER, "theory_low": THEORY_LOW,
            "measured_despite": MEASURED_DESPITE, "result_type_fix": RESULT_TYPE_FIX, "extent_fix": EXTENT_FIX,
-           "id_fix": ID_FIX, "reenter": REENTER, "anchor_fix_on": ANCHOR_FIX_ON}
+           "id_fix": ID_FIX, "reenter": REENTER, "anchor_fix_on": ANCHOR_FIX_ON, "settled": SETTLED}
 RESULT_TYPES = {"measured": "measured result", "claim": "authors' claim", "cited": "cited claim",
                 "field": "field statement", "setup": "authors' claim"}
 
@@ -290,6 +293,19 @@ def quotes_of(aid: str, a: dict) -> list[str]:
 
 
 def certainty(aid: str, a: dict) -> tuple[str, str]:
+    """The review's grade; a grade the team lead set (SETTLED) is the reviewer's LOW with the decision appended."""
+    cert, reasons = _reviewed_certainty(aid, a)
+    if aid not in SETTLED:
+        return cert, reasons
+    want, note = SETTLED[aid]
+    if cert != "low" or aid in HIGH:
+        raise ValueError(f"{aid}: a grade the team lead set stands on a LOW cause, and the review grades it {cert}")
+    if want == "moderate" and a["claim_type"] == "vendor-self-claim":
+        raise ValueError(f"{aid}: set MODERATE, but a vendor's own claim is LOW (store.grading)")
+    return want, f"{reasons} {note}"
+
+
+def _reviewed_certainty(aid: str, a: dict) -> tuple[str, str]:
     if a["claim_type"] == "vendor-self-claim":
         if aid in HIGH:  # a signed HIGH would be written LOW without a word (review of de1efff)
             raise ValueError(f"{aid}: graded HIGH, but a vendor's own claim is LOW; correct the review")
@@ -394,7 +410,7 @@ def decided_fields(aid: str, verdict: str | None) -> set[str]:
         named.add("citation_context")
     if aid in ANCHOR_FIX:
         named |= {"provenance", "citation_context"}
-    if aid in HIGH or aid in THEORY_LOW or aid in RESULT_TYPE_FIX:
+    if aid in HIGH or aid in THEORY_LOW or aid in RESULT_TYPE_FIX or aid in SETTLED:
         named |= {"certainty", "certainty_reasons"}
     if aid in CONTEXT_FIX:
         named.add("context")
@@ -410,7 +426,11 @@ def grades_not_written(conn) -> list[str]:
             aid = e["id"]
             if e["verdict"] in CHANGED or aid in REQUOTE or aid in KEEP_STORED or aid in NOT_IN_PAPER:
                 continue
-            if aid in HIGH:
+            if aid in SETTLED and aid not in ANCHOR_FIX:
+                continue  # written from its stored row by anchor_moves, which checks it
+            if aid in SETTLED:
+                want = SETTLED[aid][0]
+            elif aid in HIGH:
                 want = grade(aid, HIGH, otherwise=low_grade("authors' claim"))[0]
             elif aid in THEORY_LOW:
                 want = low_grade("theoretical result", THEORY_LOW[aid])[0]
@@ -661,6 +681,13 @@ def refusal_reason(p: dict) -> str:
     return "; ".join(dict.fromkeys(dropped)) if dropped else p.get("why_not") or ""
 
 
+def _stored_context(conn, aid: str) -> str:
+    contexts = [r[0] for r in conn.execute("SELECT context_id FROM record_contexts WHERE record_id = ?", (aid,))]
+    if not contexts:
+        raise ValueError(f"{aid}: no stored context to keep")
+    return contexts[0]
+
+
 def anchor_moves(conn) -> list[tuple[AssertionRecord, object]]:
     """F126 (Sprint 15 Task D): an ANCHOR_FIX on a confirmed stored assertion that nothing rebuilds (not in REQUOTE)
     was never written; g104's review found muta-hardware-scope-photonic-gkp's passage on PDF p.8, stored as p.9, and
@@ -672,16 +699,44 @@ def anchor_moves(conn) -> list[tuple[AssertionRecord, object]]:
         rid = p["record_id"]
         for e in p.get("existing", []):
             aid = e["id"]
-            if (aid not in ANCHOR_FIX or e["verdict"] in CHANGED or aid in REQUOTE or aid in KEEP_STORED
-                    or aid in NOT_IN_PAPER):
+            if ((aid not in ANCHOR_FIX and aid not in SETTLED) or e["verdict"] in CHANGED or aid in REQUOTE
+                    or aid in KEEP_STORED or aid in NOT_IN_PAPER):
                 continue
             row = conn.execute(
                 "SELECT r.value, r.evidence_tag, r.certainty, r.certainty_reasons, r.fidelity, r.reading_level, "
-                "f.units, f.rounding, f.citation_context, f.derivation, f.claim_type, f.search_scope FROM records r "
-                "JOIN assertion_fields f ON f.record_id = r.id WHERE r.id = ?", (aid,)).fetchone()
+                "f.units, f.rounding, f.citation_context, f.derivation, f.claim_type, f.search_scope, r.provenance "
+                "FROM records r JOIN assertion_fields f ON f.record_id = r.id WHERE r.id = ?", (aid,)).fetchone()
             if row is None:
                 raise ValueError(f"{aid}: anchor_fix on a stored assertion the store does not hold")
-            value, tag_, cert, reasons, fidelity, level, units, rounding, cc, derivation, claim_type, scope = row
+            value, tag_, cert, reasons, fidelity, level, units, rounding, cc, derivation, claim_type, scope, prov = row
+            if aid not in ANCHOR_FIX:
+                # Sprint 19 q12: a grade the team lead set on a confirmed entry whose read holds no quotes to rebuild
+                # from (7 of the 36). Only the grade and its reason change; the stored value, provenance and quotes
+                # are kept as they are, and checked as stored (F136).
+                cert, reasons = certainty(aid, {"claim_type": e.get("claim_type") or claim_type,
+                                                "result_type": e.get("result_type") or ""})
+                when = f"{REVIEWED_ON.get(g, '')} ({tag(g, rid)})"
+                fixed = ""
+                for old, new in QUOTE_EDITS.get(aid, []):  # a stored quote the sign-off corrects to the source's text
+                    if (cc or "").count(old) != 1:
+                        raise ValueError(f"{aid}: the stored quote text to correct is not there once: {old[:60]!r}")
+                    cc, fixed = cc.replace(old, new), "; a stored quote corrected to the source's exact text"
+                if EXTRA_QUOTES.get(aid):  # a passage the stored quotes lack for a figure of the stored value
+                    held = set(re.findall(r'" \(((?:(?!\)(?:; "|$)).)*)\)(?=; "|$)', cc or ""))
+                    if len(held) != 1:
+                        raise ValueError(f"{aid}: an added quote takes the stored anchor, and there are {len(held)}")
+                    (anchor,) = held
+                    cc = "; ".join([cc] + [f'"{q}" ({anchor})' for q in EXTRA_QUOTES[aid]])
+                    fixed += "; a quote added from the source for a figure the stored quotes did not hold"
+                a = AssertionRecord(
+                    id=aid, value=value, provenance=prov, citation_context=cc, evidence_tag=tag_,
+                    context=_stored_context(conn, aid), units=units, rounding=rounding, certainty=cert,
+                    certainty_reasons=reasons, fidelity=fidelity, reading_level=level, derivation=derivation,
+                    claim_type=claim_type, search_scope=scope, updated=when[:10],
+                    updated_reason=f"{when}: {FULL_READ_MARK}: {SETTLED[aid][1]}{fixed}")
+                out.append((a, checked_when_stored(conn, a, holder(rid))
+                            or require_verbatim(aid, cc, plain(source_text(p["file"])), value=value)))
+                continue
             quotes = QUOTE.findall(cc or "")
             if not quotes:
                 raise ValueError(f"{aid}: no stored quote to carry the corrected anchor")
@@ -692,6 +747,8 @@ def anchor_moves(conn) -> list[tuple[AssertionRecord, object]]:
             anchors = set(re.findall(r'" \(((?:(?!\)(?:; "|$)).)*)\)(?=; "|$)', cc))
             if len(anchors) > 1:
                 raise ValueError(f"{aid}: its stored quotes carry {len(anchors)} anchors; correct it through REQUOTE")
+            if aid in SETTLED:  # its reason needs the read entry certainty() grades; it is rebuilt there instead
+                raise ValueError(f"{aid}: a grade the team lead set is written through REQUOTE, not an anchor move")
             if aid in HIGH or aid in THEORY_LOW:
                 cert, reasons = (grade(aid, HIGH, otherwise=low_grade("authors' claim")) if aid in HIGH
                                  else low_grade("theoretical result", THEORY_LOW[aid]))
@@ -729,12 +786,17 @@ def write_anchor_moves(conn, refused: list[str] | None = None) -> list[str]:
             continue
         # sync's date guard writes nothing when the row changed after the fix's day; the dry run listed the move, so
         # a skip is said, not dropped (fresh-eyes review, 2026-11-02)
-        stored = conn.execute("SELECT citation_context FROM assertion_fields WHERE record_id = ?", (a.id,)).fetchone()
+        stored = conn.execute("SELECT f.citation_context, r.certainty, r.certainty_reasons FROM assertion_fields f "
+                              "JOIN records r ON r.id = f.record_id WHERE f.record_id = ?", (a.id,)).fetchone()
         if not changed and stored[0] != a.citation_context:
             raise ValueError(f"{a.id}: anchor not written: the stored row changed after {a.updated}; date the fix in "
                              "ANCHOR_FIX_ON or rebuild it through REQUOTE")
+        if a.id in SETTLED and tuple(stored[1:]) != (a.certainty, a.certainty_reasons):
+            # Sprint 19 q12: the team lead's grade is said when the sync's date guard keeps the stored one
+            raise ValueError(f"{a.id}: the team lead's grade not written: the stored row changed after {a.updated}")
         if changed:
-            log.append(f"anchor {a.id} [{', '.join(changed)}]")
+            log.append(f"{'grade' if a.id in SETTLED and a.id not in ANCHOR_FIX else 'anchor'} {a.id} "
+                       f"[{', '.join(changed)}]")
     return log
 
 
@@ -880,7 +942,8 @@ def main(argv: list[str] | None = None) -> int:
     if "--apply" not in args:
         papers = load_groups()
         print(Counter(a.certainty for _, a, _, _ in kept), Counter(a.context for _, a, _, _ in kept))
-        print(f"anchor fixes on confirmed stored assertions: {moves}")
+        print(f"anchor fixes on confirmed stored assertions: {[i for i in moves if i not in SETTLED]}")
+        print(f"team-lead grades on confirmed stored rows, written from the store: {[i for i in moves if i in SETTLED]}")
         print(verify_counts())
         if "--telemetry" in args:
             print(f"telemetry: dry run recorded for {record_telemetry('dry run')}")

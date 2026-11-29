@@ -541,6 +541,28 @@ def test_a_high_the_applier_would_not_write_and_an_empty_value_are_refused(monke
         g.assertions()
 
 
+def test_a_grade_the_team_lead_set_is_the_reviewers_low_with_the_decision_appended(monkeypatch):
+    """Sprint 19 q12 (team lead, 2026-11-29: "for all the 39 that were high, move them to MODERATE. Move the MODERATE
+    to LOW"). The stored reason keeps the reviewer's LOW cause and names the decision in the Sprint 15 form, so the
+    TEAM_LEAD_GRADE rule sees it; a MODERATE on a vendor's own claim, or over a HIGH the review grades, is refused.
+    Proven red 2026-11-29: with certainty() returning the reviewed grade alone (INJECTED), the row came back low with
+    no note; with the vendor check removed (INJECTED), the vendor's claim came back moderate."""
+    g = _script()
+    note = "Set MODERATE, the team lead's decision at Sprint 19 (q12), 2026-11-29: one level down"
+    a = {"claim_type": "positive", "result_type": "measured"}
+    monkeypatch.setattr(g, "HIGH", high_grades({}))
+    monkeypatch.setattr(g, "SETTLED", {"m": ["moderate", note]})
+    cert, reasons = g.certainty("m", a)
+    assert cert == "moderate" and reasons.startswith("Started LOW: an empirical result") and reasons.endswith(note)
+    assert g.TEAM_LEAD_GRADE in reasons
+    assert {"certainty", "certainty_reasons"} <= g.decided_fields("m", "confirmed")
+    with pytest.raises(ValueError, match="vendor's own claim is LOW"):
+        g.certainty("m", {**a, "claim_type": "vendor-self-claim"})
+    monkeypatch.setattr(g, "HIGH", high_grades({"m": ("setup", "Section 2")}))
+    with pytest.raises(ValueError, match="stands on a LOW cause"):
+        g.certainty("m", a)
+
+
 def test_an_ocr_quote_is_marked_and_an_image_files_high_is_corroborated():
     """F115 (Sprint 15 Task F) and the team lead's Q3 (2026-11-01): a quote found only in OCR text says "OCR" in its
     anchor; a claim from an image file outside a PDF is HIGH only with a named corroboration. Proven to fail by
