@@ -15,6 +15,15 @@ this project keeps having to replace with a step.
 
 ### 2026-11-24 onward (Sprint 19, in progress)
 
+- **feat**: Task E (F152, #196). 18 of the 20 "not held" HIGH items
+  requoted from their papers (`scripts/sprint19_f152_requotes.py`,
+  `manifests/sprint19_f152_requotes.json`, verified backup first; a
+  second apply wrote nothing). F146's audit re-run on the 18 with its
+  controls: 16 held, 2 held in part, both fixed (one value corrected to
+  the lemma's own statement), then both held. The 2 Cyc items are q8.
+  Tests proven red. Rule breaks in the reads recorded (INTAKE section
+  82). Snapshot as of 2026-11-28
+
 - **feat**: Task D step 3 (F114, #195). Roadmap-to-QML 7113ded1df to
   24853a7acb applied (`scripts/sprint19_f114_roadmap.py`, verified backup
   first; a second apply entered nothing): arXiv 2611.27815 enters at

@@ -4907,3 +4907,74 @@ added to as the release runs.
   and the reader takes the id it prints. The g919 reader used the Edit
   tool once on its saved paper, then wrote both result files again whole
   with the Write tool, and said so.
+- **Rule breaks in the reads so far** (a snapshot as of 2026-11-28, 29
+  of the 60 read and checked). The prompt says every result file is
+  written with the Write tool only. Six readers wrote one another way:
+  g919 (the Edit tool, above), g920 (a shell `cp`), g161-r1 (a script),
+  and g276-r1, g235-r1 and g730 (the Edit tool). Three more, g848, g849
+  and g860, tried a script and a hook blocked it; each then used the
+  Write tool. On 2026-11-28 g690 fixed two quotes in its `done\` file
+  with the Edit tool, then wrote its group file with the Write tool; it
+  also says it skimmed its last 4 pages, the references, while it marked
+  the read "full" (for the review). g805 fixed one quote with the Edit
+  tool, then wrote both files again with the Write tool. g820 made three
+  Edit-tool fixes in its `done\` file, then wrote its group file with
+  the Write tool. Today's three breaks each came while fixing a problem
+  the check printed. Each result passed the check with 0
+  problems, so no
+  content is known to be wrong; the break is in how the file was
+  written. The coordinator broke the same rule once, adding text to a
+  file with a shell `cat >>` append on 2026-11-25. Sprint 18
+  retrospective i1 put the rule in the prompt; a prompt rule alone did
+  not hold, which is a Sprint 19 retrospective item.
+
+## 83. F152: the 20 HIGH items whose quotes did not hold them (Sprint 19 Task E)
+
+Every count is a snapshot as of 2026-11-28.
+
+- **The input** is the 20 "not held" results of F146's audit (section
+  79). Each was re-read in its paper on 2026-11-25. The proposals are
+  kept outside git, in
+  `D:\Data\Harold\EvidenceBasedDB\work\f152\proposals_other.json` and
+  `proposals_wossnig.json`.
+- **18 requoted.** For each, new quotes from its paper hold the value:
+  9 are Wossnig 2021's lemmas and claims, 9 come from 7 other papers.
+  `manifests/sprint19_f152_requotes.json` holds them;
+  `scripts/sprint19_f152_requotes.py` adds each quote to the stored ones,
+  once, and changes nothing else (only `citation_context` is decided, so
+  `sync_decided_assertion` refuses any other changed field). The value
+  and the HIGH grade stay. Before any write, the quote check ran on every
+  result, value included. An altered quote and a quote holding a quote
+  mark were each injected and refused.
+- **Applied 2026-11-28** after a verified backup
+  (`evidence-20261128T211414686624-sprint19-sprint-19-f152-requotes.db`).
+  Two more applies wrote nothing (18 of 18 "already as wanted").
+- **The 2 Cyc items are q8** (`docs/sprints/SPRINT_19_DECISIONS.md`).
+  Their values come from code: the 13 scaling factors are Java
+  constants in `inference_strategic_heuristics.java`, and a recount of
+  the OpenCyc export gives 22 HLPredicate instances, as stored. The
+  quote check cannot read a code folder or an OWL archive, and a count
+  is never in a quote, so no write can pass the check, whatever the
+  grade. Recommended (q8 = a): both stay HIGH, unchanged, and a resolver
+  card is written. Nothing was written for them.
+- **The re-check**: F146's audit prompt, one Sonnet 5.5 run over the 18
+  with 3 controls, from F146's own input and check functions, in a
+  separate folder (`work\f152\recheck\`), so F146's ledger is not
+  changed. **First run, 2026-11-28**: 16 held, 2 held in part, and all
+  3 controls "not held", as known. The 2:
+  `lemma-20-arcsin-fourier-approximation`: its quotes did not show the
+  arcsine expansion the value names; the proof's expansion is quoted
+  now. `gc-lemma-6-13-3-increasing-subsequence`: its value was wrong in
+  one detail. It said the non-increasing run lies strictly between the
+  first and the second to last element; the lemma's run is positions
+  i + 1 through k − 1. The value now restates the lemma (checked by
+  `require_edit_basis` against the lemma's statement, which caught a
+  first draft whose "6.13" no passage held), and the proof's first
+  sentence is quoted. Applied after a verified backup
+  (`evidence-20261128T213015335482-sprint19-sprint-19-f152-requotes.db`);
+  only these 2 changed, and a second apply wrote nothing. **Second run**
+  over the 2, in `work\f152\recheck2\`: both held, and the 3 controls
+  "not held". They are the same 3 controls as the first run's, since a
+  run's controls are drawn from its name (both runs are `a001`).
+  **Task E result: all 18 requoted HIGH items are held.** The 2 Cyc
+  items wait on q8.

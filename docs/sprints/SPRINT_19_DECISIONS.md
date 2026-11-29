@@ -208,3 +208,48 @@ combined list?"; the revised entry is the one answered.
     - Pro: its card stays in the master plan.
     - Con: a card that reads nothing.
 - **Answer** (team lead, 2026-11-25): "a - and any new "seen" papers get added to the f114 list (when it runs next sprint)"
+
+## q8. The grade of the two Cyc HIGH items in F152
+- Asked: 2026-11-28
+- What it is: 2 of F152's 20 "not held" HIGH items come from code, not
+  from a paper. `cyc-2009-thirteen-weighted-strategic-heuristics` lists
+  13 scaling factors from the 2009 Cyc Java source.
+  `cyc-22-predicates-have-special-hl-support` counts 22 HLPredicate
+  instances in the OpenCyc export. Both values were checked against
+  their source on 2026-11-25: the factors are the Java constants, and a
+  recount of the export gives 22. The quote check cannot read a code
+  folder or an OWL archive, so no quote can "hold" either value. The
+  plan says an item no quote can hold is graded LOW. But every store
+  write runs the quote check on the value, so a LOW cannot be written
+  either: the value's numbers are not in its quotes, whatever its grade.
+  A count ("22") can never be in a quote.
+- What it prevents and/or catches: it prevents a correct, checked value
+  being graded LOW only because the checker cannot read its kind of
+  source.
+- Prevention or control: control.
+- Long-term value: these are determinate facts. The project rule is that
+  a determinate fact is computed by a resolver, never stored as a copy.
+- Evidence: `D:\Data\Harold\EvidenceBasedDB\work\f152\proposals_other.json`
+  proposes LOW for both; the check results are in the sprint_status note
+  of 2026-11-25.
+- Extends: F152 (Task E) and the "determinate facts are computed" rule.
+- Effort: a. about 10m; b. about 30m; c. about 2h, outside this sprint's
+  scope.
+- Options:
+  - **a. (Recommendation)** Both stay HIGH and the store is not changed.
+    The 2026-11-25 checks are recorded in `docs/INTAKE_WORKFLOW.md`. A
+    backlog card is written for a resolver that computes both values from
+    their sources.
+    - Pro: the grade matches what was checked; nothing is written past
+      the quote check; the card fixes the root cause later.
+    - Con: two HIGH items stay that the quote audit cannot re-check, so
+      Task E's "held for every remaining HIGH" is met for 18, not 20.
+  - **b.** Both become LOW. Each value is cut to its words with no
+    numbers (cyc-22 loses its count), so the quote check passes.
+    - Pro: follows the plan's rule.
+    - Con: two correct, checked values lose their numbers and are graded
+      as unchecked claims; no LOW reason in the store fits a value read
+      from code.
+  - **c.** Build the resolver in this sprint and store neither value.
+    - Pro: the root cause is fixed now.
+    - Con: about 2h of work not in the approved plan.
