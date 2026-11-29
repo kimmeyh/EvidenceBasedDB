@@ -253,3 +253,48 @@ combined list?"; the revised entry is the one answered.
   - **c.** Build the resolver in this sprint and store neither value.
     - Pro: the root cause is fixed now.
     - Con: about 2h of work not in the approved plan.
+- Applied as recommended (2026-11-28, under "do as recommended"): the
+  store is not changed for either item; card F156 is written in
+  `docs/ALL_SPRINTS_MASTER_PLAN.md`. One letter overrides it.
+
+## q9. What follows F153's measurement of "held in part"
+- Asked: 2026-11-28
+- What it is: F153 read 100 of the 4,672 "held in part" HIGH items
+  against their papers. 95 are short quotes on a value the paper does
+  state (95% interval 89% to 98%). 2 are values that say more than the
+  paper (1% to 7%). 3 could not be told. Across the 4,672 that is about
+  4,150 to 4,571 short quotes and about 26 to 327 overstated values.
+  The plan says this result decides whether a follow-up card is needed.
+- What it prevents and/or catches: it catches HIGH items whose stored
+  quotes do not show the claim, so a reader cannot check them; and it
+  finds the few values that say more than their paper.
+- Prevention or control: control.
+- Long-term value: every HIGH item carries quotes that hold it, so the
+  quote audit can re-check the store at any time.
+- Evidence: `docs/INTAKE_WORKFLOW.md` section 84; F152 fixed 18 such
+  items this sprint the same way (section 83).
+- Extends: F146 (the audit), F152 (the requotes), F153.
+- Effort: a. about 15m now to write the card, then about 10 sprints of
+  subagent runs at about 470 items a sprint; b. none now; c. about 15m
+  now, then about 1 sprint.
+- Options:
+  - **a. (Recommendation)** One new card: requote the 4,672 by
+    subagents in source-pass runs, each result checked by script, a
+    value cut or graded LOW where the paper does not hold it, the audit
+    re-run on each batch. It runs beside F114, a share each sprint.
+    - Pro: every HIGH item ends with quotes that hold it; the
+      overstated values are found, not guessed.
+    - Con: many sprints of runs and coordinator checks.
+  - **b.** No card. "Held in part" stays a known, measured state.
+    - Pro: no cost.
+    - Con: about 26 to 327 values that say more than their paper stay
+      HIGH, mixed among about 4,400 that are right.
+  - **c.** A card for the overstated values only: one source pass over
+    the 4,672 that classes each item, then fix only the "says more"
+    ones; the short quotes stay.
+    - Pro: about a tenth of a's work; the real defects are fixed.
+    - Con: the short quotes stay, so the audit cannot re-check those
+      items later.
+- Applied as recommended (2026-11-28, under "do as recommended"): card
+  F157 is written in `docs/ALL_SPRINTS_MASTER_PLAN.md`. One letter
+  overrides it.

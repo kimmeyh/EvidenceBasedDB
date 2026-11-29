@@ -24,6 +24,14 @@ this project keeps having to replace with a step.
   Tests proven red. Rule breaks in the reads recorded (INTAKE section
   82). Snapshot as of 2026-11-28
 
+- **feat**: Task F (F153, #197). `scripts/f153_triage.py`
+  (8ca8d35): the fixed-seed sample of 100 "held in part" items, the
+  quotes-only and source passes with their controls, and the Wilson
+  interval report; 4 tests proven red. Result in INTAKE section 84: 95
+  short quotes, 2 values that say more than the paper, 3 cannot tell.
+  q8 and q9 applied as recommended: cards F156 (a resolver for the 2
+  Cyc values) and F157 (requote the 4,672). Snapshot as of 2026-11-28
+
 - **feat**: Task D step 3 (F114, #195). Roadmap-to-QML 7113ded1df to
   24853a7acb applied (`scripts/sprint19_f114_roadmap.py`, verified backup
   first; a second apply entered nothing): arXiv 2611.27815 enters at

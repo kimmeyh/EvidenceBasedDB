@@ -1125,6 +1125,51 @@ and in git. Remaining items below.
   against a copy of its group file and given a free id.
 - Depends on: nothing.
 
+**F156. A resolver for the values read from code: the 2 Cyc HIGH items computed from their sources, not stored (~120m) Priority 40** (NEW 2026-11-28, Sprint 19 q8 = a, taken as recommended under the team lead's "do as recommended")
+- Phase: Platform
+- Value: a determinate fact is computed, never stored (CLAUDE.md
+  standing rule); the quote audit can then skip these items with a
+  reason instead of failing them.
+- What exists (2026-11-28):
+  `cyc-2009-thirteen-weighted-strategic-heuristics` holds 13 scaling
+  factors that are Java constants in
+  `inference/harness/inference_strategic_heuristics.java` (the
+  `$list` constants, line 1316 for Occam's Razor);
+  `cyc-22-predicates-have-special-hl-support` holds a count of 22
+  HLPredicate instances in `opencyc-latest.owl.gz`. Both were checked by
+  hand on 2026-11-25 and match. Neither can pass the quote check: it
+  reads one document's text, and a count is never in a quote.
+- Platform: a resolver per value that reads its source (the Java file;
+  the OWL export) and returns the value; the record holds the resolver,
+  not a copy; F146's audit lists resolver-backed items, never sends them.
+- Acceptance: each resolver's result matches the stored value; a
+  changed constant or count in a copy of the source turns its test red.
+- Depends on: nothing.
+
+**F157. Requote the 4,672 "held in part" HIGH items from their papers, and fix the few that say more than their paper (~45m a batch, about 10 sprints) Priority 30** (NEW 2026-11-28, Sprint 19 q9 = a, taken as recommended under the team lead's "do as recommended")
+- Phase: Reading (beside F114, a share each sprint)
+- Platform: `scripts/f153_triage.py` (source pass), a requote applier
+  in the shape of `scripts/sprint19_f152_requotes.py`, and
+  `scripts/f146_checks.py` (the re-run audit); Sonnet 5.5 subagents.
+- Value: every HIGH item ends with quotes that hold it, so the quote
+  audit can re-check the store at any time; the overstated values are
+  found, not guessed.
+- Evidence (`docs/INTAKE_WORKFLOW.md` section 84, a snapshot as of
+  2026-11-28): of 100 sampled, 95 are short quotes on a value the paper
+  states (95% interval 89% to 98%), 2 say more than the paper (1% to
+  7%), 3 could not be told. F152 fixed 18 items this way in Sprint 19
+  (section 83).
+- How: source-pass runs as F153's pass 2 (`scripts/f153_triage.py
+  source`), each item read against its paper; a proposal of added quotes
+  per item, checked by `require_verbatim` before any write; a value that
+  says more is cut to what the paper holds, or graded LOW with its
+  reason; written as `scripts/sprint19_f152_requotes.py` does (added
+  quotes, `sync_decided_assertion`, verified backup); F146's audit
+  re-run on each batch, with its controls.
+- Acceptance per batch: every requoted item "held" in the re-run audit;
+  a second apply writes nothing; the count left recorded with its date.
+- Depends on: nothing.
+
 ## Design documents governing this repository
 
 - `docs/adr/0004-evidence-based-db.md` -- ACCEPTED, early-innovation, does NOT

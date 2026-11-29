@@ -4978,3 +4978,47 @@ Every count is a snapshot as of 2026-11-28.
   run's controls are drawn from its name (both runs are `a001`).
   **Task E result: all 18 requoted HIGH items are held.** The 2 Cyc
   items wait on q8.
+
+## 84. F153: what "held in part" means, from a sample of 100 (Sprint 19 Task F)
+
+Every count is a snapshot as of 2026-11-28. Nothing here writes the
+store. `scripts/f153_triage.py` draws the sample and checks each
+result; the inputs and results are kept outside git, in
+`D:\Data\Harold\EvidenceBasedDB\work\f153\`.
+
+- **The sample**: 100 of F146's 4,672 "held in part" items, drawn with
+  a fixed seed and spread across the audit's runs in proportion to each
+  run's count, so no one audit reader's strictness dominates.
+- **Pass 1, quotes only (2 runs of 50, Sonnet 5.5)**: 99 "real
+  overstatement", 1 "wording only". The controls (a value shown with
+  another assertion's quotes) could not fail this pass: from the quotes
+  alone, a correct value with short quotes and a wrong value look the
+  same. Pass 1 is kept as a secondary result and decides nothing.
+- **Pass 2, against the source (4 runs, Sonnet 5.5)**: each item read
+  against its paper's text. Of 100:
+  - quotes too short (the source holds the value; the quotes leave part
+    of it out): 95 (95% interval 89% to 98%);
+  - value says more than the source: 2 (1% to 7%):
+    `agnostic-learning-definition` (the paper never names an "agnostic
+    factor") and `dhama-not-a-forecast-no-numbers` (the paper never says
+    it reports no rates and uses no dataset);
+  - cannot tell: 3 (1% to 8%): one with no local copy, two whose
+    formula the text layer scrambled;
+  - quotes hold it: 0 (0% to 4%).
+  Intervals are Wilson's, at 95%.
+- **Controls, pass 2**: 4 of 4 mismatched-value controls caught. Of 8
+  held controls (items the audit judged "held"), 6 came back held; the
+  other 2 (`s001` theorem-4, `s004` ps-thm5) were flagged, and both are
+  real quote shortfalls the audit missed, so the audit's "held" is not
+  perfect either.
+- **The coordinator's checks (2026-11-28)**: both "value says more"
+  items confirmed against their papers by search; the 3 "cannot tell"
+  reasons confirmed; 5 of the 95 "quotes too short" drawn by a fixed
+  rule (`sha256("spot" + id)`), and for each the subagent's source quote
+  is verbatim in the paper and absent from the stored quotes.
+- **What it means**: of the 4,672, about 4,150 to 4,571 are short
+  quotes on a value the paper does state (a requote fixes each, as F152
+  did), and about 26 to 327 are values that say more than their paper
+  (each needs its value cut or its grade lowered). The two disagreeing
+  passes are not one rate: pass 1 measures quotes, pass 2 measures the
+  claim, and pass 2 is the one that answers F153.
