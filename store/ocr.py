@@ -144,7 +144,8 @@ def _page_texts(path: str, layout: bool = False) -> tuple[str, ...]:
         pages = pages[:-1]
     n = page_count(path)
     if len(pages) != n:
-        cmd = ["pdftotext", "-enc", "UTF-8", *(["-layout"] if layout else [])]
+        from store.quotes import pdftotext_exe
+        cmd = [pdftotext_exe(), "-enc", "UTF-8", *(["-layout"] if layout else [])]
 
         def per_page() -> list[str]:
             return [subprocess.run([*cmd, "-f", str(i), "-l", str(i), path, "-"],

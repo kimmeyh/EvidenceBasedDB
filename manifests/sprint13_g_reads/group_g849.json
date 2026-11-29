@@ -1,0 +1,240 @@
+{"papers": [{
+  "record_id": "qci-applications-max-cut-on-dirac",
+  "file": "D:\\Data\\Harold\\EvidenceBasedDB\\References\\QCi-site\\applications\\max-cut-on-dirac.html",
+  "title_in_file": "Max-Cut on Dirac (Device: Dirac-1)",
+  "version_note": "",
+  "pages": 1,
+  "read_extent": "full",
+  "not_read": "",
+  "sections_read": ["Introduction", "Importance", "Applications", "Objective", "Running this Notebook", "Max-Cut Qubo Formulation", "Conclusion"],
+  "figure_count": 2,
+  "figures": [
+    {
+      "figure": "image on Objective section (output of cell In [5], Figure size 800x800)",
+      "page": 1,
+      "kind": "other",
+      "shows": "The 320-node graph drawn with a circular layout: nodes as small blue dots on a circle, every edge a dotted black line; the edges are dense and cross the whole disc. No axes, no labels, no numeric values are marked.",
+      "confirmed_by": "A figure is drawn on the graph with a circular layout.",
+      "no_text_confirms": false
+    },
+    {
+      "figure": "image after Max-Cut Qubo Formulation (output of cell In [11], Figure size 800x800)",
+      "page": 1,
+      "kind": "other",
+      "shows": "The same circular layout with nodes colored red or green by the set they belong to in the returned sample, and only the edges between nodes of the same set drawn as dotted lines; a small number of long dotted chords remain. No axes or numeric values are marked.",
+      "confirmed_by": "This is the figure described earlier, with all edges between a pair of nodes in the same set.",
+      "no_text_confirms": false
+    }
+  ],
+  "what_it_is": "A vendor tutorial that runs a 320-node QED-C max-cut benchmark instance on QCi's Dirac-1 through the qci_client Python API and reports the cut found.",
+  "bears_on_context": "qc",
+  "why_not": "",
+  "existing": [
+    {
+      "id": "dirac1-maxcut-320-node-cut-430-of-441",
+      "verdict": "narrowed",
+      "note": "The numbers (320 nodes, known optimum 441, cut 430, 2.5% off, 15 samples requested, one job) are confirmed. The page does not call the sample the top one: the code takes results[\"solutions\"][0], the first element of the returned list, and the page never says that list is ranked. The value is narrowed to the first returned solution.",
+      "value": "On a 320-node QED-C max-cut instance with a known optimum of 441 cuts, the first returned Dirac-1 solution cut 430 edges, printed as 2.5% off of optimal (one job, with 15 samples requested).",
+      "anchor": "Objective; Max-Cut Qubo Formulation",
+      "quotes": [
+        "The demo uses the 320 node instance from QED-C QC-App-Oriented-Benchmarks Max Cut .",
+        "Known optimal solution has 441 cuts",
+        "job_params={ \"device_type\" : \"dirac-1\" , \"num_samples\" : 15 }",
+        "sample = results[ \"solutions\" ][ 0 ]",
+        "Cut 430 out of 441 which is 2.5% off of optimal"
+      ],
+      "kind": "shown",
+      "claim_type": "vendor-self-claim",
+      "fidelity": "scoped",
+      "certainty_suggestion": "low",
+      "high_basis": "",
+      "certainty_reason": "An empirical result from one run that the vendor reports about its own product.",
+      "result_type": "measured",
+      "context": "platform:dirac-1",
+      "reader_inference": "The page shows one run of one job and gives no repeat, no other sample's cut, and no classical or other-solver comparison, so the 2.5% figure says nothing about typical or best-case quality."
+    }
+  ],
+  "assertions": [
+    {
+      "id_suggestion": "dirac1-maxcut-definition",
+      "value": "The page defines the max-cut problem as separating the nodes of a graph into two subsets so that the number of edges between the two sets is maximal.",
+      "anchor": "Introduction",
+      "quotes": ["The goal of the problem is to separate the nodes of a graph into two subsets, where the number of edges between the two sets is maximal."],
+      "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+      "certainty_suggestion": "high", "high_basis": "definition",
+      "certainty_reason": "The page states its own definition of the problem it solves.",
+      "result_type": "setup", "from_figure": false, "context": "qc", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-maxcut-np-hard-claim",
+      "value": "The page states that max-cut is a well known NP-hard problem in combinatorial optimization, used in quantum computing demonstrations because it has a natural formulation as a QUBO or Ising Hamiltonian.",
+      "anchor": "Introduction",
+      "quotes": ["The Maximum Cut (max-cut) problem is a well known NP-hard problem in combinatorial optimization used in quantum computing demonstrations due to its efficient, natural formulation as a QUBO or Ising Hamiltonian."],
+      "kind": "claimed", "claim_type": "positive", "fidelity": "exact",
+      "certainty_suggestion": "low", "high_basis": "",
+      "certainty_reason": "A statement with no evidence in the page.",
+      "result_type": "claim", "from_figure": false, "context": "qc", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-maxcut-clustering-application",
+      "value": "The page states that max-cut can be used to cluster related data points, with the maximum cut dividing the graph into sets of nodes that are maximally different from each other when higher edge weights indicate stronger differences.",
+      "anchor": "Applications",
+      "quotes": [
+        "Although it may at first seem counterintuitive, max-cut can be used to cluster related data points together.",
+        "A maximum cut will divide the graph into sets of nodes that are maximally different from each other."
+      ],
+      "kind": "claimed", "claim_type": "positive", "fidelity": "scoped",
+      "certainty_suggestion": "low", "high_basis": "",
+      "certainty_reason": "An application claim with no evidence in the page.",
+      "result_type": "claim", "from_figure": false, "context": "qc", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-maxcut-vlsi-application",
+      "value": "The page states that integrated circuit design, specifically very large scale integrated (VSLI) circuits, is another commonly mentioned application of max-cut.",
+      "anchor": "Applications",
+      "quotes": ["Another commonly mentioned application is integrated circuit design, specifically very large scale integrated (VSLI) circuits."],
+      "kind": "claimed", "claim_type": "positive", "fidelity": "exact",
+      "certainty_suggestion": "low", "high_basis": "",
+      "certainty_reason": "An application claim with no evidence in the page.",
+      "result_type": "claim", "from_figure": false, "context": "qc", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-maxcut-ground-state-link",
+      "value": "The page states that, given the close connection with the Ising model, max-cut problems can be thought of as finding the lowest energy states, known as ground states, of certain magnetic systems.",
+      "anchor": "Applications",
+      "quotes": ["Given the close connection with the Ising model, max-cut problems can be thought of as finding the lowest energy states, known as ground states of certain magnetic systems"],
+      "kind": "claimed", "claim_type": "positive", "fidelity": "exact",
+      "certainty_suggestion": "low", "high_basis": "",
+      "certainty_reason": "A statement with no evidence in the page.",
+      "result_type": "claim", "from_figure": false, "context": "qc", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-maxcut-instance-graph-setup",
+      "value": "The demo loads the instance from a text format with one node-node pair per line and creates an undirected, unweighted NetworkX graph from the edge descriptions; the known solution is read from a sol file whose first line holds the objective value.",
+      "anchor": "Objective",
+      "quotes": [
+        "The instance is loaded from its text format, which is specified as a node-node pair per line.",
+        "An undirected, unweighted NetworkX graph is created from the edge descriptions.",
+        "The solution to the problem instance is specified in the sol file with the objective value in the first line."
+      ],
+      "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+      "certainty_suggestion": "high", "high_basis": "setup",
+      "certainty_reason": "The page states its own setup in the Objective section.",
+      "result_type": "setup", "from_figure": false, "context": "qc", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-maxcut-known-optimum-441",
+      "value": "The page prints that the known optimal solution of the benchmark instance has 441 cuts.",
+      "anchor": "Objective; Running this Notebook (cell In [4] output)",
+      "quotes": ["Known optimal solution has 441 cuts"],
+      "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+      "certainty_suggestion": "high", "high_basis": "setup",
+      "certainty_reason": "The reference value the page compares its result against, read from the instance's sol file.",
+      "result_type": "setup", "from_figure": false, "context": "qc", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-maxcut-ising-formulation-described",
+      "value": "The page text states that an Ising Hamiltonian representation of the graph is used, with each dimension representing the choice of a node being in one subset or the other, and that the linear portion of the Hamiltonian is all zero.",
+      "anchor": "Objective",
+      "quotes": [
+        "To solve the max-cut problem, an Ising Hamiltonian representation of the graph is used.",
+        "Each dimension of the Hamiltonian represents the choice of a certain node being in one subset or the other.",
+        "The linear portion of the Hamiltonian is all zero."
+      ],
+      "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+      "certainty_suggestion": "high", "high_basis": "setup",
+      "certainty_reason": "The page states its own formulation in the Objective section.",
+      "result_type": "setup", "from_figure": false, "context": "qc",
+      "reader_inference": "The code cells that follow build a QUBO matrix (binary 0 or 1 variables) and submit job type sample-qubo, while this paragraph describes an Ising Hamiltonian and a sample-hamiltonian job; the page is internally inconsistent, apparently from an earlier notebook version."
+    },
+    {
+      "id_suggestion": "dirac1-maxcut-qubo-job-submitted",
+      "value": "The code cell builds the job with job type sample-qubo, a QUBO file id, device type dirac-1 and 15 samples requested.",
+      "anchor": "Max-Cut Qubo Formulation (cell In [9])",
+      "quotes": [
+        "job_type= \"sample-qubo\"",
+        "job_params={ \"device_type\" : \"dirac-1\" , \"num_samples\" : 15 }"
+      ],
+      "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+      "certainty_suggestion": "high", "high_basis": "setup",
+      "certainty_reason": "The page's own code states the job setup it ran.",
+      "result_type": "setup", "from_figure": false, "context": "qc", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-maxcut-symmetric-quadratic-requirement",
+      "value": "The authors state that Dirac-1 requires the quadratic portion of the Hamiltonian to be symmetric, so 0.5 is added to both coefficients for each (i, j) pair.",
+      "anchor": "Objective",
+      "quotes": ["Dirac-1 requires that the quadratic portion of the Hamiltonian is symmetric, so 0.5 is added to both coefficients for each (i, j) pair."],
+      "kind": "claimed", "claim_type": "vendor-self-claim", "fidelity": "exact",
+      "certainty_suggestion": "moderate", "high_basis": "",
+      "certainty_reason": "A vendor's description of its own product.",
+      "result_type": "vendor", "from_figure": false, "context": "qc",
+      "reader_inference": "The code cell In [6] shown on the page sets Q[u, v] and Q[v, u] to +1 each, with no 0.5 added, so the code does not show the 0.5 step the text describes."
+    },
+    {
+      "id_suggestion": "dirac1-maxcut-qubo-coefficient-rule",
+      "value": "The authors state that, for binary variables, the expression equals 1 if exactly one of the two variables equals 1 and 0 if they are the same, and that the coefficients are set to the negative of these values over all edges in order to maximize the objective.",
+      "anchor": "Max-Cut Qubo Formulation",
+      "quotes": [
+        "will equal 1 if either x i x_i x i or x j x_j x j exclusively equal 1, but 0 if the are the same.",
+        "Iterating over all edges in the graph, we set the coefficients to the negative of these values in order to maximize the objective."
+      ],
+      "kind": "shown", "claim_type": "positive", "fidelity": "scoped",
+      "certainty_suggestion": "high", "high_basis": "definition",
+      "certainty_reason": "The page defines the QUBO objective it builds.",
+      "result_type": "theoretical", "from_figure": false, "context": "qc", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-maxcut-negated-solution-symmetry",
+      "value": "The authors state that the negative of the solution array gives the same value for the Hamiltonian as the solution provided, so there is no meaning to derive from the set assignment outside the members of the sets themselves.",
+      "anchor": "Objective",
+      "quotes": [
+        "there is no meaning to be derived from the set assignment outside of the members of the sets themselves.",
+        "we know that the negative of the solution array gives the same value for the Hamiltonian as the solution provided."
+      ],
+      "kind": "claimed", "claim_type": "positive", "fidelity": "exact",
+      "certainty_suggestion": "low", "high_basis": "",
+      "certainty_reason": "A statement with no proof in the page.",
+      "result_type": "claim", "from_figure": false, "context": "qc", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-maxcut-job-timestamps",
+      "value": "The job log printed on the page shows the job queued at 2024-05-08 15:47:38, running at 15:47:40 and completed at 15:52:32.",
+      "anchor": "Max-Cut Qubo Formulation (cell In [9] output)",
+      "quotes": [
+        "2024-05-08 15:47:38 - QUEUED",
+        "2024-05-08 15:47:40 - RUNNING",
+        "2024-05-08 15:52:32 - COMPLETED"
+      ],
+      "kind": "shown", "claim_type": "vendor-self-claim", "fidelity": "exact",
+      "certainty_suggestion": "low", "high_basis": "",
+      "certainty_reason": "An empirical log from one run reported by the vendor about its own product.",
+      "result_type": "measured", "from_figure": false, "context": "qc",
+      "reader_inference": "The log runs from RUNNING at 15:47:40 to COMPLETED at 15:52:32, about 4 minutes 52 seconds of wall-clock time for one job; the page does not say how much of that is solver time."
+    },
+    {
+      "id_suggestion": "dirac1-maxcut-solved-claim",
+      "value": "The authors state that in this tutorial they have shown how to solve max-cut problems on Dirac, taking a problem from a well known quantum benchmarking repository as an example.",
+      "anchor": "Conclusion",
+      "quotes": ["In this tutorial we have shown how to solve max-cut problems on Dirac. Specifically, we have taken a problem from a well known quantum benchmarking repository as an example."],
+      "kind": "claimed", "claim_type": "vendor-self-claim", "fidelity": "exact",
+      "certainty_suggestion": "moderate", "high_basis": "",
+      "certainty_reason": "A vendor's description of its own product.",
+      "result_type": "vendor", "from_figure": false, "context": "qc",
+      "reader_inference": "The only run reported is one instance with a cut 2.5% below the known optimum."
+    },
+    {
+      "id_suggestion": "dirac1-maxcut-figure-uncut-edges",
+      "value": "Read from Figure 2 (the second figure): nodes are colored red or green by set, and only the edges joining same-set nodes remain, drawn as a small number of long dotted chords across the circle; no numeric values are marked.",
+      "anchor": "Max-Cut Qubo Formulation, figure after cell In [10]",
+      "quotes": [
+        "This is the figure described earlier, with all edges between a pair of nodes in the same set.",
+        "Each edge will have the same color node at either end, indicating that the edge does not connect the sets."
+      ],
+      "kind": "shown", "claim_type": "positive", "fidelity": "scoped",
+      "certainty_suggestion": "low", "high_basis": "",
+      "certainty_reason": "A value read from a figure.",
+      "result_type": "measured", "from_figure": true, "context": "qc",
+      "reader_inference": "The 441 minus 430 uncut edges the text implies are consistent with few remaining chords, but the figure was not counted."
+    }
+  ]}]}

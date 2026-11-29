@@ -37,6 +37,21 @@ from pathlib import Path
 
 from store import text_cache_dir
 
+# One pdftotext for every check, whatever shell runs it (Sprint 19, INTAKE section 82). Git Bash finds Xpdf 4.00
+# (Git's mingw64) first on PATH and PowerShell finds MiKTeX's Poppler 24.04; their text layers differ ("H(s∗)" and
+# "H(s∗ )" in Amin 2016), so one reader's quotes passed under one and failed under the other. Xpdf 4.00 is the one the
+# store was checked with (about 1,790 cached extractions against 11, 2026-11-28). EBDB_PDFTOTEXT overrides it; where
+# that file is absent (CI), the PATH's pdftotext is used, as before.
+_XPDF = r"C:\Program Files\Git\mingw64\bin\pdftotext.exe"
+
+
+def pdftotext_exe() -> str:
+    import os
+    chosen = os.environ.get("EBDB_PDFTOTEXT")
+    if chosen:
+        return chosen
+    return _XPDF if Path(_XPDF).is_file() else "pdftotext"
+
 # A quote inside citation_context: "<quote>" (<anchor>), joined by "; ".
 QUOTE = re.compile(r'(?:^|; )"(.+?)" \(')
 
@@ -139,7 +154,7 @@ def extraction_misses() -> int:
 
 @lru_cache(maxsize=1)
 def _pdftotext_version() -> str:
-    out = subprocess.run(["pdftotext", "-v"], capture_output=True)
+    out = subprocess.run([pdftotext_exe(), "-v"], capture_output=True)
     return " ".join((out.stdout + out.stderr).decode("utf-8", "replace").split()[:3])
 
 
@@ -154,7 +169,7 @@ def _pdftotext(path: str, layout: bool) -> str:
     folder that cannot be written is simply not used. The
     text is stored as bytes, so it comes back exactly as extracted, and a
     file that does not decode is extracted again."""
-    cmd = ["pdftotext", "-enc", "UTF-8", *(["-layout"] if layout else []), path, "-"]
+    cmd = [pdftotext_exe(), "-enc", "UTF-8", *(["-layout"] if layout else []), path, "-"]
     digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
     # The options as well as the version: an option added later extracts again (review of fdedff9).
     tool = hashlib.sha256(" ".join([_pdftotext_version(), *cmd[:-2]]).encode()).hexdigest()[:12]

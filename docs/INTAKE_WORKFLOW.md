@@ -4930,7 +4930,24 @@ added to as the release runs.
   wrote 97 of about 175 drafted assertions, the rest called duplicates
   or low-value. It said so, marked the read "partial", and also used the
   Edit tool once. It was sent back the same day to enter every left-out
-  claim and read the 15 pages. Each result passed the check with 0
+  claim and read the 15 pages. It drafted 255 more, too large for one
+  Write call; the coordinator joined its four Write-tool part files with
+  the existing entry by a Python json script (JSON data, the one shell
+  write the rules allow), dropped the 4 duplicates it named, applied the
+  7 fixes it listed, and set the read "full": 348 new assertions, 0
+  problems.
+- **Two pdftotext programs gave two text layers (found 2026-11-28).**
+  Git Bash finds Git's Xpdf 4.00 first on PATH; PowerShell finds
+  MiKTeX's Poppler 24.04. Their text differs (Amin 2016: "H(s∗)" against
+  "H(s∗ )"), so g677's quotes passed its reader's check, run from
+  PowerShell, and failed the coordinator's 20 times. The store was
+  checked with Xpdf 4.00 (the text cache held about 1,790 of its
+  extractions against 11 of Poppler's). `store.quotes.pdftotext_exe`
+  now names Xpdf 4.00 for every check, from either shell
+  (`EBDB_PDFTOTEXT` overrides it; on CI the PATH's is used);
+  `tests/test_pdftotext_pinned.py` proven red. The coordinator's own
+  checks of every read had run from Git Bash, so only g677 was affected;
+  it went back to its reader. Each result passed the check with 0
   problems, so no
   content is known to be wrong; the break is in how the file was
   written. The coordinator broke the same rule once, adding text to a

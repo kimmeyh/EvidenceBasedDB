@@ -121,8 +121,13 @@ TEXTS = build.cloud.WORK / "texts"
 
 def paper_text(path: str) -> str:
     """The paper's text as its reviewer reads it (REVIEW_PROMPT.md): its pages, separated by form feeds, and a page
-    whose text layer is thin replaced by "[OCR text of page N]" and that page's OCR text."""
+    whose text layer is thin replaced by "[OCR text of page N]" and that page's OCR text. A saved page or document
+    (HTML, Markdown) has no pages: its text is `source_text`'s, the text its reader had (Sprint 19: 18 of Task D's
+    papers are such files, and pdftotext refused each)."""
     from store.ocr import ocr_pages, page_texts
+    if Path(path).suffix.lower() != ".pdf":
+        from store.quotes import source_text
+        return source_text(path)
     ocr = ocr_pages(path).pages
     return "\f".join(f"[OCR text of page {n}]\n{ocr[n]}" if n in ocr else page
                      for n, page in enumerate(page_texts(path), 1))

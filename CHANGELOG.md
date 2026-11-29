@@ -15,6 +15,17 @@ this project keeps having to replace with a step.
 
 ### 2026-11-24 onward (Sprint 19, in progress)
 
+- **fix**: one pdftotext for every quote check, whatever shell runs it
+  (`store.quotes.pdftotext_exe`: Git's Xpdf 4.00, the one the store was
+  checked with; `EBDB_PDFTOTEXT` overrides). Git Bash and PowerShell
+  found two programs whose text layers differ, so g677's quotes passed
+  its reader's check and failed the coordinator's.
+  `tests/test_pdftotext_pinned.py` proven red. `f117_review.py`'s
+  reviewer text for a saved page or document now comes from
+  `source_text` (pdftotext refused 18 of Task D's HTML and Markdown
+  sources). Task D: 50 of 60 read and checked; g266-r1 completed (348
+  new assertions); 50 groups' reads copied for review (INTAKE section 82)
+
 - **fix**: `scripts/f117_review.py` names Sprint 19's reads by their own
   prompt (`later_prompt`, the selection's 60 briefs). Every group after
   Sprint 17's fell through to Sprint 15's tag, so Sprint 18's reviewed

@@ -1,0 +1,155 @@
+{"papers": [{
+  "record_id": "qci-applications-feature-selection-on-dirac",
+  "file": "D:\\Data\\Harold\\EvidenceBasedDB\\References\\QCi-site\\applications\\feature-selection-on-dirac.html",
+  "title_in_file": "Feature Selection on Dirac (Device: Dirac-1)",
+  "version_note": "",
+  "pages": 1,
+  "read_extent": "full",
+  "not_read": "",
+  "sections_read": ["Introduction", "Importance", "Applications", "Methodology", "Medicare Prescription Data", "Clean data", "Generate features", "Feature Selection", "Conclusion"],
+  "figure_count": 0,
+  "figures": [],
+  "what_it_is": "A QCi vendor tutorial that formulates feature selection as a linearly constrained quadratic binary problem and runs it on Dirac-1 with a Medicare prescription dataset.",
+  "bears_on_context": "qml",
+  "why_not": "",
+  "existing": [{
+    "id": "dirac1-feature-selection-10-of-93",
+    "verdict": "confirmed",
+    "note": "",
+    "value": "",
+    "anchor": "Feature Selection, p.1",
+    "quotes": ["Original dimension is 93; reduced dimension will be 10", "We now solve the above quadratic binary problem using QCi's Dirac-1,"],
+    "kind": "shown",
+    "claim_type": "vendor-self-claim",
+    "fidelity": "exact",
+    "certainty_suggestion": "moderate",
+    "high_basis": "",
+    "certainty_reason": "",
+    "result_type": "vendor",
+    "context": "platform:dirac-1",
+    "reader_inference": ""
+  }],
+  "assertions": [
+    {
+      "id_suggestion": "dirac1-featsel-objective-min-intercorrelation",
+      "value": "The authors state that the method selects a subset of features such that the inter-correlation of the subset is minimal.",
+      "anchor": "Methodology, p.1",
+      "quotes": ["such that the inter-correlation of the subset is minimal"],
+      "kind": "claimed", "claim_type": "vendor-self-claim", "fidelity": "exact",
+      "certainty_suggestion": "high", "high_basis": "definition",
+      "certainty_reason": "The tutorial's Methodology section defines its own objective.",
+      "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-featsel-objective-matrix-abs-corr",
+      "value": "In the tutorial code, the objective matrix is the absolute value of the correlation matrix of the feature columns, minus the identity matrix.",
+      "anchor": "Feature Selection, In [5], p.1",
+      "quotes": ["C = abs (np.corrcoef(X, rowvar= False ))", "objective = C - np.eye(orig_dim)"],
+      "kind": "shown", "claim_type": "vendor-self-claim", "fidelity": "scoped",
+      "certainty_suggestion": "high", "high_basis": "setup",
+      "certainty_reason": "The paper's own code states its setup.",
+      "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-featsel-reduced-dim-given",
+      "value": "The authors state that the approach assumes the reduced dimension is given in advance.",
+      "anchor": "Methodology, p.1",
+      "quotes": ["Note too that we have assumed that the reduced dimension"],
+      "kind": "shown", "claim_type": "absence", "fidelity": "exact",
+      "certainty_suggestion": "high", "high_basis": "scope",
+      "certainty_reason": "The paper states the scope of its own approach in the Methodology section.",
+      "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-featsel-preprocessing-not-algorithm",
+      "value": "The authors state that, unlike QBoost, this method is a pre-processing method for other tools rather than an entire algorithm.",
+      "anchor": "Introduction, p.1",
+      "quotes": ["Unlike QBoost this is a pre-processing method for other tools, rather than an entire algorithm in itself."],
+      "kind": "claimed", "claim_type": "vendor-self-claim", "fidelity": "exact",
+      "certainty_suggestion": "high", "high_basis": "scope",
+      "certainty_reason": "The paper states the scope of its own method in the Introduction.",
+      "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-featsel-usable-with-unsupervised",
+      "value": "The authors state that the approach can be used with any unsupervised machine learning approach, such as anomaly detection and clustering algorithms.",
+      "anchor": "Introduction, p.1",
+      "quotes": ["This approach can be used with any unsupervised machine learning approach, such as anomaly detection and clustering algorithms."],
+      "kind": "claimed", "claim_type": "vendor-self-claim", "fidelity": "exact",
+      "certainty_suggestion": "moderate", "high_basis": "",
+      "certainty_reason": "A vendor describes its own method; the tutorial runs no such downstream test.",
+      "result_type": "vendor", "from_figure": false, "context": "qml", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-featsel-dataset-medicare-opioid",
+      "value": "The authors implemented the approach on a publicly available dataset on prescription of opioids in the United States.",
+      "anchor": "Medicare Prescription Data, p.1",
+      "quotes": ["We implemented this approach using a publically available set of data on prescription of opioids in the United States."],
+      "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+      "certainty_suggestion": "high", "high_basis": "setup",
+      "certainty_reason": "The paper states its own experimental setup.",
+      "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-featsel-categorical-encoding",
+      "value": "The authors state that categorical features are encoded using the average value of a few important variables in each category.",
+      "anchor": "Generate features, p.1",
+      "quotes": ["The categorical features are encoded using the average value of a few important variables in each category."],
+      "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+      "certainty_suggestion": "high", "high_basis": "setup",
+      "certainty_reason": "The paper states its own preprocessing setup.",
+      "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-featsel-job-params",
+      "value": "The job was submitted to device type dirac-1 with alpha 5.0 and num_samples 20.",
+      "anchor": "Feature Selection, In [8], p.1",
+      "quotes": ["\"device_type\" : \"dirac-1\"", "\"alpha\" : 5.0 , \"num_samples\" : 20"],
+      "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+      "certainty_suggestion": "high", "high_basis": "setup",
+      "certainty_reason": "The paper's own code states the run settings.",
+      "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-featsel-all-samples-feasible",
+      "value": "The job output reports a feasibility of True for every one of the returned samples, and the job requested num_samples 20.",
+      "anchor": "Feature Selection, In [8] output, p.1",
+      "quotes": ["'feasibilities': [True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True]", "\"alpha\" : 5.0 , \"num_samples\" : 20"],
+      "kind": "shown", "claim_type": "positive", "fidelity": "scoped",
+      "certainty_suggestion": "low", "high_basis": "",
+      "certainty_reason": "One run on one dataset; an empirical result.",
+      "result_type": "measured", "from_figure": false, "context": "qml",
+      "reader_inference": "The count of True entries equals the requested sample count, so every sample was feasible."
+    },
+    {
+      "id_suggestion": "dirac1-featsel-lowest-energy",
+      "value": "The job output lists the lowest energy as -497.8916331699111 and the second as -497.8896800449111.",
+      "anchor": "Feature Selection, In [8] output, p.1",
+      "quotes": ["'energies': [-497.8916331699111, -497.8896800449111,"],
+      "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+      "certainty_suggestion": "low", "high_basis": "",
+      "certainty_reason": "One run on one dataset; an empirical result.",
+      "result_type": "measured", "from_figure": false, "context": "qml", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-featsel-device-usage",
+      "value": "The job result reports a device usage of 1128 seconds.",
+      "anchor": "Feature Selection, In [8] output, p.1",
+      "quotes": ["'device_usage_s': 1128"],
+      "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+      "certainty_suggestion": "low", "high_basis": "",
+      "certainty_reason": "One run on one dataset; an empirical result.",
+      "result_type": "measured", "from_figure": false, "context": "qml", "reader_inference": ""
+    },
+    {
+      "id_suggestion": "dirac1-featsel-conclusion-qubo-correlation",
+      "value": "The authors state that such problems arise because they have important applications and because they are naturally expressed as QUBOs, given the importance of two-body correlations.",
+      "anchor": "Conclusion, p.1",
+      "quotes": ["Such problems keep arising both because they have important applications, and because they are naturally expressed as QUBOs, given the importance of two-body correlations."],
+      "kind": "claimed", "claim_type": "vendor-self-claim", "fidelity": "exact",
+      "certainty_suggestion": "moderate", "high_basis": "",
+      "certainty_reason": "A vendor's own claim; no evidence in the tutorial.",
+      "result_type": "vendor", "from_figure": false, "context": "qml", "reader_inference": ""
+    }
+  ]
+}]}
