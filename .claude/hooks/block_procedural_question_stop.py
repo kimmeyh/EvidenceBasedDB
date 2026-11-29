@@ -45,7 +45,15 @@ item it asks must be stored in `docs/sprints/SPRINT_N_DECISIONS.md`, every
 open entry of that file must be in the message, and each one's text must be
 the stored text pasted unchanged (compared with `*`, `#` and runs of
 whitespace ignored, so a heading may be shown in bold). The window and a
-cited criterion do not change this check.
+cited criterion do not change this check. A message that names an open
+entry anywhere and asks for an answer ("Answer with", "your answer",
+"waits on your", "all as recommended") is an ask too (F158, team lead
+2026-11-29: "always re-ask the full questions ... before asking for their
+answers").
+
+And on a sprint branch, before `plan_approved` is true, a message that asks
+for plan approval must show every task title of the plan's Tasks table
+(F158: "always present the sprint plan for approval").
 
 Outside the window the auto-advance check is silent: pre-approval and Phase
 5+ questions are correct, and a message that cites a criterion is a
@@ -241,6 +249,10 @@ ANSWER_LINE = re.compile(r"(?m)^- \*\*Answer\b")
 # "1. q1. Title", any case (the fresh-eyes review of f5f0e58 found the bullet, numbered and bold-id forms missed).
 ASKED_ITEM = re.compile(r"(?im)^[ \t]*(?:(?:-|\d+[.)])[ \t]+)?(?:#{1,6}[ \t]*)?\**[ \t]*([qi]\d+)\**\.[ \t]*\**[ \t]*\S")
 RECOMMENDATION = re.compile(r"\((?:Recommendation|Recommended)\)", re.IGNORECASE)
+# F158 (team lead, 2026-11-29): a request for an answer that names an open item inside a sentence is an ask too.
+# Two Sprint 19 messages asked for q12's answer with a three-line summary and "Answer "q12. a"", and passed.
+ANSWER_REQUEST = re.compile(r"\banswer\s+(?:with\b|\"?[qi]\d)|\byour\s+(?:answer|decision|call)\b"
+                            r"|\bwaits?\s+(?:on|for)\s+your\b|\ball as recommended\b", re.IGNORECASE)
 
 
 def decisions_entries(text: str) -> dict[str, tuple[str, bool]]:
@@ -271,18 +283,23 @@ def _flat(text: str) -> str:
 def decisions_error(message: str, repo: Path, sprint: int) -> str | None:
     """A reason when the message asks an item that is not stored, leaves out an open entry, or shows an entry
     changed; None when it asks nothing, or for a sprint before DECISIONS_FROM_SPRINT."""
-    if sprint < DECISIONS_FROM_SPRINT or not RECOMMENDATION.search(message):
-        return None
-    asked = sorted({i.lower() for i in ASKED_ITEM.findall(message)})
-    if not asked:
+    if sprint < DECISIONS_FROM_SPRINT:
         return None
     path = repo / "docs" / "sprints" / f"SPRINT_{sprint}_DECISIONS.md"
-    if not path.exists():
+    titled = RECOMMENDATION.search(message) and ASKED_ITEM.search(message)
+    if not titled and not ANSWER_REQUEST.search(message):
+        return None
+    asked = sorted({i.lower() for i in ASKED_ITEM.findall(message)}) if RECOMMENDATION.search(message) else []
+    if titled and not path.exists():
         return f"it asks {', '.join(asked)}, and {path.name} does not exist; write each item there first"
     try:
-        entries = decisions_entries(path.read_text(encoding="utf-8"))
+        entries = decisions_entries(path.read_text(encoding="utf-8")) if path.exists() else {}
     except (OSError, UnicodeDecodeError) as ex:
         return f"{path.name} cannot be read ({type(ex).__name__}), so no item can be checked against it"
+    # F158: an answer requested for an open item named anywhere in the message, not only under its title.
+    named = {i for i, (_, open_) in entries.items() if open_ and re.search(rf"(?i)\b{i}\b", message)}
+    if not titled and not named:
+        return None
     flat = _flat(message)
     problems = [f"{i} is not stored in {path.name}" for i in asked if i not in entries]
     problems += [f"open entry {i} is left out" for i, (_, open_) in entries.items() if open_ and i not in asked]
@@ -291,6 +308,36 @@ def decisions_error(message: str, repo: Path, sprint: int) -> str | None:
     problems += [f"{i} differs from its stored text (a 'Changed since asked' line is part of it)"
                  for i, (body, open_) in entries.items() if open_ and i in asked and _flat(body) not in flat]
     return "; ".join(problems) or None
+
+
+# F158 (team lead, 2026-11-29): "always present the sprint plan for approval". A message that asks for the plan's
+# approval, before it is approved, shows every task of the plan's Tasks table, never a pointer to the plan file.
+PLAN_APPROVAL_REQUEST = re.compile(r"\bplan approved\b|\bapprove (?:the|this) (?:sprint )?plan\b|\bplan approval\b",
+                                   re.IGNORECASE)
+TASK_ROW = re.compile(r"(?m)^\|\s*[A-Z]\d?\s*\|\s*\*\*(.+?)\*\*")
+
+
+def plan_tasks(text: str) -> list[str]:
+    """The bold title of each row of the plan's "## Tasks" table ("| A | **F151, every question ...** ...")."""
+    m = re.search(r"(?ms)^## Tasks\b(.*?)(?=^## |\Z)", text)
+    return TASK_ROW.findall(m.group(1)) if m else []
+
+
+def plan_error(message: str, repo: Path, current: dict, sprint: int) -> str | None:
+    """A reason when the message asks for plan approval without showing every task of the plan; None when it
+    does not ask, or the plan is already approved."""
+    if current.get("plan_approved") is True or not PLAN_APPROVAL_REQUEST.search(message):
+        return None
+    plan = repo / str(current.get("plan_doc") or f"docs/sprints/SPRINT_{sprint}_PLAN.md")
+    try:
+        tasks = plan_tasks(plan.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError):
+        return f"{plan.name} cannot be read; write the plan, then show it in full"
+    if not tasks:
+        return f"{plan.name} has no \"## Tasks\" table with a bold title in each row, so the plan cannot be checked"
+    flat = _flat(message)
+    missing = [t for t in tasks if _flat(t) not in flat]
+    return f"the plan's tasks {', '.join(_flat(t) for t in missing)} are not shown" if missing else None
 
 
 def _current_sprint(repo: Path) -> dict:
@@ -402,6 +449,24 @@ def main() -> int:
         return 2
 
     status = _current_sprint(repo)
+    unshown = plan_error(message, repo, status, int(sprint_match.group(1)))
+    if unshown:
+        print(
+            "[BLOCKED by block_procedural_question_stop hook: plan approval]\n"
+            "\n"
+            f"This message asks for plan approval, and {unshown}.\n"
+            "\n"
+            "F158 (team lead, 2026-11-29): \"always present the sprint plan for\n"
+            "approval\". The message that asks for Phase 3.7 approval shows the plan\n"
+            "in full: every task with its scope and estimate, the sequence, the\n"
+            "total and the cut line. Never a pointer to SPRINT_N_PLAN.md.\n"
+            "\n"
+            "Bypass (team-lead-sanctioned only): rename the branch to include\n"
+            "allow_stop_hook_bypass.",
+            file=sys.stderr,
+        )
+        return 2
+
     pr = status.get("pr")
     if phase_number(str(status.get("status") or "")) in CI_PHASES and isinstance(pr, int):
         checks = _pr_checks(payload, pr, cwd)

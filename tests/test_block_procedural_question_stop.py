@@ -32,6 +32,7 @@ returned the module to 34 passed.
 """
 from __future__ import annotations
 
+import importlib.util
 import json
 import subprocess
 import sys
@@ -454,3 +455,66 @@ def test_allows_an_entry_pasted_unchanged_or_no_question(tmp_path, branch, messa
     repo = _decisions_repo(tmp_path, ANSWERED_Q2 + "\n" + OPEN_Q1 + "\nA note added later.\n")
     proc = _run_hook(repo, branch, message)
     assert proc.returncode == 0, proc.stderr
+
+
+# F158 (team lead, 2026-11-29): "always re-ask the full questions/decisions/improvements before asking for their
+# answers". A request for an answer that names an open item inside a sentence is an ask, so every open entry must
+# be pasted, as a titled ask must.
+@pytest.mark.parametrize("message", [
+    "The suite passes. Task D waits on q1.\n\n- a. (Recommendation) Never-read first.\n\nAnswer \"q1. a\".",
+    "Task D still waits on your answer to q1. The full entry is in the DECISIONS file.",
+    "q1 is open. Answer with one letter, or \"all as recommended\".",
+])
+def test_blocks_an_answer_request_that_names_an_open_item_without_pasting_it(tmp_path, message):
+    """The two Sprint 19 messages of 2026-11-29 that asked for q12's answer with a summary and passed. Proven red
+    2026-11-29: with `named` left out of decisions_error (INJECTED: `if not titled: return None`), all three
+    allowed the stop."""
+    repo = _decisions_repo(tmp_path, OPEN_Q1 + "\n" + ANSWERED_Q2)
+    proc = _run_hook(repo, S19_BRANCH, message)
+    assert proc.returncode == 2 and "open entry q1 is left out" in proc.stderr, proc.stderr
+
+
+@pytest.mark.parametrize("message", [
+    "Task D waits on q1.\n\n" + _shown(OPEN_Q1) + "\nAnswer \"q1. a\", or \"all as recommended\".",  # pasted whole
+    "q2 was answered a and is applied. Task D continues.",                    # names an answered item, asks nothing
+    "q1 is still open; I continue with Task E meanwhile.",                    # names an open item, asks nothing
+])
+def test_allows_an_answer_request_with_every_open_entry_pasted(tmp_path, message):
+    repo = _decisions_repo(tmp_path, OPEN_Q1 + "\n" + ANSWERED_Q2)
+    proc = _run_hook(repo, S19_BRANCH, message)
+    assert proc.returncode == 0, proc.stderr
+
+
+# F158: "always present the sprint plan for approval". Before approval, a message that asks for it shows every task.
+PLAN = ("# Sprint 4 plan\n\n## Tasks\n\n| # | Task | Est |\n|---|---|---|\n"
+        "| A | **F1, the first task.** Its scope. | 30m |\n"
+        "| B | **F2, the second task.** Its scope. | 45m |\n\n## Risks\n\n| A | **Not a task.** |\n")
+
+
+def _plan_repo(tmp_path: Path, approved: bool) -> Path:
+    repo = _scratch_repo(tmp_path, _status(status="Phase 3.7 Plan Approval", plan_approved=approved))
+    (repo / "docs" / "sprints" / "SPRINT_4_PLAN.md").write_text(PLAN, encoding="utf-8")
+    return repo
+
+
+@pytest.mark.parametrize("message", [
+    "The plan is in docs/sprints/SPRINT_4_PLAN.md. Reply \"plan approved\" to start.",
+    "Tasks:\n- F1, the first task. Its scope. 30m\n\nPlease approve the plan.",   # task B left out
+])
+def test_blocks_a_plan_approval_request_that_does_not_show_every_task(tmp_path, message):
+    """Proven red 2026-11-29: with `return None` as the first statement of plan_error (INJECTED), both allowed the
+    stop."""
+    proc = _run_hook(_plan_repo(tmp_path, approved=False), SPRINT_BRANCH, message)
+    assert proc.returncode == 2 and "plan approval" in proc.stderr and "F2, the second task." in proc.stderr, \
+        proc.stderr
+
+
+def test_allows_a_plan_shown_in_full_or_a_plan_already_approved(tmp_path):
+    shown = "Tasks:\n- **F1, the first task.** Its scope. 30m\n- **F2, the second task.** 45m\n\nReply \"plan approved\"."
+    assert _run_hook(_plan_repo(tmp_path, approved=False), SPRINT_BRANCH, shown).returncode == 0
+    later = "Execution continues; the plan approval was recorded on 2026-11-24."
+    assert _run_hook(_plan_repo(tmp_path / "b", approved=True), SPRINT_BRANCH, later).returncode == 0
+    spec = importlib.util.spec_from_file_location("bpqs", HOOK)
+    hook = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hook)
+    assert hook.plan_tasks(PLAN) == ["F1, the first task.", "F2, the second task."]  # the Risks table is not tasks

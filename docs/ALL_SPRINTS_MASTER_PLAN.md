@@ -1170,6 +1170,41 @@ and in git. Remaining items below.
   a second apply writes nothing; the count left recorded with its date.
 - Depends on: nothing.
 
+**F158. The sprint plan shown in full for approval, and every open question re-asked in full before its answer is asked for, both hook-enforced (~60m) Priority 10** (NEW 2026-11-29, team lead in Sprint 19 Phase 4.2: "Remember and add to sprint exedution documents as needed (ok to write a sprint card, then exedute the sprint card) 1) always present the sprint plan for approval 2) always re-ask the full questions/decisions/improvements before asking for their answers")
+- Phase: Process (presentation). Executed in Sprint 19 on the team
+  lead's instruction, beside Task D.
+- Value: the team lead approves a plan shown in the message, and answers
+  a question shown in the message, never one found only by scrolling
+  back or opening a file.
+- Platform: `.claude/hooks/block_procedural_question_stop.py`;
+  `tests/test_block_procedural_question_stop.py`;
+  `docs/SPRINT_EXECUTION_WORKFLOW.md`; `docs/SPRINT_CHECKLIST.md`;
+  `CLAUDE.md`; memory `feedback_represent_dont_reference.md`.
+- **What happened (2026-11-29).** After the full q8 to q12 hand-over, two
+  later messages asked for q12's answer with a three-line summary of its
+  options and a pointer to the DECISIONS file. F151's Stop hook let both
+  through: it counts an item as asked only when a line starts with its
+  title ("q12. Title"), and these named q12 inside a sentence
+  ("Answer "q12. a""). The rule was right; the check had a hole.
+- **Plan approval today.** Phase 3.7 requires the team lead's explicit
+  "plan approved", but nothing requires the plan itself in the message
+  that asks for it; a request can point at `SPRINT_N_PLAN.md`.
+- The change:
+  - The Stop hook treats a message as asking when it names an open
+    DECISIONS entry anywhere ("q12", "i3") and asks for an answer
+    ("Answer with", "Answer "q12. a"", "your answer", "waits on your").
+    Every open entry must then be pasted unchanged, as F151 already
+    requires of a titled ask.
+  - The Stop hook blocks a message that asks for plan approval (it names
+    "plan approved", "approve the plan" or "plan approval") while
+    `plan_approved` is not true, unless every task title in the plan's
+    Tasks table is in the message.
+  - The workflow, the checklist (Phase 3.7) and CLAUDE.md say both.
+- Acceptance: each new block proven red by injection; the allowed
+  cases (a report that names an answered item, a message with no answer
+  request) still pass.
+- Depends on: F151.
+
 ## Design documents governing this repository
 
 - `docs/adr/0004-evidence-based-db.md` -- ACCEPTED, early-innovation, does NOT

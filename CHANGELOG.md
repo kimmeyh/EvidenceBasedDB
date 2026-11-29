@@ -15,6 +15,15 @@ this project keeps having to replace with a step.
 
 ### 2026-11-24 onward (Sprint 19, in progress)
 
+- **process**: F158 (team lead, 2026-11-29: "always present the sprint
+  plan for approval" and "always re-ask the full
+  questions/decisions/improvements before asking for their answers").
+  The Stop hook now blocks a message that names an open DECISIONS entry
+  anywhere and asks for its answer without pasting every open entry
+  (two q12 reminders had passed as summaries), and a plan-approval
+  request that leaves out any task of the plan's Tasks table. Both
+  proven red by injection. The workflow (3.7 and the re-ask rule), the
+  checklist and CLAUDE.md say both; card F158 in the master plan
 - **fix**: the full suite (F150) found 5 failures, all fixed. The OCR
   per-page cache key held the pinned program's path, the same defect
   9147b2a fixed in the text cache (a test proven red, with fake paths

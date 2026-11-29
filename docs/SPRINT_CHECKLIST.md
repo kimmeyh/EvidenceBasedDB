@@ -23,6 +23,7 @@ Consult at EVERY phase boundary (open this file in the same turn; walk lines wit
 - [ ] Branch exists (usually via prior 6.6 carry-forward); DRAFT PR created/updated (STAYS DRAFT until 7.7)
 - [ ] One GitHub issue per task (`sprint` label) BEFORE first task file is touched; all OPEN
 - [ ] The plan's questions stored in full in `SPRINT_N_DECISIONS.md` before they are shown; each answer recorded there verbatim with its clock date (F151)
+- [ ] The plan presented in full in the approval request: every task with scope and estimate, sequence, total, cut line, every open plan question pasted from the DECISIONS file; never a pointer to the plan file (F158, Stop hook)
 - [ ] Explicit team-lead approval obtained; PR body updated to approved plan
 
 ## Phase 4: Execution (auto-advance window: no permission-asking)
