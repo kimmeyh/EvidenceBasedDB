@@ -344,3 +344,137 @@ combined list?"; the revised entry is the one answered.
   script fix and its test come first; the store correction runs after
   Task D's reads, so it does not overlap the 60-paper apply (one apply
   at a time). One letter overrides it.
+
+## q11. 22 of Task D's 60 papers could not be finalized or applied
+- Asked: 2026-11-29
+- What it is: Sprint 19 read 22 papers that are one paper of a
+  multi-paper ledger group (g160, g161, g193, g251 and others). Their
+  briefs were named `<g>-r1`, `<g>-r2`. In the review and apply scripts
+  that name already means a re-entry: "read what `<g>`'s review left
+  unread". So both scripts required a review of `<g>` and took the
+  records from it. Nobody read g160 or g161, so every such group was
+  refused ("g160-r1: re-enters what g160 left unread, and g160 has no
+  review"), and one bad brief stopped all of them.
+- What it prevents and/or catches: it prevents 22 papers read in full
+  from never reaching the store, and a later whole read of g160 from
+  entering the 2 records its parts already entered.
+- Prevention or control: prevention.
+- Long-term value: any later sprint can read single papers out of a
+  ledger group and apply them.
+- Evidence: `scripts/sprint19_f114_local.py` `brief_names`; the error
+  from `scripts/f117_build_groups.py` `reentry_briefs`; an in-memory
+  finalize of all 60 on 2026-11-28: 27 clean before the fix, 37 after.
+- Extends: F125 (re-entry groups), Task D (F114).
+- Effort: a. about 1h (done); b. about 3h; c. about 30m.
+- Options:
+  - **a. (Recommendation)** A part map, `scripts/part_groups.py`, read
+    from the committed ranking: each part names its ledger group and
+    record. The review builder and the applier both take a part's
+    records from it. A part whose record is not in its group, or two
+    parts sharing a record, is refused. A later whole read of the group
+    leaves out what its parts read. A real re-entry still needs its
+    predecessor's review. Tests in `tests/test_part_groups.py`, each
+    proven red.
+    - Pro: the names stay; nothing already written (reads, items,
+      decisions, telemetry) changes.
+    - Con: one more rule in two scripts.
+  - **b.** Rename the 22 groups so they do not look like re-entries.
+    - Pro: no name means two things.
+    - Con: about 22 x 6 files to rename; the apply scripts would still
+      need a change, since a renamed part is not in the ledger either.
+  - **c.** Write a review file for each parent (g160 and so on) that
+    leaves the other records unread.
+    - Pro: no code change.
+    - Con: a review of a group nobody read; the record could not say
+      where it came from.
+- Applied as recommended (2026-11-29, under "do as recommended"): the
+  part map and its tests are in; the same change also stops a re-apply
+  re-checking the 18 rows Task E requoted (F136's guard was red). One
+  letter overrides it.
+
+## q12. 39 stored certainties that Task D's reviews would lower
+- Asked: 2026-11-29
+- What it is: the reviews of 22 Task D groups would lower 39 stored
+  grades: 36 from HIGH to LOW, 3 from MODERATE to LOW. Finalize does not
+  write a stored grade change without the team lead's decision; it
+  names that decision in each record's history. Most are review papers'
+  caveats about other authors' work, cited results, or theorems whose
+  proofs take a lemma from another paper; the review prompt grades
+  these LOW. The 39, by group (stored to proposed, why in short):
+  - g160-r1: dirac3-integer-cost-per-level-line-falsified (MODERATE to
+    LOW, measured costs); dirac3-integer-cost-tracks-variables-not-levels
+    (measured, the authors' reading of five points).
+  - g160-r2: dirac3-fidelity-test-is-near-trivial-on-convex-formulation
+    (a proxy sweep, convexity stated); dirac3-matches-exact-optimum-on-
+    convex-cvqboost (a measured result).
+  - g161-r2: huang-quantum-pca-exponential-advantage-and-dequantization-
+    caveat (informal bound, a cited lemma); huang-thm3-learning-quantum-
+    processes (its proof takes a cited theorem as its key step).
+  - g193-r1: qml-dlp-concept-class-classically-hard and qml-svm-qke-
+    learns-dlp-concept-class (proofs use cited lemmas).
+  - g251-r1: qml-squeezing-map-linearly-separable (MODERATE to LOW).
+  - g251-r2: ccc-state-preparation-cost-caveat (a cited result).
+  - g251-r3: qml-pauli-encoding-repetition-degree (three claims, one
+    unproved; a split would keep two HIGH).
+  - g251-r4: schuld-kernel-training-finds-global-optimum (cited
+    representer theorem); schuld-quantum-models-are-kernel-methods (a
+    framing claim).
+  - g276-r1: dirac3s-dimacs-best-known-33-of-75 (MODERATE to LOW).
+  - g677: qml-qbm-clamping-fails-conditionals (mixed claims);
+    qml-qbm-gradient-needs-bound (asserted, cited inequality).
+  - g690: benedetti-pqc-practical-advantage-open-question (half is
+    about other groups' work; a split would keep half HIGH).
+  - g693: biamonte-four-fundamental-qml-problems and biamonte-hhl-
+    speedup-caveats (caveats about the field).
+  - g701: cerezo-barren-plateau-causes, cerezo-no-known-exponential-
+    advantage-classical-data, cerezo-noise-undermines-qml-claims (cited
+    results, field statements).
+  - g713: ciliberto-no-exponential-advantage-conclusion, ciliberto-qlsa-
+    caveats-and-classical-rivals, ciliberto-qram-caveats, ciliberto-
+    quantum-pac-sample-complexity-equivalent (interpretation, cited).
+  - g714: qcnn-log-n-parameters (stated with no derivation).
+  - g730: farhi-qaoa-depth-and-classical-preprocessing (no
+    construction); farhi-qaoa-p1-3regular-ratio-0p6924 (numerical).
+  - g762: hhl-matrix-inversion-bqp-complete-no-big-improvement (hedged
+    summary); hhl-runtime-kappa2-logn-over-eps (rests on cited results).
+  - g810: mcclean-rpqc-gradient-variance-exp-small (four claims, one
+    proved; a split would keep the zero-mean part HIGH).
+  - g814: qcl-gradient-by-pi-over-2-shift (textbook, stated not proved,
+    F129).
+  - g820: qml-exponential-speedup-needs-promise, qml-grover-quadratic-
+    speedup-optimal, qml-hhl-input-output-caveats (cited results).
+  - g920: phase1-closed-sept-15-jury-review (a news article by the
+    challenge's organizer).
+  - g940: wang-nibp-cost-concentration-lemma and wang-nibp-gradient-
+    vanishes-linear-depth (rest on a cited corollary).
+- What it prevents and/or catches: it prevents a stored HIGH that the
+  paper does not support from staying HIGH, and a grade from changing
+  without the team lead's decision.
+- Prevention or control: control.
+- Long-term value: a HIGH in the store means the paper itself holds the
+  claim.
+- Evidence: the full why of each is in
+  `D:\Data\Harold\EvidenceBasedDB\work\f114\review\escalations\<group>.pending.json`
+  for the 22 groups above.
+- Extends: Task D (F114), F129 (the textbook class), the review prompt's
+  HIGH bases.
+- Effort: a. about 30m; b. about 30m; c. about 2h of your time.
+- Options:
+  - **a. (Recommendation)** All 39 as the reviews propose. The three
+    items a reviewer said could be split (g251-r3, g690, g810) go LOW
+    now, and a backlog card is written to split them later.
+    - Pro: every grade follows the review prompt's rules, the same
+      rules Sprint 18 applied; Task D applies once, now.
+    - Con: 39 grades drop; three items lose a HIGH part until the split.
+  - **b.** All 39 keep their stored grades; their new values and quotes
+    are still written.
+    - Pro: no grade drops.
+    - Con: 36 HIGHs stay that their own reviews say the paper does not
+      support.
+  - **c.** You decide each of the 39; I write each answer as its
+    settled decision.
+    - Pro: each grade is your own call.
+    - Con: about 2h; Task D's apply waits for all 39.
+- Not applied: finalize writes the team lead's decision into each
+  record's history, so this waits for your answer. Task D's apply of all
+  60 papers waits on it.

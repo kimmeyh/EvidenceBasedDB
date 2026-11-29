@@ -15,6 +15,17 @@ this project keeps having to replace with a step.
 
 ### 2026-11-24 onward (Sprint 19, in progress)
 
+- **fix**: part groups. One paper of a multi-paper ledger group, read
+  under a `<g>-rN` brief, was taken for a re-entry by the review and
+  apply scripts, so 22 of Task D's 60 papers could not be finalized.
+  `scripts/part_groups.py` names each part from the committed ranking;
+  `f117_build_groups`, `f117_review` and `full_read_apply` take a part's
+  records from it, and a whole group leaves out what its parts read
+  (`tests/test_part_groups.py`, proven red; Sprint 19 q11). Also
+  `full_read_apply.decided_later` skips a full-read row a later script
+  changed, so a re-apply no longer checks Task E's 18 requoted rows
+  (F136's guard was red). The last Task D read (g294-r1); all 60 reviewed;
+  q11 and q12 in the decisions file (#195)
 - **fix**: the text cache key names "pdftotext", not the pinned program's
   path, so the ~1,790 cached Xpdf extractions are read again; the version
   in the key still tells Xpdf from Poppler. The pin test clears the cached

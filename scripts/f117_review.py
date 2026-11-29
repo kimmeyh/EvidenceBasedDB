@@ -315,7 +315,12 @@ def finalize(g: str, reviewed_on: str, stored: dict[str, str] | None = None) -> 
     held = {p["record_id"] for p in papers(g)}
     # F125 (Sprint 15 Task C): a re-entry group has no ledger entry; what it leaves unread is its brief's own "unread",
     # not its records' parent mark (NEXT_RELEASE) (review of 34034bd: a record that stayed unread could not be named).
-    if build.REENTRY.match(g):
+    split = build.part_groups.parts()
+    if g in split:  # a part group exists to read its record: one it does not hold is refused, not left unread
+        if set(split[g][1]) != held:
+            raise ValueError(f"{g}: a part group holds {sorted(held)}, not its records {sorted(split[g][1])}")
+        unread = {}
+    elif build.REENTRY.match(g):
         unread = build.reentry_briefs()[g][1]
     else:
         ledger = {r["record_id"] for r in

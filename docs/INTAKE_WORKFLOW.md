@@ -4924,7 +4924,13 @@ added to as the release runs.
   came while fixing a problem the check printed. g842 also dropped two
   assertions read from its Tables 5 and 6, since the check takes a
   figure-read number only as "about N"; a table in the text layer can
-  be quoted exactly as a text assertion instead (for the review).
+  be quoted exactly as a text assertion instead (for the review). Each
+  result passed the check with 0 problems, so no content is known to be
+  wrong; the break is in how the file was written. The coordinator broke
+  the same rule once, adding text to a file with a shell `cat >>` append
+  on 2026-11-25. Sprint 18 retrospective i1 put the rule in the prompt;
+  a prompt rule alone did not hold, which is a Sprint 19 retrospective
+  item.
   **g266-r1 (Tilly 2022, 156 pages) broke the no-budget rule**: it left
   out pages 141 to 155 (the bibliography) "to protect the run", and
   wrote 97 of about 175 drafted assertions, the rest called duplicates
@@ -4947,13 +4953,46 @@ added to as the release runs.
   (`EBDB_PDFTOTEXT` overrides it; on CI the PATH's is used);
   `tests/test_pdftotext_pinned.py` proven red. The coordinator's own
   checks of every read had run from Git Bash, so only g677 was affected;
-  it went back to its reader. Each result passed the check with 0
-  problems, so no
-  content is known to be wrong; the break is in how the file was
-  written. The coordinator broke the same rule once, adding text to a
-  file with a shell `cat >>` append on 2026-11-25. Sprint 18
-  retrospective i1 put the rule in the prompt; a prompt rule alone did
-  not hold, which is a Sprint 19 retrospective item.
+  it went back to its reader. The fresh-eyes review of the pin found
+  that the text cache key then held the program's path, so all ~1,790
+  cached Xpdf extractions missed; the key names "pdftotext" again, with
+  the version and options (9147b2a, a test proven red).
+- **Rule breaks in the last 31 reads** (a snapshot as of 2026-11-29, all
+  60 read and checked). g718 and g183-r1 fixed check problems in their
+  `done\` files with the Edit tool, then wrote their group files with the
+  Write tool. g755 left a value in its `done\` file that fails the check
+  ("layer 33" and "layer 99", not in its quote) and fixed it only in its
+  group file, the file the coordinator checks and copies. g251-r4, g808,
+  g294-r1 and g183-r1 wrote no `partial\` file while reading ("save as
+  you go"), so a stop partway would have lost the read. g183-r1 read the
+  text of its reference pages "only in outline". Each group file passed
+  the coordinator's own check with 0 problems.
+- **22 briefs named as re-entries could not be finalized (found
+  2026-11-28).** The `<g>-rN` names above also mean "a re-entry of what
+  `<g>`'s review left unread" (F125) to `f117_build_groups` and
+  `full_read_apply`, which then required a review of g160, g161 and the
+  rest. Nobody read those groups, so every such brief was refused, and
+  one bad brief stopped all of them (`reentry_briefs` reads every brief).
+  `scripts/part_groups.py` now names each part with its ledger group and
+  record, from the committed ranking; both scripts take a part's records
+  from it, a whole group later leaves out what its parts read, and a
+  real re-entry still needs its predecessor's review
+  (`tests/test_part_groups.py`, five guards proven red). Sprint 19 q11.
+- **A re-apply checked Task E's 18 rows again (found 2026-11-28).**
+  F136's guard (`test_a_re_apply_checks_no_quote_and_reads_no_source`)
+  went red: Task E requoted 18 HIGH rows of earlier groups, and a
+  re-apply of those groups checked their old quotes again. The sync
+  already refused to write them back. `full_read_apply.decided_later`
+  now also skips a full-read row whose last real change is after its
+  review, the same rows the sync refuses (a test proven red).
+- **Reviews (a snapshot as of 2026-11-29).** All 60 groups reviewed,
+  every item decided from its passage. g843 and g859 had no item: all
+  their new assertions were suggested LOW and none of their stored
+  records is HIGH. Four vendor's own claims were first decided HIGH
+  (g210-r1, g846, two in g847); finalize refused them and each reviewer
+  re-decided LOW, as g348's did in Sprint 18. An in-memory finalize of
+  all 60: 38 clean, 22 waiting on 39 stored certainty changes for the
+  team lead (Sprint 19 q12).
 
 ## 83. F152: the 20 HIGH items whose quotes did not hold them (Sprint 19 Task E)
 

@@ -82,8 +82,8 @@ from store import DEFAULT_STORE_DIR, connect, recheck, script_paths  # noqa: E40
 from store.backup import backup_before_write  # noqa: E402
 from store.grading import grade, high_grades, low_grade  # noqa: E402
 from store.ingest import (FULL_READ_MARK, AssertionRecord, add_read, append_updated_reason,  # noqa: E402
-                          UndecidedField, checked_when_stored, decided_day, insert_verified_assertion, set_tier,
-                          sync_decided_assertion, validate_assertion)
+                          UndecidedField, checked_when_stored, decided_day, insert_verified_assertion, last_change,
+                          set_tier, sync_decided_assertion, validate_assertion)
 from store.merges import holder, promotes  # noqa: E402
 from store.ocr import IMAGE_SUFFIXES  # noqa: E402
 from store.quotes import (QUOTE, ocr_only_quotes, plain, read_from_figure, require_edit_basis, require_verbatim,  # noqa: E402
@@ -95,6 +95,9 @@ _spec.loader.exec_module(f80)
 _spec = importlib.util.spec_from_file_location("review_additions", Path(__file__).with_name("review_additions.py"))
 additions = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(additions)
+_spec = importlib.util.spec_from_file_location("part_groups", Path(__file__).with_name("part_groups.py"))
+part_groups = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(part_groups)
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -238,9 +241,12 @@ REENTRY = re.compile(r"^(g\d+)-r([1-9]\d*)$")
 
 
 def group_records(g: str) -> set[str]:
+    split = part_groups.parts()
+    if g in split:  # a part group (scripts/part_groups.py): its one record, not its parent's unread
+        return set(split[g][1])
     m = REENTRY.match(g)
-    if not m:
-        return {r["record_id"] for r in ledger()["groups"][g]["records"]}
+    if not m:  # a whole group leaves out what its parts read, so no record is entered by two groups
+        return {r["record_id"] for r in ledger()["groups"][g]["records"]} - part_groups.parts_of(g, split)
     before = m[1] if m[2] == "1" else f"{m[1]}-r{int(m[2]) - 1}"
     if before not in REVIEWED_ON:
         raise ValueError(f"{g}: re-enters what {before} left unread, and {before} has no review")
@@ -480,11 +486,23 @@ def _text(texts: dict[str, str], file: str) -> str:
     return texts[file]
 
 
+_DAY = re.compile(r"\d{4}-\d{2}-\d{2}$")
+
+
 def decided_later(conn, a: AssertionRecord) -> bool:
     """A stored row whose latest Manual Validation decision (`store.ingest.decided_day`) is after the day this apply
-    would write it: the sync refuses it, so nothing here may change it."""
+    would write it: the sync refuses it, so nothing here may change it.
+
+    Also a full-read row whose last real change (`store.ingest.last_change`) is after that day, which the sync refuses
+    too (`sync_assertion`: a full read's row is never synced back to older work). Sprint 19 Task E requoted 18 HIGH
+    rows of earlier groups on 2026-11-28; without this a re-apply of those groups checked their old quotes again
+    (F136's guard, `test_a_re_apply_checks_no_quote_and_reads_no_source`, saw 18)."""
     row = conn.execute("SELECT updated_reason FROM records WHERE id = ?", (a.id,)).fetchone()
-    return bool(row and a.updated and a.updated < decided_day(row[0]))
+    if not (row and a.updated):
+        return False
+    last = last_change(row[0])
+    later = FULL_READ_MARK in (row[0] or "") and _DAY.match(last[:10]) and a.updated < last[:10]
+    return bool(a.updated < decided_day(row[0]) or later)
 
 
 def verify(conn=None) -> list[tuple[AssertionRecord, str, dict, object]]:
