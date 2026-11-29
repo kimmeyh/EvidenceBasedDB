@@ -151,7 +151,10 @@ def _page_texts(path: str, layout: bool = False) -> tuple[str, ...]:
             return [subprocess.run([*cmd, "-f", str(i), "-l", str(i), path, "-"],
                                    capture_output=True, check=True).stdout.decode("utf-8", "replace")
                     for i in range(1, n + 1)]
-        pages = _disk_cached(path, f"pages-{'layout' if layout else 'plain'}-{_tool_key(*cmd)}", per_page,
+        # Named "pdftotext", never by its path, as quotes._pdftotext keys its text (9147b2a): the pin's path in the
+        # key would make every per-page value again.
+        pages = _disk_cached(path, f"pages-{'layout' if layout else 'plain'}-{_tool_key('pdftotext', *cmd[1:])}",
+                             per_page,
                              lambda v: type(v) is list and len(v) == n and all(type(p) is str for p in v))
     return tuple(pages)
 

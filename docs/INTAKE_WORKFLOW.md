@@ -12,13 +12,13 @@ typed; `tests/test_doc_counts.py` fails when it no longer matches the store.
 The counts in the dated sections below are snapshots as of their own dates.
 
 <!-- doc_counts: begin (written by scripts/doc_counts.py; do not edit by hand) -->
-Counts from the store as of 2026-11-25, printed by `scripts/doc_counts.py` (never typed):
+Counts from the store as of 2026-11-29, printed by `scripts/doc_counts.py` (never typed):
 
 - Assertions: 40,112 (HIGH 12,528, MODERATE 97, LOW 27,484, VERY-LOW 1, UNGRADED 2).
 - HIGH by the basis it started from: the paper's own setup 3,844; the paper's own definition 2,717; the paper's own stated limit 2,308; the paper's own proved result 1,650; the paper's own scope 1,432; a result proved in the paper 384; other 193.
 - LOW by the basis it started from: an empirical result from one study 8,735; the authors' own claim 7,645; a claim the source cites from other work 5,459; a theoretical result 4,333; vendor primary documentation of its own product 757; a statement about the field 382; the authors' own claim or a claim they cite 133; other 40.
 - Papers and other sources: 2,374 (read 1,853, seen 521).
-- Ledger groups: 970; with a read file 205; with a review file 192.
+- Ledger groups: 970; with a read file 247; with a review file 192.
 <!-- doc_counts: end -->
 
 ## 1. The one rule

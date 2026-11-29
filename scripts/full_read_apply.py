@@ -494,7 +494,7 @@ def decided_later(conn, a: AssertionRecord) -> bool:
     would write it: the sync refuses it, so nothing here may change it.
 
     Also a full-read row whose last real change (`store.ingest.last_change`) is after that day, which the sync refuses
-    too (`sync_assertion`: a full read's row is never synced back to older work). Sprint 19 Task E requoted 18 HIGH
+    too (store.ingest's sync: a full read's row is never synced back to older work). Sprint 19 Task E requoted 18 HIGH
     rows of earlier groups on 2026-11-28; without this a re-apply of those groups checked their old quotes again
     (F136's guard, `test_a_re_apply_checks_no_quote_and_reads_no_source`, saw 18)."""
     row = conn.execute("SELECT updated_reason FROM records WHERE id = ?", (a.id,)).fetchone()

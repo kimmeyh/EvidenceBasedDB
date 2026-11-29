@@ -15,6 +15,13 @@ this project keeps having to replace with a step.
 
 ### 2026-11-24 onward (Sprint 19, in progress)
 
+- **fix**: the full suite (F150) found 5 failures, all fixed. The OCR
+  per-page cache key held the pinned program's path, the same defect
+  9147b2a fixed in the text cache (a test proven red, with fake paths
+  so it does not depend on the machine); a docstring in
+  `full_read_apply` named the direct sync, which the write-path guard
+  reads as a call; the test inventory and the INTAKE counts block were
+  out of date (#195)
 - **fix**: a whole group's review no longer lists its parts' records as
   unread (found by the fresh-eyes review of 8b4d83a; a test proven red).
   g235-r1's stored row held by emami-2025 is kept, not rewritten under

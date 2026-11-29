@@ -45,17 +45,23 @@ def test_the_page_count_and_the_per_page_fallback_are_kept_on_disk_across_proces
         ocr.page_count.cache_clear()
         ocr._page_texts.cache_clear()
 
-    for _ in range(2):  # the second pass is a new process: nothing kept in memory
+    # Sprint 19: the pinned program's path is not in the key, so a second pass that finds pdftotext at another path
+    # still starts nothing. Proven red 2026-11-29: with `*cmd` (the path) back in the per-page key (INJECTED), the
+    # second pass started "B/pdftotext.exe" twice. The paths are fakes, so the test does not depend on this machine.
+    for exe in ("A/pdftotext.exe", "B/pdftotext.exe"):  # the second pass is a new process: nothing kept in memory
+        monkeypatch.setattr(quotes, "pdftotext_exe", lambda exe=exe: exe)
         new_process()
         assert ocr.page_count(str(pdf)) == 2
         assert ocr.page_texts(str(pdf)) == ["page 1", "page 2"]
-    assert started == ["pdfinfo", "pdftotext", "pdftotext"], started
+    assert started == ["pdfinfo", "A/pdftotext.exe", "A/pdftotext.exe"], started
+    monkeypatch.setattr(quotes, "pdftotext_exe", lambda: "pdftotext")  # the rest counts runs by this name
     assert sorted(p.parent for p in tmp_path.rglob("*.json")) == [cache, cache]  # nothing written elsewhere
     assert quotes.extraction_misses() == 0  # F139's count stays pdftotext runs only (review of 5454ccb)
 
     # Layout pages are kept apart from plain ones.
     new_process()
-    assert ocr.page_layouts(str(pdf)) == ["page 1", "page 2"] and started.count("pdftotext") == 4
+    started.clear()
+    assert ocr.page_layouts(str(pdf)) == ["page 1", "page 2"] and started.count("pdftotext") == 2
 
     # A cache file of the wrong type or length is made again, never served (review of 5454ccb).
     for f in cache.glob("*.json"):
