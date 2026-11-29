@@ -15,6 +15,13 @@ this project keeps having to replace with a step.
 
 ### 2026-11-24 onward (Sprint 19, in progress)
 
+- **fix**: the text cache key names "pdftotext", not the pinned program's
+  path, so the ~1,790 cached Xpdf extractions are read again; the version
+  in the key still tells Xpdf from Poppler. The pin test clears the cached
+  version on both sides, checks the extraction call too, and a new test
+  fails if the path enters the key (proven red). Found by the fresh-eyes
+  review of the pin. Also 9 more Task D reads, each checked with 0
+  problems (#195)
 - **fix**: one pdftotext for every quote check, whatever shell runs it
   (`store.quotes.pdftotext_exe`: Git's Xpdf 4.00, the one the store was
   checked with; `EBDB_PDFTOTEXT` overrides). Git Bash and PowerShell

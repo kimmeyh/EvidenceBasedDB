@@ -171,8 +171,10 @@ def _pdftotext(path: str, layout: bool) -> str:
     file that does not decode is extracted again."""
     cmd = [pdftotext_exe(), "-enc", "UTF-8", *(["-layout"] if layout else []), path, "-"]
     digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
-    # The options as well as the version: an option added later extracts again (review of fdedff9).
-    tool = hashlib.sha256(" ".join([_pdftotext_version(), *cmd[:-2]]).encode()).hexdigest()[:12]
+    # The options as well as the version: an option added later extracts again (review of fdedff9). The
+    # program is named "pdftotext", never by its path: the version already tells Xpdf from Poppler, and a path
+    # in the key lost all ~1,790 cached Xpdf extractions when Sprint 19 pinned it (fresh-eyes review).
+    tool = hashlib.sha256(" ".join([_pdftotext_version(), "pdftotext", *cmd[1:-2]]).encode()).hexdigest()[:12]
     name = f"{digest}-{'layout' if layout else 'plain'}-{tool}.txt"
     try:
         return (text_cache_dir() / name).read_bytes().decode("utf-8")
