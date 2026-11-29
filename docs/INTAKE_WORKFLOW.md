@@ -4978,6 +4978,15 @@ added to as the release runs.
   from it, a whole group later leaves out what its parts read, and a
   real re-entry still needs its predecessor's review
   (`tests/test_part_groups.py`, five guards proven red). Sprint 19 q11.
+  Its fresh-eyes review found one latent bug, fixed: a later whole
+  read of a parent group would have listed its parts' records unread,
+  so a re-entry would read them again (`f117_review.finalize`, a test
+  proven red). And one known limit, not fixed: a parent that has parts
+  has no valid re-entry name, since `<g>-r1` is a part and a re-entry
+  after a part finds nothing left unread. It fails loudly
+  (`reentry_briefs` raises); the next sprint that reads the rest of
+  g160, g161, g193, g251 or another parted group needs a naming rule
+  first, for example a re-entry whose predecessor skips part names.
 - **A re-apply checked Task E's 18 rows again (found 2026-11-28).**
   F136's guard (`test_a_re_apply_checks_no_quote_and_reads_no_source`)
   went red: Task E requoted 18 HIGH rows of earlier groups, and a

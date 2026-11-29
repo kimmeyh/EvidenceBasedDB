@@ -15,6 +15,11 @@ this project keeps having to replace with a step.
 
 ### 2026-11-24 onward (Sprint 19, in progress)
 
+- **fix**: a whole group's review no longer lists its parts' records as
+  unread (found by the fresh-eyes review of 8b4d83a; a test proven red).
+  g235-r1's stored row held by emami-2025 is kept, not rewritten under
+  a second source (the applier's dry run refused it). Dry run of the 38
+  groups that finalize: 1,963 assertions, every quote verbatim (#195)
 - **fix**: part groups. One paper of a multi-paper ledger group, read
   under a `<g>-rN` brief, was taken for a re-entry by the review and
   apply scripts, so 22 of Task D's 60 papers could not be finalized.

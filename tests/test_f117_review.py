@@ -78,6 +78,15 @@ def test_finalize_writes_the_applier_tables(review):
     assert (out["tag"], out["reader"]) == (review.TAG, review.READER)
 
 
+def test_a_whole_group_never_lists_what_its_parts_read_as_unread(review, monkeypatch):
+    """Sprint 19 (scripts/part_groups.py): a part g050-r9 read "u" on its own. g050's review must not list "u"
+    unread, or a re-entry would have to read it again. Proven red 2026-11-29: with the parts_of filter removed from
+    finalize (INJECTED), the review's unread held "u" (fresh-eyes review of 8b4d83a)."""
+    monkeypatch.setattr(review.build.part_groups, "parts", lambda *a, **k: {"g050-r9": ("g050", ["u"])})
+    _decide(review, GOOD)
+    assert "unread" not in review.finalize("g050", "2026-11-29", review.STORED)
+
+
 def test_a_split_review_is_merged_from_its_parts_and_a_double_decision_is_refused(review):
     """F142 part 3 (Sprint 17 Task C): a proof appendix over 30 pages is split across reviewers by page from the
     start, each writing `decisions/<g>.pN.json`. Sprint 16: Monaco's 70-page supplement was graded from statements,
