@@ -139,7 +139,9 @@ def to_add(P: dict[str, dict], held: set[str]) -> dict[str, list[str]]:
 def local_copy(access: str) -> str:
     """The first local file in `access`: a PDF first, then a saved page or any other text file
     (`store.quotes.source_text` reads each; the QCi site's pages and the HSBC submission's documents are such files)."""
-    local = [x.strip() for x in (access or "").split("|") if re.match(r"[A-Za-z]:\\", x.strip())
+    # Any absolute path: a drive path on Windows, a "/" path on CI's Linux runner (the CI run of 65750a5 found no
+    # copy for a test's tmp_path files under a drive-letter-only rule).
+    local = [x.strip() for x in (access or "").split("|") if Path(x.strip()).is_absolute()
              and Path(x.strip()).is_file()]
     if local:
         return next((x for x in local if x.lower().endswith(".pdf")), local[0])

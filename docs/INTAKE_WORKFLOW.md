@@ -5099,6 +5099,13 @@ added to as the release runs.
   - A second run found nothing; a full re-apply wrote nothing. Note: the
     Sprint 18 plan's Task D row says "Readers under Sprint 17's
     prompts"; the reads used Sprint 18's own prompt file, as q10 states.
+- **4 of the 60 are stored as partial reads (2026-11-30).** g848, g851,
+  g854 and g860 are saved QCi web pages whose figures are held only as
+  remote images (`images.ctfassets.net`, or a linked file not in the
+  saved folder). The readers may not download, so each named the figures
+  it could not view, and the store records a partial first-pass read
+  with that reason. The other 56 are full reads. A copy of those images
+  would let the 4 be read whole.
 
 ## 83. F152: the 20 HIGH items whose quotes did not hold them (Sprint 19 Task E)
 
