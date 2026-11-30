@@ -15,6 +15,9 @@ this project keeps having to replace with a step.
 
 ### 2026-11-24 to 2026-11-30 (Sprint 19, in progress)
 
+- **docs**: a q or i item shows no blank line after its title; in a
+  terminal reply the title is plain text, not the file's heading (team
+  lead, 2026-11-30; `docs/SPRINT_RETROSPECTIVE.md`) (#192)
 - **fix**: a team-lead grade note starts a new sentence (Sprint 19 q14
   = a, found at Manual Validation): 41 stored reasons read "NOT upgraded
   Set ..."; `full_read_apply.certainty` joins with a period and

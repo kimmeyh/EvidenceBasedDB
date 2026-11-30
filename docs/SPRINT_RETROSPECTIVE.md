@@ -79,6 +79,11 @@ The options usually come from this set, in order of preference:
 - skip this sprint, but track it in case it happens again;
 - skip.
 
+No blank line follows the title: its first field is the next line
+(team lead, 2026-11-30). In a terminal reply the title is shown as plain
+text, `q15. <title>`, not as the file's `## q15.` heading, which renders
+with a blank line under it.
+
 Exactly one option is marked "(Recommendation)". A yes/no decision is
 `a. Yes` and `b. No`, never a question titled yes/no over its options.
 The team lead answers "i1. a i2. c q1. b" or "all as recommended", so
