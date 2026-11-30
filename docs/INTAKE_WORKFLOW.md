@@ -5106,6 +5106,16 @@ added to as the release runs.
   it could not view, and the store records a partial first-pass read
   with that reason. The other 56 are full reads. A copy of those images
   would let the 4 be read whole.
+- **q14: a period before the team lead's grade note (2026-11-30; counts
+  a snapshot as of that date).** Team lead: "q14. a". Manual Validation
+  found reasons reading "... NOT upgraded Set LOW, the team lead's
+  decision at ...": `full_read_apply.certainty` joined the reviewer's
+  LOW reason and a SETTLED note with a space alone. 41 records had it,
+  the 39 of q12 and q13 and 2 Sprint 15 grades of 2026-11-05.
+  `certainty` now starts the note as a new sentence, and
+  `scripts/sprint19_settled_period.py` made the 41 stored reasons match,
+  after a verified backup, with a format-only note on each. A second
+  run finds none.
 
 ## 83. F152: the 20 HIGH items whose quotes did not hold them (Sprint 19 Task E)
 

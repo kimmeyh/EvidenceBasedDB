@@ -318,7 +318,10 @@ def certainty(aid: str, a: dict) -> tuple[str, str]:
         raise ValueError(f"{aid}: a grade the team lead set stands on a LOW cause, and the review grades it {cert}")
     if want == "moderate" and claim_type(aid, a) == "vendor-self-claim":
         raise ValueError(f"{aid}: set MODERATE, but a vendor's own claim is LOW (store.grading)")
-    return want, f"{reasons} {note}"
+    # The LOW template ends "NOT upgraded" with no period; the note is a new sentence (Sprint 19 Manual Validation:
+    # 41 stored reasons, the 39 of q12/q13 and 2 of Sprint 15, read "NOT upgraded Set ..."; q14 = a,
+    # corrected by scripts/sprint19_settled_period.py)
+    return want, f"{reasons}{' ' if reasons.endswith('.') else '. '}{note}"
 
 
 def refuse_vendor_grade(aid: str, written: str, cert: str) -> None:

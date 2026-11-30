@@ -530,3 +530,96 @@ combined list?"; the revised entry is the one answered.
     - Pro: the other 59 groups apply now with no exception.
     - Con: Task D is not applied once; g920 waits for a second apply.
 - **Answer** (team lead, 2026-11-29): "q13 a".
+
+## q14. 41 stored reasons run "NOT upgraded" into the team lead's grade note with no period
+- Asked: 2026-11-30
+- What it is: found at Manual Validation step 2. The reason of
+  `dirac3s-dimacs-best-known-33-of-75` reads "... NOT upgraded Set LOW,
+  the team lead's decision at Sprint 19 (q12), 2026-11-29 ...", two
+  sentences run together. `scripts/full_read_apply.py` `certainty()`
+  joins the reviewer's LOW reason and the team lead's grade note with a
+  space alone. 41 stored records have it: the 39 q12 and q13 items, and
+  2 Sprint 15 Manual Validation grades of 2026-11-05
+  (`gilfuster-no-experiments`, `giordano-no-hardware-run-scope`). Only
+  the text is wrong; every grade is as decided. A code fix, a one-time
+  correction script and their tests are written and not committed; the
+  store is not yet changed.
+- What it prevents and/or catches: it prevents a misread reason on the
+  rows that carry your own decisions, and keeps a second apply writing
+  nothing (with the code fixed and the store not, a re-apply would
+  rewrite these 41 reasons).
+- Prevention or control: prevention (the code joins with a period from
+  now on, with a test) and control (a live-store test that no stored
+  reason has the run-together form).
+- Long-term value: every future team-lead grade reads as two clean
+  sentences; the store and the applier agree.
+- Evidence: your `python scripts/view.py assertion
+  dirac3s-dimacs-best-known-33-of-75` output of 2026-11-30; the dry run
+  of `scripts/sprint19_settled_period.py`: "41 records".
+- Extends: q12, q13; the Sprint 14 Q7 doubled-period correction
+  (`scripts/sprint14_q7_doubled_period.py`), whose shape the script
+  follows.
+- Effort: a. about 20m; b. about 20m; c. about 5m.
+- Options:
+  - **a. (Recommendation)** Fix all 41. The code joins with a period;
+    the script adds the period to the 41 stored reasons after a verified
+    backup, with a format-only history note on each; tests, a CHANGELOG
+    entry, one commit, then green CI before anything else reaches you.
+    - Pro: one rule for every team-lead grade; a re-apply still writes
+      nothing.
+    - Con: 2 Sprint 15 records change in a Sprint 19 commit.
+  - **b.** Fix the 39 Sprint 19 records only; the 2 Sprint 15 records
+    keep their text.
+    - Pro: Sprint 19 changes only what Sprint 19 wrote.
+    - Con: the defect stays in 2 records, and a re-apply of their groups
+      would rewrite them.
+  - **c.** No fix. The uncommitted code, script and tests are deleted;
+    the store keeps the run-together text.
+    - Pro: nothing more changes during Manual Validation.
+    - Con: 41 reasons, all carrying your decisions, read wrongly.
+- **Answer** (team lead, 2026-11-30): "q14. a".
+
+## q15. The paper viewer does not show a paper's reads
+- Asked: 2026-11-30
+- What it is: found at Manual Validation step 3. `python scripts/view.py
+  paper <id> --full` prints a paper's fields and its assertions, but
+  not its reads (the `paper_reads` rows: who read it, when, whole or in
+  part, and what was not read). For
+  `qci-applications-portfolio-optimization-on-dirac-3` the store holds
+  4 reads, among them Sprint 19's partial first-pass read that names
+  Figures 1 to 4 as not viewed; the viewer shows none of them. Its
+  "Checked against source" line is a stored paper field written
+  2026-10-15, which the 2026-11-29 apply did not change, so the newest
+  check you can see is six weeks old. No script prints reads for the
+  team lead; only the applier and reading-list scripts query them.
+- What it prevents and/or catches: it prevents a partial read, and what
+  it left out, from being invisible to you; it would have made step 3
+  checkable as written.
+- Prevention or control: control.
+- Long-term value: every paper view answers "has this been read in
+  full, and if not, what is missing" from the store, computed on each
+  view, never stored a second time.
+- Evidence: your step 3 output of 2026-11-30 (no read listed); the
+  store's 4 `paper_reads` rows for that paper (2026-10-15 subagent,
+  2026-10-15 coordinator, 2026-11-29 first pass partial, 2026-11-29
+  coordinator); `scripts/view.py` `cmd_paper`, which reads no
+  `paper_reads` row.
+- Extends: F114 (full reads), ADR-0005 A7 (values computed on every
+  view).
+- Effort: a. about 30m; b. about 5m; c. about 5m now, plus a card.
+- Options:
+  - **a. (Recommendation)** The paper view lists every read: date,
+    reader, whole or partial, and its detail (what was read and what
+    was not). A test, a CHANGELOG entry, one commit and green CI, then
+    step 3 is re-run by me and handed back to you with its real output.
+    - Pro: you see the partial read and its missing figures in the tool
+      you already use; step 3 checks what it says.
+    - Con: a viewer change during Manual Validation.
+  - **b.** No viewer change. Step 3 is rewritten to check only the
+    assertions and the access path, which the viewer does show.
+    - Pro: nothing more changes during Manual Validation.
+    - Con: you cannot see from any command you run which of the 60
+      papers were read in part, or why.
+  - **c.** No change this sprint; a backlog card for the viewer.
+    - Pro: Sprint 19 closes sooner.
+    - Con: as b until the card is done.

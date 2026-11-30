@@ -587,7 +587,8 @@ def test_a_grade_the_team_lead_set_is_the_reviewers_low_with_the_decision_append
     to LOW"). The stored reason keeps the reviewer's LOW cause and names the decision in the Sprint 15 form, so the
     TEAM_LEAD_GRADE rule sees it; a MODERATE on a vendor's own claim, or over a HIGH the review grades, is refused.
     Proven red 2026-11-29: with certainty() returning the reviewed grade alone (INJECTED), the row came back low with
-    no note; with the vendor check removed (INJECTED), the vendor's claim came back moderate."""
+    no note; with the vendor check removed (INJECTED), the vendor's claim came back moderate. q14 = a: proven red
+    2026-11-30 with the note joined by a space alone (INJECTED), the "NOT upgraded Set ..." form."""
     g = _script()
     note = "Set MODERATE, the team lead's decision at Sprint 19 (q12), 2026-11-29: one level down"
     a = {"claim_type": "positive", "result_type": "measured"}
@@ -595,6 +596,7 @@ def test_a_grade_the_team_lead_set_is_the_reviewers_low_with_the_decision_append
     monkeypatch.setattr(g, "SETTLED", {"m": ["moderate", note]})
     cert, reasons = g.certainty("m", a)
     assert cert == "moderate" and reasons.startswith("Started LOW: an empirical result") and reasons.endswith(note)
+    assert reasons.endswith(f"NOT upgraded. {note}")  # a sentence break, not "NOT upgraded Set ..." (MV 2026-11-30)
     assert g.TEAM_LEAD_GRADE in reasons
     assert {"certainty", "certainty_reasons"} <= g.decided_fields("m", "confirmed")
     with pytest.raises(ValueError, match="vendor's own claim is LOW"):

@@ -15,6 +15,11 @@ this project keeps having to replace with a step.
 
 ### 2026-11-24 to 2026-11-30 (Sprint 19, in progress)
 
+- **fix**: a team-lead grade note starts a new sentence (Sprint 19 q14
+  = a, found at Manual Validation): 41 stored reasons read "NOT upgraded
+  Set ..."; `full_read_apply.certainty` joins with a period and
+  `scripts/sprint19_settled_period.py` corrected the 41 after a verified
+  backup; section 82 (#195)
 - **process**: 95418c6, Sprint 19 Phase 5.3 Manual Validation handed
   over; the recorded full suite (1,822 passed, the 1 failure fixed in
   5a5b4ee) and CI green before it (#195)
