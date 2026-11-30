@@ -192,6 +192,21 @@ def test_paper_mode_includes_full_yielded_assertion_fields(store_conn):
     assert yielded["certainty"] == "high"
 
 
+def test_paper_mode_lists_every_read_with_its_extent_and_detail(store_conn, capsys):
+    """Sprint 19 q15 = a (team lead, 2026-11-30): Manual Validation step 3 could not show a partial read, because the
+    paper view printed no read. Proven red 2026-11-30: with the "reads" key left out of cmd_paper (INJECTED), this
+    test failed with a KeyError."""
+    mod = _load_view_module()
+    store_conn.execute("INSERT INTO paper_reads (record_id, reader, read_on, extent, detail) VALUES (?, ?, ?, ?, ?)",
+                       ("test-paper-one", "a reader", "2026-11-29", "partial", "Figures 1 to 4 not viewed"))
+    data = mod.cmd_paper(store_conn, "test-paper-one")
+    assert [(r["read_on"], r["extent"]) for r in data["reads"]] == [("2026-09-17", "full"), ("2026-11-29", "partial")]
+    mod._print_text(data, "paper")
+    out = capsys.readouterr().out
+    assert "Reads (2):" in out
+    assert "2026-11-29, partial, a reader: Figures 1 to 4 not viewed" in out
+
+
 def test_paper_mode_errors_on_unknown_paper(store_conn):
     mod = _load_view_module()
     data = mod.cmd_paper(store_conn, "no-such-paper")

@@ -15,6 +15,10 @@ this project keeps having to replace with a step.
 
 ### 2026-11-24 to 2026-11-30 (Sprint 19, in progress)
 
+- **feat**: `view.py paper` lists every read of a paper (date, whole or
+  partial, reader, detail), read from `paper_reads` on each view (Sprint
+  19 q15 = a, found at Manual Validation step 3) (#195)
+- **docs**: 75a671c, the no-blank-line rule for q and i items
 - **docs**: a q or i item shows no blank line after its title; in a
   terminal reply the title is plain text, not the file's heading (team
   lead, 2026-11-30; `docs/SPRINT_RETROSPECTIVE.md`) (#192)

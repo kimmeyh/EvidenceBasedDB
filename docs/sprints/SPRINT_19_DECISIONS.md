@@ -623,3 +623,4 @@ combined list?"; the revised entry is the one answered.
   - **c.** No change this sprint; a backlog card for the viewer.
     - Pro: Sprint 19 closes sooner.
     - Con: as b until the card is done.
+- **Answer** (team lead, 2026-11-30): "q15 a".

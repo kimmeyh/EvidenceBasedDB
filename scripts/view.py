@@ -171,6 +171,11 @@ def cmd_paper(conn, paper_id: str) -> dict:
         # A paper with no date to start from is due now (PR #77 review: it
         # showed the string "None").
         "recheck": _schedule(recheck.schedule(conn, paper_id)),
+        # Sprint 19 q15 = a: every read of the paper, oldest first, so a partial read and what it left out are seen
+        # here (Manual Validation step 3 could not show them). Read on every view, never copied.
+        "reads": [{"read_on": r["read_on"], "extent": r["extent"], "reader": r["reader"], "detail": r["detail"]}
+                  for r in conn.execute("SELECT read_on, extent, reader, detail FROM paper_reads WHERE record_id = ? "
+                                        "ORDER BY read_on, rowid", (paper_id,))],
         "yields": yields,
         "cites": [lk["other"] for lk in links["out"] if lk["type"] == "cites"],
         "cited_by": [lk["other"] for lk in links["in"] if lk["type"] == "cites"],
@@ -275,6 +280,9 @@ def _print_text(data: dict, mode: str, full: bool = False) -> None:
         rc = data["recheck"]
         print(f"  Re-check:   section {rc['section']} of 24; last checked {rc['last_check'] or 'never'}; "
               f"next re-check {rc['next_recheck'] or 'now'}")
+        print(f"  Reads ({len(data['reads'])}):" if data["reads"] else "  Reads:      none recorded")
+        for r in data["reads"]:
+            print(f"    - {r['read_on']}, {r['extent']}, {r['reader']}: {r['detail']}")
         if data["applicability"]:
             print("  Applicability:")
             for a in data["applicability"]:
