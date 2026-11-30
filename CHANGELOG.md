@@ -15,6 +15,10 @@ this project keeps having to replace with a step.
 
 ### 2026-11-24 to 2026-11-30 (Sprint 19, in progress)
 
+- **fix**: a539214, a local copy is any absolute path
+  (`reading_list.local_copy` matched drive-letter paths only, so CI's
+  Linux runner found no copy for a test's files and failed on 65750a5);
+  section 82 records the 4 partial reads of the 60 (#195)
 - **fix**: the vendor rule is checked on the claim type a row is written
   with (fresh-eyes review of 4b9854f): a confirmed row graded on the
   reader's type and written with the stored one could have stored a
