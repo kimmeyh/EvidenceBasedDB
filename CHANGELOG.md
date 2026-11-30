@@ -15,6 +15,9 @@ this project keeps having to replace with a step.
 
 ### 2026-11-24 to 2026-11-30 (Sprint 19, in progress)
 
+- **process**: 95418c6, Sprint 19 Phase 5.3 Manual Validation handed
+  over; the recorded full suite (1,822 passed, the 1 failure fixed in
+  5a5b4ee) and CI green before it (#195)
 - **fix**: a539214, a local copy is any absolute path
   (`reading_list.local_copy` matched drive-letter paths only, so CI's
   Linux runner found no copy for a test's files and failed on 65750a5);
