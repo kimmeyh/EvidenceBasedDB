@@ -12,13 +12,13 @@ typed; `tests/test_doc_counts.py` fails when it no longer matches the store.
 The counts in the dated sections below are snapshots as of their own dates.
 
 <!-- doc_counts: begin (written by scripts/doc_counts.py; do not edit by hand) -->
-Counts from the store as of 2026-11-29, printed by `scripts/doc_counts.py` (never typed):
+Counts from the store as of 2026-11-30, printed by `scripts/doc_counts.py` (never typed):
 
-- Assertions: 40,112 (HIGH 12,528, MODERATE 97, LOW 27,484, VERY-LOW 1, UNGRADED 2).
-- HIGH by the basis it started from: the paper's own setup 3,844; the paper's own definition 2,717; the paper's own stated limit 2,308; the paper's own proved result 1,650; the paper's own scope 1,432; a result proved in the paper 384; other 193.
-- LOW by the basis it started from: an empirical result from one study 8,735; the authors' own claim 7,645; a claim the source cites from other work 5,459; a theoretical result 4,333; vendor primary documentation of its own product 757; a statement about the field 382; the authors' own claim or a claim they cite 133; other 40.
-- Papers and other sources: 2,374 (read 1,853, seen 521).
-- Ledger groups: 970; with a read file 247; with a review file 192.
+- Assertions: 43,404 (HIGH 13,412, MODERATE 130, LOW 29,859, VERY-LOW 1, UNGRADED 2).
+- HIGH by the basis it started from: the paper's own setup 4,161; the paper's own definition 2,911; the paper's own stated limit 2,445; the paper's own proved result 1,756; the paper's own scope 1,600; a result proved in the paper 367; other 172.
+- LOW by the basis it started from: an empirical result from one study 9,159; the authors' own claim 8,555; a claim the source cites from other work 6,160; a theoretical result 4,565; vendor primary documentation of its own product 862; a statement about the field 389; the authors' own claim or a claim they cite 129; other 40.
+- Papers and other sources: 2,374 (read 1,854, seen 520).
+- Ledger groups: 970; with a read file 247; with a review file 234.
 <!-- doc_counts: end -->
 
 ## 1. The one rule
@@ -5041,6 +5041,40 @@ added to as the release runs.
   to `docs/sprints/SPRINT_19_DECISIONS.md` with a shell `cat >>`, not the
   Edit tool: the same break as on 2026-11-25. The text is right and was
   kept.
+- **q13's answer, and how it is written (2026-11-29).** Team lead: "q13
+  a". A new sign-off table, `claim_type_fix` (in the shape of
+  `result_type_fix`), corrects g920's claim type to "positive", as the
+  store already held it. Finalize and the applier both grade it under the
+  corrected type; the vendor rule is unchanged. The read's result type
+  was "vendor" too, which would have made the base reason the vendor
+  text, so the sign-off also sets `result_type_fix` to "claim" (not
+  named in option a; disclosed when reported). Its stored reason: "Started
+  LOW: the authors' own claim, not tested in the paper. NOT upgraded Set
+  MODERATE, the team lead's decision at Sprint 19 (q12, q13), 2026-11-29:
+  ... the organizer's own account of its own competition, as the store
+  holds it (claim type positive, as Sprint 12's 2 organizer rows) ...".
+- **Task D applied once (2026-11-29; every count a snapshot as of that
+  date).** All 60 groups finalized, dated 2026-11-29. The dry run of the
+  60 matched the scratch one: 3,318 assertions from 60 records, every
+  quote verbatim, 0 kept by a later decision.
+  - The first apply refused with nothing written:
+    `dirac3-integer-cost-tracks-variables-not-levels`, a hardware row
+    stored "HW", was requoted for its q12 grade and `record()` writes
+    the evidence tag "N/A", which no review decided. A confirmed row
+    rebuilt through a requote now keeps its stored evidence tag, as it
+    already kept its fidelity, claim type and search scope; a
+    `claim_type_fix` there is written, not overridden by the stored type.
+  - The second attempt applied, after a verified backup
+    (`store\backups\evidence-20261130T003141495618-...db`). Before:
+    42,486 records, 40,112 assertions; grades LOW 27,484, HIGH 12,528,
+    MODERATE 97, VERY-LOW 1. After: 45,778 records, 43,404 assertions
+    (3,292 new); LOW 29,859, HIGH 13,412, MODERATE 130, VERY-LOW 1.
+  - The 39 q12 ids in the store: 36 MODERATE and 3 LOW, each as
+    decided.
+  - The re-apply first refused: the grade-only path made its stored-quote
+    corrections again, and the old text was gone. Each correction, and
+    each added quote, is now made once. The re-apply then wrote nothing:
+    0 checked, 38,544 stored as written, 0 sources read.
 
 ## 83. F152: the 20 HIGH items whose quotes did not hold them (Sprint 19 Task E)
 

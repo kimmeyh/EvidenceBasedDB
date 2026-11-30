@@ -81,7 +81,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from store import DEFAULT_STORE_DIR, connect, recheck, script_paths  # noqa: E402
 from store.backup import backup_before_write  # noqa: E402
 from store.grading import grade, high_grades, low_grade  # noqa: E402
-from store.ingest import (FULL_READ_MARK, AssertionRecord, add_read, append_updated_reason,  # noqa: E402
+from store.ingest import (CLAIM_TYPES, FULL_READ_MARK, AssertionRecord, add_read, append_updated_reason,  # noqa: E402
                           UndecidedField, checked_when_stored, decided_day, insert_verified_assertion, last_change,
                           set_tier, sync_decided_assertion, validate_assertion)
 from store.merges import holder, promotes  # noqa: E402
@@ -140,6 +140,9 @@ THEORY_LOW: dict[str, str] = {}  # a theoretical result kept LOW, with its cause
 SETTLED: dict[str, list[str]] = {}
 MEASURED_DESPITE: dict[str, str] = {}  # a measured result whose words name a proof or a bound, with why
 RESULT_TYPE_FIX: dict[str, str] = {}  # the coordinator's result type where it differs from the reader's
+# Sprint 19 q13 (team lead, 2026-11-29): the coordinator's claim type where it differs from the reader's (g920's
+# organizer statement, which the reader called a vendor's own claim and the store holds as "positive").
+CLAIM_TYPE_FIX: dict[str, str] = {}
 EXTENT_FIX: dict[str, list[str]] = {}  # record id -> [extent, detail]: the coordinator's reading of a read's extent
 REENTER: dict[str, str] = {}  # record id -> why: a paper refused at an earlier read whose assertions now enter
 REFUSED = re.compile(r"read (whole )?at first pass and NOT entered")
@@ -166,7 +169,8 @@ _TABLES = {"quote_edits": QUOTE_EDITS, "extra_quotes": EXTRA_QUOTES, "value_repl
            "context_fix": CONTEXT_FIX, "anchor_fix": ANCHOR_FIX, "drop": DROP, "keep_stored": KEEP_STORED,
            "requote": REQUOTE, "not_in_paper": NOT_IN_PAPER, "theory_low": THEORY_LOW,
            "measured_despite": MEASURED_DESPITE, "result_type_fix": RESULT_TYPE_FIX, "extent_fix": EXTENT_FIX,
-           "id_fix": ID_FIX, "reenter": REENTER, "anchor_fix_on": ANCHOR_FIX_ON, "settled": SETTLED}
+           "id_fix": ID_FIX, "reenter": REENTER, "anchor_fix_on": ANCHOR_FIX_ON, "settled": SETTLED,
+           "claim_type_fix": CLAIM_TYPE_FIX}
 RESULT_TYPES = {"measured": "measured result", "claim": "authors' claim", "cited": "cited claim",
                 "field": "field statement", "setup": "authors' claim"}
 
@@ -300,13 +304,20 @@ def certainty(aid: str, a: dict) -> tuple[str, str]:
     want, note = SETTLED[aid]
     if cert != "low" or aid in HIGH:
         raise ValueError(f"{aid}: a grade the team lead set stands on a LOW cause, and the review grades it {cert}")
-    if want == "moderate" and a["claim_type"] == "vendor-self-claim":
+    if want == "moderate" and claim_type(aid, a) == "vendor-self-claim":
         raise ValueError(f"{aid}: set MODERATE, but a vendor's own claim is LOW (store.grading)")
     return want, f"{reasons} {note}"
 
 
+def claim_type(aid: str, a: dict) -> str:
+    kind = CLAIM_TYPE_FIX.get(aid, a["claim_type"])
+    if kind not in CLAIM_TYPES:
+        raise ValueError(f"{aid}: claim type {kind!r} is not one of {CLAIM_TYPES}")
+    return kind
+
+
 def _reviewed_certainty(aid: str, a: dict) -> tuple[str, str]:
-    if a["claim_type"] == "vendor-self-claim":
+    if claim_type(aid, a) == "vendor-self-claim":
         if aid in HIGH:  # a signed HIGH would be written LOW without a word (review of de1efff)
             raise ValueError(f"{aid}: graded HIGH, but a vendor's own claim is LOW; correct the review")
         if aid in VENDOR_DESCRIPTIONS:
@@ -349,8 +360,8 @@ def record(g: str, rid: str, aid: str, a: dict, why: str, sid: str | None = None
         citation_context="; ".join(f'"{q}" ({anchor})' for q in quotes_of(sid, a)),
         evidence_tag="N/A", context=CONTEXT_FIX.get(sid) or a["context"], certainty=cert,
         certainty_reasons=reasons, fidelity=a.get("fidelity") or "scoped", derivation="extracted",
-        claim_type=a["claim_type"],
-        search_scope=("the paper's own text, as read" if a["claim_type"] == "absence" else None),
+        claim_type=claim_type(aid, a),  # the key certainty() graded it under
+        search_scope=("the paper's own text, as read" if claim_type(aid, a) == "absence" else None),
         updated=REVIEWED_ON.get(g, ""), updated_reason=(
             f"{REVIEWED_ON.get(g, '')} ({tag(g, rid)}): {FULL_READ_MARK}: {why} from {rid}; the paper read whole by a "
             f"first-pass {first_pass(g, rid)}, every quoted passage read in context "
@@ -412,6 +423,8 @@ def decided_fields(aid: str, verdict: str | None) -> set[str]:
         named |= {"provenance", "citation_context"}
     if aid in HIGH or aid in THEORY_LOW or aid in RESULT_TYPE_FIX or aid in SETTLED:
         named |= {"certainty", "certainty_reasons"}
+    if aid in CLAIM_TYPE_FIX:
+        named |= {"claim_type", "search_scope", "certainty", "certainty_reasons"}
     if aid in CONTEXT_FIX:
         named.add("context")
     return named
@@ -708,31 +721,39 @@ def anchor_moves(conn) -> list[tuple[AssertionRecord, object]]:
                 "FROM records r JOIN assertion_fields f ON f.record_id = r.id WHERE r.id = ?", (aid,)).fetchone()
             if row is None:
                 raise ValueError(f"{aid}: anchor_fix on a stored assertion the store does not hold")
-            value, tag_, cert, reasons, fidelity, level, units, rounding, cc, derivation, claim_type, scope, prov = row
+            value, tag_, cert, reasons, fidelity, level, units, rounding, cc, derivation, ctype, scope, prov = row
             if aid not in ANCHOR_FIX:
                 # Sprint 19 q12: a grade the team lead set on a confirmed entry whose read holds no quotes to rebuild
                 # from (7 of the 36). Only the grade and its reason change; the stored value, provenance and quotes
                 # are kept as they are, and checked as stored (F136).
-                cert, reasons = certainty(aid, {"claim_type": e.get("claim_type") or claim_type,
+                cert, reasons = certainty(aid, {"claim_type": e.get("claim_type") or ctype,
                                                 "result_type": e.get("result_type") or ""})
+                ctype = CLAIM_TYPE_FIX.get(aid, ctype)  # the coordinator's claim type, when it corrects the read's
                 when = f"{REVIEWED_ON.get(g, '')} ({tag(g, rid)})"
                 fixed = ""
+                # Each correction is made once: a re-apply finds it already in the stored quotes and rebuilds the same
+                # row, so it writes nothing (Sprint 19 Task D's second apply refused on the corrected text).
+                cc = cc or ""
                 for old, new in QUOTE_EDITS.get(aid, []):  # a stored quote the sign-off corrects to the source's text
-                    if (cc or "").count(old) != 1:
-                        raise ValueError(f"{aid}: the stored quote text to correct is not there once: {old[:60]!r}")
-                    cc, fixed = cc.replace(old, new), "; a stored quote corrected to the source's exact text"
+                    done = cc.count(new) == 1 and cc.count(old) == (1 if old in new else 0)
+                    if not done:
+                        if cc.count(old) != 1:
+                            raise ValueError(f"{aid}: the stored quote text to correct is not there once: {old[:60]!r}")
+                        cc = cc.replace(old, new)
+                    fixed = "; a stored quote corrected to the source's exact text"
                 if EXTRA_QUOTES.get(aid):  # a passage the stored quotes lack for a figure of the stored value
-                    held = set(re.findall(r'" \(((?:(?!\)(?:; "|$)).)*)\)(?=; "|$)', cc or ""))
+                    held = set(re.findall(r'" \(((?:(?!\)(?:; "|$)).)*)\)(?=; "|$)', cc))
                     if len(held) != 1:
                         raise ValueError(f"{aid}: an added quote takes the stored anchor, and there are {len(held)}")
                     (anchor,) = held
-                    cc = "; ".join([cc] + [f'"{q}" ({anchor})' for q in EXTRA_QUOTES[aid]])
+                    cc = "; ".join([cc] + [f'"{q}" ({anchor})' for q in EXTRA_QUOTES[aid]
+                                           if f'"{q}" ({anchor})' not in cc])
                     fixed += "; a quote added from the source for a figure the stored quotes did not hold"
                 a = AssertionRecord(
                     id=aid, value=value, provenance=prov, citation_context=cc, evidence_tag=tag_,
                     context=_stored_context(conn, aid), units=units, rounding=rounding, certainty=cert,
                     certainty_reasons=reasons, fidelity=fidelity, reading_level=level, derivation=derivation,
-                    claim_type=claim_type, search_scope=scope, updated=when[:10],
+                    claim_type=ctype, search_scope=scope, updated=when[:10],
                     updated_reason=f"{when}: {FULL_READ_MARK}: {SETTLED[aid][1]}{fixed}")
                 out.append((a, checked_when_stored(conn, a, holder(rid))
                             or require_verbatim(aid, cc, plain(source_text(p["file"])), value=value)))
@@ -764,7 +785,7 @@ def anchor_moves(conn) -> list[tuple[AssertionRecord, object]]:
                 citation_context="; ".join(f'"{q}" ({anchor})' for q in quotes), evidence_tag=tag_,
                 context=contexts[0], units=units, rounding=rounding, certainty=cert,
                 certainty_reasons=reasons, fidelity=fidelity, reading_level=level, derivation=derivation,
-                claim_type=claim_type, search_scope=scope, updated=day,
+                claim_type=ctype, search_scope=scope, updated=day,
                 updated_reason=f"{when}: {FULL_READ_MARK}: anchor corrected at the sign-off to "
                                f"{anchor}; the stored quotes checked against the source again")
             # F136: an anchor already stored as corrected is not checked again (a sync then changes nothing)
@@ -865,11 +886,15 @@ def apply_changes(conn) -> list[str]:
         if verdict == "confirmed":
             # A confirmed entry rebuilt for its quotes or its grade (REQUOTE) changes only what its review names; the
             # reader's fidelity and claim type are suggestions no item decides (Sprint 15 Manual Validation trial:
-            # six regraded rows went from "scoped" to "exact", three from "absence" to "positive")
-            fid, ctype, scope = conn.execute(
-                "SELECT r.fidelity, f.claim_type, f.search_scope FROM records r JOIN assertion_fields f "
+            # six regraded rows went from "scoped" to "exact", three from "absence" to "positive"). Its evidence tag is
+            # kept too: record() writes "N/A", and Sprint 19's apply refused a requoted hardware row stored "HW". A
+            # claim type the sign-off corrects (CLAIM_TYPE_FIX, Sprint 19 q13) is decided, and is written.
+            fid, ctype, scope, etag = conn.execute(
+                "SELECT r.fidelity, f.claim_type, f.search_scope, r.evidence_tag FROM records r JOIN assertion_fields f "
                 "ON f.record_id = r.id WHERE r.id = ?", (a.id,)).fetchone()
-            a = replace(a, fidelity=fid, claim_type=ctype, search_scope=scope)
+            if a.id in CLAIM_TYPE_FIX:
+                ctype, scope = a.claim_type, a.search_scope
+            a = replace(a, fidelity=fid, claim_type=ctype, search_scope=scope, evidence_tag=etag)
             if ctype == "vendor-self-claim" and a.certainty == "high":  # graded on the reader's claim type (review)
                 raise ValueError(f"{a.id}: a vendor's own claim is LOW (store.grading); its review graded it HIGH")
         held, held_why = conn.execute("SELECT certainty, certainty_reasons FROM records WHERE id = ?",

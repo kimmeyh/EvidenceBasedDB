@@ -527,3 +527,4 @@ combined list?"; the revised entry is the one answered.
   - **c.** g920 is left out of this apply, and decided later.
     - Pro: the other 59 groups apply now with no exception.
     - Con: Task D is not applied once; g920 waits for a second apply.
+- **Answer** (team lead, 2026-11-29): "q13 a".

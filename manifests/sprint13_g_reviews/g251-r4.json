@@ -1,0 +1,126 @@
+{
+ "group": "g251-r4",
+ "reviewed_on": "2026-11-29",
+ "tag": "Sprint 19 Task D, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint19_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "schuld-training-is-finding-the-measurement": [
+   "definition",
+   "Section II, p.3 and Figure 2 caption, p.2: the paper defines what training means for its quantum models."
+  ],
+  "schuld-scope-expected-measurement-is-prediction": [
+   "setup",
+   "Section II, p.3: the author states the paper's own convention. The following clause about other settings is a hedge and does not change the value."
+  ],
+  "schuld-scope-generative-models-not-considered": [
+   "scope",
+   "Figure 2 caption, p.2, and below Definition 3, p.13: the paper states it does not cover generative models."
+  ],
+  "schuld-scope-embedding-fixed-not-trainable": [
+   "scope",
+   "Section II, p.3, and Figure 2 caption, p.2: the embedding is fixed and trainable embedding circuits are not considered."
+  ],
+  "schuld-scope-pure-states-assumed": [
+   "scope",
+   "Section III A, p.6: the paper assumes pure states for simplicity. The value states only the assumption. The paper adds that mixed states 'should' also hold, which is a guess and not part of the value."
+  ],
+  "schuld-def-data-encoding-feature-map": [
+   "definition",
+   "Definition 1, Section III A, p.6: feature space F and map x to rho(x) are defined as the value says."
+  ],
+  "schuld-def-quantum-kernel": [
+   "definition",
+   "Definition 2, Section III B, p.7, Eq. (6): the kernel is defined as the Hilbert-Schmidt inner product, with the pure-state form given."
+  ],
+  "schuld-quantum-kernel-complex-conjugate-positive-definite": [
+   "proved result",
+   "Section III B, p.7: the paper derives sum c c* kappa-conjugate = |sum c* phi|^2 >= 0 step by step. The step that products of kernels are kernels is a textbook tool and does not make it LOW."
+  ],
+  "schuld-fig6-pauli-x-kernel-squared-cosine": [
+   "proved result",
+   "Example III.1, p.7 to 8, Eqs. (7) and (8): the kernel is computed from the stated embedding. Appendix A, Example A.1, p.24, repeats the derivation. Eq. (8) is correct."
+  ],
+  "schuld-basis-encoding-kernel-kronecker-delta": [
+   "proved result",
+   "Section IV A, p.9, Eqs. (14) and (15): the paper computes the kernel from Definition 2 for basis states, stated with its conditions (binary strings). It is a one-step computation shown in the equation chain, not a bare assertion."
+  ],
+  "schuld-amplitude-encoding-kernel-abs-square-linear": [
+   "proved result",
+   "Section IV A, p.9, Eqs. (16) and (17): the feature map is the identity x to |x><x| and the kernel |<x'|x>|^2 follows from Definition 2 in the equation chain shown."
+  ],
+  "schuld-theorem1-simplified-case-scope": [
+   "scope",
+   "Section IV B, p.11: the paper states Theorem 1 is for the case where each input is encoded once with the same Hamiltonian."
+  ],
+  "schuld-def-quantum-model": [
+   "definition",
+   "Definition 3, Section V A, p.13, Eq. (34): the paper defines a quantum model."
+  ],
+  "schuld-def-linear-model": [
+   "definition",
+   "Definition 4, Section V A, p.13, Eq. (39): the paper defines a linear model in a feature space."
+  ],
+  "schuld-theorem3-measurements-are-combinations-of-encoded-states": [
+   "proved result",
+   "Theorem 3, Section V A, p.14: stated with its condition and proved in the paper by splitting M into a part in the span of the encoded states and an orthogonal remainder R with tr[rho R] = 0."
+  ],
+  "schuld-def-rkhs": [
+   "definition",
+   "Definition 5, Section V B, p.15: the paper defines the RKHS by completion of the span of kappa(x, .)."
+  ],
+  "schuld-theorem4-rkhs-functions-are-quantum-models": [
+   "proved result",
+   "Theorem 4, p.15 to 16: the paper proves RKHS functions are quantum models in Eqs. (50) to (53) and the reverse by Theorem 3. The proof does not discuss limits of Cauchy series. This is a small gap, since the feature space of n qubits is finite-dimensional. The reference to Theorem 4.21 in [20] is an aside."
+  ],
+  "schuld-def-universal-kernel": [
+   "definition",
+   "Definition 6, Section V B, p.16, Eq. (54): the paper states the definition of a universal kernel (cited to [20] Definition 4.52, but stated here as the paper's definition)."
+  ],
+  "schuld-def-regularised-erm-of-quantum-models": [
+   "definition",
+   "Definition 7, Section VI A, p.16 to 17, Eq. (57): the paper defines regularised empirical risk minimisation of quantum models."
+  ],
+  "schuld-encoding-to-regularisation-map-open-question": [
+   "stated limit",
+   "Section VI C, p.20: the paper states that which encoding gives which regularisation is still an open question, which is what its result does not settle."
+  ]
+ },
+ "theory_low": {
+  "schuld-repeated-amplitude-encoding-powers-of-kernel": "Section IV A, p.9, Eqs. (18) and (19): the result is stated. The step that the inner product of a tensor product of r copies is the r-th power is not shown. It is also not set out as a derivation.",
+  "schuld-rotation-encoding-kernel-cosine": "Section IV A, p.10, Eq. (21): the value says only 'related to' the cosine kernel, which is vague. The paper's chain is for a Pauli-Y example with a garbled product step, and the general rotation encoding is not derived.",
+  "schuld-theorem1-fourier-representation-quantum-kernel": "Theorem 1, p.11, and Appendix A, p.23 to 24: the appendix derives the double-sum form (A9). It does not derive the claims in the value that -s,-t are in Omega, that c_st = conj(c_-s,-t), and that this guarantees a real kernel. The appendix uses exp(-isx) while Eq. (27) uses exp(isx).",
+  "schuld-corollary1-1-fourier-series-kernel": "Corollary 1.1, p.11: no proof is written. The claim that Omega 'becomes the set of integer-valued vectors' is loose, since Omega is a finite set of eigenvalue differences. It also rests on Theorem 1, which is graded low.",
+  "schuld-quantum-kernels-not-necessarily-translation-invariant": "Section IV B, p.11, Eq. (29): a one-line remark. The claim for all separate-subsystem embeddings is argued from one identity and is not set out as a proved result.",
+  "schuld-example-v1-pauli-x-model-independent-of-third-parameter": "Example V.1, p.13, Eq. (38): the paper gives no derivation and tells the reader to verify by computer algebra or lengthy calculation. Stated, not shown.",
+  "schuld-theorem2-quantum-models-linear-in-feature-space": "Theorem 2, p.13 to 14: no proof is written, only 'from these two definitions we immediately see'. The step tr[rho M] = <rho, M>_F needs Hermiticity of rho and M lying in F, and is not shown. The value says so itself ('one-line justification').",
+  "schuld-single-qubit-pauli-rotation-encoding-not-universal": "Section V B, p.16: a short informal argument. It relies on a necessary condition (injective feature map) cited from [20] and not proved here. The paper itself says 'to some extent trivially'.",
+  "schuld-hilbert-space-equals-rkhs-only-for-generative-models": "Section V B, p.16: an informal remark about wavefunctions. The 'only if' claim is not proved, and the paper calls it something to transfer later.",
+  "schuld-erm-over-measurements-equals-erm-over-rkhs": "Section VI A, p.17, Eqs. (58) to (63): the derivation writes ||M||^2 as sum gamma gamma kappa by applying Theorem 3 to M itself. Theorem 3 only gives M_exp with a remainder R, so ||M||^2 = ||M_exp||^2 + ||R||^2. The paper does not argue that R is zero at the optimum. The equivalence is therefore not fully proved.",
+  "schuld-theorem6-optimal-measurements-expansion-in-training-data": "Theorem 6, p.18: the proof is one line from Theorem 5, the representer theorem, which the paper states without proof and takes from [27] Theorem 5.1. It also relies on the Section VI A equivalence, which has the gap noted for schuld-erm-over-measurements-equals-erm-over-rkhs. Cited result used as a step.",
+  "schuld-best-measurement-has-only-m-degrees-of-freedom": "Section II, p.4: a summary of Theorem 6, which is graded low because it rests on the cited representer theorem. The 'best measurements' claim is for 'typical' cost functions, and its conditions are not carried.",
+  "schuld-variational-training-subspace-no-guarantee-of-optimum": "Section VI B, p.18: an argument in prose about variational ansatze in general. No ansatz is analysed and nothing is proved.",
+  "schuld-kernel-measurement-has-lower-risk-than-variational": "Section VI B, p.18: a consequence of the cited representer theorem, stated in prose. 'Lower' is stronger than the abstract's 'better or equally good', and strictly lower risk is not guaranteed.",
+  "schuld-least-squares-optimal-measurement-is-expansion-in-training-data": "Section VI B, p.18 to 19, Eqs. (71) to (80): an illustrative derivation that uses the textbook normal equation. It needs the inverse of the feature-space operator, and the value drops this condition. That operator has rank at most M, so it is not invertible when M is below 4^n, the usual case. The step to Eq. (79) is also only sketched.",
+  "schuld-data-encoding-fixes-regularisation-properties": "Section VI C, p.19 to 20: rests on Theorem 7, which the paper reprints 'without proof' from [27] Theorem 4.9. Cited result.",
+  "schuld-convex-training-dimension-limited-by-training-set": "Section VI D, p.20: a consequence of Theorem 8, whose proof rests on the cited representer theorem (Theorem 5). Theorem 8 also allows lambda = 0, which the representer theorem's strictly increasing regularisation function excludes.",
+  "schuld-theorem8-training-is-finite-dimensional-convex-program": "Theorem 8, p.20 to 21: the proof starts 'according to the Representer Theorem 5', which is cited from [27] and not proved here. The statement allows lambda >= 0, but Theorem 5 needs a strictly increasing regulariser, which fails at lambda = 0. Cited result used as a step.",
+  "schuld-theorem8-proof-m-parameters-convex-for-convex-loss": "Section VI D, p.20 to 21: the value says the reduction to M parameters is 'by the representer theorem', which is cited and not proved here ([27] Theorem 5.1). The convexity steps (Eqs. 86 to 88) are shown, but the value includes the cited step. The text also says 'positive definite' where semidefinite is what is needed.",
+  "schuld-svm-hinge-loss-quantum-kernel-equals-general-quantum-model": "Section VI D, p.21, Eqs. (89) and (90): the reduction of Eq. (88) to the dual in Eq. (90) is not shown ('as derived in countless textbooks'). The claim also rests on Theorem 8, which is graded low.",
+  "schuld-appendix-a-proof-of-theorem1-outline": "Appendix A, p.23 to 24: the steps in the value are shown (diagonalisation absorbed into W, sum in the computational basis, grouping by eigenvalue differences, Eq. A9). The value says the paper 'proves the Fourier representation theorem'. The appendix does not prove the symmetry of Omega, c_st = conj(c_-s,-t), or the reality claim in Theorem 1, and its exp(-isx) differs from Eq. (27).",
+  "schuld-kernel-training-finds-global-optimum": "The narrowed value matches the passage: Theorem 5, p.17, needs a strictly monotonic increasing regulariser, and the Figure 5 caption, p.5, says 'in most cases'. Graded low because the guarantee rests on the representer theorem, which is cited from [27] and not proved here. It also rests on the Section VI A equivalence, which drops the remainder R. The 'globally optimal' claim in the abstract and Section VII is therefore not a result proved in this paper.",
+  "schuld-quantum-models-are-kernel-methods": "Section I, p.1: the quote is the 'central statement of this line of work', a framing claim about quantum algorithms in general, including fault-tolerant ones. The paper proves only Theorems 2 to 4 for its defined quantum models (Section II scope: fixed embedding, non-generative, pure states). The fault-tolerant case is only discussed in Section VII and Appendix B, not proved. The passage lacks a theorem for the general claim."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "schuld-kernel-training-finds-global-optimum": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 19 (q12), 2026-11-29: the stored HIGH lowered one level, not to the review's LOW (\"for all the 39 that were high, move them to MODERATE\")"
+  ],
+  "schuld-quantum-models-are-kernel-methods": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 19 (q12), 2026-11-29: the stored HIGH lowered one level, not to the review's LOW (\"for all the 39 that were high, move them to MODERATE\")"
+  ]
+ }
+}

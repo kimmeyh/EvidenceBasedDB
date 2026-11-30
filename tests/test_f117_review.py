@@ -108,6 +108,36 @@ def test_a_grade_the_team_lead_sets_over_a_low_is_written_from_the_store_with_it
         review.finalize("g050", "2026-11-29", review.STORED)
 
 
+def test_a_claim_type_the_sign_off_corrects_is_the_one_a_team_lead_grade_is_checked_against(review):
+    """Sprint 19 q13 (team lead, 2026-11-29: "q13 a"): g920's organizer statement was read as a vendor's own claim,
+    which is never MODERATE; the sign-off's claim_type_fix corrects it to the store's "positive" before the check.
+    Proven red 2026-11-29: with the fix not applied to the items (INJECTED), finalize refused the MODERATE as a
+    vendor's claim; with the CLAIM_TYPES check removed (INJECTED), "vendor" was taken as a claim type; with
+    result_type_fix left out of REGRADED_EDITS (INJECTED), it was refused as "an id the applier does not write"."""
+    path = review.READS_DIR / "group_g050.json"
+    reads = json.loads(path.read_text(encoding="utf-8"))
+    reads["papers"][0]["existing"][0]["claim_type"] = "vendor-self-claim"
+    path.write_text(json.dumps(reads), encoding="utf-8")
+    _decide(review, {**GOOD, "st-hi": {"decision": "low", "why": "an organizer's statement"}})
+    (review.REVIEW / "escalations").mkdir(parents=True)
+    (review.REVIEW / "escalations" / "g050.json").write_text(json.dumps({"st-hi": {
+        "grade": "moderate", "decided": "Sprint 19 (q12, q13), 2026-11-29", "why": "one level down"}}),
+        encoding="utf-8")
+    with pytest.raises(ValueError, match="vendor's own claim is LOW"):
+        review.finalize("g050", "2026-11-29", review.STORED)
+    signoff = review.REVIEW / "signoff" / "g050.json"
+    signoff.parent.mkdir(parents=True)
+    # g920's sign-off also corrects the read's result type "vendor", so its reason is not the vendor text
+    signoff.write_text(json.dumps({"claim_type_fix": {"st-hi": "positive"}, "result_type_fix": {"st-hi": "claim"}}),
+                       encoding="utf-8")
+    out = review.finalize("g050", "2026-11-29", review.STORED)
+    assert out["claim_type_fix"] == {"st-hi": "positive"} and out["settled"]["st-hi"][0] == "moderate"
+    assert out["result_type_fix"] == {"st-hi": "claim"}
+    signoff.write_text(json.dumps({"claim_type_fix": {"st-hi": "vendor"}}), encoding="utf-8")
+    with pytest.raises(ValueError, match="claim_type_fix names a claim type not in"):
+        review.finalize("g050", "2026-11-29", review.STORED)
+
+
 def test_a_split_review_is_merged_from_its_parts_and_a_double_decision_is_refused(review):
     """F142 part 3 (Sprint 17 Task C): a proof appendix over 30 pages is split across reviewers by page from the
     start, each writing `decisions/<g>.pN.json`. Sprint 16: Monaco's 70-page supplement was graded from statements,

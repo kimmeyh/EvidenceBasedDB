@@ -106,6 +106,45 @@ def test_a_confirmed_row_rebuilt_for_its_grade_keeps_its_other_fields(monkeypatc
         conn.close()
 
 
+@pytest.mark.live_store
+def test_a_requoted_row_keeps_its_stored_evidence_tag_and_takes_a_corrected_claim_type(monkeypatch, live_copy):
+    """Sprint 19 Task D's apply, 2026-11-29: dirac3-integer-cost-tracks-variables-not-levels, a hardware row stored
+    "HW", was requoted for its q12 grade; record() wrote "N/A", which no review decided, and the apply was refused
+    with nothing written. The rebuilt row keeps its stored tag; a CLAIM_TYPE_FIX (q13) is the one claim type written.
+    Proven red 2026-11-29: with evidence_tag left out of the kept fields (INJECTED), the apply raised UndecidedField
+    on evidence_tag; with the CLAIM_TYPE_FIX branch removed (INJECTED), the stored claim type was written."""
+    from store import connect
+    from store.quotes import Verified
+    g = _script()
+    aid = "dirac3-integer-cost-tracks-variables-not-levels"
+    conn = connect(live_copy)
+    try:
+        row = conn.execute("SELECT value, provenance, evidence_tag FROM records WHERE id = ?", (aid,)).fetchone()
+        assert row[2] not in (None, "N/A")
+        ctype = conn.execute("SELECT claim_type FROM assertion_fields WHERE record_id = ?", (aid,)).fetchone()[0]
+        other = "absence" if ctype != "absence" else "positive"
+        ctx = conn.execute("SELECT context_id FROM record_contexts WHERE record_id = ?", (aid,)).fetchone()[0]
+        cc = '"Experiment 3 is the one that needs Dirac-3" (a test anchor)'
+        a = g.AssertionRecord(id=aid, value=row[0], provenance=row[1], citation_context=cc, evidence_tag="N/A",
+                              context=ctx, certainty="moderate", certainty_reasons="set MODERATE in a test",
+                              fidelity="scoped", derivation="extracted", claim_type=other,
+                              search_scope="the paper's own text, as read" if other == "absence" else None,
+                              updated="2026-12-01", updated_reason=f"2026-12-01 (a test): {g.FULL_READ_MARK}: regraded")
+        p = {"existing": [{"id": aid, "verdict": "confirmed"}]}
+        monkeypatch.setattr(g, "REQUOTE", {aid: "regraded MODERATE in a test"})
+        monkeypatch.setattr(g, "CLAIM_TYPE_FIX", {aid: other})
+        monkeypatch.setattr(g, "verify", lambda conn=None: [(a, "src", p, Verified(aid, cc, row[0]))])
+        monkeypatch.setattr(g, "load_groups", lambda: [])
+        monkeypatch.setattr(g, "write_anchor_moves", lambda c, refused=None: [])
+        g.apply_changes(conn)
+        after = conn.execute("SELECT r.certainty, r.evidence_tag, f.claim_type FROM records r JOIN assertion_fields f "
+                             "ON f.record_id = r.id WHERE r.id = ?", (aid,)).fetchone()
+        assert tuple(after) == ("moderate", row[2], other)
+    finally:
+        conn.rollback()
+        conn.close()
+
+
 def test_an_edit_under_the_stored_id_of_a_moved_assertion_is_written(monkeypatch):
     """Review of 9c79048: record() read an edit under the reader's id while the
     guard told the coordinator to name it under the stored id, so the edit was
@@ -503,7 +542,9 @@ def test_a_re_apply_checks_no_quote_and_reads_no_source(applied_once):
     15's re-apply checked about 10,000 quotes, 23 minutes. Proven to fail by injection, 2026-11-06: with
     apply_changes calling verify() without its connection, every quote was checked again. Restored. Sprint 17 q23
     (2026-11-09): before `decided_later`, the rows corrected at Manual Validation were checked again (6 checked, the
-    gate's failure)."""
+    gate's failure). Sprint 19 Task D (2026-11-29): with anchor_moves making a stored-quote correction again on a
+    re-apply (`done = False  # INJECTED`), the re-apply refused on the corrected text, and both live re-apply tests went
+    red. Restored."""
     counts = applied_once["verify"]  # a Counter turned dict: a count of 0 may be absent
     assert counts.get("checked", 0) == 0, counts
     assert counts["sources read"] == 0
@@ -561,6 +602,29 @@ def test_a_grade_the_team_lead_set_is_the_reviewers_low_with_the_decision_append
     monkeypatch.setattr(g, "HIGH", high_grades({"m": ("setup", "Section 2")}))
     with pytest.raises(ValueError, match="stands on a LOW cause"):
         g.certainty("m", a)
+
+
+def test_a_claim_type_the_coordinator_corrects_is_the_one_graded_and_written(monkeypatch):
+    """Sprint 19 q13 (team lead, 2026-11-29: "q13 a"): an organizer's statement the reader called a vendor's own claim
+    is graded, and written, under CLAIM_TYPE_FIX's "positive"; the vendor rule itself is unchanged. Proven red
+    2026-11-29: with certainty() reading the reader's claim type (INJECTED), the MODERATE was refused as a vendor's
+    claim; with claim_type()'s CLAIM_TYPES check removed (INJECTED), "vendor" was returned as a claim type."""
+    g = _script()
+    note = "Set MODERATE, the team lead's decision at Sprint 19 (q12, q13), 2026-11-29: one level down"
+    a = {"claim_type": "vendor-self-claim", "result_type": "claim"}
+    monkeypatch.setattr(g, "HIGH", high_grades({}))
+    monkeypatch.setattr(g, "SETTLED", {"m": ["moderate", note]})
+    with pytest.raises(ValueError, match="vendor's own claim is LOW"):
+        g.certainty("m", a)
+    monkeypatch.setattr(g, "CLAIM_TYPE_FIX", {"m": "positive"})
+    cert, reasons = g.certainty("m", a)
+    assert cert == "moderate" and reasons.startswith("Started LOW: ") and reasons.endswith(note)
+    assert "vendor" not in reasons.split(" Set MODERATE")[0]
+    assert g.claim_type("m", a) == "positive"
+    assert {"claim_type", "certainty"} <= g.decided_fields("m", "confirmed")
+    monkeypatch.setattr(g, "CLAIM_TYPE_FIX", {"m": "vendor"})
+    with pytest.raises(ValueError, match="is not one of"):
+        g.claim_type("m", a)
 
 
 def test_an_ocr_quote_is_marked_and_an_image_files_high_is_corroborated():
@@ -719,7 +783,8 @@ def test_a_field_no_review_item_names_is_refused(synthetic_store, monkeypatch):
     # A dataclass, not a namespace: the applier rebuilds a confirmed row with dataclasses.replace (Sprint 15 MV)
     row = make_dataclass("Row", ["id", "context", "updated_reason", "updated", ("fidelity", object, None),
                                  ("claim_type", object, None), ("search_scope", object, None),
-                                 ("certainty", object, None), ("certainty_reasons", object, None)])
+                                 ("certainty", object, None), ("certainty_reasons", object, None),
+                                 ("evidence_tag", object, None)])
     a = row(id="claim-one", context="qml", updated_reason="n", updated="2026-10-31")
     paper = {"record_id": "p", "existing": [{"id": "claim-one", "verdict": "confirmed"}]}
     monkeypatch.setattr(g, "load_groups", lambda: [])
@@ -753,7 +818,8 @@ def test_every_undecided_field_is_named_in_one_run(synthetic_store, monkeypatch)
     g = _script()
     row = make_dataclass("Row", ["id", "context", "updated_reason", "updated", ("fidelity", object, None),
                                  ("claim_type", object, None), ("search_scope", object, None),
-                                 ("certainty", object, None), ("certainty_reasons", object, None)])
+                                 ("certainty", object, None), ("certainty_reasons", object, None),
+                                 ("evidence_tag", object, None)])
     rows = [row(id=i, context="qml", updated_reason="n", updated="2026-11-21") for i in ("claim-one", "claim-two")]
     verified = [(a, "p", {"record_id": "p", "existing": [{"id": a.id, "verdict": "confirmed"}]}, None) for a in rows]
     synced = []

@@ -1,0 +1,380 @@
+{
+ "group": "g210-r1",
+ "reviewed_on": "2026-11-29",
+ "tag": "Sprint 19 Task D, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint19_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "stqp-definition": [
+   "definition",
+   "Abstract p.1 and eq (1) Section 1: the paper defines the StQP as the minimum of x^T Q x over the simplex."
+  ],
+  "stqp-thm31-local-min-maximal-cliques": [
+   "proved result",
+   "Theorem 3.1 (ii), Section 3.1, p.8: stated for nonempty G and 0<tau<1 and proved in the proof on p.9 (concavity purification, KKT strict complementarity). Remark 3.2 calls it a restatement of regularized Motzkin-Straus, but the proof is in the paper and cites no other theorem as a step."
+  ],
+  "stqp-thm31-global-min-maximum-cliques": [
+   "proved result",
+   "Theorem 3.1 (i), p.8, with its conditions; proved on p.9 (face minimum tau/|C|, Cauchy-Schwarz style bound sum x_i^2 >= 1/|C|, |C| <= omega)."
+  ],
+  "stqp-thm31-strict-isolated": [
+   "proved result",
+   "Theorem 3.1 (iii), p.8: strictness from strict complementarity of KKT (r_j(C)>=1 and tau<1), isolation from finiteness of maximal cliques, both in the proof on p.9."
+  ],
+  "stqp-integer-alphabet-012": [
+   "proved result",
+   "Section 3.2, p.9, eqs (8) and (9): Q = 2 Q_{1/2} gives entries 0, 1, 2 and nu = 1/omega by Theorem 3.1 and positive scaling. The abstract states the same."
+  ],
+  "stqp-cor34-threshold-np-complete": [
+   "proved result",
+   "Corollary 3.4, p.10: stated with its conditions and proved there. Hardness is by reduction from CLIQUE using Theorem 3.1, membership by a clique certificate. NP-completeness of CLIQUE is textbook background and does not make it LOW."
+  ],
+  "stqp-cor35-np-universality": [
+   "proved result",
+   "Corollary 3.5, p.10: proof is Cook-Levin and Karp (textbook tools) composed with Corollary 3.4, which the paper proves."
+  ],
+  "stqp-caution36-no-speedup": [
+   "stated limit",
+   "Caution 3.6, p.10: the paper states that its universality result is representability, not speedup, and that an exact polynomial StQP solver would imply P = NP (follows from Corollary 3.4)."
+  ],
+  "stqp-adjacent-clique-gap": [
+   "proved result",
+   "Section 3.3, p.10, eq (10): tau/(k-1) - tau/k = tau/[k(k-1)] by direct subtraction of the optimal values from Theorem 3.1. The integer scaling by 2 at tau=1/2 gives 1/[k(k-1)]."
+  ],
+  "stqp-prop37-perturbation-bound": [
+   "proved result",
+   "Proposition 3.7, p.10: stated for symmetric Q, E with max entry <= eps and proved in three lines (|x^T E x| <= eps (sum x)^2 = eps, applied at both minimizers)."
+  ],
+  "stqp-midpoint-threshold-tolerance": [
+   "proved result",
+   "Section 3.3, p.10: follows at once from Proposition 3.7 (each optimum moves by less than g_k/2) and eq (10) (levels differ by g_k). Both premises are stated and proved in the paper."
+  ],
+  "stqp-strict-local-minima-count": [
+   "proved result",
+   "Section 3.4, eq (12), p.11: a direct count from Theorem 3.1 (ii) and (iii), strict local minimizers are the barycenters of maximal cliques, one per clique."
+  ],
+  "stqp-exponential-local-minima": [
+   "stated limit",
+   "Section 3.4, p.11: the paper states that its compiler can give an exponentially multimodal landscape. Caveat on its own construction. The fact that graphs can have exponentially many maximal cliques is background."
+  ],
+  "stqp-relative-couplings-shift": [
+   "proved result",
+   "Section 3.5, p.11: x^T 1 1^T x = 1 on the simplex, so removing 11^T shifts every value by -1. The reason is given in the passage."
+  ],
+  "stqp-prop42-binary-csp": [
+   "proved result",
+   "Proposition 4.2, Section 4.1, p.12: stated and proved in the short proof (one vertex per variable group, adjacency enforces constraints, Theorem 3.1 for the value)."
+  ],
+  "stqp-prop44-cnf-sat-clique": [
+   "proved result",
+   "Proposition 4.4, Section 4.2, p.12: proof given for both directions (satisfying assignment gives an m-clique, an m-clique gives a consistent assignment)."
+  ],
+  "stqp-cnf-sat-coordinates": [
+   "definition",
+   "Construction 4.3 and Proposition 4.4, p.12: one vertex per literal occurrence, so N = Nlit by the paper's own definition. Nlit <= 3m for 3-SAT because each clause has at most 3 literals."
+  ],
+  "stqp-sat-local-min-may-omit-clauses": [
+   "stated limit",
+   "Section 4.2, p.12, after Proposition 4.4: the paper states that a local minimum may omit clauses and need not certify satisfiability. A local minimum is a maximal clique by Theorem 3.1."
+  ],
+  "stqp-prop47-hamiltonian-clique": [
+   "proved result",
+   "Proposition 4.7, Section 4.4, p.13: proved in the short proof (n-clique gives a permutation, consecutive compatibility gives the cycle, converse by selection). The value omits the n>=2 directed condition stated in the section setup; minor."
+  ],
+  "stqp-hamiltonian-n-squared-coordinates": [
+   "definition",
+   "Section 4.4, p.13: vertices are (position, graph vertex) pairs, n positions times n vertices, so N = n^2 by the paper's own construction."
+  ],
+  "stqp-hamiltonian-no-penalty-scale": [
+   "definition",
+   "Section 4.4, p.13: Q is the three-level matrix of eq (5) on the compatibility graph, so every conflict has the same coefficient by definition."
+  ],
+  "stqp-tuple-graph-exponential-expansion": [
+   "stated limit",
+   "Section 4.6, p.14: the paper states that its allowed-tuple construction is polynomial only in the explicit tuple list and can need exponentially many tuples for succinct constraints."
+  ],
+  "stqp-thm51-weighted-global-min": [
+   "proved result",
+   "Theorem 5.1, Section 5.1, p.14 to p.15: stated for the matrix (20) with positive weights and 0<tau<1 and proved on p.15 (concavity along nonedges, purification, Cauchy-Schwarz on a clique face)."
+  ],
+  "stqp-weighted-scale-invariance": [
+   "proved result",
+   "Remark 5.2, p.15: diagonal entries tau*wmin/wi are unchanged under common scaling of weights, so matrix and solution are unchanged. Diagonal range wmax/wmin follows from the same entries."
+  ],
+  "stqp-thm53-weighted-landscape": [
+   "proved result",
+   "Theorem 5.3, Section 5.1, p.15: stated with positive weights and 0<tau<1, fully proved on p.15 to p.16 using only Theorem 5.1 and its own KKT and strictness argument. Parts (i) to (iii) match the value."
+  ],
+  "stqp-weighted-landscape-weight-independent": [
+   "proved result",
+   "Theorem 5.3 closing sentence, p.15, and Remark 5.4, p.16: count equals |M(G)| from parts (i) and (ii) of the proved theorem."
+  ],
+  "stqp-factor-model-setup-complete-tables": [
+   "scope",
+   "Section 5.2, p.17: the paper states its input contract (explicit complete rational tables, complexity measured in table encoding length)."
+  ],
+  "stqp-thm56-factor-state-compiler": [
+   "proved result",
+   "Theorem 5.6, Section 5.2, p.17 to p.18: hypotheses (every relevant variable in a factor, no pruned states) are stated, and the proof (cliques C_z, extension step, Theorem 5.1) is on p.17 to p.18. Weights positive by eq (28) and (29)."
+  ],
+  "stqp-pruning-breaks-exactness": [
+   "stated limit",
+   "Remark 5.7, p.18: the paper states that pruning disallowed states breaks eq (30), with a counterexample on the same page."
+  ],
+  "stqp-pruning-counterexample": [
+   "proved result",
+   "Remark 5.7, p.18: I recomputed it. Weights are (alpha,0)=1, (alpha,1)=11, (beta,0)=1. Cliques have weight 2 and 11, B=12, E*=10 over retained states, so B-E*=2, and the decoded z1=1 violates the constraint."
+  ],
+  "stqp-hard-constraint-penalty-condition": [
+   "proved result",
+   "Remark 5.7, p.18 (rendered page checked): P > Ssoft = sum of (max psi - min psi), a feasible z has E <= sum max psi and a violating z has E >= P + sum min psi. The two-line argument is complete and valid."
+  ],
+  "stqp-landscape-eliminates-no-configuration": [
+   "stated limit",
+   "Remark 5.9, p.18 to p.19: the paper states that its compiled landscape filters no assignment (follows from Corollary 5.8) and that any advantage must therefore come from trajectories and basins. Caveat on its own result."
+  ],
+  "stqp-sparsity-unary-dense-block": [
+   "stated limit",
+   "Section 5.3, p.19: the paper states that unbounded local-state counts can make a dense block (states of one factor are mutually nonadjacent by Construction 5.5)."
+  ],
+  "stqp-cor511-qubo-dimension": [
+   "proved result",
+   "Corollary 5.11, Section 5.4, p.19: follows from Theorem 5.6 with the construction stated just above it (one unary factor per retained linear term, one pair factor per nonzero coupling), two states per unary and four per pair."
+  ],
+  "stqp-qubo-offdiag-alphabet": [
+   "definition",
+   "Corollary 5.11 and eq (20), p.19: off-diagonal entries of the weighted matrix are 0 or 1 and objective data sit in the diagonal tau*wmin/w, by the paper's own definition."
+  ],
+  "stqp-qubo-dimension-can-exceed": [
+   "stated limit",
+   "Section 5.4, p.19: the paper states that the compiled dimension can substantially exceed the QUBO dimension (4m coordinates against n variables)."
+  ],
+  "stqp-maxcut-4e-coordinates": [
+   "definition",
+   "Section 5.5, p.20: four local states per edge by the paper's own construction, so 4|E| coordinates."
+  ],
+  "stqp-maxcut-clique-weight": [
+   "proved result",
+   "Section 5.5, p.20, eq (38): a full consistent clique has one state per edge and weight L|E| + cut(z); Theorem 5.6 (proved) says maximum-weight cliques are full. Weights match eq (29) with B = L."
+  ],
+  "stqp-decoder-guarantee-limit": [
+   "stated limit",
+   "Section 5.6, p.21: the paper states the decoded-energy bound does not apply to voting, ranking or other repair rules that can raise the objective."
+  ],
+  "stqp-ratio-not-preserved-for-energy": [
+   "stated limit",
+   "Section 5.6, p.21: the paper states that a ratio is preserved for B-E but generally not for E. Follows from E(z)-E* <= (1-1/rho)W just above it."
+  ],
+  "stqp-prop512-separation": [
+   "proved result",
+   "Proposition 5.12, Section 5.7, p.21: conditions (Theorem 5.6, integer tables and offsets, W>=2) are stated and the proof on p.21 uses integer weights and Theorem 5.3. I checked g_W/nu = 1/(W-1)."
+  ],
+  "stqp-separation-not-global-gap": [
+   "stated limit",
+   "Section 5.7, p.21 (twice, also in the interpretation paragraph on p.22): the paper states the separation is between local-minimum values, not between the global minimum and every other point."
+  ],
+  "stqp-offset-slack-formula": [
+   "proved result",
+   "Remark 5.13, p.22: with B_alpha = max phi + eta, wmin = eta and W = B - E* = Phi + F*eta - E* = D + F*eta by direct computation from the stated definitions."
+  ],
+  "stqp-offset-rounding-example": [
+   "proved result",
+   "Remark 5.13, p.22: I recomputed eq (44) with D=19, F=13: g(1) = tau/(32*31) = tau/992 and g(2) = 2 tau/(45*44) = tau/990."
+  ],
+  "stqp-offset-gap-scaling": [
+   "proved result",
+   "Remark 5.13, p.23: by direct substitution in eqs (44) and (45), eta_c = 1 for large F, so eta* = 1 and g(1) = tau/((D+F)(D+F-1)) = Theta(F^-2). The derivation is implicit but short."
+  ],
+  "stqp-offset-range-gap-tradeoff": [
+   "proved result",
+   "Remark 5.13, p.23: kappa_coef = (eta+Rmax)/(tau*eta) falls as eta grows and g(eta) ~ tau/(F^2 eta) for large eta, both from formulas the paper states."
+  ],
+  "stqp-prop61-set-packing": [
+   "proved result",
+   "Proposition 6.1, Section 6.2, p.23: edges join disjoint sets so cliques are packings (stated in the lead-in), and Theorem 3.1 gives p* = 1/nu and the threshold. m coordinates by construction."
+  ],
+  "stqp-prop62-3d-matching": [
+   "proved result",
+   "Proposition 6.2, Section 6.3, p.24: vertices are triples, edges join triples disjoint in all coordinates, so cliques are matchings (lead-in), and Theorem 3.1 gives 1/nu. |T| coordinates by construction."
+  ],
+  "stqp-prop63-exact-cover": [
+   "proved result",
+   "Proposition 6.3, Section 6.4, p.24: the lead-in argues a clique is a disjoint subfamily whose weight equals the size of its union, so weight |U| means exact cover. Eq (50) follows from Theorem 5.1."
+  ],
+  "stqp-exact-cover-no-advantage-vs-qubo": [
+   "stated limit",
+   "Section 6.4, p.24: the paper states that its comparison with the weighted independent-set QUBO shows no dimension saving and no general penalty-scale advantage."
+  ],
+  "stqp-exact-cover-coeff-ratio": [
+   "proved result",
+   "Section 6.4, p.24: I recomputed. QUBO coefficients are r_i in [wmin/wmax, 1] and 2, ratio 2*wmax/wmin. StQP at tau=1/2 has entries 1 and tau*wmin/wi >= wmin/(2 wmax), same ratio."
+  ],
+  "stqp-prop64-karp-hitting-set": [
+   "proved result",
+   "Proposition 6.4, Section 6.5, p.25: proof given (weight of a clique W equals sum over i of |W intersect U_i| <= m, with equality iff each is met once); the value statement is Theorem 5.1."
+  ],
+  "stqp-thm71-binary-linear-compiler": [
+   "proved result",
+   "Theorem 7.1, Section 7.1, p.26: the equivalence with min P = 0 is proved (slack bits, vanishing residuals). The second sentence follows from Theorem 5.6 and the size bound (59) in Section 7.2. Data are integer as stated in Section 7.1."
+  ],
+  "stqp-binary-linear-size-bound": [
+   "proved result",
+   "Section 7.2, p.26, eqs (57) to (59): N <= 2p + 4 M2 follows from Corollary 5.11 with p unary and at most M2 pair factors. Polynomial because each slack length is logarithmic. The paper states the bound is not tight."
+  ],
+  "stqp-partition-scaling-example": [
+   "proved result",
+   "Section 7.4, p.27: I recomputed the n=2 example. E = -4L^2 z1 - 4L^2 z2 + 8L^2 z1 z2, weights (4,8)L^2 twice and (12,12,12,4)L^2, wmin=4L^2, W=24L^2, local values tau/6 and tau/5, gap tau/30. All match."
+  ],
+  "stqp-integer-magnitude-not-precision": [
+   "stated limit",
+   "Section 7.4, p.27: I checked eq (43) with DeltaE=4L^2: tau*4L^2*4L^2/(24L^2*20L^2) = tau/30, the exact gap. The paper states that integer magnitudes alone do not fix the precision burden, a caveat on its own bounds."
+  ],
+  "stqp-3sat-route-separation": [
+   "proved result",
+   "Section 7.4, p.27: composes a polynomial reduction to 3-SAT (textbook) with Construction 4.3. Yes instances give nu=1/m, no instances give nu>=1/(m-1), separation >= 1/[m(m-1)] by eq (10)."
+  ],
+  "stqp-integer-programming-patterns": [
+   "scope",
+   "Section 7.5, p.28 to p.29: the paper states the formulations are standard patterns, not claims of polyhedral novelty, and that their role is to close the chain from Karp's problems to StQP. The quote holds the second sentence; the first is in the same passage."
+  ],
+  "stqp-catalog-row-breakdown": [
+   "scope",
+   "Section 8, p.29: a statement of the paper's own catalog. I tallied Table 1 (pp.31 to 33): direct unweighted rows 1,3,4,5,9,10,11,12,13,17 (ten); weighted 14,15 (two); BILP 2,6,7,8,16,19 (six); residual-square QUBO 18,20 and Max-Cut 21. Counts match, rows 15' and 19' excluded as stated."
+  ],
+  "stqp-table1-maxcut-recovery": [
+   "proved result",
+   "Table 1 row 21, p.33: matches eq (39) and (40) of Section 5.5, which follow from Theorem 5.1 and eq (38); rearranging nu = tau L/(L|E| + MaxCut) gives the table rule."
+  ],
+  "stqp-factor-routes-not-preserve-local-search": [
+   "stated limit",
+   "Section 8.1, p.34: the paper states factor-state routes do not generally preserve the discrete local-search landscape because every assignment is a strict local minimum (Corollary 5.8)."
+  ],
+  "stqp-threshold-normalization-equality": [
+   "proved result",
+   "Section 8.2, p.34, eq (74): from Theorem 3.1, omega <= K gives nu = tau/omega >= tau/K, so omega >= K iff nu = tau/K. Scaling by 2 at tau=1/2 gives threshold 1/K."
+  ],
+  "stqp-no-instance-penalty-coefficient": [
+   "definition",
+   "Section 9.2, p.35: entries are fixed in {0,1,2} by eq (5) and (8), so no instance-dependent penalty. The separation decay is eq (10) in Section 3.3."
+  ],
+  "stqp-factor-compiled-penalty-scale-returns": [
+   "stated limit",
+   "Section 9.2, p.35: the paper states hard constraints compiled through factors reintroduce a penalty scale, per Remark 5.7 (P > Ssoft)."
+  ],
+  "stqp-nonzero-count-formula": [
+   "definition",
+   "Section 9.4, p.36: counting from the matrix definition (5): N diagonal entries plus one per nonedge pair; after baseline removal (13) the nonzeros are N diagonal plus |E| edge entries."
+  ],
+  "stqp-not-general-compression-of-qubo": [
+   "stated limit",
+   "Section 9.4, p.36: the paper states StQP is not a general compression of QUBO (factor-state expands local configurations, Corollary 5.11 and Table 2) while clique, packing and exact cover use one coordinate per candidate (Section 6)."
+  ],
+  "stqp-resolving-clique-gap-order": [
+   "proved result",
+   "Section 9.5, p.37: follows from eq (10), g_k = tau/[k(k-1)], which is order k^-2."
+  ],
+  "stqp-qubo-landscape-filters-more": [
+   "stated limit",
+   "Section 9.6, p.37: every assignment is a strict local minimizer (Corollary 5.8) while QUBO single-flip minima are a subset, so StQP filters less on these routes. The word 'any' needs the completeness hypothesis of Theorem 5.6; the paper restates it as 'complete factor-state instances' a few lines later."
+  ],
+  "stqp-graph-excludes-nonclique-minima-not-stationary": [
+   "proved result",
+   "Section 9.6, p.37: exclusion of nonclique local minima is Theorem 3.1. I checked the two-vertex edgeless example: f = tau/2 + 1/2 - 2(1-tau)t^2 along the simplex, so (1/2,1/2) is a stationary strict maximum."
+  ],
+  "stqp-fixed-coefficient-qubo-clique": [
+   "proved result",
+   "Section 9.6, p.38, eq (77): the paper argues deleting a vertex with d>=1 selected nonneighbors changes H by 1-2d<0, adding to a nonmaximal clique costs -1, every single flip from a maximal clique raises H. I checked it. The closing remark follows."
+  ],
+  "stqp-ranking-decoder-heuristic": [
+   "stated limit",
+   "Section 9.7, p.38: the paper states the ranking procedure is heuristic and names the decoder required for the guarantees of Sections 5.6 and 11.3."
+  ],
+  "stqp-no-universally-superior-model": [
+   "scope",
+   "Section 9.8, p.38: the paper states its formulations give comparison points and do not select a universally superior model."
+  ],
+  "stqp-stqa-search-not-analyzed": [
+   "scope",
+   "Section 10.4, p.39: the paper states none of the listed search mechanisms is analyzed as a global solution algorithm."
+  ],
+  "stqp-rpg-first-order-only": [
+   "stated limit",
+   "Section 10.5, p.40: the paper states rPG = 0 certifies first-order stationarity only, with the supporting example in Section 9.6."
+  ],
+  "stqp-caution101-no-automatic-advantage": [
+   "stated limit",
+   "Caution 10.1, Section 10.7, p.40: the paper states a fixed-alphabet NP-complete family does not remove NP-hardness or guarantee efficient search, and that advantage claims need end-to-end comparison."
+  ],
+  "stqp-multiplicative-approx-preserved": [
+   "proved result",
+   "Section 11.3, p.41: argued in full ('Indeed, let f(x) = ...'): purification and face minimization give clique C with tau/|C| <= f(x) <= rho*tau/omega, so |C| >= omega/rho. Uses only Theorem 3.1's own proof."
+  ],
+  "stqp-additive-error-weaker-relative": [
+   "stated limit",
+   "Section 11.3, p.42: from tau/|C| <= tau/omega + delta the paper gets |C| >= omega/(1 + delta*omega/tau); I checked it. The weaker relative guarantee for larger omega is a caveat on its own additive result."
+  ],
+  "stqp-basins-not-determined": [
+   "stated limit",
+   "Section 11.4, p.42: the paper states its local-minimum correspondences do not determine basins, and that a local minimum for every assignment does not mean equal reach probability."
+  ],
+  "stqp-product-simplex-not-transfer": [
+   "stated limit",
+   "Section 11.5, p.42: the paper states its clique and every-assignment results do not automatically transfer to product-simplex formulations, with the reason (dropping the block-mass constraints changes the feasible set)."
+  ],
+  "stqp-conclusion-performance-needs-measurement": [
+   "stated limit",
+   "Section 12, p.43: the paper states device performance needs measurements beyond its exact formulations."
+  ],
+  "stqp-no-polytime-solver-unless-p-np": [
+   "stated limit",
+   "Section 1.3, p.5: the paper states no polynomial algorithm solves every encoded instance unless P = NP (Corollary 3.4), and that the landscape results do not fix convergence rate or success probability."
+  ],
+  "stqp-no-new-representability": [
+   "scope",
+   "Section 1.2, p.5: the paper states that composing classical reductions with the clique StQP supplies explicit matrices and thresholds, not new representability results."
+  ],
+  "stqp-no-oscillator-architecture": [
+   "scope",
+   "Section 1.2, p.5: the paper states the catalog does not introduce an oscillator architecture or establish solver performance."
+  ],
+  "stqp-levels-of-exactness": [
+   "definition",
+   "Definition 2.2, Section 2.1, p.6: the five levels are defined as listed, decision, value, solution, landscape exactness and approximation preservation."
+  ],
+  "stqp-algorithm1-three-level": [
+   "definition",
+   "Appendix A, Algorithm 1, p.44: the procedure is the paper's own definition and matches eq (5)."
+  ],
+  "stqp-algorithm3-diagonal": [
+   "definition",
+   "Appendix A, Algorithm 3, step 3, p.44: the paper's own definition, matching eq (20)."
+  ],
+  "stqp-purification-n-minus-1": [
+   "proved result",
+   "Appendix B.1, p.44: the objective-nonincreasing step is the endpoint move of the proof of Theorem 3.1. Each move removes one vertex from the support, so a clique is reached in at most n-1 moves. The paper also states no step certifies maximum weight."
+  ],
+  "stqp-factor-decoding-repair-heuristic": [
+   "stated limit",
+   "Appendix B.2, p.45: the paper states the repair of an approximate nonclique support is heuristic and should be reported separately."
+  ],
+  "stqp-paper-no-solver-results": [
+   "scope",
+   "Section 1.3, p.5 says a compact coefficient alphabet, not an exact formulation, does not guarantee a large energy gap, robust analog behavior or quantum advantage, and that an exact formulation does not imply an efficient method. Section 11.8, p.43 says no solver-performance experiments, basin measurements or hardware benchmarks. The corrected value matches; the stored one misattributes the energy-gap claim."
+  ]
+ },
+ "theory_low": {
+  "stqp-coloring-coordinates": "Section 4.3, p.13, Proposition 4.6: the value says a global support selects one color for every vertex, with no condition. That holds only when G is k-colorable (global support is a clique of size |V|); otherwise the global support is a smaller clique. The paper gives no proof of Proposition 4.6 and the quote drops the condition. Only the count k|V| (from the construction) is settled.",
+  "stqp-graph-isomorphism-clique": "Proposition 4.8, Section 4.5, p.14: stated with no proof in the paper. The association-graph clique principle is attributed to cited work [42]. The optimum 1/n and the n^2 count are not argued either.",
+  "stqp-weighted-full-tau-range": "Section 5.1, p.16: the part that the proof covers all 0<tau<1 is settled by Theorem 5.3. The part that Bomze et al. need a stronger matrix-class condition is a claim about cited work [14], not proved here. Graded by the weaker part.",
+  "stqp-cor58-every-assignment-local-min": "Corollary 5.8, p.18: proved there. But the value and quote say 2n strict local minimizers; the text layer lost a superscript. The rendered page 18 reads 2^n. As written the value misstates the count. Restated with 2^n it is HIGH on proved result.",
+  "stqp-sparsity-bounded-degree": "Section 5.3, p.19: the paper calls eq (34) a crude upper bound and gives no derivation of MQ = O(N) and dQ = O(1) under bounded parameters. Informal asymptotic claim, not a proved result.",
+  "stqp-independent-set-clique-complement": "textbook, stated not proved (F129): alpha(G) equals the clique number of the complement graph is a standard identity stated in Section 6.1, p.23, without proof. The vertex cover threshold (47) is given with a one-line reason; the paper does not prove the identity.",
+  "stqp-set-cover-not-pairwise": "Section 6.5, p.25: the passage mixes a claim that these problems do not reduce directly to pairwise compatibility (the authors' remark) with a preference claim that the binary-linear compiler is preferable for unbounded incidence. The preference is an authors' interpretation, not settled by a result. Graded by the weaker part.",
+  "stqp-partition-precision-bits": "Section 7.4, p.27: hedged claim ('can be') about conservative separation bounds, with the Partition D formula and bit-precision remark given without derivation. The paper's own scaling example in the same section shows the actual gap need not shrink. Authors' interpretation, not a settled result.",
+  "stqp-table1-partition-constant": "Table 1 row 20, p.33: E* = -A^2 holds only for a yes instance (eq (73): P* = c + E*, so E* = -c iff P* = 0). The value states c = A^2 and E* = -A^2 with no yes-instance condition, which overstates the cell.",
+  "stqp-copositive-certificate-hard": "Appendix D, p.46: the identity nu(Q) = max{lambda : Q - lambda 11^T copositive} is derived in three lines but attributed to [19, 69]. The claim that optimizing over the copositive cone is computationally hard is a field statement given without proof or citation here. Graded by the weaker part.",
+  "stqp-invariances-scaling-shift": "textbook, stated not proved (F129): positive scaling preserves minimizers and rescales gaps is an elementary fact stated in Section 2.1, p.6, with no argument."
+ },
+ "keep_stored": {},
+ "requote": {}
+}

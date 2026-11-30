@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT))
 
 from store import script_paths  # noqa: E402
 from store.grading import BASES  # noqa: E402
-from store.ingest import FULL_READ_MARK  # noqa: E402
+from store.ingest import CLAIM_TYPES, FULL_READ_MARK  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("f117_build_groups", ROOT / "scripts" / "f117_build_groups.py")
 build = importlib.util.module_from_spec(_spec)
@@ -271,6 +271,15 @@ def finalize(g: str, reviewed_on: str, stored: dict[str, str] | None = None) -> 
         if bad:
             raise ValueError(f"{g}: sign-off add: " + "; ".join(bad))
     its = items(g, stored)
+    # Sprint 19 q13 (team lead, 2026-11-29): the sign-off's claim_type_fix corrects a read's claim type before any
+    # grade is checked against it, as the applier grades it (full_read_apply.claim_type).
+    fix = signoff(g).get("claim_type_fix", {})
+    bad = sorted(i for i, t in fix.items() if t not in CLAIM_TYPES)
+    if bad:
+        raise ValueError(f"{g}: claim_type_fix names a claim type not in {CLAIM_TYPES}: {bad}")
+    for item in its:
+        if item["id"] in fix:
+            item["claim_type"] = fix[item["id"]]
     decisions = decisions_of(g)
     missing = [i["id"] for i in its if i["id"] not in decisions]
     if missing:
@@ -390,8 +399,12 @@ def finalize(g: str, reviewed_on: str, stored: dict[str, str] | None = None) -> 
 # which is no item (review of aabdd49).
 SIGNOFF_TABLES = {"value_replace", "extra_quotes", "quote_edits", "anchor_fix", "context_fix", "requote", "drop",
                   "result_type_fix", "theory_low", "reenter",  # reenter: record id -> why (review of b185729)
+                  "claim_type_fix",  # claim_type_fix: id -> the coordinator's claim type (Sprint 19 q13)
                   "add"}  # add: new id -> {record_id, why, assertion}, merged by `papers` (F142 part 2)
-EDIT_TABLES = ("value_replace", "extra_quotes", "quote_edits", "anchor_fix", "context_fix", "result_type_fix")
+EDIT_TABLES = ("value_replace", "extra_quotes", "quote_edits", "anchor_fix", "context_fix", "result_type_fix",
+               "claim_type_fix")
+# What anchor_moves applies to a regraded row: its stored quotes' corrections, and the types its grade is read from.
+REGRADED_EDITS = ("quote_edits", "extra_quotes", "claim_type_fix", "result_type_fix")
 
 
 def _check_written(g: str, review: dict, ps: list[dict], own_requotes: set[str],
@@ -410,11 +423,12 @@ def _check_written(g: str, review: dict, ps: list[dict], own_requotes: set[str],
     written = ({i for i in new if i not in review.get("drop", {})}
                | {i for i, x in old.items() if i not in keep and (x["verdict"] in CHANGED or i in review["requote"])})
     # A stored row the team lead regraded is written from the store (full_read_apply.anchor_moves), which applies only
-    # quote_edits and extra_quotes to its stored quotes (Sprint 19 q12).
+    # quote_edits and extra_quotes to its stored quotes, and grades it under claim_type_fix and result_type_fix
+    # (Sprint 19 q12, q13).
     regraded = {i for i in review.get("settled", {}) if i in old and old[i]["verdict"] not in CHANGED}
     for table in EDIT_TABLES:
         problems += [f"{table} {i}: an id the applier does not write" for i in review.get(table, {})
-                     if i not in written and not (table in ("quote_edits", "extra_quotes") and i in regraded)]
+                     if i not in written and not (table in REGRADED_EDITS and i in regraded)]
     signed = [i for i in review["requote"] if i not in own_requotes and i in old]
     if signed and stored is None:
         stored = stored_certainty(signed)

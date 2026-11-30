@@ -15,6 +15,14 @@ this project keeps having to replace with a step.
 
 ### 2026-11-24 onward (Sprint 19, in progress)
 
+- **feat**: Task D applied once (Sprint 19 q13 = a). A sign-off
+  `claim_type_fix` table corrects g920's organizer statement to the
+  store's "positive", so q12's MODERATE is written; the vendor rule is
+  unchanged. A requoted confirmed row keeps its stored evidence tag
+  (the first apply refused a "HW" row); a grade-only row's quote
+  corrections are made once, so the re-apply writes nothing. 3,292
+  assertions entered; the 39 q12 ids stored 36 MODERATE and 3 LOW. Eight
+  injections proven red (#195)
 - **feat**: a grade the team lead sets, MODERATE included (Sprint 19
   q12). `f117_review` takes a settled `{"grade", "decided", "why"}`;
   `full_read_apply` writes the reviewer's LOW cause with the decision
