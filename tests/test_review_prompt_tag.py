@@ -30,8 +30,31 @@ def test_every_sprint19_brief_names_sprint19s_prompt():
         assert tag == R.S19_TAG and "sprint19_f114_reads" in reader, g
 
 
+def test_every_sprint18_group_names_sprint18s_prompt():
+    """Sprint 19 q10 = a (2026-11-29): Sprint 18's 28 groups, re-finalized, name Sprint 18's prompt, and each signed
+    review file names it too (corrected by scripts/sprint19_q10_reader_correction.py, the old tag kept under
+    "corrected"). Proven red 2026-11-30: with the S18_GROUPS branch taken out of later_prompt (INJECTED), g296-r1, the
+    first, came back as Sprint 15's tag."""
+    assert len(R.S18_GROUPS) == 28
+    for g in R.S18_GROUPS:
+        tag, reader = R.later_prompt(g)
+        assert tag == R.S18_TAG and "sprint18_f114_reads" in reader, g
+        review = json.loads((ROOT / "manifests" / "sprint13_g_reviews" / f"{g}.json").read_text(encoding="utf-8"))
+        assert (review["tag"], review["reader"]) == (R.S18_TAG, R.S18_READER), g
+        assert review["corrected"]["was_tag"] == R.S15_TAG, g
+
+
+def test_no_reviewed_group_after_sprint17_names_sprint15s_tag():
+    """Sprint 15's reads were reviewed by 2026-11-04 (snapshot); a later review naming its tag fell through."""
+    for path in (ROOT / "manifests" / "sprint13_g_reviews").glob("g*.json"):
+        review = json.loads(path.read_text(encoding="utf-8"))
+        if review["reviewed_on"] > "2026-11-10":
+            assert R.S15_TAG not in (review.get("tag"), *review.get("tags", {}).values()), path.name
+
+
 def test_the_prompt_a_tag_names_exists():
     """Each reader text names a prompt file that is in the repository."""
-    for _, reader in (R.later_prompt("g970"), R.later_prompt("g230"), R.later_prompt("g133-r1")):
+    for _, reader in (R.later_prompt("g970"), R.later_prompt("g511"), R.later_prompt("g230"),
+                      R.later_prompt("g133-r1")):
         path = reader.split(", ")[-1].rstrip(")")
         assert (ROOT / path).is_file(), path

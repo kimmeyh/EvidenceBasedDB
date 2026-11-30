@@ -627,6 +627,23 @@ def test_a_claim_type_the_coordinator_corrects_is_the_one_graded_and_written(mon
         g.claim_type("m", a)
 
 
+def test_the_vendor_rule_holds_on_the_claim_type_a_row_is_written_with(monkeypatch):
+    """Fresh-eyes review of 4b9854f: a confirmed row is graded on the reader's claim type and written with the stored
+    one, so a stored vendor's claim the reader called "positive", set MODERATE, passed every check. Both write paths
+    now call refuse_vendor_grade on the written type. Proven red 2026-11-30: with its MODERATE branch removed
+    (INJECTED), the settled MODERATE on a stored vendor's claim did not raise."""
+    g = _script()
+    monkeypatch.setattr(g, "SETTLED", {"s": ["moderate", "note"]})
+    monkeypatch.setattr(g, "VENDOR_DESCRIPTIONS", {"d", "s"})
+    with pytest.raises(ValueError, match="would be written moderate"):
+        g.refuse_vendor_grade("s", "vendor-self-claim", "moderate")
+    with pytest.raises(ValueError, match="would be written high"):
+        g.refuse_vendor_grade("d", "vendor-self-claim", "high")
+    g.refuse_vendor_grade("d", "vendor-self-claim", "moderate")  # a product description
+    g.refuse_vendor_grade("s", "positive", "moderate")
+    g.refuse_vendor_grade("x", "vendor-self-claim", "low")
+
+
 def test_an_ocr_quote_is_marked_and_an_image_files_high_is_corroborated():
     """F115 (Sprint 15 Task F) and the team lead's Q3 (2026-11-01): a quote found only in OCR text says "OCR" in its
     anchor; a claim from an image file outside a PDF is HIGH only with a named corroboration. Proven to fail by

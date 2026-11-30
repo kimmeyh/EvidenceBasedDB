@@ -13,8 +13,19 @@ this project keeps having to replace with a step.
 
 ## [Unreleased]
 
-### 2026-11-24 onward (Sprint 19, in progress)
+### 2026-11-24 to 2026-11-30 (Sprint 19, in progress)
 
+- **fix**: the vendor rule is checked on the claim type a row is written
+  with (fresh-eyes review of 4b9854f): a confirmed row graded on the
+  reader's type and written with the stored one could have stored a
+  vendor's claim MODERATE. Latent: none of the 39 q12 rows is a stored
+  vendor's claim. Proven red by injection (#195)
+- **fix**: Sprint 18's 28 groups name the prompt they ran under (Sprint
+  19 q10 = a). `scripts/sprint19_q10_reader_correction.py` added a
+  format-only note to 2,715 records, corrected 30 read rows in place and
+  the 28 review files (old values kept), after a verified backup; a
+  re-apply writes nothing. `later_prompt` names Sprint 18's groups.
+  Four injections proven red (#195)
 - **feat**: Task D applied once (Sprint 19 q13 = a). A sign-off
   `claim_type_fix` table corrects g920's organizer statement to the
   store's "positive", so q12's MODERATE is written; the vendor rule is

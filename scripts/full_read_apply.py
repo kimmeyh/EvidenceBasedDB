@@ -150,6 +150,16 @@ ID_FIX: dict[str, str] = {}  # a new assertion's id where the reader's suggestio
 # F142 part 2 (Sprint 17 Task C): group -> the review's "add" table, the assertions the coordinator's sign-off added
 # to the read or split from one (`review_additions`); merged by load_groups, so the read file is never edited by hand.
 ADD: dict[str, dict] = {}
+# Sprint 19 q10 = a (team lead, 2026-11-29): group -> the note of a review whose tag and reader were corrected after
+# its apply (Sprint 18's 28 groups were finalized as Sprint 15 reads). The first-pass read's detail ends with it, so
+# the row corrected in place (scripts/sprint19_q10_reader_correction.py) is the row a re-apply writes.
+CORRECTED: dict[str, str] = {}
+
+
+def corrected_note(c: dict) -> str:
+    if set(c) != {"on", "decided", "was_tag", "was_reader"} or not all(isinstance(v, str) and v for v in c.values()):
+        raise ValueError(f"a review's \"corrected\" names on, decided, was_tag and was_reader, not {c!r}")
+    return f"reader and tag corrected {c['on']} ({c['decided']}): first written as {c['was_reader']}, {c['was_tag']}"
 
 # F114's groups (g043 on, Sprint 14 Task E, F117) were read in cloud sessions and entered in Sprint 14, so their
 # review names its own tag and reader; a group without them is one of Task G's. "readers" overrides the reader for
@@ -194,6 +204,8 @@ def _load_reviews() -> dict[str, tuple[str, str]]:
             UNREAD[g] = review["unread"]
         if review.get("add"):
             ADD[g] = review["add"]
+        if review.get("corrected"):
+            CORRECTED[g] = corrected_note(review["corrected"])
         for key, table in _TABLES.items():
             for aid, v in review.get(key, {}).items():
                 if aid in table:
@@ -307,6 +319,17 @@ def certainty(aid: str, a: dict) -> tuple[str, str]:
     if want == "moderate" and claim_type(aid, a) == "vendor-self-claim":
         raise ValueError(f"{aid}: set MODERATE, but a vendor's own claim is LOW (store.grading)")
     return want, f"{reasons} {note}"
+
+
+def refuse_vendor_grade(aid: str, written: str, cert: str) -> None:
+    """The vendor rule on the claim type a row is WRITTEN with, which on a confirmed row is the stored one (or
+    CLAIM_TYPE_FIX's), not the reader's that certainty() graded: a stored vendor's claim the reader called "positive"
+    would otherwise be written MODERATE or HIGH (fresh-eyes review of 4b9854f). A product description
+    (VENDOR_DESCRIPTIONS) is the one MODERATE a vendor's claim takes, and never a team-lead SETTLED grade's."""
+    if written != "vendor-self-claim":
+        return
+    if cert == "high" or (cert == "moderate" and (aid not in VENDOR_DESCRIPTIONS or aid in SETTLED)):
+        raise ValueError(f"{aid}: a vendor's own claim is LOW (store.grading); it would be written {cert}")
 
 
 def claim_type(aid: str, a: dict) -> str:
@@ -608,6 +631,8 @@ def read_detail(g: str, p: dict) -> str:
         detail += f" (Sonnet 5.5 reader, {TAG}, group {g})"
     if p.get("version_note"):
         detail += f"; version: {p['version_note']}"
+    if g in CORRECTED:
+        detail += f"; {CORRECTED[g]}"
     return detail
 
 
@@ -729,6 +754,7 @@ def anchor_moves(conn) -> list[tuple[AssertionRecord, object]]:
                 cert, reasons = certainty(aid, {"claim_type": e.get("claim_type") or ctype,
                                                 "result_type": e.get("result_type") or ""})
                 ctype = CLAIM_TYPE_FIX.get(aid, ctype)  # the coordinator's claim type, when it corrects the read's
+                refuse_vendor_grade(aid, ctype, cert)
                 when = f"{REVIEWED_ON.get(g, '')} ({tag(g, rid)})"
                 fixed = ""
                 # Each correction is made once: a re-apply finds it already in the stored quotes and rebuilds the same
@@ -895,8 +921,7 @@ def apply_changes(conn) -> list[str]:
             if a.id in CLAIM_TYPE_FIX:
                 ctype, scope = a.claim_type, a.search_scope
             a = replace(a, fidelity=fid, claim_type=ctype, search_scope=scope, evidence_tag=etag)
-            if ctype == "vendor-self-claim" and a.certainty == "high":  # graded on the reader's claim type (review)
-                raise ValueError(f"{a.id}: a vendor's own claim is LOW (store.grading); its review graded it HIGH")
+            refuse_vendor_grade(a.id, ctype, a.certainty)  # graded on the reader's claim type, written on this one
         held, held_why = conn.execute("SELECT certainty, certainty_reasons FROM records WHERE id = ?",
                                       (a.id,)).fetchone()
         if TEAM_LEAD_GRADE in (held_why or "") and TEAM_LEAD_GRADE not in (a.certainty_reasons or ""):

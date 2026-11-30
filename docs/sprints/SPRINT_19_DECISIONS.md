@@ -347,6 +347,8 @@ combined list?"; the revised entry is the one answered.
   Task D's reads, so it does not overlap the 60-paper apply (one apply
   at a time). One letter overrides it.
 - **Answer** (team lead, 2026-11-29): "q10. a"
+- Done 2026-11-30: 2,715 record notes, 30 read rows, 28 review files
+  (INTAKE_WORKFLOW.md section 82).
 
 ## q11. 22 of Task D's 60 papers could not be finalized or applied
 - Asked: 2026-11-29

@@ -5075,6 +5075,30 @@ added to as the release runs.
     corrections again, and the old text was gone. Each correction, and
     each added quote, is now made once. The re-apply then wrote nothing:
     0 checked, 38,544 stored as written, 0 sources read.
+- **q10's correction (2026-11-30; counts a snapshot as of that date).**
+  Team lead: "q10. a". `scripts/sprint19_q10_reader_correction.py`,
+  after a verified backup
+  (`store\backups\evidence-20261130T014025255687-...db`), corrected
+  Sprint 18's 28 groups in three places, kept consistent with a
+  re-apply:
+  - 2,715 records whose history holds "2026-11-21 (Sprint 15 Task H,
+    F114 (local read))" got a dated note carrying FORMAT_ONLY_MARK that
+    names Sprint 18's prompt (`manifests/sprint18_f114_reads/
+    READER_PROMPT.md`, committed d9ec0b2 before the reads). The old note
+    stays. q10 counted about 2,713 on 2026-11-28 by records last updated
+    2026-11-21; this count takes every record whose history holds the
+    note, 2 of them changed later.
+  - 30 first-pass read rows were corrected in place to Sprint 18's
+    reader, their detail ending "reader and tag corrected 2026-11-30
+    (Sprint 19 q10): first written as ...". The applier writes the same
+    detail from the corrected review (`CORRECTED`), so a re-apply adds no
+    second row.
+  - The 28 review files name Sprint 18's tag and reader, the old ones
+    under "corrected". `f117_review.later_prompt` now names Sprint 18's
+    groups too.
+  - A second run found nothing; a full re-apply wrote nothing. Note: the
+    Sprint 18 plan's Task D row says "Readers under Sprint 17's
+    prompts"; the reads used Sprint 18's own prompt file, as q10 states.
 
 ## 83. F152: the 20 HIGH items whose quotes did not hold them (Sprint 19 Task E)
 
