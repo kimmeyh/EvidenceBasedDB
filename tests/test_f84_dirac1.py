@@ -146,10 +146,18 @@ def test_the_nine_check_names_a_record_still_tagged_dirac_3(live_copy):
 def test_the_store_holds_exactly_what_the_script_sets(live_conn):
     """Proven to fail by injection, 2026-10-18: with the TSP and UAS
     VALUE_EDITS entries removed and not applied, this test named both
-    assertions, and the second-apply test logged their updates."""
+    assertions, and the second-apply test logged their updates. A row a
+    later full read changed is skipped, as in test_f89_slice_reading: Sprint
+    19 Task D narrowed dirac1-maxcut-320-node-cut-430-of-441 (2026-11-29),
+    and the full-read tests check it. Proven red 2026-11-30: without the
+    skip, that id was named."""
+    from store.ingest import FULL_READ_MARK
     f84 = _script()
     bad = []
     for a, _ in f84.assertions():
+        if FULL_READ_MARK in (live_conn.execute("SELECT updated_reason FROM records WHERE id = ?", (a.id,)).fetchone()
+                              or ("",))[0]:
+            continue  # re-read in full by a later task, whose own tests check it
         row = live_conn.execute(
             "SELECT r.value, r.certainty, r.certainty_reasons, r.provenance, f.citation_context, f.claim_type "
             "FROM records r JOIN assertion_fields f ON f.record_id = r.id WHERE r.id = ?", (a.id,)).fetchone()

@@ -1,0 +1,44 @@
+{
+ "group": "g854",
+ "reviewed_on": "2026-11-29",
+ "tag": "Sprint 19 Task D, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint19_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "uas-risk-weight-levels": [
+   "definition",
+   "Formulating the Problem, Table 1, p.1: the paper lists the four levels with risk scores and weights (0.3/1, 0.6/8, 0.8/32, 1.0/256), and the formula w = 2^(10x-3) matches them. These are the model's own parameters."
+  ],
+  "uas-edge-weight-average-choice": [
+   "setup",
+   "Edge Weights, p.1: the paper lists three options and says the third (average of leaving and entering node weights) was chosen because it gives one value per directed edge. The value matches."
+  ],
+  "uas-time-constraint-knapsack": [
+   "definition",
+   "Mathematical Description, p.1: one added constraint (sum of t_ij x_ij <= T) gives the time constrained model, and the paper names it a knapsack constraint. It is the paper's own model definition."
+  ],
+  "uas-speed-and-haversine-setup": [
+   "setup",
+   "Time Constraint, p.1: the paper assumes 7 m/s in all cases and uses Haversine distance with radius 6,369,345 m between polygon centroids. Both quotes are in the paper's own setup."
+  ],
+  "uas-max-time-600s-10-binary-vars": [
+   "setup",
+   "Maps, p.1: the paper uses T = 600 seconds, which it says needs 10 binary variables, so 10 more variables than edges. It is the paper's own setup."
+  ],
+  "uas-four-maps-100-pairs": [
+   "scope",
+   "Maps, p.1 and Table 3: four maps around Winchester and Yorktown VA, 100 random start/end pairs per map (the text notes some are infeasible, so slightly fewer problems). winchester_003 has 26 nodes and 128 edges, the smallest in Table 3."
+  ],
+  "uas-two-stage-solver-pipeline": [
+   "setup",
+   "Solver Choice, p.1: stage one is Dijkstra, tested for the time limit. Stage two, only if the limit is missed, builds an integer formulation, translates it into a QUBO and sends it to Dirac-1. The value matches."
+  ],
+  "uas-scalability-instance-construction": [
+   "setup",
+   "Scalability, p.1: the instance derives from winchester_003 by recursive four-way division of segments, which the paper says allows tests above 10,000 variables. It describes construction, not an outcome."
+  ]
+ },
+ "theory_low": {},
+ "keep_stored": {},
+ "requote": {}
+}

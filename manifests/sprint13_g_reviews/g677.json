@@ -1,0 +1,141 @@
+{
+ "group": "g677",
+ "reviewed_on": "2026-11-29",
+ "tag": "Sprint 19 Task D, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint19_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "qml-qbm-proposal-transverse-field-ising": [
+   "definition",
+   "Abstract and Section I, p.1: the paper names and proposes its own model, the QBM, based on the quantum Boltzmann distribution of a transverse-field Ising Hamiltonian."
+  ],
+  "qml-qbm-hamiltonian-matrices-exponentiation": [
+   "definition",
+   "Section II, p.2-3: the paper's own construction. Spins become qubits, H is a diagonal 2^N matrix of the energies (Eqs. 9-11), and e^-H is diagonal with Boltzmann weights."
+  ],
+  "qml-qbm-transverse-field-offdiagonal-states": [
+   "definition",
+   "Section II, p.3, Eq. 16 and the text after it: the paper defines its model with the transverse field and says eigenstates are superpositions and rho has off-diagonal elements."
+  ],
+  "qml-qbm-readout-classical-value": [
+   "setup",
+   "Section II, p.3: the paper states its readout model (z-basis measurement, classical +-1 outcome, probability Pv from Eq. 13)."
+  ],
+  "qml-qbm-marginal-probability-trace": [
+   "definition",
+   "Section II, p.3, Eqs. 13-15: the paper defines Pv = Tr[Lambda_v rho] and the projector Lambda_v."
+  ],
+  "qml-qbm-trace-form-holds-nondiagonal": [
+   "definition",
+   "Section II, p.3: Eq. 13 is the paper's own definition of Pv for the QBM. The diagonal equivalence follows at once from the preceding lines (diagonal of rho are Boltzmann probabilities, Lambda_v selects them). Graded as definition, not as a proved theorem; the reader's 'proved result' basis is too strong."
+  ],
+  "qml-qbm-negative-phase-term-sampled": [
+   "proved result",
+   "Section II, p.3, Eqs. 19-22: the paper derives Tr[d e^-H] = -Tr[dH e^-H] from the integral form (Eq. 20) and the cyclic trace, then Eq. 22 as a Boltzmann average. Sampling follows. The cyclic trace is a textbook step, not a cited theorem."
+  ],
+  "qml-qbm-bqbm-bound-approach-named": [
+   "definition",
+   "Section II, p.3: the paper defines bQBM as minimizing an upper bound on L (made explicit in Section II.A). The remark that bounding is common in ML is a framing remark."
+  ],
+  "qml-qbm-clamped-hamiltonian-visible": [
+   "definition",
+   "Section II.A, p.4, Eqs. 26-28: Hv = H - ln(Lambda_v) is the paper's own definition. The infinite penalty follows from ln 0, and the paper calls Hv the clamped Hamiltonian."
+  ],
+  "qml-qbm-bound-gradient-by-sampling": [
+   "proved result",
+   "Section II.A, p.4, Eqs. 30-33: the gradient of the bound L-tilde is derived as unclamped minus clamped averages, using Eq. 21-type identity. The Golden-Thompson inequality gives the bound itself, not this gradient step."
+  ],
+  "qml-qbm-transverse-field-needs-x-basis": [
+   "stated limit",
+   "Section II.A, p.4, after Eq. 34: the authors list this as a problem in training Gamma with the bound (x-average cannot be had by z-basis sampling). It is a limit on their own method."
+  ],
+  "qml-qbm-exact-gamma-training-inefficient": [
+   "stated limit",
+   "Section II.A, p.4: the authors state that training the transverse field with the exact log-likelihood quickly becomes inefficient as the QBM grows. It is a caveat on their own approach."
+  ],
+  "qml-qbm-restricted-hidden-uncoupled-exact": [
+   "proved result",
+   "Section II.B, p.4, Eqs. 35-36: with no hidden lateral connections Hv is a sum of single-qubit terms (Eq. 35), so the positive phase is exact. The condition is in the quote. The closed form (36) is a standard two-level result. The cost remark follows from sampling once per data element."
+  ],
+  "qml-qbm-rqbm-reduces-to-classical-rbm": [
+   "proved result",
+   "Section II.B, p.4, Eqs. 36-37: with D_i -> |b_eff| as Gamma_i -> 0, the expression gives tanh(b_eff). The paper states the limit and it follows directly from Eq. 36."
+  ],
+  "qml-qbm-semi-restricted-requirement": [
+   "scope",
+   "Section II.B, p.4: the authors state the connectivity they require (no hidden lateral connections only) and name it semi-restricted [26]."
+  ],
+  "qml-qbm-generative-joint-visible": [
+   "scope",
+   "Section III.A, p.5: the authors state how generative learning is set up, treating (x, y) jointly as the visible data."
+  ],
+  "qml-qbm-discriminative-clamp-both-phases": [
+   "scope",
+   "Section III.B, p.5, Eqs. 45-46: the authors state the discriminative setup (input clamped in both phases, acting as biases, no input qubits)."
+  ],
+  "qml-qbm-discriminative-negative-phase-cost": [
+   "stated limit",
+   "Section III.B, p.6, after Eq. 56: the authors state that the negative phase needs a better sampler and the gradient steps may be expensive for large data sets. It is a caveat on their own method."
+  ],
+  "qml-qbm-examples-data-bernoulli-mixture": [
+   "setup",
+   "Section IV, p.6, Eq. 57: the authors state the training data (mixture of M Bernoulli modes, p = 0.9, M = 8) for all examples."
+  ],
+  "qml-qbm-examples-toy-and-exact-diag": [
+   "scope",
+   "Section IV, p.6 and IV.A: the authors call the examples toy examples and say exact diagonalization is used for small systems."
+  ],
+  "qml-qbm-fully-visible-setup": [
+   "setup",
+   "Section IV.A, p.6: N = 10 fully connected qubits, all Gamma equal, bQBM with Gamma fixed at the ad-hoc value 2."
+  ],
+  "qml-qbm-fully-visible-bfgs-optimizer": [
+   "setup",
+   "Section IV.A, p.6: the authors state they use BFGS because all expectations are computed exactly."
+  ],
+  "qml-qbm-kl-divergence-definition": [
+   "definition",
+   "Section IV, p.6, Eq. 58: the paper defines KL = L - Lmin as its quality measure. The non-negative and zero-iff-identical remark is the standard property of KL, stated as a description of the defined measure. Graded as definition."
+  ],
+  "qml-qbm-rqbm-setup-8v2h": [
+   "setup",
+   "Section IV.B, p.7: 8 visible and 2 hidden units, full visible connectivity, all-to-all between layers, p = 0.9, M = 8."
+  ],
+  "qml-qbm-supervised-setup-8in-3out": [
+   "setup",
+   "Section IV.C, p.7 and footnote [36], p.10: 8 inputs, 3 outputs, 8 modes, 3-bit labels 0 to 7, chosen to keep qubits few for exact diagonalization."
+  ],
+  "qml-qbm-conclusion-careful-examination-needed": [
+   "stated limit",
+   "Section VI, p.9: the authors state that BM-QBM similarity may not hold everywhere and that care is needed before replacing BM with QBM. A caveat on their own conclusions."
+  ],
+  "qml-qbm-conclusion-larger-sizes-open": [
+   "stated limit",
+   "Section VI, p.9: the authors state that behavior at larger sizes is future work and that they show only small-size examples with exact diagonalization."
+  ]
+ },
+ "theory_low": {
+  "qml-qbm-noncommuting-derivative-not-trivial": "textbook, stated not proved (F129). Section II, p.3: the not-equal sign is lost in the text layer of the quote. The paper asserts that H and its derivative do not commute, so the simple classical form fails, and gives no proof. It then gives the correct integral form (Eqs. 19-20). Team lead decides this class.",
+  "qml-qbm-quantum-conditional-no-easy-sampling": "Section III.A, p.5: the quote lacks its condition (the not-commuting sign is lost). The paper asserts the clamped conditional is not necessarily equal to P(y|x) and that there is no easy sampling, with no proof. Only the Section IV.C example shows a gap, and that is a measured result. 'No easy way' is an unproved claim.",
+  "qml-qbm-annealer-wide-freezeout-not-boltzmann": "Section V, p.9: a claim about quantum annealers in general, argued from Ref. [32]. It is not a limit on the paper's own results and the paper does not test it. It is a cited field statement.",
+  "qml-qbm-annealer-controlled-sampling-slowness-limit": "Section V, p.9: a statement about the technique of Ref. [33] and about hardware filter bandwidth. It is not a limit on the paper's own results, it is not tested here, and it is a cited field statement.",
+  "qml-qbm-gradient-needs-bound": "Section II and II.A, p.3-4: 'the first term (Eq. 23) cannot be estimated using sampling' is asserted, not proved as an impossibility. The bound rests on the Golden-Thompson inequality, cited from Refs. [23, 24]. The step that the transverse field goes to zero under the bound is an informal sign argument after Eq. 34. The statement is partly derived, partly asserted, and uses a cited theorem."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "qml-qbm-clamping-fails-conditionals": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 19 (q12), 2026-11-29: the stored HIGH lowered one level, not to the review's LOW (\"for all the 39 that were high, move them to MODERATE\")"
+  ],
+  "qml-qbm-gradient-needs-bound": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 19 (q12), 2026-11-29: the stored HIGH lowered one level, not to the review's LOW (\"for all the 39 that were high, move them to MODERATE\")"
+  ]
+ },
+ "extra_quotes": {
+  "qml-qbm-clamping-fails-conditionals": [
+   "FIG. 4: Supervised learning using fully visible fully connected model with N = 11 qubits divided into 8 inputs and 3 outputs."
+  ]
+ }
+}

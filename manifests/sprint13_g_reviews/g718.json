@@ -1,0 +1,144 @@
+{
+ "group": "g718",
+ "reviewed_on": "2026-11-29",
+ "tag": "Sprint 19 Task D, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint19_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "qugan-conditional-gan-generalization": [
+   "setup",
+   "Section II A 1, p.2: the paper states it formalizes QuGANs as a quantum generalization of conditional GANs [38]. This is its own model choice."
+  ],
+  "qugan-generator-definition": [
+   "definition",
+   "Section II A 2, p.2: 'we define G to be a variational quantum circuit whose gates are parametrized by a vector theta_G'; input label and extra state, output state, Eq. 2."
+  ],
+  "qugan-noise-state-two-roles": [
+   "setup",
+   "Section II A 2, pp.2-3: the paper states the two roles of |z> (entropy source, control). A design statement about its own model."
+  ],
+  "qugan-discriminator-definition": [
+   "definition",
+   "Section II A 2, p.3: D is a separate circuit with parameters theta_D; its task and G's task are stated as quoted."
+  ],
+  "qugan-label-copy-to-discriminator": [
+   "setup",
+   "Section II A 2, p.3: the unaltered label copy to D is part of the paper's own architecture (Label D register, Figure 2)."
+  ],
+  "qugan-cost-linear-in-d-output": [
+   "definition",
+   "Section II A 2, p.3: the paper chooses a cost linear in D's output probabilities (Eq. 3, Eq. 11). The remark on classical log-likelihood is background, not the claim."
+  ],
+  "qugan-countable-labels-assumption": [
+   "scope",
+   "Section II A 2, p.3: 'the formula above assumes that the labels are countable ... though this could be relaxed'. Stated scope of its own formula."
+  ],
+  "qugan-real-source-purified-unitary": [
+   "setup",
+   "Section II A 2, p.3: 'In this work, we assume that R is a purified unitary operation on s + n + m subsystems'."
+  ],
+  "qugan-discriminator-no-bath-access": [
+   "setup",
+   "Section II A 2, p.3: 'We assume that the discriminator does not have access to the Bath R|G register'. An assumption of its own setup."
+  ],
+  "qugan-fair-coin-source-choice": [
+   "setup",
+   "Section II A 3, pp.3-4: the choice of R or G by a fair coin so D cannot use source statistics; part of the paper's training procedure (Figure 3)."
+  ],
+  "qugan-cost-parts-dependence": [
+   "definition",
+   "Section II A 3, p.4: a property read directly from the paper's own Eq. 11 (first part has no theta_G, second has both). Follows from the definition, with no further proof needed."
+  ],
+  "qugan-coin-bias-parameter": [
+   "definition",
+   "Section II A 3, p.4: the angle phi is defined as the coin bias in Eq. 11; the source probability is not constrained in Eq. 3."
+  ],
+  "qugan-update-learning-rates": [
+   "setup",
+   "Section II A 3, p.4, Eq. 13: learning rates chi_D^k and chi_G^k 'which can depend on k in general'. Own update rule."
+  ],
+  "qugan-classical-update-with-quantum-gradients": [
+   "setup",
+   "Section II B, p.4: the paper's own hybrid scheme, with gradients from a quantum computer and the update by classical gradient descent."
+  ],
+  "qugan-qubit-subsystems-scope": [
+   "scope",
+   "Section II B, p.4: 'from here onwards we fix that the subsystems of our quantum computer are qubits'. Stated scope of the circuit setup."
+  ],
+  "qugan-other-gradient-approaches": [
+   "scope",
+   "Section II B, pp.4-5: the paper says its setup is one approach and others can exist. It states what it covers; the basis is scope, not stated limit."
+  ],
+  "qugan-gradient-needs-controlled-gates": [
+   "stated limit",
+   "Section II B, p.6: 'Note that this requires the ability to perform control gates for the Hamiltonians h_j and measurement operator P'. A requirement the paper states about its own method."
+  ],
+  "qugan-p-operator-is-z": [
+   "setup",
+   "Section II C, p.6: the paper states how its general operator P is instantiated as the Z of Eq. 4 for QuGAN gradients."
+  ],
+  "qugan-grad-register": [
+   "setup",
+   "Section II C, p.6: 'In order to measure gradients, we introduce a single-qubit register Grad'. Own circuit setup."
+  ],
+  "qugan-generator-gradient-sign": [
+   "setup",
+   "Section II C, p.6, after Eq. 31: 'the sign is meant to be the same as the one in (13), such that the generator improves its capability to fool the discriminator'. A design choice of its own construction."
+  ],
+  "qugan-ensemble-averaging-assumption": [
+   "stated limit",
+   "Section II C 1, p.6: 'We also assumed that the expectation value of each gradient is evaluated from ensemble averaging'. A stated assumption on its own method."
+  ],
+  "qugan-ansatz-layer-structure": [
+   "definition",
+   "Figure 7 caption, p.8: the layer structure of the ansatz (X rotations, Z rotations, two staggered ZZ sets) is defined as quoted."
+  ],
+  "qugan-numerics-two-label-example": [
+   "scope",
+   "Section II E, p.7: the numerical test is a simple example with two labels A and B. States the scope of the test, not its outcome."
+  ],
+  "qugan-numerics-register-sizes": [
+   "setup",
+   "Section II E, p.7: Label R|G is 1 qubit and Out R|G requires 1 qubit, for the paper's own test source."
+  ],
+  "qugan-numerics-generator-10-params": [
+   "setup",
+   "Section II E, p.7: the 2-layer generator has 10 variational parameters in theta_G. The value states the size, not the outcome; the 'we find' sufficiency claim is not in the value."
+  ],
+  "qugan-numerics-d-3-qubits": [
+   "setup",
+   "Section II E, p.7: D operates on 3 qubits (Out D, Label D, Out R|G), as the paper states."
+  ],
+  "qugan-numerics-no-advanced-heuristic": [
+   "setup",
+   "Section II E, p.7: 'To keep this proof-of-principle simple we chose not to use any advanced training heuristic'. A choice in its own setup; the result_type should be setup, not measured."
+  ],
+  "qugan-numerics-10000-steps": [
+   "setup",
+   "Section II E, p.7: 'We trained the QuGAN for 10,000 gradient steps of the update rule (13)'."
+  ],
+  "qugan-numerics-d-learning-rate": [
+   "setup",
+   "Section II E, p.7: the D learning rate decreases exponentially for the first 4,000 steps, then stays constant for the remaining 6,000. Own training schedule."
+  ],
+  "qugan-numerics-g-update-ratio": [
+   "setup",
+   "Section II E, p.7: G is updated once per 100 steps of D with chi_G = 5 chi_D. Own training schedule."
+  ],
+  "qugan-numerics-amplified-gradients": [
+   "setup",
+   "Section II E, p.7: gradients are amplified by a large learning rate to quickly train D, to give G a reliable signal. A stated design choice of its own test."
+  ],
+  "qugan-companion-paper-scope": [
+   "scope",
+   "Section I, p.2 (and Conclusion, p.9): the paper says the in-depth theoretical exploration is in companion paper [37], so it is outside this paper."
+  ]
+ },
+ "theory_low": {
+  "qugan-gradient-from-ancilla-expectation": "Section II B, p.6, Eq. 27 and Figure 5(a): a circuit construction stated without a proof in this paper; the setup is built on cited gradient methods [27,32,33,35]. Not a proved result.",
+  "qugan-hessian-measurement": "Section II B, p.6, Eq. 28 and Figure 5(b): the Hessian construction is shown by circuit with no proof in the paper. Not a proved result.",
+  "qugan-discriminator-gradient-circuit": "Section II C, p.6, Eq. 30 and Figure 6(a): the gradient formula and circuit are given without a derivation or proof in the paper. Not a proved result."
+ },
+ "keep_stored": {},
+ "requote": {}
+}

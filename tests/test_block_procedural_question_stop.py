@@ -32,6 +32,7 @@ returned the module to 34 passed.
 """
 from __future__ import annotations
 
+import importlib.util
 import json
 import subprocess
 import sys
@@ -372,3 +373,194 @@ def test_a_stop_that_cites_a_criterion_reports_a_ci_failure(tmp_path, message):
     repo = _scratch_repo(tmp_path, _status(status="Phase 5.3 Manual Validation"))
     proc = _run_ci(repo, [{"name": "test", "bucket": "fail"}], message=message)
     assert proc.returncode == 0, proc.stderr
+
+
+# F151 (Sprint 19 Task A): from Sprint 19 on, a message that asks a q or an i re-shows every open entry of
+# docs/sprints/SPRINT_N_DECISIONS.md, pasted unchanged, and asks nothing that is not stored there.
+S19_BRANCH = "feature/20261124_Sprint_19"
+OPEN_Q1 = ("## q1. Which list comes first\n"
+           "- Asked: 2026-11-25\n"
+           "- What it is: the order of the reading list.\n"
+           "- Options:\n"
+           "  - **a. (Recommendation)** Never-read first.\n"
+           "    - Pro: new claims.\n"
+           "  - **b.** Read in part first.\n"
+           "    - Pro: fewer gaps.\n")
+ANSWERED_Q2 = ("## q2. Where the list lives\n"
+               "- Asked: 2026-11-25\n"
+               "- Options:\n"
+               "  - **a. (Recommendation)** A script.\n"
+               "  - **b.** A page.\n"
+               '- **Answer** (team lead, 2026-11-25): "a"\n')
+
+
+def _decisions_repo(tmp_path: Path, text: str | None) -> Path:
+    repo = _scratch_repo(tmp_path, _status(number=19, status="Phase 3.7 Plan Approval", pr=None,
+                                           plan_doc="docs/sprints/SPRINT_4_PLAN.md"))
+    if text is not None:
+        (repo / "docs" / "sprints" / "SPRINT_19_DECISIONS.md").write_text(text, encoding="utf-8")
+    return repo
+
+
+def _shown(entry: str) -> str:
+    """The entry as a message shows it: the heading in bold instead of "##"."""
+    head, rest = entry.split("\n", 1)
+    return f"**{head[3:]}**\n{rest}"
+
+
+@pytest.mark.parametrize("message, why", [
+    ("Done.\n\n" + _shown(OPEN_Q1).replace("Never-read first", "Never read first"), "differs"),
+    ("Done.\n\n" + _shown(ANSWERED_Q2), "open entry q1 is left out"),
+    ("Done.\n\n" + _shown(OPEN_Q1) + "\n**q3. A new question**\n- Options:\n  - **a. (Recommendation)** Yes\n",
+     "q3 is not stored"),
+])
+def test_blocks_a_question_not_pasted_from_the_decisions_file(tmp_path, message, why):
+    """Proven to fail by injection, 2026-11-25: with `return None` as the first statement of decisions_error,
+    all four blocking cases here allowed the stop (exit 0)."""
+    repo = _decisions_repo(tmp_path, OPEN_Q1 + "\n" + ANSWERED_Q2)
+    proc = _run_hook(repo, S19_BRANCH, message)
+    assert proc.returncode == 2, f"expected a block ({why})"
+    assert why in proc.stderr
+
+
+def test_blocks_a_question_when_the_sprint_has_no_decisions_file(tmp_path):
+    repo = _decisions_repo(tmp_path, None)
+    proc = _run_hook(repo, S19_BRANCH, "Done.\n\n" + _shown(OPEN_Q1))
+    assert proc.returncode == 2 and "does not exist" in proc.stderr
+
+
+@pytest.mark.parametrize("message", [
+    "Done.\n\n- **q3.** A new question\n  - a. (Recommendation) Yes\n",
+    "Done.\n\n1. q3. A new question (Recommendation)\n",
+    "Done.\n\n**q3**. A new question\n- a. (Recommended) Yes\n",
+    "Done.\n\nQ3. A new question\n- a. (Recommendation) Yes\n",
+])
+def test_blocks_an_unstored_item_in_every_title_form(tmp_path, message):
+    """The fresh-eyes review of f5f0e58: a bullet, a numbered line, a bold id, an upper-case Q and
+    "(Recommended)" each slipped past the first pattern. Proven red: with the first ASKED_ITEM pattern restored,
+    all four allowed the stop."""
+    repo = _decisions_repo(tmp_path, OPEN_Q1 + "\n" + ANSWERED_Q2)
+    proc = _run_hook(repo, S19_BRANCH, _shown(OPEN_Q1) + "\n" + message)
+    assert proc.returncode == 2 and "q3 is not stored" in proc.stderr, proc.stderr
+
+
+@pytest.mark.parametrize("branch, message", [
+    (S19_BRANCH, "Task A is done.\n\n" + _shown(OPEN_Q1)),             # the open entry, pasted unchanged
+    (S19_BRANCH, "q2. a was applied.\n\n" + _shown(OPEN_Q1)),          # a line reporting an answered item
+    (S19_BRANCH, "Task A is done. q2 was answered a."),                 # asks nothing
+    ("feature/20261113_Sprint_18", "Done.\n\n**q9. Old**\n- **a. (Recommendation)** Yes"),  # before Sprint 19
+])
+def test_allows_an_entry_pasted_unchanged_or_no_question(tmp_path, branch, message):
+    # A note after the last entry is not part of it (the fresh-eyes review of f5f0e58).
+    repo = _decisions_repo(tmp_path, ANSWERED_Q2 + "\n" + OPEN_Q1 + "\nA note added later.\n")
+    proc = _run_hook(repo, branch, message)
+    assert proc.returncode == 0, proc.stderr
+
+
+# F158 (team lead, 2026-11-29): "always re-ask the full questions/decisions/improvements before asking for their
+# answers". A request for an answer that names an open item inside a sentence is an ask, so every open entry must
+# be pasted, as a titled ask must.
+@pytest.mark.parametrize("message", [
+    "The suite passes. Task D waits on q1.\n\n- a. (Recommendation) Never-read first.\n\nAnswer \"q1. a\".",
+    "Task D still waits on your answer to q1. The full entry is in the DECISIONS file.",
+    "q1 is open. Answer with one letter, or \"all as recommended\".",
+])
+def test_blocks_an_answer_request_that_names_an_open_item_without_pasting_it(tmp_path, message):
+    """The two Sprint 19 messages of 2026-11-29 that asked for q12's answer with a summary and passed. Proven red
+    2026-11-29: with `named` left out of decisions_error (INJECTED: `if not titled: return None`), all three
+    allowed the stop."""
+    repo = _decisions_repo(tmp_path, OPEN_Q1 + "\n" + ANSWERED_Q2)
+    proc = _run_hook(repo, S19_BRANCH, message)
+    assert proc.returncode == 2 and "open entry q1 is left out" in proc.stderr, proc.stderr
+
+
+@pytest.mark.parametrize("message", [
+    "Task D waits on q1.\n\n" + _shown(OPEN_Q1) + "\nAnswer \"q1. a\", or \"all as recommended\".",  # pasted whole
+    "q2 was answered a and is applied. Task D continues.",                    # names an answered item, asks nothing
+    "q1 is still open; I continue with Task E meanwhile.",                    # names an open item, asks nothing
+])
+def test_allows_an_answer_request_with_every_open_entry_pasted(tmp_path, message):
+    repo = _decisions_repo(tmp_path, OPEN_Q1 + "\n" + ANSWERED_Q2)
+    proc = _run_hook(repo, S19_BRANCH, message)
+    assert proc.returncode == 0, proc.stderr
+
+
+# Sprint 19 retrospective i2 (team lead, 2026-11-30): a choice asked in prose is blocked from Sprint 19 on, in every
+# phase, and a status footer no longer hides the paragraph above it.
+FOOTER_LINE = "11/30/2026 1:04pm | Sprint 19 Phase 5.3 Manual Validation"
+
+
+def _run_at_footer_time(repo: Path, branch: str, message: str) -> subprocess.CompletedProcess:
+    payload = {"repo_override": str(repo), "branch_override": branch, "last_assistant_message": message,
+               "now_override": "2026-11-30T13:04:00", "ci_checks_override": []}
+    return subprocess.run([sys.executable, str(HOOK)], input=json.dumps(payload), capture_output=True, text=True)
+
+
+@pytest.mark.parametrize("message", [
+    "Step 3 does not match.\n\nTell me how to continue. For example: finish the fix, or check step 3 first.",
+    "The fix is half done.\n\nShould I finish it now or after step 3?\n\n" + FOOTER_LINE,
+    "Done.\n\nDo you want the viewer changed too.\n\n" + FOOTER_LINE,
+])
+def test_blocks_a_choice_asked_in_prose_from_sprint_19_on(tmp_path, message):
+    """The message of 2026-11-30 that ended "Tell me how to continue. For example: ...". Proven red 2026-11-30:
+    with `return None` as the first statement of prose_ask_error (INJECTED), all three allowed the stop; with the
+    footer skip removed from _tail (INJECTED), the two footer cases allowed it."""
+    repo = _decisions_repo(tmp_path, ANSWERED_Q2)
+    proc = _run_at_footer_time(repo, S19_BRANCH, message)
+    assert proc.returncode == 2 and "question in prose" in proc.stderr, proc.stderr
+
+
+@pytest.mark.parametrize("branch, message", [
+    (S19_BRANCH, "Task A is done. Handing over.\n\n" + FOOTER_LINE),
+    (S19_BRANCH, "Task D waits on q1.\n\n" + _shown(OPEN_Q1) + "\nAnswer \"q1. a\".\n\n" + FOOTER_LINE),
+    (S19_BRANCH, "What was asked: \"should I proceed?\" is quoted mid-report.\n\nThe work continues."),
+    ("feature/20261113_Sprint_18", "Done.\n\nTell me how to continue."),
+])
+def test_allows_a_report_a_titled_item_or_a_sprint_before_19(tmp_path, branch, message):
+    repo = _decisions_repo(tmp_path, OPEN_Q1 + "\n" + ANSWERED_Q2 if "q1" in message else ANSWERED_Q2)
+    proc = _run_at_footer_time(repo, branch, message)
+    assert proc.returncode == 0, proc.stderr
+
+
+def test_a_footer_does_not_hide_a_question_from_the_window_check(tmp_path):
+    """Before i2, a Phase 4 question followed by the footer passed the auto-advance check. Proven red 2026-11-30
+    with the footer skip removed from _tail (INJECTED)."""
+    repo = _scratch_repo(tmp_path, _status())
+    footer = "11/30/2026 1:04pm | Sprint 4 Phase 4.1 Execution"  # a Phase 4 footer; "Manual Validation" is a cited stop
+    proc = _run_at_footer_time(repo, SPRINT_BRANCH, "Task C is done.\n\nShall I start Task D?\n\n" + footer)
+    assert proc.returncode == 2 and "auto-advance window" in proc.stderr, proc.stderr
+
+
+# F158: "always present the sprint plan for approval". Before approval, a message that asks for it shows every task.
+PLAN = ("# Sprint 4 plan\n\n## Tasks\n\n| # | Task | Est |\n|---|---|---|\n"
+        "| A | **F1, the first task.** Its scope. | 30m |\n"
+        "| B | **F2, the second task.** Its scope. | 45m |\n\n## Risks\n\n| A | **Not a task.** |\n")
+
+
+def _plan_repo(tmp_path: Path, approved: bool) -> Path:
+    repo = _scratch_repo(tmp_path, _status(status="Phase 3.7 Plan Approval", plan_approved=approved))
+    (repo / "docs" / "sprints" / "SPRINT_4_PLAN.md").write_text(PLAN, encoding="utf-8")
+    return repo
+
+
+@pytest.mark.parametrize("message", [
+    "The plan is in docs/sprints/SPRINT_4_PLAN.md. Reply \"plan approved\" to start.",
+    "Tasks:\n- F1, the first task. Its scope. 30m\n\nPlease approve the plan.",   # task B left out
+])
+def test_blocks_a_plan_approval_request_that_does_not_show_every_task(tmp_path, message):
+    """Proven red 2026-11-29: with `return None` as the first statement of plan_error (INJECTED), both allowed the
+    stop."""
+    proc = _run_hook(_plan_repo(tmp_path, approved=False), SPRINT_BRANCH, message)
+    assert proc.returncode == 2 and "plan approval" in proc.stderr and "F2, the second task." in proc.stderr, \
+        proc.stderr
+
+
+def test_allows_a_plan_shown_in_full_or_a_plan_already_approved(tmp_path):
+    shown = "Tasks:\n- **F1, the first task.** Its scope. 30m\n- **F2, the second task.** 45m\n\nReply \"plan approved\"."
+    assert _run_hook(_plan_repo(tmp_path, approved=False), SPRINT_BRANCH, shown).returncode == 0
+    later = "Execution continues; the plan approval was recorded on 2026-11-24."
+    assert _run_hook(_plan_repo(tmp_path / "b", approved=True), SPRINT_BRANCH, later).returncode == 0
+    spec = importlib.util.spec_from_file_location("bpqs", HOOK)
+    hook = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hook)
+    assert hook.plan_tasks(PLAN) == ["F1, the first task.", "F2, the second task."]  # the Risks table is not tasks

@@ -1,0 +1,139 @@
+{
+ "group": "g251-r3",
+ "reviewed_on": "2026-11-29",
+ "tag": "Sprint 19 Task D, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint19_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "qml-spectrum-symmetric-contains-zero": [
+   "proved result",
+   "Section I, p.4: immediate from the definition Omega = {Lambda_k - Lambda_j} (Eq. 10): k = j gives 0, and swapping k and j gives the negative. The paper notes it next to c_w = c*_-w. The argument is on the page and is one step."
+  ],
+  "qml-spectrum-definition-eigenvalue-differences": [
+   "definition",
+   "Section I, p.4, Eq. 10: the paper defines the frequency spectrum as the set of differences Lambda_k - Lambda_j of sums of L eigenvalues. Value matches."
+  ],
+  "qml-spectrum-size-definition": [
+   "definition",
+   "Section I, p.4: K = (|Omega| - 1)/2 is defined as the size of the spectrum, with the stated reading. Value matches."
+  ],
+  "qml-spectrum-degree-definition": [
+   "definition",
+   "Section I, p.4: D = max(Omega) is called the degree of the spectrum. Value matches."
+  ],
+  "qml-integer-eigenvalues-give-integer-frequencies": [
+   "proved result",
+   "Section I, p.4: each frequency is a difference of sums of integer eigenvalues (Eq. 10), so it is an integer. The step is immediate from the definition on the same page."
+  ],
+  "qml-model-setup-expectation-of-observable": [
+   "definition",
+   "Section I, p.2, Eq. 3: the paper defines a univariate quantum model as an expectation value of an observable in a state from a parametrised circuit. Read in context on p.2. Reader basis 'setup' also fits."
+  ],
+  "qml-model-setup-trainable-blocks-arbitrary-unitaries": [
+   "setup",
+   "Section I, p.3: 'to avoid further assumptions on how the trainable circuit blocks are parametrised, we view the trainable circuit blocks as arbitrary unitary operations'. The paper's own modelling choice."
+  ],
+  "qml-realistic-unitaries-not-universal": [
+   "stated limit",
+   "Footnote 3, p.3: the authors state that realistic trainable unitaries are short gate sequences and by no means universal. A caveat on their arbitrary-unitary assumption."
+  ],
+  "qml-model-is-theoretical-expectation-not-estimate": [
+   "stated limit",
+   "Footnote 2, p.3: the authors state the model is a theoretical construction, that measurement gives only an estimate, and that they ignore this. A caveat on their own analysis."
+  ],
+  "qml-single-qubit-spectrum-one-frequency": [
+   "proved result",
+   "Section II.A, p.4: derived in the text from Eq. 10 for L = 1 after rescaling to eigenvalues -1 and 1; the four differences are listed. The value leaves out L = 1 and the rescaling of x, but both are in the passage."
+  ],
+  "qml-single-layer-single-qubit-sine-form": [
+   "proved result",
+   "Section II.A, p.4: for L = 1 and a single-qubit gate, Eqs. 13 to 16 give the Fourier coefficients and f(x) = c0 + 2|c2| cos(2x - arg c2), which is A sin(2 gamma x + B) + C. No assumption on qubits, W or M. Derived in the paper."
+  ],
+  "qml-fig3-setup-single-qubit-trainable-blocks": [
+   "setup",
+   "Figure 3 caption, p.5: W are general rotation gates with three learnable weights each, and Rx is a single Pauli-X rotation. The paper's own experimental setup."
+  ],
+  "qml-experiments-use-pennylane": [
+   "setup",
+   "Figure 3 caption, p.5: 'The experiments in this paper were all performed using the PennyLane software library [36].'"
+  ],
+  "qml-parallel-pauli-eigenvalue-count": [
+   "proved result",
+   "Section II.B, p.5, Eqs. 17 to 21: the paper diagonalises each rotation, gets the r + 1 unique eigenvalues p - r/2, and says they are all sums of r values of plus or minus 1/2. Derived in the paper."
+  ],
+  "qml-fig4-training-setup": [
+   "setup",
+   "Figure 4 caption, p.6: at most 200 steps of Adam, learning rate 0.3, batch size 25, for all models. The paper's own training setup."
+  ],
+  "qml-fig4-parallel-uses-smaller-ansatz": [
+   "setup",
+   "Figure 4 caption, p.6: for the parallel runs the W are not arbitrary unitaries but a smaller ansatz of three layers of parametrised rotations and entangling CNOT gates, per Ref. [30]. The CNOT part is in the caption, not in the quotes. It is the paper's own setup, not a stated limit; result_type should be setup."
+  ],
+  "qml-spectrum-size-bound-d-to-2l": [
+   "proved result",
+   "Section II.C, p.6, Eq. 27: a counting argument in the text. Frequencies are sums of 2L terms with d values each, so at most d^2L distinct values, for real or integer eigenvalues. Complete in the paper."
+  ],
+  "qml-coefficients-limited-by-circuit-structure": [
+   "stated limit",
+   "Section II.C, p.6: the authors caution that the coefficients are functions of the circuit's limited degrees of freedom, so a circuit of a certain structure may realise only a small subset. They say the coefficient flexibility is harder to investigate. A caveat on what the spectrum analysis covers. Hedged ('may'), so a limit and not a result."
+  ],
+  "qml-universal-hamiltonian-family-definition": [
+   "definition",
+   "Section III, p.8, Eq. 37: a family {Hm} is universal if for all K there is an m with Z_K contained in the spectrum of Hm. Value matches."
+  ],
+  "qml-universality-assumes-equal-encoding-hamiltonians": [
+   "setup",
+   "Section III, p.8, Eqs. 32 and 33: 'we will also make the additional assumption that all data-encoding Hamiltonians are equal'. The paper's own assumption."
+  ],
+  "qml-universality-arbitrary-state-and-observable": [
+   "setup",
+   "Section III, p.8, after Eq. 31: universality of W(1) and W(2) is reinterpreted as |Gamma> arbitrary and M arbitrary. The paper's own assumption."
+  ],
+  "qml-universality-theorem-statement": [
+   "proved result",
+   "Section III, p.9 states the Theorem (universal Hamiltonian family, Eq. 35 model family, g in L2, epsilon > 0, exists m, state, observable). Appendix C, pp.14-15 proves it: truncated Fourier series, Cartesian-product spectrum (C9), equal-superposition state and a chosen observable (C12 to C14). One step takes the L2 approximation by a truncated Fourier series from [45] (Weisz). That is the textbook completeness of the Fourier basis in L2, so by the textbook rule it does not make the item LOW. The coordinator may want to confirm that reading."
+  ],
+  "qml-proof-step-cartesian-product-spectrum": [
+   "proved result",
+   "Appendix C, p.15, Eqs. C8 and C9: the vector frequencies lambda_j - lambda_k combine independently over the N subsystems, so the spectrum is the N-fold Cartesian product of Omega_Hm and contains Z_K^N. Argued in the paper as a step of the proof."
+  ],
+  "qml-proof-step-superposition-state-and-observable-choice": [
+   "proved result",
+   "Appendix C, p.15, Eqs. C12 to C14: gamma_j = 1/sqrt(2^Nd) by Hadamards, the coefficients are proportional to M_jk, M is set on the chosen index set I by 2^Nd c_n, and the lower triangle is fixed by Hermiticity. Complete in the paper."
+  ],
+  "qml-multivariate-l1-model-is-partial-fourier-series": [
+   "proved result",
+   "Appendix A, p.13, Eqs. A1 to A10: the paper absorbs W into the state and observable, diagonalises the Hamiltonians, and derives f(x) as a sum over j, k of gamma*_j gamma_k M_jk e^(i x.(lambda_k - lambda_j)). Derived in the paper."
+  ],
+  "qml-close-frequencies-need-large-rescaling": [
+   "stated limit",
+   "Appendix B, p.14: after noting omega_0 is at most the smallest frequency difference, the authors state that very close frequencies force a large rescaling and may leave sparse coefficients and poor approximation. A caveat on their own rescaling strategy."
+  ],
+  "qml-open-question-applications-and-advantage": [
+   "stated limit",
+   "Section V, p.10: in the list of questions the work leaves open, the authors state it is currently unclear for which applications quantum models suit them or give any advantage. The paper does not claim to settle this. A statement of what the work does not cover; it is also a field-level remark, so the coordinator may want to confirm."
+  ],
+  "qml-frequency-spectrum-set-by-encoding": [
+   "proved result",
+   "Section I, pp.3-4, Eqs. 6 to 12 derive f(x) as a sum over frequencies in Omega, with c_w from the arbitrary W and M. The paper concludes the spectrum is solely determined by the eigenvalues of the encoding gates, and Appendix A extends it. Stored value matches the derivation."
+  ]
+ },
+ "theory_low": {
+  "qml-sequential-spectrum-equals-parallel": "Section II.B, p.6: the paper writes only 'After a short calculation, one finds that Omega_seq = Omega_par'. The calculation is not in the paper or an appendix. A stated result without its proof.",
+  "qml-coefficient-control-needs-2k-plus-1-parameters": "Section II.C, pp.6-7: 'we need at least M >= 2K + 1 real degrees of freedom' is stated as a counting bound with no argument and no proof in the paper. An informal bound.",
+  "qml-pauli-repeats-need-2l-parameters": "Section II.C, p.7: it applies the unproved 2K + 1 counting bound to K = L. It inherits that gap. The spectrum size L is derived in II.B, but the 2L requirement is not proved.",
+  "qml-universality-l1-realises-all-coefficient-sets": "Section III, p.7 is an informal lead-in ('there exists an L = 1 model which can realise all possible sets of Fourier coefficients'). What Appendix C, p.15 proves is the Theorem, under a universal Hamiltonian family, equal encoding Hamiltonians, and an arbitrary state and observable, for coefficients on frequencies in the spectrum (C13, C14). The value drops these conditions and 'all possible sets' is broader than C14. Section III p.9 itself says 'essentially equivalent'.",
+  "qml-pauli-sum-family-is-universal-m-equals-k": "Section III, p.8: the paper says 'as we have seen in the previous section' and gives no new proof. Checked on the rendered page 8: Eq. 34 prints H_m = sum of sigma_q^(i) with no factor 1/2. Section II.B derives the spectrum {-r..r} for H = (1/2) sum sigma. Without the 1/2 the differences are even integers only, so Z_K is not contained for m = K. The claim rests on a Hamiltonian other than the one printed in Eq. 34.",
+  "qml-non-integer-frequency-infinite-coefficients": "textbook, stated not proved (F129): Appendix B, p.14, Eq. B1 gives the sinc expansion of e^(i omega x) without derivation or its interval, and the claim is hedged 'in general'. The paper does not prove it.",
+  "qml-commensurable-frequencies-handled-like-integers": "Appendix B, p.14: 'It turns out that a rather general case ... can be handled equivalently' is argued informally by rescaling (Eqs. B2 and B3). The equivalence of integer multiples of omega_0 and mutual commensurability is stated without proof, and it needs a finite spectrum. An informal argument, not a proved result.",
+  "qml-pauli-encoding-repetition-degree": "The stored value holds three claims graded differently. (1) A single Pauli rotation gives one sine frequency: proved in II.A, p.4. (2) Parallel repetition gives degree r: proved in II.B, Eqs. 17 to 25. (3) Series repetition gives degree r: the paper writes 'After a short calculation, one finds that Omega_seq = Omega_par' (p.6) with no calculation. Also 'Numerical fits (Figs. 3 and 4) agree' is a measured result, from single typical runs, and the parallel runs in Fig. 4 use a smaller ansatz, not arbitrary W. Graded by the weaker, LOW. The team lead may prefer to split it into the proved single and parallel parts and the series and numerical parts."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "qml-pauli-encoding-repetition-degree": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 19 (q12), 2026-11-29: the stored HIGH lowered one level, not to the review's LOW (\"for all the 39 that were high, move them to MODERATE\")"
+  ]
+ }
+}

@@ -13,7 +13,247 @@ this project keeps having to replace with a step.
 
 ## [Unreleased]
 
-### 2026-11-13 to 2026-11-21 (Sprint 18, in progress)
+### 2026-11-24 to 2026-12-01 (Sprint 19, in progress)
+
+- **process**: Sprint 19 Phase 7.7: the Copilot review complete; its
+  one finding, "quesitons" in `docs/SPRINT_RETROSPECTIVE.md`, corrected
+  by the team lead; PR #191 marked ready; and 6a80153, the
+  retrospective (#192)
+- **process**: Sprint 19 retrospective (Phase 7): the retrospective and
+  summary; i1, every Manual Validation step run and its promised output
+  checked before the hand-over (`scripts/validation_steps.py`,
+  `docs/sprints/SPRINT_N_VALIDATION.json`, a Phase 5 line); i2, the Stop
+  hook blocks a choice asked in prose from Sprint 19 on, and a status
+  footer no longer hides the paragraph above it; i3 skipped and tracked;
+  i4 carded as F159 (#192)
+- **feat**: 19f0810, the paper view lists every read (q15 = a)
+- **feat**: `view.py paper` lists every read of a paper (date, whole or
+  partial, reader, detail), read from `paper_reads` on each view (Sprint
+  19 q15 = a, found at Manual Validation step 3) (#195)
+- **docs**: 75a671c, the no-blank-line rule for q and i items
+- **docs**: a q or i item shows no blank line after its title; in a
+  terminal reply the title is plain text, not the file's heading (team
+  lead, 2026-11-30; `docs/SPRINT_RETROSPECTIVE.md`) (#192)
+- **fix**: a team-lead grade note starts a new sentence (Sprint 19 q14
+  = a, found at Manual Validation): 41 stored reasons read "NOT upgraded
+  Set ..."; `full_read_apply.certainty` joins with a period and
+  `scripts/sprint19_settled_period.py` corrected the 41 after a verified
+  backup; section 82 (#195)
+- **process**: 95418c6, Sprint 19 Phase 5.3 Manual Validation handed
+  over; the recorded full suite (1,822 passed, the 1 failure fixed in
+  5a5b4ee) and CI green before it (#195)
+- **fix**: a539214, a local copy is any absolute path
+  (`reading_list.local_copy` matched drive-letter paths only, so CI's
+  Linux runner found no copy for a test's files and failed on 65750a5);
+  section 82 records the 4 partial reads of the 60 (#195)
+- **fix**: the vendor rule is checked on the claim type a row is written
+  with (fresh-eyes review of 4b9854f): a confirmed row graded on the
+  reader's type and written with the stored one could have stored a
+  vendor's claim MODERATE. Latent: none of the 39 q12 rows is a stored
+  vendor's claim. Proven red by injection (#195)
+- **fix**: Sprint 18's 28 groups name the prompt they ran under (Sprint
+  19 q10 = a). `scripts/sprint19_q10_reader_correction.py` added a
+  format-only note to 2,715 records, corrected 30 read rows in place and
+  the 28 review files (old values kept), after a verified backup; a
+  re-apply writes nothing. `later_prompt` names Sprint 18's groups.
+  Four injections proven red (#195)
+- **feat**: Task D applied once (Sprint 19 q13 = a). A sign-off
+  `claim_type_fix` table corrects g920's organizer statement to the
+  store's "positive", so q12's MODERATE is written; the vendor rule is
+  unchanged. A requoted confirmed row keeps its stored evidence tag
+  (the first apply refused a "HW" row); a grade-only row's quote
+  corrections are made once, so the re-apply writes nothing. 3,292
+  assertions entered; the 39 q12 ids stored 36 MODERATE and 3 LOW. Eight
+  injections proven red (#195)
+- **feat**: a grade the team lead sets, MODERATE included (Sprint 19
+  q12). `f117_review` takes a settled `{"grade", "decided", "why"}`;
+  `full_read_apply` writes the reviewer's LOW cause with the decision
+  appended, and writes a confirmed stored row's grade from the store,
+  never from the read. q8 to q12 answered; card F156 names the six
+  local Cyc folders; q13 asked (one vendor's claim). Four injections
+  proven red (#195)
+- **process**: F158 (team lead, 2026-11-29: "always present the sprint
+  plan for approval" and "always re-ask the full
+  questions/decisions/improvements before asking for their answers").
+  The Stop hook now blocks a message that names an open DECISIONS entry
+  anywhere and asks for its answer without pasting every open entry
+  (two q12 reminders had passed as summaries), and a plan-approval
+  request that leaves out any task of the plan's Tasks table. Both
+  proven red by injection. The workflow (3.7 and the re-ask rule), the
+  checklist and CLAUDE.md say both; card F158 in the master plan
+- **fix**: the full suite (F150) found 5 failures, all fixed. The OCR
+  per-page cache key held the pinned program's path, the same defect
+  9147b2a fixed in the text cache (a test proven red, with fake paths
+  so it does not depend on the machine); a docstring in
+  `full_read_apply` named the direct sync, which the write-path guard
+  reads as a call; the test inventory and the INTAKE counts block were
+  out of date (#195)
+- **fix**: a whole group's review no longer lists its parts' records as
+  unread (found by the fresh-eyes review of 8b4d83a; a test proven red).
+  g235-r1's stored row held by emami-2025 is kept, not rewritten under
+  a second source (the applier's dry run refused it). Dry run of the 38
+  groups that finalize: 1,963 assertions, every quote verbatim (#195)
+- **fix**: part groups. One paper of a multi-paper ledger group, read
+  under a `<g>-rN` brief, was taken for a re-entry by the review and
+  apply scripts, so 22 of Task D's 60 papers could not be finalized.
+  `scripts/part_groups.py` names each part from the committed ranking;
+  `f117_build_groups`, `f117_review` and `full_read_apply` take a part's
+  records from it, and a whole group leaves out what its parts read
+  (`tests/test_part_groups.py`, proven red; Sprint 19 q11). Also
+  `full_read_apply.decided_later` skips a full-read row a later script
+  changed, so a re-apply no longer checks Task E's 18 requoted rows
+  (F136's guard was red). The last Task D read (g294-r1); all 60 reviewed;
+  q11 and q12 in the decisions file (#195)
+- **fix**: the text cache key names "pdftotext", not the pinned program's
+  path, so the ~1,790 cached Xpdf extractions are read again; the version
+  in the key still tells Xpdf from Poppler. The pin test clears the cached
+  version on both sides, checks the extraction call too, and a new test
+  fails if the path enters the key (proven red). Found by the fresh-eyes
+  review of the pin. Also 9 more Task D reads, each checked with 0
+  problems (#195)
+- **fix**: one pdftotext for every quote check, whatever shell runs it
+  (`store.quotes.pdftotext_exe`: Git's Xpdf 4.00, the one the store was
+  checked with; `EBDB_PDFTOTEXT` overrides). Git Bash and PowerShell
+  found two programs whose text layers differ, so g677's quotes passed
+  its reader's check and failed the coordinator's.
+  `tests/test_pdftotext_pinned.py` proven red. `f117_review.py`'s
+  reviewer text for a saved page or document now comes from
+  `source_text` (pdftotext refused 18 of Task D's HTML and Markdown
+  sources). Task D: 50 of 60 read and checked; g266-r1 completed (348
+  new assertions); 50 groups' reads copied for review (INTAKE section 82)
+
+- **fix**: `scripts/f117_review.py` names Sprint 19's reads by their own
+  prompt (`later_prompt`, the selection's 60 briefs). Every group after
+  Sprint 17's fell through to Sprint 15's tag, so Sprint 18's reviewed
+  groups were finalized and applied as Sprint 15 reads (about 2,713
+  records' notes, a snapshot as of 2026-11-28): q10.
+  `tests/test_review_prompt_tag.py` proven red. Task D reads 31 to 44
+  checked; g266-r1 sent back for the pages and claims it left out
+  (INTAKE section 82)
+
+- **feat**: Task E (F152, #196). 18 of the 20 "not held" HIGH items
+  requoted from their papers (`scripts/sprint19_f152_requotes.py`,
+  `manifests/sprint19_f152_requotes.json`, verified backup first; a
+  second apply wrote nothing). F146's audit re-run on the 18 with its
+  controls: 16 held, 2 held in part, both fixed (one value corrected to
+  the lemma's own statement), then both held. The 2 Cyc items are q8.
+  Tests proven red. Rule breaks in the reads recorded (INTAKE section
+  82). Snapshot as of 2026-11-28
+
+- **feat**: Task F (F153, #197). `scripts/f153_triage.py`
+  (8ca8d35): the fixed-seed sample of 100 "held in part" items, the
+  quotes-only and source passes with their controls, and the Wilson
+  interval report; 4 tests proven red. Result in INTAKE section 84: 95
+  short quotes, 2 values that say more than the paper, 3 cannot tell.
+  q8 and q9 applied as recommended: cards F156 (a resolver for the 2
+  Cyc values) and F157 (requote the 4,672). Snapshot as of 2026-11-28
+
+- **feat**: Task D step 3 (F114, #195). Roadmap-to-QML 7113ded1df to
+  24853a7acb applied (`scripts/sprint19_f114_roadmap.py`, verified backup
+  first; a second apply entered nothing): arXiv 2611.27815 enters at
+  `seen` and joins the ledger as g970, first in the list.
+  `scripts/sprint19_f114_local.py` selects the 60 from the top of the
+  list, skipping 4 with their reasons (3 menus-only saved pages, 1
+  package archive), and writes one brief per paper with its telemetry
+  file. Sprint 19's reader and review prompts: Sprint 18's with the
+  Write-tool-only sentence and `--free-ids`. Selection tests proven red.
+  Snapshot as of 2026-11-25
+
+- **feat**: Task D steps 1 and 2 (F114, F57 folded in, #195). Snapshot as
+  of 2026-11-25. `scripts/sprint19_f114_ledger.py` added 456 papers to
+  F114's ledger as one-paper groups g514 to g969: F57's 151 never read,
+  and 305 read in part (303 of the planned 306; the other 3 are GitHub
+  repositories; plus 2 at `seen` read by a subagent, which no list held).
+  Each record's `file` is its local copy (a PDF, saved page or document),
+  or "" until a copy is fetched. A second run adds nothing.
+  `scripts/reading_list.py` (q6 = a, read only on the store) lists the
+  1,305 papers to read in full, ranked by q5 = b: `first`, then context
+  (hsbc-2026, the Dirac platforms, qml, qc, ml, world, method), then
+  citation count, no count last. Counts in
+  `manifests/sprint19_reading_ranking.json`, never in the store: OpenAlex
+  548, Semantic Scholar 712 (arXiv papers OpenAlex does not count, as in
+  Sprint 9), no count 45. `tests/test_reading_list.py` fails on a paper
+  twice or a paper to read missing; proven red
+
+- **fix**: Task C fresh-eyes review of e0904f1. The free id the read
+  checker names is now free of every id in the same file and of every
+  id it already suggested (it had said "take smith-2020-vqe" when that id
+  came later in the file, and given two papers one suggestion; proven
+  red). The checker also holds review `id_fix` targets and sign-off `add`
+  ids, as `f117_build_groups.written_ids` does. Other groups' files are
+  compared by name, not by resolved path: a run takes about 10 seconds,
+  down from 13 to 23
+
+- **feat**: Task C (F155, #194): `store/assertion_ids.py` with
+  `unique_assertion_id(record_id, name, taken)` (`prefixed`'s rule: the
+  record id's author and year, then more, before the name, until free).
+  `scripts/sprint13_g_check.py --free-ids` refuses a new assertion id that
+  the store, another group's file or saved papers of the release, an
+  earlier paper of the same file, or the record's own stored assertions
+  hold, and names the free id; a missing store is a problem, never a pass.
+  `scripts/f146_checks.py` names the given id one character from an
+  answered id that was not given. Sprint 18's g352 `vqe-definition`
+  collision reproduced (`live_store`) and given the free id review chose.
+  Proven red by injection (4 tests). Sprint 19's reader prompts run the
+  checker with `--free-ids` (Task D)
+
+- **fix**: Task A's fresh-eyes review (f5f0e58), each finding verified:
+  a line reporting an answered item no longer counts as a re-ask (only
+  open entries must be pasted whole); a bullet, numbered, bold-id or
+  upper-case title and "(Recommended)" now count as asking; a note after
+  the last entry no longer joins it; an unreadable DECISIONS file blocks
+  with its reason instead of failing silently. New tests, proven red with
+  the old pattern (4 of 4)
+
+- **process**: Task B (F150, #193): the full suite runs once per sprint,
+  before the Manual Validation hand-over; every later commit is gated by
+  `run_suite.py --changed`, and `gh pr ready` waits for CI. The workflow,
+  the checklist (Phases 5 and 7) and `scripts/run_suite.py` say once;
+  `tests/test_full_suite_once.py` fails on "twice" or on a workflow that
+  stops naming `--changed` as the gate, proven red by injection. The
+  checklist's Phase 5 line no longer names the export check retired in
+  ADR-0004 A7
+
+- **feat**: Task A (F151, #192): every q and i stored in full in
+  `docs/sprints/SPRINT_N_DECISIONS.md` before it is shown;
+  `SPRINT_19_DECISIONS.md` holds q1 to q7 with the team lead's answers.
+  `tests/test_sprint_documents.py` fails on a missing field, a count of
+  "(Recommendation)" other than one, fewer than two options or a reused id;
+  the Stop hook blocks a reply that asks an unstored item, leaves out an
+  open entry, or changes an entry's text (from Sprint 19 on). Both proven
+  red by injection. The checklist, retrospective doc, workflow and
+  `CLAUDE.md` name the file
+
+- **process**: Sprint 19 plan approved as amended (team lead, 2026-11-25):
+  q1 to q7 absorbed. F57's 151 papers and the 306 read only in part join
+  F114's ledger; F57 folded into F114; one combined list computed by
+  `scripts/reading_list.py`, ranked by F57's ranking (context, then
+  citations); 60 papers read this sprint in place of 40 + 30; a 4-sprint
+  card for papers with no abstract and no citation count. Tasks A to F,
+  issues #192 to #197
+
+- **docs**: Sprint 19 plan drafted (`docs/sprints/SPRINT_19_PLAN.md`),
+  Tasks A to G (F151, F150, F155, F114 at 40, F57 at 30, F152, F153),
+  with q1 to q4 for the team lead: where the 306 papers read only in
+  part belong, how F57's 30 are filled when at most 29 have a free copy,
+  which ledger papers F114's 39 are, and the plan. Full suite: once.
+  Draft PR #191 opened; status at Phase 3.7 Plan Approval
+
+- **docs**: Sprint 19 scope selected by the team lead (2026-11-24): F151,
+  F114 at 40 papers, F150 (a one-time change to the standard process),
+  F155, F152, F153 and F57 (the highest-priority 30). F57's card
+  refreshed with a 2026-11-24 snapshot: 151 papers are F57's to read, 29
+  with a free copy (fetcher dry run); 306 papers read only in part sit on
+  no card
+
+- **process**: Sprint 19 Phase 1: sprint-18 tagged on main's merge
+  commit (e85915d, PR #190); branch cut from Sprint 18's; status
+  advanced; CHANGELOG reconciled (every Sprint 18 day with commits has
+  entries: 2026-11-13, 19, 21, 22, 23 and 24; 2026-11-14 to 18 and 20
+  had none); Sprint 18's shipped cards pruned by hand; design-document
+  currency checked
+
+### 2026-11-13 to 2026-11-24 (Sprint 18, PR #183, merged to develop 2026-11-24 and to main via PR #190 the same day; tagged sprint-18)
 
 - **process**: Sprint 18 retrospective decisions confirmed by the team lead
   (2026-11-24): i1 = a, i2 = a, i3 = a, i4 = b, i5 = b. F155 revised: every

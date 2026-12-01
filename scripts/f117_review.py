@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT))
 
 from store import script_paths  # noqa: E402
 from store.grading import BASES  # noqa: E402
-from store.ingest import FULL_READ_MARK  # noqa: E402
+from store.ingest import CLAIM_TYPES, FULL_READ_MARK  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("f117_build_groups", ROOT / "scripts" / "f117_build_groups.py")
 build = importlib.util.module_from_spec(_spec)
@@ -65,6 +65,21 @@ S16_GROUPS = ("g133-r1", "g154-r1", "g155", "g156", "g333", "g334")
 S17_TAG = "Sprint 17 Task E, F114 (local read)"
 S17_READER = "Claude Sonnet 5.5 (F114 local reader, manifests/sprint17_f114_reads/READER_PROMPT.md)"
 S17_GROUPS = ("g230", "g295", "g296", "g348")
+# Sprint 18 Task D (INTAKE section 78): its reads ran under Sprint 18's prompt (committed d9ec0b2, before the reads).
+# Its 28 groups were first finalized as Sprint 15 reads; corrected 2026-11-30 (Sprint 19 q10 = a,
+# scripts/sprint19_q10_reader_correction.py).
+S18_TAG = "Sprint 18 Task D, F114 (local read)"
+S18_READER = "Claude Sonnet 5.5 (F114 local reader, manifests/sprint18_f114_reads/READER_PROMPT.md)"
+S18_GROUPS = ("g296-r1", "g349", "g350", "g351", "g352", "g353", "g354", "g355", "g356", "g357", "g358", "g359",
+              "g360", "g361", "g362", "g363", "g364", "g365", "g366", "g367", "g368", "g369", "g370", "g371", "g510",
+              "g511", "g512", "g513")
+# Sprint 19 Task D (INTAKE section 82): its reads ran under Sprint 19's prompt; its groups are the selection's briefs.
+# Before this, every group after Sprint 17's fell through to Sprint 15's tag: Sprint 18's 28 reviewed groups were
+# finalized as "Sprint 15 Task H" reads (found 2026-11-28; Sprint 19 q10).
+S19_TAG = "Sprint 19 Task D, F114 (local read)"
+S19_READER = "Claude Sonnet 5.5 (F114 local reader, manifests/sprint19_f114_reads/READER_PROMPT.md)"
+S19_GROUPS = tuple(s["brief"] for s in json.loads(
+    (ROOT / "manifests" / "sprint19_reading_ranking.json").read_text(encoding="utf-8"))["selected"])
 UNRECORDED = "Claude (F114 cloud session; the model is not in the result's commits, the launcher's default was Sonnet)"
 CHANGED = {"corrected", "narrowed", "widened", "contradicted"}
 
@@ -90,6 +105,13 @@ def stored_text(ids: list[str]) -> dict[str, tuple[str, str]]:
         conn.close()
 
 
+def later_prompt(g: str) -> tuple[str, str]:
+    """(tag, reader) for a read under a Sprint 15 or later local prompt (it carries figure_count), by group."""
+    return ((S19_TAG, S19_READER) if g in S19_GROUPS else (S18_TAG, S18_READER) if g in S18_GROUPS
+            else (S17_TAG, S17_READER) if g in S17_GROUPS
+            else (S16_TAG, S16_READER) if g in S16_GROUPS else (S15_TAG, S15_READER))
+
+
 def signoff(g: str) -> dict:
     """The coordinator's sign-off edits for the group (WORK/review/signoff/<g>.json), or none."""
     path = REVIEW / "signoff" / f"{g}.json"
@@ -108,8 +130,13 @@ TEXTS = build.cloud.WORK / "texts"
 
 def paper_text(path: str) -> str:
     """The paper's text as its reviewer reads it (REVIEW_PROMPT.md): its pages, separated by form feeds, and a page
-    whose text layer is thin replaced by "[OCR text of page N]" and that page's OCR text."""
+    whose text layer is thin replaced by "[OCR text of page N]" and that page's OCR text. A saved page or document
+    (HTML, Markdown) has no pages: its text is `source_text`'s, the text its reader had (Sprint 19: 18 of Task D's
+    papers are such files, and pdftotext refused each)."""
     from store.ocr import ocr_pages, page_texts
+    if Path(path).suffix.lower() != ".pdf":
+        from store.quotes import source_text
+        return source_text(path)
     ocr = ocr_pages(path).pages
     return "\f".join(f"[OCR text of page {n}]\n{ocr[n]}" if n in ocr else page
                      for n, page in enumerate(page_texts(path), 1))
@@ -214,7 +241,23 @@ def _settled(aid: str, v) -> tuple[str, str, str]:
         return "low", "", v[1]
     if isinstance(v, list) and len(v) == 3 and v[0] == "high" and v[1] in BASES and str(v[2]).strip():
         return "high", v[1], v[2]
-    raise ValueError(f"{aid}: a settled decision is \"low\", [\"low\", why] or [\"high\", basis, why], not {v!r}")
+    if _team_lead_set(v):
+        return v["grade"], "", ""
+    raise ValueError(f"{aid}: a settled decision is \"low\", [\"low\", why], [\"high\", basis, why] or "
+                     f"{{\"grade\": \"moderate\" | \"low\", \"decided\", \"why\"}}, not {v!r}")
+
+
+def _team_lead_set(v) -> bool:
+    """Sprint 19 q12 (team lead, 2026-11-29): a grade the team lead sets, MODERATE included, which the reviewer did
+    not propose. The reviewer's cause stays the base of the stored reason, and the decision is appended to it in the
+    Sprint 15 form ("Set MODERATE, the team lead's decision at Sprint 15 Manual Validation (Q4), 2026-11-04: ..."),
+    so the applier's TEAM_LEAD_GRADE rule sees it."""
+    return (isinstance(v, dict) and set(v) == {"grade", "decided", "why"} and v["grade"] in ("moderate", "low")
+            and all(isinstance(v[k], str) and v[k].strip() for k in ("decided", "why")))
+
+
+def settled_note(v: dict) -> str:
+    return f"Set {v['grade'].upper()}, the team lead's decision at {v['decided'].strip()}: {v['why'].strip()}"
 
 
 def decisions_of(g: str) -> dict:
@@ -237,6 +280,15 @@ def finalize(g: str, reviewed_on: str, stored: dict[str, str] | None = None) -> 
         if bad:
             raise ValueError(f"{g}: sign-off add: " + "; ".join(bad))
     its = items(g, stored)
+    # Sprint 19 q13 (team lead, 2026-11-29): the sign-off's claim_type_fix corrects a read's claim type before any
+    # grade is checked against it, as the applier grades it (full_read_apply.claim_type).
+    fix = signoff(g).get("claim_type_fix", {})
+    bad = sorted(i for i, t in fix.items() if t not in CLAIM_TYPES)
+    if bad:
+        raise ValueError(f"{g}: claim_type_fix names a claim type not in {CLAIM_TYPES}: {bad}")
+    for item in its:
+        if item["id"] in fix:
+            item["claim_type"] = fix[item["id"]]
     decisions = decisions_of(g)
     missing = [i["id"] for i in its if i["id"] not in decisions]
     if missing:
@@ -273,6 +325,22 @@ def finalize(g: str, reviewed_on: str, stored: dict[str, str] | None = None) -> 
                 continue
             proposed = grade
             grade, s_basis, s_why = _settled(item["id"], settled[item["id"]])
+            if _team_lead_set(settled[item["id"]]):
+                if proposed != "low":  # the reviewer's cause is the base of the stored reason, so it must be a LOW's
+                    raise ValueError(f"{item['id']}: a grade the team lead sets stands on the reviewer's LOW cause, "
+                                     f"and the reviewer proposed {proposed}")
+                if grade == "moderate" and item.get("claim_type") == "vendor-self-claim":
+                    raise ValueError(f"{item['id']}: settled MODERATE, but a vendor's own claim is LOW "
+                                     "(store.grading)")
+                note = settled_note(settled[item["id"]])
+                review.setdefault("settled", {})[item["id"]] = [grade, note]
+                if item["result_type"] == "theoretical":
+                    review["theory_low"][item["id"]] = why
+                # A stored HIGH the reader confirmed is never rebuilt from the read for a grade the team lead set: its
+                # value, provenance and quotes stay as stored, and only the grade and its reason change
+                # (full_read_apply.anchor_moves). The 2026-11-29 dry run: a rebuild from the read wrote values its
+                # quotes do not hold, and 7 read entries held no quotes at all.
+                continue
             if grade == "high":
                 if item.get("claim_type") == "vendor-self-claim":  # the applier refuses it (review of aabdd49)
                     raise ValueError(f"{item['id']}: settled HIGH, but a vendor's own claim is LOW (store.grading)")
@@ -297,20 +365,27 @@ def finalize(g: str, reviewed_on: str, stored: dict[str, str] | None = None) -> 
     held = {p["record_id"] for p in papers(g)}
     # F125 (Sprint 15 Task C): a re-entry group has no ledger entry; what it leaves unread is its brief's own "unread",
     # not its records' parent mark (NEXT_RELEASE) (review of 34034bd: a record that stayed unread could not be named).
-    if build.REENTRY.match(g):
+    split = build.part_groups.parts()
+    if g in split:  # a part group exists to read its record: one it does not hold is refused, not left unread
+        if set(split[g][1]) != held:
+            raise ValueError(f"{g}: a part group holds {sorted(held)}, not its records {sorted(split[g][1])}")
+        unread = {}
+    elif build.REENTRY.match(g):
         unread = build.reentry_briefs()[g][1]
     else:
         ledger = {r["record_id"] for r in
                   json.loads(build.cloud.LEDGER.read_text(encoding="utf-8"))["groups"][g]["records"]}
-        unread = {r: why for r, why in build.UNREAD.items() if r in ledger and r not in held}
+        # A record one of the group's parts read is that part's, never this group's unread: listed here, a re-entry
+        # would have to read it again (fresh-eyes review of 8b4d83a).
+        taken = build.part_groups.parts_of(g, split)
+        unread = {r: why for r, why in build.UNREAD.items() if r in ledger and r not in held and r not in taken}
     if unread:
         review["unread"] = unread
     local = {r for r in held if build.local_file(r)}
     # Sprint 15 Task H: a read under Sprint 15's prompt carries figure_count (its check requires it); it names that
     # sprint's prompt, not Sprint 14's (g062-r1 was first finalized as a Sprint 14 read)
     s15 = {p["record_id"] for p in papers(g) if "figure_count" in p}
-    later = ((S17_TAG, S17_READER) if g in S17_GROUPS else (S16_TAG, S16_READER) if g in S16_GROUPS
-             else (S15_TAG, S15_READER))
+    later = later_prompt(g)
     tag_of = {r: later if r in s15 else (LOCAL_TAG, LOCAL_READER) for r in local}
     whole = local and local == held and len(set(tag_of.values())) == 1  # read wholly by one sprint's local readers
     if whole:
@@ -333,8 +408,12 @@ def finalize(g: str, reviewed_on: str, stored: dict[str, str] | None = None) -> 
 # which is no item (review of aabdd49).
 SIGNOFF_TABLES = {"value_replace", "extra_quotes", "quote_edits", "anchor_fix", "context_fix", "requote", "drop",
                   "result_type_fix", "theory_low", "reenter",  # reenter: record id -> why (review of b185729)
+                  "claim_type_fix",  # claim_type_fix: id -> the coordinator's claim type (Sprint 19 q13)
                   "add"}  # add: new id -> {record_id, why, assertion}, merged by `papers` (F142 part 2)
-EDIT_TABLES = ("value_replace", "extra_quotes", "quote_edits", "anchor_fix", "context_fix", "result_type_fix")
+EDIT_TABLES = ("value_replace", "extra_quotes", "quote_edits", "anchor_fix", "context_fix", "result_type_fix",
+               "claim_type_fix")
+# What anchor_moves applies to a regraded row: its stored quotes' corrections, and the types its grade is read from.
+REGRADED_EDITS = ("quote_edits", "extra_quotes", "claim_type_fix", "result_type_fix")
 
 
 def _check_written(g: str, review: dict, ps: list[dict], own_requotes: set[str],
@@ -352,12 +431,19 @@ def _check_written(g: str, review: dict, ps: list[dict], own_requotes: set[str],
             problems.append(f"requote {i}: not a confirmed stored entry the applier rebuilds")
     written = ({i for i in new if i not in review.get("drop", {})}
                | {i for i, x in old.items() if i not in keep and (x["verdict"] in CHANGED or i in review["requote"])})
+    # A stored row the team lead regraded is written from the store (full_read_apply.anchor_moves), which applies only
+    # quote_edits and extra_quotes to its stored quotes, and grades it under claim_type_fix and result_type_fix
+    # (Sprint 19 q12, q13).
+    regraded = {i for i in review.get("settled", {}) if i in old and old[i]["verdict"] not in CHANGED}
     for table in EDIT_TABLES:
-        problems += [f"{table} {i}: an id the applier does not write" for i in review.get(table, {}) if i not in written]
+        problems += [f"{table} {i}: an id the applier does not write" for i in review.get(table, {})
+                     if i not in written and not (table in REGRADED_EDITS and i in regraded)]
     signed = [i for i in review["requote"] if i not in own_requotes and i in old]
     if signed and stored is None:
         stored = stored_certainty(signed)
     for i in signed:
+        if i in review.get("settled", {}):  # its grade is the team lead's, decided as an item (Sprint 19 q12)
+            continue
         will = "high" if i in review["graded_high"] else "low"
         was = (stored.get(i) or "").lower()
         if was and was != will:

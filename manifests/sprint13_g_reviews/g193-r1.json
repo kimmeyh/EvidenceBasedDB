@@ -1,0 +1,104 @@
+{
+ "group": "g193-r1",
+ "reviewed_on": "2026-11-29",
+ "tag": "Sprint 19 Task D, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint19_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "liu-setting-uniform-distribution-learning": [
+   "setup",
+   "Appendix A, p.9 fixes the data distribution to uniform; Section 2, p.2 states uniform sampling in training and testing and a polynomial-size training set. The paper's own setup."
+  ],
+  "liu-definition-efficient-learning": [
+   "definition",
+   "Definition 3, Appendix A, p.9: poly(d) samples, success probability at least 2/3, poly(d) time, 99% test accuracy, for every concept. The value matches."
+  ],
+  "liu-definition-dlp": [
+   "definition",
+   "Appendix A, p.9 defines DLP in these words. The value matches."
+  ],
+  "liu-concept-class-definition": [
+   "definition",
+   "Section 2, p.3 (Eq. 2) and Definition 6, Appendix B, p.10 define C = {fs} over Zp* and state that each concept maps half the elements to +1 and half to -1."
+  ],
+  "liu-hardness-assumes-fixed-prime-generator": [
+   "scope",
+   "Appendix B, p.10 states 'we assume a fixed p, g such that computing discrete log in Zp* is classically hard'. It is the paper's own stated assumption."
+  ],
+  "liu-lemma7-efficient-classical-sample-generation": [
+   "proved result",
+   "Lemma 7, Appendix B, p.10, proved right after it: draw y uniform, set the label by the interval, return (g^y, b). Uses no cited result."
+  ],
+  "liu-verification-challenge-definition": [
+   "definition",
+   "Appendix B, pp.11-12 defines the challenge: verifier picks a random concept via uniform s, accepts if more than 99% of labels are correct, and a prover passes if acceptance probability is at least 2/3."
+  ],
+  "liu-feature-map-constructed-before-training": [
+   "definition",
+   "Section 'Efficient learnability with QKE', p.4 (Eq. 3) defines the feature map, states it is fixed before training and maps x to an n-qubit state with k = n - t log n. Appendix D (p.19) repeats it."
+  ],
+  "liu-qke-procedure-definition": [
+   "definition",
+   "p.6 defines QKE: apply U^dagger(xj)U(xi) to |0^n> and measure the probability of the 0^n output. The same page describes running QKE for the kernel matrix, then the dual SVM classically."
+  ],
+  "liu-only-qke-needs-quantum-computer": [
+   "scope",
+   "p.6 states that QKE is the only subroutine of SVM-QKE that needs a quantum computer; Algorithms 1 and 2 (p.16) agree. The paper's own scope statement about its algorithm."
+  ],
+  "liu-finite-sampling-noise-in-qke": [
+   "setup",
+   "p.6 and Appendix C 3, p.16 state the noise setting: only noisy kernel estimates from finite sampling are available, even with full error correction. The paper models it as i.i.d. additive error with variance 1/R."
+  ],
+  "liu-noisy-kernel-error-model-lemma14": [
+   "setup",
+   "Lemma 14, item 4, p.21 states the noise model for K' with independent eij in [-1/2, 1/2] and mean 0 (plus variance at most 1/R). It is the error model the analysis assumes. Value omits the variance bound but says nothing wrong."
+  ],
+  "liu-soft-margin-slack-exponent-two": [
+   "setup",
+   "Appendix C 1, p.13: 'In this work, we focus on choosing p = 2, which becomes a quadratic program.'"
+  ],
+  "liu-open-problem-practical-feature-maps": [
+   "stated limit",
+   "Conclusions, p.7: the authors state that constructing feature maps for practical, classically challenging problems is an important future direction, next to their statement that the problem here is 'not practically motivated'. They state what the work does not cover."
+  ],
+  "qml-liu-speedup-problem-not-practical": [
+   "stated limit",
+   "Conclusions, p.7: the authors write that the problem demonstrating the speed-up 'is not practically motivated', and that the algorithm 'makes no additional assumptions on data access'. Both are their own statements of what their result covers."
+  ]
+ },
+ "theory_low": {
+  "liu-quantum-learnability-in-bqp": "Theorem 8 (quantum part) rests on Shor's algorithm taken by citation [42, 50]. The proof on p.11 says 'This algorithm can achieve 99% accuracy ... We omit the detailed proof here.' The 'with probability 1' remark is also unproved. Stated, not proved in this paper.",
+  "liu-theorem8-classical-learner-implies-dlp-algorithm": "The reduction proof (App. B, p.11) uses Lemma 4 (Blum-Micali [43, Theorem 3]) as a step, and Lemma 5 is also cited from [43] with 'implicitly implied' proof. A proof that rests on a specific other paper's theorem is not a proved result here.",
+  "liu-corollary9-prover-challenge": "Corollary 9, p.12 has no proof beyond 'Our hardness result implies'. The BQP-prover half rests on the omitted proof of Theorem 8's quantum part. The classical half rests on Theorem 8, which uses cited Lemma 4 of [43].",
+  "liu-feature-state-preparation-uses-shor-fault-tolerant": "Preparation of the feature state is attributed to [44] on p.4. The O~(n^3) gate count in App. D 1 (p.17) comes from the cited discrete-log algorithm [42, 50, 53], and the circuit is described, not proved. A construction taken from cited work, not a proved result.",
+  "liu-interval-states-inner-product-is-intersection": "Definition 11, p.18 defines interval states, but the inner-product-equals-intersection statement is an informal 'as a consequence' remark inside the definition. It is not a definition and is not proved. Informal argument.",
+  "liu-lemma12-kernel-estimation-as-hard-as-dlp": "The proof (p.18) reduces to the promise problem DLP_1/2 and then invokes Lemma 5, taken from Blum-Micali [43], for the final step. It also treats only k = n-3 and says it 'can be generalized'. A proof resting on a cited result is not a proved result here.",
+  "liu-large-margin-property-main-text": "Main-text summary (p.5) of the large margin property with no proof there. The formal version is in Appendix D 2. It is also the authors' claim in prose.",
+  "liu-halfspace-state-margin-property-formal": "App. D 2, p.19 lists the overlap fractions as 'the following property' with no derivation of the overlap value or of the 1 - Delta fractions. The outlier probability is stated, not proved. Not a proved result.",
+  "liu-dual-svm-robust-to-kernel-perturbation": "p.6 is a proof sketch that rests on 'standard perturbation analysis of positive definite quadratic programs [46]'. The precise result is Lemma 16, taken from [46, Theorem 2.1]. A cited result.",
+  "liu-lemma19-noise-robustness-shots": "The proof (pp.23-24) uses Lemma 16, which is [46, Theorem 2.1], as the key step, plus Lemma 18 and Markov. A proof that uses a specific other paper's theorem is not a proved result here. The statement itself is quoted correctly.",
+  "liu-lemma21-margin-generalization-bound": "The proof in Appendix E, pp.26-27 uses the soft-to-hard margin trick of [36], the fat-shattering bound of [36] and Lemma 24 ([33, Corollary 3.3]). It rests on cited results. The quotes also drop the bound formula, so the conditions are incomplete.",
+  "liu-stronger-generalization-bound-away-from-zero": "pp.6-7 main-text description of the result in prose. The formal statement is Lemma 21, whose proof rests on cited results [33, 36]. The authors' own description of their result.",
+  "liu-final-test-error-bound-m-minus-one-third": "The bound in Theorem 22's proof (p.25) chains through Lemma 21 (cited [33, 36]) and Lemma 19 (cited [46, Theorem 2.1]). The choice t = c/3 and the arithmetic are right, but the derivation depends on cited theorems. Not a proved result here.",
+  "liu-end-to-end-quantum-advantage-claim": "The authors' summary claim (abstract p.1, p.4). It rests on theorems that use cited steps and on the unproven classical hardness of DLP. An authors' claim, not settled by the paper.",
+  "qml-dlp-concept-class-classically-hard": "Theorem 1 is proved only by the reduction in Appendix B, which uses Lemma 4 (Blum-Micali [43, Theorem 3]) and Lemma 5 (proof 'implicitly implied' by [43]) as steps. The result is also conditional on classical hardness of DLP. The passage lacks a proof that stands inside this paper.",
+  "qml-svm-qke-learns-dlp-concept-class": "Theorem 2 (Theorem 22, p.25) is proved through Lemma 19, which uses [46, Theorem 2.1], and Lemma 21, which uses [33, 36]. It also depends on the feature-state circuit that calls Shor's algorithm, taken from [44] and [42, 50]. The passage rests on cited results."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "qml-dlp-concept-class-classically-hard": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 19 (q12), 2026-11-29: the stored HIGH lowered one level, not to the review's LOW (\"for all the 39 that were high, move them to MODERATE\")"
+  ],
+  "qml-svm-qke-learns-dlp-concept-class": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 19 (q12), 2026-11-29: the stored HIGH lowered one level, not to the review's LOW (\"for all the 39 that were high, move them to MODERATE\")"
+  ]
+ },
+ "extra_quotes": {
+  "qml-dlp-concept-class-classically-hard": [
+   "Theorem 1. Assuming the classical hardness of DLP, no efficient classical algorithm can achieve 1 2 + 1 poly(n) test accuracy for C."
+  ]
+ }
+}

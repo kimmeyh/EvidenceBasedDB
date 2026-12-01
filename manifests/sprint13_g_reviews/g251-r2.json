@@ -1,0 +1,160 @@
+{
+ "group": "g251-r2",
+ "reviewed_on": "2026-11-29",
+ "tag": "Sprint 19 Task D, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint19_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "ccc-layer-parameters-at-most-5n": [
+   "proved result",
+   "Section III.B, p.7: the 5n count (n phase, n x-rotation, 3n single qubit gates) follows from the rewritten form (10) and the proof of Observation 2 on the same page. The exception for the last layer is carried in the quote. The count needs no uniqueness."
+  ],
+  "ccc-obs3-ancilla-interference-estimate": [
+   "proved result",
+   "Observation 3, Section IV.C, p.10: stated with its conditions (A and B conditioned on an ancilla). The proof builds the ancilla state, applies a Hadamard and derives p(a=0) = 1/2 + 1/2 Re<A|B>, hence Re<A|B> = 2p(a=0) - 1. The proof is in the paper (Hadamard test, a textbook tool)."
+  ],
+  "ccc-inference-four-steps-definition": [
+   "definition",
+   "Section II, p.3: the paper defines its own inference as four steps (state preparation, model circuit, measurement of the first qubit, postprocessing with a bias and a step function). Equation 1 and Figure 3 agree."
+  ],
+  "ccc-scope-binary-classification": [
+   "scope",
+   "Section II, p.3 (X = R^N, Y = {0,1}) and Section V.1, p.12 ('we limit ourselves to the case of binary classification' and one-versus-all subtasks). The paper states its own task scope."
+  ],
+  "ccc-amplitude-encoding-requirements": [
+   "setup",
+   "Section II.A, p.4: the paper states N must be a power of 2, the input must be unit length, and zero padding is used when N is not a power of 2. This is its own encoding setup."
+  ],
+  "ccc-normalisation-distortion-limit": [
+   "stated limit",
+   "Section II.A, p.4: the authors state that normalisation can pose a bigger challenge than padding because some data sets become significantly distorted. It is a caveat on their own encoding. They then propose non-zero padding as a possible fix."
+  ],
+  "ccc-tensorial-feature-map-definition": [
+   "definition",
+   "Section II.A, p.4: the paper defines the tensorial feature map as preparing d copies of the state, |psi> to |psi>^(x d), with a worked example for N = 2, d = 2."
+  ],
+  "ccc-qubit-count-d-log2-n": [
+   "setup",
+   "Section IV.E.1, p.11: a count taken directly from the paper's own encoding (log2 N qubits per copy, d copies). The 1000-dimensional example with n = 10 is correct. A definitional count of its own circuit width, not a theorem. The paper's neighbouring '50 qubits, d = 5' example is not part of this value."
+  ],
+  "ccc-training-extra-ancilla-qubit": [
+   "setup",
+   "Section IV.E.1, p.11: the paper states its inner product subroutine needs one extra ancilla qubit. This is consistent with Observation 3, p.10, which adds an ancilla."
+  ],
+  "ccc-model-circuit-gate-count-polynomial": [
+   "setup",
+   "Section IV.E.1, p.11: the gate count K n + sum n/gcd(n, r_k) is the direct count of the code block defined in Section III.A, Equation 9 (n single qubit gates and n/gcd(n,r) controlled gates per block). It is a size of the paper's own circuit, not a theorem. The 'polynomial in the number of qubits' holds for the K the paper uses."
+  ],
+  "ccc-reachable-states-limit-flexibility": [
+   "stated limit",
+   "Section III, p.6: the authors state that U|0...0> exhausts only a small subset of the Hilbert space and that this limits the flexibility of the classifier. It is a limit they state on their own architecture."
+  ],
+  "ccc-single-qubit-gate-three-parameters": [
+   "definition",
+   "Section II.B.1, p.5, Equation 6: the paper defines the gate with four parameters {alpha, beta, gamma, phi}, drops the global phase and keeps three learnable parameters per gate. The unitary form is cited to [30] but the value states only the paper's own parametrisation."
+  ],
+  "ccc-qubit-dropout-definition": [
+   "definition",
+   "Section IV.D, p.10: the paper defines its qubit dropout (select and measure one qubit at random, set it aside for N_dropout epochs, re-add it, drop another or none)."
+  ],
+  "ccc-cost-function-least-squares": [
+   "setup",
+   "Section IV.A, p.8: the paper states its own cost function, a standard least-squares objective, with the formula."
+  ],
+  "ccc-no-regularisation-term-in-cost": [
+   "scope",
+   "Section IV.A, p.8: the authors state they do not consider regularisation in this paper, and that a regulariser could be added with no extra quantum processing. This is their own scope."
+  ],
+  "ccc-single-batch-gradient-descent-setup": [
+   "setup",
+   "Section IV.A, p.9: the paper states it uses single-batch gradient descent, B = 1, with one randomly sampled training input per iteration."
+  ],
+  "ccc-hybrid-training-scheme-rationale": [
+   "setup",
+   "Section IV, p.8: the paper states its training design as a hybrid scheme: classical parameter updates plus quantum extraction of gradients. The stated reason (no classical access to the gradients) is the authors' own design rationale for this scheme."
+  ],
+  "ccc-simulation-implementation-classical-fsharp": [
+   "setup",
+   "Section V, p.12: the paper states the classifier was implemented on a classical computer in F#, and Section IV.E.3 and Section V call the experiments simulations. Grade on 'setup', the paper's own computational setup. 'Stated limit' is the wrong basis, since this is not a caveat about results."
+  ],
+  "ccc-table2-dataset-features": [
+   "setup",
+   "Table II, p.13: feature counts 32, 60, 13, 256, 256 for CANCER, SONAR, WINE, SEMEION, MNIST256. The paper's own benchmark table. They agree with the padding described in Section V.1."
+  ],
+  "ccc-table2-dataset-classes-and-samples": [
+   "setup",
+   "Table II, p.13: classes 2, 2, 3, 10, 10 and samples 569, 208, 178, 1593, 2766 in the stated order. The paper's own benchmark table."
+  ],
+  "ccc-preprocessing-padding-renormalise": [
+   "setup",
+   "Section V.1, p.12-13 and Table II: all data except MNIST padded non-informatively to the nearest power of 2, then renormalised to unit norm. The paper's own preprocessing."
+  ],
+  "ccc-mnist-coarse-grained-256": [
+   "setup",
+   "Section V.1, p.12 and Table II: MNIST vectors coarse-grained to dimension 256. The paper's own preprocessing."
+  ],
+  "ccc-limited-flexibility-no-feature-maps": [
+   "stated limit",
+   "Section V.2, p.13: the authors state that without feature maps their classifier has limited flexibility, so comparison with state-of-the-art models gives little insight. It is a caveat they state on their own model and comparison."
+  ],
+  "ccc-six-classical-benchmark-models": [
+   "setup",
+   "Section V.2, p.13 and Table III: six classical models (PERC, MLPlin, MLPshal, MLPdeep, SVMpoly1, SVMpoly2) chosen for mathematical relation to the classifier. The paper's own benchmark setup."
+  ],
+  "ccc-mlp-benchmark-architectures": [
+   "setup",
+   "Figure 8 caption, p.14: the three network architectures as described. Text on p.14 and Table III agree. The paper's own benchmark setup."
+  ],
+  "ccc-table3-qc-hyperparameters": [
+   "setup",
+   "Table III, p.13: the QC row gives 'entangling circuit architecture' as fixed and 'dropout rate, number of blocks, range' as variable. The paper's own benchmark setup."
+  ],
+  "ccc-qc-trainable-parameter-range": [
+   "setup",
+   "Section V.2, p.13: the paper states its QC uses one to three entangling layers, the gate range and the parameter range, and its per-dataset selection rule. The formulas are the paper's own setup statement, quoted as it states them."
+  ],
+  "ccc-table4-parameters-semeion-mnist": [
+   "setup",
+   "Table IV, p.14 (checked on the rendered page): the row values match the quotes. SVM 1593 for SEMEION equals its sample count in Table II. The MNIST256 SVM value 800 is not tied to the 2766 samples in the text. The value only reports what the paper's table lists."
+  ],
+  "ccc-crossvalidation-protocol": [
+   "setup",
+   "Section V.3, p.14: 5-fold crossvalidation with 10 repetitions, averaged over 50 repetitions, except the QC model on SEMEION and MNIST256. The paper's own evaluation protocol."
+  ],
+  "ccc-qc-single-repetition-semeion-mnist-limit": [
+   "stated limit",
+   "Section V.3, p.14: the authors state that because of the simulation cost only one repetition of the 5-fold cross-validation was run for QC on SEMEION and MNIST256. It limits their own results and says what was not run."
+  ],
+  "ccc-limit-overfitting-still-present": [
+   "stated limit",
+   "Section VI, p.16: the authors list, among the unexplored questions, that their slim circuit design still suffers from overfitting. Section V.3, p.15 says the same for SONAR and WINE. A caveat they state on their own work."
+  ],
+  "ccc-limit-larger-benchmarks-needed": [
+   "stated limit",
+   "Section VI, p.16: the authors state that numerical benchmarks on larger datasets are needed to analyse the effect of logarithmically few parameters. This says what their evaluation does not cover."
+  ],
+  "ccc-open-problem-feature-maps-and-convergence": [
+   "stated limit",
+   "Section VI, p.16: the authors state that the power of feature maps and the convergence and representational properties remain open and need further study. These are limits on what their work covers."
+  ],
+  "ccc-polylog-parameters-amplitude-encoding": [
+   "setup",
+   "Section I, p.2 and Section III, p.6: the paper states the number of parametrised gates grows polynomially with the number of qubits, so parameters are poly-logarithmic in the input dimension. This follows by construction from the circuit design (3 parameters per gate, gate count from Equation 9 as in Section IV.E.1, p.11). It is a property of the paper's own design, not a measurement."
+  ]
+ },
+ "theory_low": {
+  "ccc-obs2-block-rewrite": "Observation 2, Section III.B, p.7: the proof is a gate-transformation sketch. It never argues the 'uniquely' in the statement, and it has typos (two 'In case a = 0' branches). The value repeats 'uniquely', so the passage does not settle it.",
+  "ccc-gradient-classical-lcu-term-count": "Section IV.C, p.9-10: the 'J is either 2 or 4' count does not match Equations 12 to 14. Equation 12 gives one term for alpha on a single qubit gate and Equations 13 and 14 give two. The count is asserted, not derived, and the paper restricts it to 'no parameter tying'. A stated count that its own equations do not support.",
+  "ccc-controlled-gate-derivative-identity": "Section IV.C, p.10: the identity d C(G) = 1/2 (C(dG) - C(-dG)) is stated with no derivation. It is not a theorem with a proof in the paper. It is not a standard textbook result named by the paper. textbook, stated not proved (F129).",
+  "ccc-code-block-entangling-example-n4": "Section III.A, p.7: one worked example. The state is given, but the claim that the marginal density matrix is completely mixed is stated with no derivation. It is not a theorem or a proved result.",
+  "ccc-gate-layers-symmetric-linear-layers": "Section III.C, p.8: the sentence is the authors' interpretation (an analogy to a neural network with symmetric unitary layers), drawn from the example matrices. It is not a definition and not a proved result."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "ccc-state-preparation-cost-caveat": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 19 (q12), 2026-11-29: the stored HIGH lowered one level, not to the review's LOW (\"for all the 39 that were high, move them to MODERATE\")"
+  ]
+ }
+}
