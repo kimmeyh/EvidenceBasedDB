@@ -982,7 +982,7 @@ and in git. Remaining items below.
 - Depends on: nothing. Target: the Sprint 19 plan (team lead, q18 = b,
   2026-11-22); Sprint 18 keeps its second full run after the retrospective.
 
-**F151. Every question, decision and improvement stored in full in one file per sprint, and re-asked from it in full (~60m [no-history] timebox) Priority 10** (NEW 2026-11-22, team lead at Sprint 18 Manual Validation: "Add to backlog for next sprint: please store all quesitons, decisions and Improvement in full. If you still need an answer to one and it has scrolled off the screen, always re-ask with the full contents every time (it is to hard to scroll back to find them).")
+**F151. Every question, decision and improvement stored in full in one file per sprint, and re-asked from it in full (~60m [no-history] timebox) Priority 10** (NEW 2026-11-22, team lead at Sprint 18 Manual Validation: "Add to backlog for next sprint: please store all questions, decisions and Improvement in full. If you still need an answer to one and it has scrolled off the screen, always re-ask with the full contents every time (it is to hard to scroll back to find them).")
 - Phase: Process (presentation)
 - Value: this makes every open question findable in one file, and makes
   each re-ask an exact copy, so the team lead never scrolls back to find

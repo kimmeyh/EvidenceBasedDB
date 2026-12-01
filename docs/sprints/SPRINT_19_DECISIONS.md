@@ -1,7 +1,7 @@
-# Sprint 19 Decisions
+que# Sprint 19 Decisions
 
 Every question (q) and improvement (i) of Sprint 19, stored in full (F151,
-team lead 2026-11-22: "please store all quesitons, decisions and
+team lead 2026-11-22: "please store all questions, decisions and
 Improvement in full. If you still need an answer to one and it has
 scrolled off the screen, always re-ask with the full contents every
 time").

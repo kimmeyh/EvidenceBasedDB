@@ -28,7 +28,7 @@ line with this repository's architecture, its agile practice and its
 risk-based, automated testing.
 
 **Stored in full before it is shown (F151, Sprint 19; team lead
-2026-11-22: "please store all quesitons, decisions and Improvement in
+2026-11-22: "please store all questions, decisions and Improvement in
 full ... always re-ask with the full contents every time").** From Sprint
 19 on, every item is written first to `docs/sprints/SPRINT_N_DECISIONS.md`
 as a `## qN.` or `## iN.` entry, with an `- Asked:` date and every field
