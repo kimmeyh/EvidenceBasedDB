@@ -485,6 +485,52 @@ def test_allows_an_answer_request_with_every_open_entry_pasted(tmp_path, message
     assert proc.returncode == 0, proc.stderr
 
 
+# Sprint 19 retrospective i2 (team lead, 2026-11-30): a choice asked in prose is blocked from Sprint 19 on, in every
+# phase, and a status footer no longer hides the paragraph above it.
+FOOTER_LINE = "11/30/2026 1:04pm | Sprint 19 Phase 5.3 Manual Validation"
+
+
+def _run_at_footer_time(repo: Path, branch: str, message: str) -> subprocess.CompletedProcess:
+    payload = {"repo_override": str(repo), "branch_override": branch, "last_assistant_message": message,
+               "now_override": "2026-11-30T13:04:00", "ci_checks_override": []}
+    return subprocess.run([sys.executable, str(HOOK)], input=json.dumps(payload), capture_output=True, text=True)
+
+
+@pytest.mark.parametrize("message", [
+    "Step 3 does not match.\n\nTell me how to continue. For example: finish the fix, or check step 3 first.",
+    "The fix is half done.\n\nShould I finish it now or after step 3?\n\n" + FOOTER_LINE,
+    "Done.\n\nDo you want the viewer changed too.\n\n" + FOOTER_LINE,
+])
+def test_blocks_a_choice_asked_in_prose_from_sprint_19_on(tmp_path, message):
+    """The message of 2026-11-30 that ended "Tell me how to continue. For example: ...". Proven red 2026-11-30:
+    with `return None` as the first statement of prose_ask_error (INJECTED), all three allowed the stop; with the
+    footer skip removed from _tail (INJECTED), the two footer cases allowed it."""
+    repo = _decisions_repo(tmp_path, ANSWERED_Q2)
+    proc = _run_at_footer_time(repo, S19_BRANCH, message)
+    assert proc.returncode == 2 and "question in prose" in proc.stderr, proc.stderr
+
+
+@pytest.mark.parametrize("branch, message", [
+    (S19_BRANCH, "Task A is done. Handing over.\n\n" + FOOTER_LINE),
+    (S19_BRANCH, "Task D waits on q1.\n\n" + _shown(OPEN_Q1) + "\nAnswer \"q1. a\".\n\n" + FOOTER_LINE),
+    (S19_BRANCH, "What was asked: \"should I proceed?\" is quoted mid-report.\n\nThe work continues."),
+    ("feature/20261113_Sprint_18", "Done.\n\nTell me how to continue."),
+])
+def test_allows_a_report_a_titled_item_or_a_sprint_before_19(tmp_path, branch, message):
+    repo = _decisions_repo(tmp_path, OPEN_Q1 + "\n" + ANSWERED_Q2 if "q1" in message else ANSWERED_Q2)
+    proc = _run_at_footer_time(repo, branch, message)
+    assert proc.returncode == 0, proc.stderr
+
+
+def test_a_footer_does_not_hide_a_question_from_the_window_check(tmp_path):
+    """Before i2, a Phase 4 question followed by the footer passed the auto-advance check. Proven red 2026-11-30
+    with the footer skip removed from _tail (INJECTED)."""
+    repo = _scratch_repo(tmp_path, _status())
+    footer = "11/30/2026 1:04pm | Sprint 4 Phase 4.1 Execution"  # a Phase 4 footer; "Manual Validation" is a cited stop
+    proc = _run_at_footer_time(repo, SPRINT_BRANCH, "Task C is done.\n\nShall I start Task D?\n\n" + footer)
+    assert proc.returncode == 2 and "auto-advance window" in proc.stderr, proc.stderr
+
+
 # F158: "always present the sprint plan for approval". Before approval, a message that asks for it shows every task.
 PLAN = ("# Sprint 4 plan\n\n## Tasks\n\n| # | Task | Est |\n|---|---|---|\n"
         "| A | **F1, the first task.** Its scope. | 30m |\n"

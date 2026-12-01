@@ -1216,6 +1216,28 @@ and in git. Remaining items below.
   request) still pass.
 - Depends on: F151.
 
+**F159. A paper's "Checked against source" agrees with its reads (~90m) Priority 40** (NEW 2026-11-30, Sprint 19 retrospective i4, taken as recommended under the team lead's "do as recommended")
+- Phase: Store (paper fields)
+- Platform: `paper_fields.checked_against_source`, `paper_reads`,
+  `scripts/view.py`, `store/export.py`, ADR-0005 section 2.
+- Value: one answer to "when was this paper last checked against its
+  source", computed from the reads, as ADR-0005 A7 asks of determinate
+  facts.
+- Evidence (a snapshot as of 2026-11-30): Sprint 19 Manual Validation
+  step 3 showed `qci-applications-portfolio-optimization-on-dirac-3`
+  "Checked against source: 2026-10-15", while its reads (shown since
+  q15, 19f0810) include a coordinator check on 2026-11-29. The field is
+  written once at intake; no later apply updates it.
+- How: decide in refinement, as an ADR-0005 amendment, between (a) the
+  view and export compute the line from the newest coordinator read, the
+  field kept as the intake record and labeled so, and (b) every apply
+  that writes a coordinator read also updates the field. ADR-0005
+  section 2 requires the field on a "read" paper, so (a) keeps the
+  schema.
+- Acceptance: for every paper with a coordinator read, the line shown
+  matches its newest one; a test fails when they differ.
+- Depends on: nothing.
+
 ## Design documents governing this repository
 
 - `docs/adr/0004-evidence-based-db.md` -- ACCEPTED, early-innovation, does NOT

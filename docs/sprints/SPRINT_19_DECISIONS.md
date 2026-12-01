@@ -624,3 +624,134 @@ combined list?"; the revised entry is the one answered.
     - Pro: Sprint 19 closes sooner.
     - Con: as b until the card is done.
 - **Answer** (team lead, 2026-11-30): "q15 a".
+
+## i1. Every Manual Validation step is run, and its output matched, before the hand-over
+- Asked: 2026-11-30
+- What it is: the team lead's retrospective item (2026-11-30: "Please
+  suggest an improvement during retrospective"). Each hand-over step's
+  command and the exact phrases its "Expect" line promises are stored in
+  `docs/sprints/SPRINT_N_VALIDATION.json`. A new script,
+  `scripts/validation_steps.py`, runs every command and fails any step
+  whose output lacks a promised phrase. The hand-over is sent only after
+  it passes, and its steps are written from that file. A Phase 5 line in
+  `docs/SPRINT_EXECUTION_WORKFLOW.md` says so.
+- What it prevents and/or catches: a step that does not show what it
+  promises (Sprint 19 step 3: never run; the viewer printed no read) and
+  a defect in a step's output that a reading missed (step 2: "NOT
+  upgraded Set LOW", 41 records). Caught at the hand-over, before the
+  team lead runs anything.
+- Prevention or control: control (it checks each step's output after
+  the work is done).
+- Long-term value: every hand-over's steps are proven to work as
+  written; the team lead's time goes to the product, not to finding the
+  steps' errors.
+- Evidence: Sprint 19, 2026-11-30: 2 of 4 steps were wrong at the first
+  hand-over; fixing them cost two decisions (q14, q15), 3 commits and
+  about 3 hours of elapsed time, and a second hand-over.
+- Extends: Phase 5 "What Manual Validation is, and is not"
+  (`docs/SPRINT_EXECUTION_WORKFLOW.md`); the memory rule written
+  2026-11-30.
+- Effort: a. about 60m, 3 files and a test; run cost about 10 s once
+  per hand-over. b. about 5m; nothing to run. c. about 10m now (a card).
+- Options:
+  - **a. (Recommendation)** Now: the steps file, the script, its test
+    (proven red), the workflow line, and Sprint 19's own 4 steps stored
+    and run.
+    - Pro: the check runs the commands, so a step cannot be written from
+      belief; it starts with Sprint 20's hand-over.
+    - Con: a phrase list checks presence, not meaning; a reading of the
+      output is still needed.
+  - **b.** A workflow line and the memory rule only.
+    - Pro: 5 minutes.
+    - Con: a rule in a document decays; the memory rule alone did not
+      stop step 3 (the earlier rule already required error-free steps).
+  - **c.** A backlog card for a later sprint.
+    - Pro: Sprint 19 closes sooner.
+    - Con: Sprint 20's hand-over goes out unchecked.
+
+## i2. A question asked in prose, or above the status footer, is blocked
+- Asked: 2026-11-30
+- What it is: the Stop hook
+  (`.claude/hooks/block_procedural_question_stop.py`) blocks, from
+  Sprint 19 on and in every phase, a message whose last paragraph asks
+  the team lead to choose in prose ("tell me how to continue", "shall
+  I", "do you want", a final "?") with no stored q or i item. It also
+  skips a final status-footer paragraph when it looks for the last
+  paragraph; today the footer hides any question above it, in this
+  check and in the Phase 4 auto-advance check.
+- What it prevents and/or catches: a decision asked in prose, which
+  cannot be answered with an item and a letter (2026-11-30: "Tell me
+  how to continue. For example: ..."; the team lead: "Is there a
+  question, decision or improvement you are trying to ask? how should
+  you ask it?").
+- Prevention or control: control (the hook blocks the reply before it
+  is sent).
+- Long-term value: every question reaches the team lead in the i1/q1
+  shape, stored first; the Phase 4 window check works on messages that
+  end with the footer, as every milestone message does.
+- Evidence: once in Sprint 19 (2026-11-30, about 10 minutes to redo);
+  the footer gap found while checking it: a footer as the last
+  paragraph leaves `_tail` with only the footer to read.
+- Extends: F151, F158; the Phase 4 auto-advance check (F15).
+- Effort: a. about 30m, the hook and its tests; run cost under 0.1 s
+  per stop. b. about 15m. c. 0.
+- Options:
+  - **a. (Recommendation)** Now: both changes, tests proven red.
+    - Pro: closes the prose path and the footer gap together.
+    - Con: a final "?" in quoted text is blocked too; quote it in a code
+      block or move it.
+  - **b.** Now: the footer gap only.
+    - Pro: smaller.
+    - Con: a prose decision still passes outside Phase 4.
+  - **c.** Skip, track.
+    - Pro: nothing changes.
+    - Con: both gaps stay.
+
+## i3. No file changes while the commit gate runs
+- Asked: 2026-11-30
+- What it is: on 2026-11-30 the decisions file was edited while
+  `run_suite.py --changed` ran; the gate marked the run INVALID and it
+  was run again.
+- What it prevents and/or catches: a gate run lost to its own guard.
+- Prevention or control: prevention.
+- Long-term value: small; the guard already catches it.
+- Evidence: once in Sprint 19 (about 14 minutes lost); once before
+  (the Phase 5 recorded run, 2026-11-30).
+- Extends: `scripts/run_suite.py`'s still-tree check.
+- Effort: a. 0; b. about 10m (a Phase 4 line).
+- Options:
+  - **a. (Recommendation)** Skip, track: the guard catches it, and the
+    cost is a rerun.
+    - Pro: no new rule.
+    - Con: a third time costs another rerun.
+  - **b.** A workflow line: edit nothing while a gate runs.
+    - Pro: written down.
+    - Con: a document rule the guard already enforces.
+
+## i4. "Checked against source" is a stored copy of what the reads already say
+- Asked: 2026-11-30
+- What it is: a backlog card, F159. The paper field
+  `checked_against_source` is written once and not updated by later
+  reads, so it shows 2026-10-15 for a paper read again on 2026-11-29.
+  The `paper_reads` rows hold the same facts, current. F159 decides
+  whether the field is computed from the reads, or kept only as the
+  first check's record and labeled so.
+- What it prevents and/or catches: a stale date shown as a paper's
+  latest check (seen at Manual Validation step 3).
+- Prevention or control: prevention (one source for the fact).
+- Long-term value: the store's rule that a determinate fact is
+  computed, never stored, holds for read history too.
+- Evidence: Sprint 19 step 3 (2026-11-30); q15 made the reads visible,
+  so the two now disagree on screen.
+- Extends: ADR-0005 section 2 (`checked_against_source`), ADR-0005 A7,
+  q15.
+- Effort: a. about 10m now (the card); the work about 90m, a schema
+  question and the 2,373 paper rows.
+- Options:
+  - **a. (Recommendation)** Card F159, priority 40, a Sprint 20
+    candidate.
+    - Pro: sized and decided in refinement, with its ADR question.
+    - Con: the stale line stays on screen until then.
+  - **b.** Skip, track.
+    - Pro: nothing to do.
+    - Con: two answers to one question on every paper view.

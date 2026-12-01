@@ -51,6 +51,12 @@ entry anywhere and asks for an answer ("Answer with", "your answer",
 2026-11-29: "always re-ask the full questions ... before asking for their
 answers").
 
+And on a sprint branch from Sprint 19 on, in every phase (Sprint 19
+retrospective i2): a message whose last paragraph asks the team lead a
+choice in prose ("tell me how to continue", "shall I", a final "?") and
+carries no titled q or i item is blocked. A final status-footer paragraph
+is skipped when the last paragraph is found, here and in the window check.
+
 And on a sprint branch, before `plan_approved` is true, a message that asks
 for plan approval must show every task title of the plan's Tasks table
 (F158: "always present the sprint plan for approval").
@@ -218,6 +224,10 @@ def _tail(text: str) -> list[str]:
     "1. Yes  2. No" is still a question, and the "?" is on the paragraph
     ABOVE the list -- checked per paragraph, not on the joined text)."""
     paras = _paragraphs(text)
+    # Sprint 19 retrospective i2: a status footer ends every milestone message, and as the last paragraph it hid
+    # any question above it, so the paragraph before a footer is the tail.
+    if len(paras) >= 2 and FOOTER.match(paras[-1]) and "\n" not in paras[-1]:
+        paras = paras[:-1]
     if not paras:
         return []
     tail = [paras[-1]]
@@ -274,6 +284,27 @@ def decisions_entries(text: str) -> dict[str, tuple[str, bool]]:
         entry = "\n".join(body).strip()
         out[m.group(1)] = (entry, not ANSWER_LINE.search(entry))
     return out
+
+
+# Sprint 19 retrospective i2 (team lead, 2026-11-30: "Is there a question, decision or improvement you are trying to
+# ask? how should you ask it?"): from Sprint 19 on, in every phase, a choice put to the team lead in prose is blocked.
+# The message that asked it ended "Tell me how to continue. For example: ...", which no check read as an ask.
+PROSE_ASK = QUESTION_PATTERNS + [
+    re.compile(r"(?i)\btell\s+me\s+(how|which|whether|if|what)\b"),
+    re.compile(r"(?i)\bshould\s+i\b"),
+]
+
+
+def prose_ask_error(message: str, sprint: int) -> str | None:
+    """The asking words when the message's last paragraph asks a choice in prose and carries no titled item."""
+    if sprint < DECISIONS_FROM_SPRINT or (RECOMMENDATION.search(message) and ASKED_ITEM.search(message)):
+        return None
+    tail = _tail(message)
+    if any(p.rstrip().endswith("?") for p in tail):
+        return "a question mark"
+    joined = "\n\n".join(tail)
+    hit = next((m for m in (p.search(joined) for p in PROSE_ASK) if m), None)
+    return f'"{hit.group(0)}"' if hit else None
 
 
 def _flat(text: str) -> str:
@@ -441,6 +472,25 @@ def main() -> int:
             "that needs an answer re-shows EVERY open entry, pasted from the file\n"
             "unchanged. A fact that changed goes in a dated \"Changed since asked\"\n"
             "note under the entry, never an edit of the entry.\n"
+            "\n"
+            "Bypass (team-lead-sanctioned only): rename the branch to include\n"
+            "allow_stop_hook_bypass.",
+            file=sys.stderr,
+        )
+        return 2
+
+    prose = prose_ask_error(message, int(sprint_match.group(1)))
+    if prose:
+        print(
+            "[BLOCKED by block_procedural_question_stop hook: question in prose]\n"
+            "\n"
+            f"The last paragraph asks the team lead a choice in prose ({prose}), with no q or i item.\n"
+            "\n"
+            "Sprint 19 retrospective i2 (team lead, 2026-11-30): a question, decision or\n"
+            "improvement is an i1/q1 item in the shape of SPRINT_RETROSPECTIVE.md, written in\n"
+            "full to docs/sprints/SPRINT_N_DECISIONS.md BEFORE it is shown, then pasted whole.\n"
+            "A report that asks nothing ends in a statement. The status footer does not hide\n"
+            "the paragraph above it.\n"
             "\n"
             "Bypass (team-lead-sanctioned only): rename the branch to include\n"
             "allow_stop_hook_bypass.",

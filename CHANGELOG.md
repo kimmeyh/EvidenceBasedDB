@@ -15,6 +15,14 @@ this project keeps having to replace with a step.
 
 ### 2026-11-24 to 2026-11-30 (Sprint 19, in progress)
 
+- **process**: Sprint 19 retrospective (Phase 7): the retrospective and
+  summary; i1, every Manual Validation step run and its promised output
+  checked before the hand-over (`scripts/validation_steps.py`,
+  `docs/sprints/SPRINT_N_VALIDATION.json`, a Phase 5 line); i2, the Stop
+  hook blocks a choice asked in prose from Sprint 19 on, and a status
+  footer no longer hides the paragraph above it; i3 skipped and tracked;
+  i4 carded as F159 (#192)
+- **feat**: 19f0810, the paper view lists every read (q15 = a)
 - **feat**: `view.py paper` lists every read of a paper (date, whole or
   partial, reader, detail), read from `paper_reads` on each view (Sprint
   19 q15 = a, found at Manual Validation step 3) (#195)
