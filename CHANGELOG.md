@@ -13,8 +13,15 @@ this project keeps having to replace with a step.
 
 ## [Unreleased]
 
-### 2026-11-30 (Sprint 20, in progress)
+### 2026-11-30 to 2026-12-01 (Sprint 20, in progress)
 
+- **docs**: Sprint 20 Phase 1.2 correction: F57's card removed, as
+  Sprint 19 q7 = a decided (Task D step 5, not done in Sprint 19); F114's
+  card records q1, q2, q5, q6 and q7 and a 2026-12-01 snapshot; F160
+  (q5 = b, papers with no citation count) and F161 (Sprints 9 to 11's
+  theoretical results stored LOW) carded from F57's open parts;
+  `SPRINT_20_DECISIONS.md` with q1 (F159) and q2 (the 173 GitHub
+  repository records)
 - **docs**: Sprint 20 Phase 1.1 to 1.3: sprint-19 tagged on 72fdedf
   (PR #198), status advanced to Sprint 20, the Sprint 19 heading closed,
   Sprint 19's shipped cards pruned by hand

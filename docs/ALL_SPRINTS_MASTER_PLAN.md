@@ -434,9 +434,15 @@ develop to main).
 
 Refined 2026-11-30 after Sprint 19 (Sprint 20 Phase 1.2); Sprint 19's
 shipped cards F150, F151, F152, F153, F155 and F158 pruned BY HAND (Edit
-tool, card by card). F114 and F57 stay: Sprint 19 read 60 of their
-papers. F156 and F157 (Sprint 19 q8 and q9) and F159 (retrospective i4)
-were carded during Sprint 19. Refined 2026-11-24 after Sprint 18: F144 to
+tool, card by card). F57 is removed too: Sprint 19 folded it into F114
+(q7 = a, team lead 2026-11-25), its ranking became F114's order, and its
+card history is in git. Sprint 19 Task D step 5 was to make that card
+change and was not done in Sprint 19; it was done 2026-12-01. Two
+parts of F57's card that were still open became F160 (q5 = b: papers
+with no citation count) and F161 (Sprints 9 to 11's theoretical results
+stored LOW). F114 stays: Sprint 19 read 60 of its papers. F156 and F157
+(Sprint 19 q8 and q9) and F159 (retrospective i4) were carded during
+Sprint 19. Refined 2026-11-24 after Sprint 18: F144 to
 F149 pruned, and Sprint 18's retrospective i3 became F155.
 Shipped and pruned per convention: F1 (Sprint 1); F3, F4, F75, F76 (Sprint
 2); F2 Phase 1, F6, F7-F10, F13, F14 (Sprint 3); F11, F15-F18, F20, F25,
@@ -457,10 +463,12 @@ F120 and the released copies F122 and F123 (Sprint 14; F114's first
 release shipped there, and the card stays for the rest); F115, F116,
 F124 to F130 and the released copies F131 to F133 (Sprint 15); F51,
 F134 to F137 and F139 (Sprint 16); F140 to F143 (Sprint 17); F144 to F149
-(Sprint 18); F150 to F153, F155 and F158 (Sprint 19). F121 (a spike
+(Sprint 18); F150 to F153, F155 and F158 (Sprint 19); F57, folded into
+F114 (Sprint 19 q7 = a). F121 (a spike
 carded 2026-10-30) merged into F118 the same day, team lead: "Update
-card F118 and sit this in sprint 14 after F117 completes". F39 and F57
-are permanent and stay; F95 and F98 were permanent until 2026-11-05,
+card F118 and sit this in sprint 14 after F117 completes". F39 is
+permanent and stays; F57 was permanent until 2026-11-25, when the team
+lead folded it into F114; F95 and F98 were permanent until 2026-11-05,
 when the team lead folded both into F114. Closed without
 implementation: F19, F29 (Sprint 5 scope selection, reasons under Sprint 5
 in "Last Completed Sprint"); F49 (Sprint 8 scope selection, Q3 = 1: moot
@@ -535,206 +543,6 @@ and in git. Remaining items below.
   appendix) and applied, or given its reason; the counts before and after.
 - Depends on: the team lead's release from HOLD
 
-### Carded at Sprint 6 Manual Validation, 2026-10-05
-
-**F57. Read for claims: the records still at `seen` and `screened`, each read in full (no estimate: as long as the reads take; permanent, no reading budget since 2026-10-25) Priority 90** (NEW 2026-10-05, team lead at Sprint 6 MV)
-- Phase: Sourcing / extraction (permanent item, like F39)
-- Platform: the store; first-pass readers under the parallel-reading
-  pattern (`.claude/model_assignment_heuristics.json`), every quote checked
-  in the write path
-- Value: this enables the store's claims to cover the papers it already
-  holds, not only the 224 read by 2026-10-21.
-- Team lead, 2026-10-05: "what else has not been read for claims - if not
-  in backlog, add backlog item to do any missing 'read for claims' entries".
-- **No reading budget, and every read is full (team lead, 2026-10-25, at
-  Sprint 13 Manual Validation).** "fully read all the papers that are not
-  marked 'read' and update all conclusions ... remove the budget ... It is
-  far more important to read them all, get all the conclusions, profs,
-  assertions... than some budget ... ensure that all future paper reads
-  have no budget."
-  - Until then the reader prompt said "read at least the abstract,
-    introduction, results and conclusion" and "2 to 4 assertions per
-    paper", and releases were planned at a per-record rate (Sprint 13's
-    F112: 1,310 minutes for 806 records, about 1.6 minutes each). Of
-    Sprint 13's 795 reads, 551 said "in part" and 109 more listed only
-    some sections (snapshot as of 2026-10-25).
-  - From now on a reader reads every section, appendix and proof of the
-    paper; `read_extent` is `full` only then, and anything not read is
-    named with why (a page the text layer lost, not a choice of time).
-    There is no cap on assertions: every result, theorem with its
-    statement and conditions, definition, setup, stated limit and
-    conclusion is entered.
-  - An estimate in a plan is a forecast for the team lead, never a limit
-    on a read. A release is no longer a slice sized to a budget: the
-    remaining records are read in full (Sprint 13 Task G, F113), and a
-    usage-limit pause is waited out, not cut around.
-  - `tests/test_reader_prompts.py` fails on a reader prompt from Sprint 13
-    Task G onward that names a part-read or an assertion cap.
-- **Sprint 16's release follows F57's relevance ranking** (team lead,
-  2026-11-04, Sprint 15 Manual Validation Q7 = 2). Sprint 15's F133
-  release read the next 100 ledger records with a local file instead,
-  because no unread record outside the ledger had a local copy (Changed
-  Commitment 9). So Sprint 16's release first fetches free copies of the
-  ranking's top records (the paced fetcher; a paywalled one goes on the
-  hand-download list), then reads them in ranking order.
-- **Sprint 16's release reads one named paper first** (team lead,
-  2026-11-05): the white paper `Quantum_NeuralNetwork.pdf` in
-  `github.com/wangy8205165/Quantum-NeuralNetwork-WhitePaper`. Sprint 12
-  (F103) entered that repository as a GitHub repository record only; the
-  PDF in it has no paper record and no local copy (checked 2026-11-05).
-  The release fetches it once into `Papers\`, enters it as a paper record
-  whose access names the repository and file, links the repository
-  record to it, and reads it in full before the ranking's records.
-- **And a second named paper** (team lead, 2026-11-05: "unless already
-  read ... get from arxiv for our purposes"): `qboost.pdf` in
-  `github.com/wangy8205165/QuantumBoost`, which the team lead identified
-  as arXiv 2108.13346 (given as "2108.133346"; 2108.13346 is "QBoost for
-  regression problems: solving partial differential equations", Goes et
-  al., 2021, checked on arXiv 2026-11-05). No local copy in `Papers\`, no
-  manifest names it, and the store has no record of it (all checked
-  2026-11-05), so it is not already read. The team lead: "only need to
-  read v2 of the paper". arXiv lists only v1 (2021-08-30;
-  `arxiv.org/abs/2108.13346v2` returns 404, checked 2026-11-05), so
-  which copy is read is a Sprint 16 plan question. It is read in full
-  after the white paper. This is not Neven et al.'s
-  2012 QBoost paper, which has a local copy.
-- **Snapshot as of 2026-10-05**: 1,875 papers; 24 at `read`, all with
-  yielded assertions; 14 `screened`; 1,837 `seen`. F45 and F46 cover only
-  the handoff's pending facts, not these.
-- Too large for one sprint. Each release: (1) screen a slice (applicability
-  from the source, the Sprint 4 Task F tests); (2) rank by relevance to the
-  consumer's open questions (`hsbc-2026`, `platform:dirac-3`, then `qml`);
-  (3) read the top of the ranking directly and extract, under ADR-0005 A4's
-  read gate. Records that do not bear on any context stay `seen` with the
-  reason.
-- Acceptance per release: the slice screened, the ranking recorded, every
-  promoted record read and yielding, every refused one with its reason.
-- **Release size: 74 records per sprint, every sprint, until no record is
-  left at `seen` or `screened`** (team lead, 2026-10-15, Sprint 9 approval
-  Q7: "we need to read all that have not been read, so backlog a repeated
-  item to read in chunck of 74 until they have all been read"). Sprint 9's
-  release (F80) is 76 records, as approved at Q7 = 2; from Sprint 10 each
-  release is 74. Snapshot as of 2026-10-14: 2,055 records at `seen` or
-  `screened`, so about 27 more releases at 74 each. The item closes when
-  the count is 0, not before. Refresh the count at each release, because
-  intake adds records.
-- **Snapshot as of 2026-10-21** (Sprint 11 Phase 1.2): 2,284 papers; 224
-  at `read`; 2,060 at `seen` or `screened`, of which 2,057 have no read row
-  (3 are read and refused). Sprint 10's discovery re-run added 91 at
-  `seen`. About 28 more releases at 74 each.
-- **Release size raised to 200** (team lead, 2026-10-21, Sprint 11 Phase
-  1.4): "Re-add the F57 that reads an additional 75 records each sprint
-  ... should be copied from the backlog to each sprint (don't duplicate if
-  skipped in one sprint) and increase the number to 200 each sprint.
-  Continue until all records that are marked as 'seen' and 'screened' are
-  marked 'read'."
-  - Each sprint gets ONE released copy with the next free F# (Sprint 10's
-    was F89; Sprint 11's is F96). A skipped sprint does not leave a second
-    copy waiting.
-  - **Order stays the relevance ranking in step (2).** The same message
-    asked for newest paper first; the team lead withdrew that the same
-    day: "sorry for F57 switch back to the relavance ranking".
-  - **Up to 5 reading agents in parallel** (team lead, 2026-10-21: "these
-    can run by up to 5 agents as everything else will likely not touch in
-    a way that would negatively affect this item"). The sprint's other
-    reading items (F95's release, a single-paper read card) run under the
-    same release, from one ledger that gives each record to exactly one
-    agent: "no 2 'read's should impact the same record." A test fails if
-    any record appears in two groups.
-  - At 200 per sprint: about 11 releases from the 2026-10-21 count of
-    2,060.
-  - **Snapshot as of 2026-10-23** (Sprint 12 Phase 1.2): 2,302 papers;
-    455 at `read`; 1,847 at `seen` or `screened` (1,845 and 2). About 10
-    more releases at 200.
-  - **Snapshot as of 2026-10-25** (Sprint 13 Phase 1.2): 2,334 papers;
-    869 at `read`; 1,465 at `seen` or `screened` (1,463 and 2), of which
-    1,449 have no read row. About 8 more releases at 200, or 4 at
-    Sprint 12's 400. Sprint 12's release of 400 ran inside a sprint
-    that took about 24 percent of its estimate.
-  - **Snapshot as of 2026-10-25, after Sprint 13's release (F112)**:
-    2,335 papers; 1,653 at `read`; 682 at `seen` or `screened` (681 and
-    1), of which 654 have no read row. F112 read 795 records (12 refused
-    with no assertions, each with its reason) and listed 11 with no copy.
-    About 4 more releases at 200.
-  - **Snapshot as of 2026-10-29** (Sprint 14 Phase 1.2): unchanged since
-    Sprint 13's apply. 2,335 papers; 1,653 at `read`; 682 at `seen` or
-    `screened` (681 and 1), of which 654 have no read row; 10,735
-    assertions (4,059 HIGH). F114 holds the full reads still to do, and
-    F117 the 302 cloud results waiting for review.
-  - **Snapshot as of 2026-11-01** (Sprint 15 Phase 1.2; store unchanged
-    since Sprint 14's last apply, counts from `SPRINT_14_SUMMARY.md`):
-    2,345 papers; 1,789 at `read`; 524 at `seen` or `screened` with no
-    read row; 23,653 assertions (8,167 HIGH). F114's 1,091 records not
-    yet read in full overlap this count: a record read in part in Sprint
-    13 has a read row and is F114's, not F57's.
-  - **Snapshot as of 2026-11-05** (Sprint 16 Phase 1.2): 2,358 papers;
-    1,836 with a read row; 522 with none; 34,891 assertions (11,071
-    `high`, 97 `moderate`, 23,720 `low`). F114's 892 records not yet read
-    in full overlap this count as before. arXiv 2108.13346 has no record
-    in the store (id and title searched, 2026-11-05), so the release
-    enters it new.
-  - **Snapshot as of 2026-11-07** (Sprint 17 Phase 1.2): 2,367 papers
-    (1,813 at `read`, 554 at `seen`); 1,845 with a read row; 522 with
-    none (Sprint 16's 8 new papers entered with their reads); 36,209
-    assertions (11,491 `high`, 97 `moderate`, 24,618 `low`). Sprint 16
-    read F57's two named papers inside F114.
-  - **Snapshot as of 2026-11-24** (Sprint 19 planning; the team lead
-    asked for the list to be refreshed): 2,373 papers (1,853 at `read`,
-    520 at `seen`, none at `screened`). Of the 520: 177 are F114 ledger
-    records (F114's, not F57's); 173 are GitHub repository records; 2
-    have a read row (read and refused); 168 have no read row and name
-    an arXiv id or a DOI. Of the 168: 6 withdrawn and 2 retracted (kept
-    as records only), 2 books (F138), and F90's other 7 (HOLD, no free
-    copy), so **151 papers are F57's to read**. None has a local copy.
-    A dry run of the free-copy fetcher on 2026-11-24 (OpenAlex lookups,
-    nothing downloaded): 29 of the 151 have a free copy OpenAlex knows
-    of, 122 have none (96 closed, the rest with no PDF link). Sprint
-    17's F144 slice (`manifests/sprint17_f144_slice.json`) holds F57's
-    order for them: `qml`, `qc`, `ml`, `world`, then most cited.
-  - **Not on any card (found 2026-11-24)**: 306 papers at `read` whose
-    only reads are partial (Sprints 9 to 12, before the 2026-10-25
-    full-read rule), outside F114's ledger; 279 have a local copy. The
-    Sprint 19 plan asks where they belong.
-  - Known limit (Sprint 10 finding): a record with no free copy, or one
-    refused at reading, cannot reach `read`. Each release reports those
-    separately, so the count that closes the item is visible.
-  - **Not in any slice so far (the fresh-eyes review of e621771; snapshot
-    as of 2026-10-25)**: every release's candidates came from
-    `sprint9_f80_slice.qml_candidates`, which keeps only records whose
-    access names an arXiv id or a DOI. Of 1,007 `qml` records at `seen`
-    or `screened` with no read row, Sprint 13's 806 are those; 24 are
-    earlier no-copy records; 166 are GitHub repositories; 11 name only a
-    local file that exists (among them neven-2012's QBoost paper,
-    aaronson's "read the fine print", four kawchak-2023 records). A later
-    release reads the 11 (they need no fetch) and decides how a GitHub
-    repository is read for claims, or that it is refused with a reason.
-- **From Sprint 12's release: HIGH needs a named basis (Sprint 11
-  retrospective I3; team lead, 2026-10-23: "i3 as recommended"; ~30m in
-  the release).** In Sprint 11 each reading script kept its own
-  `HIGH_REVIEWED` set with no reason per id, and the fresh-eyes review moved
-  5 measured results from HIGH to LOW after the first apply. A shared helper
-  in `store/` grades HIGH only with a basis named per id: setup, scope,
-  definition, proved result, or stated limit. `store/write_path.py`'s rule
-  requires every new reading script to use it. Acceptance: the release's
-  HIGH grades each carry their basis; the rule proven by injection.
-- **From Sprint 13's release: LOW names its reason too (Sprint 12
-  retrospective I2; team lead, 2026-10-24: "q2 1"; ~30m in the release).**
-  In Sprint 12 a LOW took its stored reason from a default branch, so 3
-  proved results stored "an empirical result". `store/grading.py` takes a
-  named reason for every LOW as well: measured result, statement about the
-  field, or proved result not checked by the reader. Acceptance: no LOW in
-  the release stores the default reason; the rule proven by injection.
-- **Earlier sprints' theoretical results kept LOW as "an empirical result"
-  (carded 2026-10-25, Sprint 13 Task F; INTAKE_WORKFLOW.md section 49).**
-  Sprint 13's I2 corrected Sprint 12's 29. A classifier over the 499 such
-  LOW assertions from Sprints 9 to 11 proposed 13 theoretical and 14 mixed
-  (snapshot 2026-10-25); none is checked by the coordinator, and their
-  reading scripts are legacy. Acceptance: each candidate's quotes read by
-  the coordinator; each confirmed one stores a theoretical result's reason
-  with its cause, through a correction that keeps the earlier live tests
-  holding. ~60m.
-- Depends on: none
-
 ### Carded at Sprint 10 Manual Validation (2026-10-19)
 
 **F90. Read the eight F89 papers with no free copy, once the team lead has downloaded them (~30m) Priority HOLD** (NEW 2026-10-19, Sprint 10 Manual Validation step 5; HOLD from 2026-10-25)
@@ -779,7 +587,33 @@ and in git. Remaining items below.
 
 ### Carded during Sprint 13 (2026-10-26 to 2026-10-28)
 
-**F114. Read in full the new papers (Papers folder, Christophe Pere's list) and the Task G ledger's papers, 30 per sprint, books excluded (no estimate: as long as the reads take) Priority 10** (NEW 2026-10-26, team lead at Sprint 13 Task G: "pause after the 5 current agents complete and backlog the remaining for the next sprint"; F95 and F98 folded in, 30 per sprint, books moved to F138, team lead 2026-11-05)
+**F114. Read in full the new papers (Papers folder, Christophe Pere's list) and every paper on the one ranked list, 60 per sprint, books excluded (no estimate: as long as the reads take) Priority 10** (NEW 2026-10-26, team lead at Sprint 13 Task G: "pause after the 5 current agents complete and backlog the remaining for the next sprint"; F95 and F98 folded in, books moved to F138, team lead 2026-11-05; F57 folded in, 60 per sprint, team lead 2026-11-25)
+- **Changed 2026-11-25 (team lead, Sprint 19 q1, q2, q5, q6, q7; the
+  card text was updated 2026-12-01, Sprint 20 Phase 1.2).** F57 is folded
+  into this card, and its card is removed:
+  - **One list** (q1, q6 = a): F57's never-read papers and the 306 papers
+    read only in part joined the ledger as one-paper groups.
+    `python scripts/reading_list.py` prints every ledger paper not read
+    in full, with what it needs and where its copy is. It is computed
+    each time, never kept by hand.
+  - **Order** (q5 = b): steps (1) to (3) below first, then F57's ranking
+    across the whole list: context (`hsbc-2026`, the Dirac platforms,
+    `qml`, `qc`, `ml`, `world`, `method`), then citation count (most
+    cited first; no count last), then record id. The counts are saved in
+    `manifests/sprint19_reading_ranking.json`, never in the store.
+  - **Size** (q2): 60 papers per sprint, all with a copy that can be
+    read. A paper with no copy is noted and the next one is taken.
+  - **New `seen` papers** (q7 = a): at each release, the papers that
+    intake entered at `seen` since the last release join the ledger.
+  - The papers with no citation count are F160's (q5 = b).
+- **Snapshot as of 2026-12-01** (Sprint 20 Phase 1.2, after Sprint 19's
+  60): 1,250 papers on the list are not read in full. 942 of them were
+  read in part, 28 have no citation count, and 299 have no local copy.
+  No new `seen` paper is outside the ledger: the 190 `seen` records
+  outside it are 173 GitHub repositories, 6 withdrawn and 2 retracted
+  papers, 2 books (F138) and F90's 7. The top 8 are QCi web pages read in
+  part; 4 of them are Sprint 19's partial reads, whose missing parts are
+  figures held as remote images.
 - **Changed 2026-11-05 (team lead, Sprint 16 scope selection)**: "combine
   F95 and F98 into F114 and default to 30 total papers per sprint (but
   only 20 for this sprint in order to test out the new reading updates)
@@ -1032,6 +866,49 @@ and in git. Remaining items below.
   schema.
 - Acceptance: for every paper with a coordinator read, the line shown
   matches its newest one; a test fails when they differ.
+- Depends on: nothing.
+
+**F160. A citation count and an abstract for each paper on the list that has none, so it is ranked by relevance (~25m a sprint, 4 sprints) Priority 20** (NEW 2026-11-25, team lead at Sprint 19 q5 = b; carded 2026-12-01, Sprint 20 Phase 1.2, because Sprint 19 Task D step 5 did not write it)
+- Phase: Sourcing / extraction (F114's ranking)
+- Value: this prevents a relevant paper waiting at the bottom of F114's
+  list only because no source gave it a citation count.
+- Platform: `scripts/reading_list.py`,
+  `manifests/sprint19_reading_ranking.json`, the paper's local copy or
+  its landing page (read only); F57's old ranking process (its card in
+  git before 2026-12-01).
+- Team lead, 2026-11-25: "for all the papers with no abstracts and
+  citations in order to relative prioritize - add a backlog item across
+  4 sprints to read the abstract and citations (see the old F57 ranking
+  process) and update the F114 list item with the updated priority."
+- Snapshot as of 2026-12-01: 28 papers on the list have no count
+  (OpenAlex and Semantic Scholar gave none). 19 have a local copy; 6 are
+  never read. By context: 8 Dirac platform, 7 `qml`, 5 `ml`, 4 `qc`, 3
+  `method` and 1 `platform:braket`.
+- How: each sprint, about a quarter of them: the abstract read from the
+  copy or landing page; the count from a named source (the paper's page,
+  or a vendor page's own note that no count exists); both saved in the
+  ranking manifest with the source and date, never in the store.
+- Acceptance per sprint: each paper of the sprint's share has a count or
+  a recorded reason why none exists; `reading_list.py` ranks it by the
+  count; the number left recorded with its date.
+- Depends on: nothing.
+
+**F161. Check the 27 Sprints 9 to 11 results stored LOW as "an empirical result" that a classifier called theoretical or mixed (~60m) Priority 50** (NEW 2026-10-25, Sprint 13 Task F, INTAKE_WORKFLOW.md section 49; held on F57's card until 2026-12-01, carded on its own when F57 was removed)
+- Phase: Store (grade reasons)
+- Value: this prevents a proved result keeping the reason "an empirical
+  result", which tells a reader it was measured when it was derived.
+- Platform: `store/grading.py`, `sync_decided_assertion`, a verified
+  backup; the Sprint 13 classifier's output.
+- Evidence: the classifier read the 499 LOW assertions from Sprints 9 to
+  11 stored as "an empirical result" and proposed 13 as theoretical and
+  14 as mixed (snapshot as of 2026-10-25). The coordinator has checked
+  none of them. Sprint 13 corrected Sprint 12's 29 the same way (section
+  49). Some of the 27 may have been re-read in full since; the check
+  skips those.
+- Acceptance: each candidate's quotes read by the coordinator; each
+  confirmed one stores a theoretical result's reason with its cause,
+  through a correction that keeps the earlier live tests holding; a
+  second apply writes nothing.
 - Depends on: nothing.
 
 ## Design documents governing this repository
