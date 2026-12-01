@@ -56,10 +56,29 @@ repository exists. No other F# from either source repository applies here.
 | 16 | docs/sprints/SPRINT_16_SUMMARY.md | [OK] Complete | 2026-11-05 to 2026-11-07 |
 | 17 | docs/sprints/SPRINT_17_SUMMARY.md | [OK] Complete | 2026-11-07 to 2026-11-10 |
 | 18 | docs/sprints/SPRINT_18_SUMMARY.md | [OK] Complete | 2026-11-13 to 2026-11-23 |
+| 19 | docs/sprints/SPRINT_19_SUMMARY.md | [OK] Complete | 2026-11-24 to 2026-11-30 |
 
 ## Last Completed Sprint
 
-Sprint 18 is below; Sprint 17 follows it for continuity.
+Sprint 19 is below; Sprint 18 follows it for continuity.
+
+### Sprint 19: Questions Kept in Full, Free Ids, One Full Suite, and 60 Papers from One List (2026-11-24 to 2026-11-30, PR #191, merged to develop and to main via PR #198 on 2026-11-30; tagged sprint-19)
+
+Six tasks, six issues (#192-#197). **Process**: every q and i stored in
+full in `SPRINT_N_DECISIONS.md` before it is shown, hook-enforced (F151);
+the plan shown in full for approval and every open item re-asked in full
+(F158); the full suite once per sprint (F150). **Ids**: a new assertion
+id is free by construction (F155). **Reading**: 456 papers joined the
+ledger; one ranked list; 60 papers read, reviewed and applied once (3,292
+assertions; F114 with F57). **Audit**: 18 of the 20 "not held" HIGH items
+requoted and held (F152); 100 "held in part" triaged, 95 short quotes
+(F153). Store (snapshot 2026-11-30): 40,112 -> 43,404 assertions (12,528
+-> 13,412 HIGH); 2,374 papers. Manual Validation: q12 lowered 39 stored
+grades by the team lead's decision; q14 fixed 41 grade reasons; q15 lists
+every read of a paper. Retrospective: team lead all "Very Good"; i1
+(every validation step run before the hand-over), i2 (prose questions
+blocked), F159 carded (i4). Full detail:
+`docs/sprints/SPRINT_19_SUMMARY.md`.
 
 ### Sprint 18: The Agreement Map and the HIGH Audit, 30 Papers, and Safer Applies (2026-11-13 to 2026-11-23, PR #183, merged to develop and to main via PR #190 on 2026-11-24; tagged sprint-18)
 
@@ -404,32 +423,21 @@ F25 D1-D3 so it measures adjudication of corrected records.
 
 ## Current sprint
 
-**Sprint 19** (branch `feature/20261124_Sprint_19`, cut 2026-11-24 at the
-Sprint 18 carry-forward, after PR #183 merged to develop and PR #190 merged
+**Sprint 20** (branch `feature/20261130_Sprint_20`, cut 2026-11-30 at the
+Sprint 19 carry-forward, after PR #191 merged to develop and PR #198 merged
 develop to main).
 
-- **Scope** (selected by the team lead 2026-11-24, Phase 1.4; defined,
-  never additive): F151, F114 at 40 papers this sprint ("do 40 papers
-  this sprint"), F150, F155, F152, F153 and F57 (a release of the
-  highest-priority 30). F150 is a one-time change to the standard
-  process: the team lead, "This changes the standard process so that
-  F150 does not need to be included in future sprints". F57: "Update the
-  list in case any have been read since F57 was originally created and
-  don't overlap the F114 40 papers for this sprint. Let me know how many
-  total papers still need to be read. Read in full the highest priority
-  30 papers."
-- **Plan**: `docs/sprints/SPRINT_19_PLAN.md` (Phase 3, drafted
-  2026-11-24).
+- **Scope**: pending the team lead's selection at Phase 1.4.
+- **Plan**: `docs/sprints/SPRINT_20_PLAN.md` (Phase 3, after selection).
 
 ## Next Sprint Candidates
 
-Refined 2026-11-24 after Sprint 18 (Sprint 19 Phase 1.2); Sprint 18's
-shipped cards F145, F146, F147, F148 and F149 pruned BY HAND (Edit tool,
-card by card) the same day, and F144 with them, since F146, the card that
-depended on its rules, has shipped (the rules live on in
-`scripts/batch_read.py`, its tests and intake section 79). F114 stays:
-Sprint 18 read 30 of its papers. Sprint 18's retrospective i3 became F155
-(team lead, "i2. a i3. a i4. b q19. a").
+Refined 2026-11-30 after Sprint 19 (Sprint 20 Phase 1.2); Sprint 19's
+shipped cards F150, F151, F152, F153, F155 and F158 pruned BY HAND (Edit
+tool, card by card). F114 and F57 stay: Sprint 19 read 60 of their
+papers. F156 and F157 (Sprint 19 q8 and q9) and F159 (retrospective i4)
+were carded during Sprint 19. Refined 2026-11-24 after Sprint 18: F144 to
+F149 pruned, and Sprint 18's retrospective i3 became F155.
 Shipped and pruned per convention: F1 (Sprint 1); F3, F4, F75, F76 (Sprint
 2); F2 Phase 1, F6, F7-F10, F13, F14 (Sprint 3); F11, F15-F18, F20, F25,
 F26, F27 (Sprint 4); F5, F28, F30, F31 (Sprint 5); F32-F38, F40-F43, F47
@@ -449,7 +457,7 @@ F120 and the released copies F122 and F123 (Sprint 14; F114's first
 release shipped there, and the card stays for the rest); F115, F116,
 F124 to F130 and the released copies F131 to F133 (Sprint 15); F51,
 F134 to F137 and F139 (Sprint 16); F140 to F143 (Sprint 17); F144 to F149
-(Sprint 18). F121 (a spike
+(Sprint 18); F150 to F153, F155 and F158 (Sprint 19). F121 (a spike
 carded 2026-10-30) merged into F118 the same day, team lead: "Update
 card F118 and sit this in sprint 14 after F117 completes". F39 and F57
 are permanent and stay; F95 and F98 were permanent until 2026-11-05,
@@ -926,152 +934,6 @@ and in git. Remaining items below.
 
 ### Carded during Sprint 18 (2026-11-21)
 
-**F150. The full suite runs once per sprint, before the Manual Validation hand-over; after that, only the changed tests and CI (~30m) Priority 20** (NEW 2026-11-21, team lead at Sprint 18 Manual Validation: "all the other repositories have converted to only running the full suite once per sprint - once after development is complete and before the PR runs, prior to manual validation. At the end all that runs is a CI suite run. Have we adjusted to that and if not, can you write a sprint card for it")
-- Phase: Process (testing)
-- Value: this removes the second local full suite (about 6 minutes, and a
-  wait before `gh pr ready`) and gives this repository the same test rule
-  as spamfilter-multi and Phase 2.
-- Platform: `docs/SPRINT_EXECUTION_WORKFLOW.md` (the "full suite runs
-  twice per sprint" paragraph, line 78 on 2026-11-21);
-  `docs/SPRINT_CHECKLIST.md` (Phase 5 and Phase 7); `scripts/run_suite.py`
-  (module docstring, "the full suite runs twice a sprint", and
-  `full_run_already_passed`'s docstring); the sprint plan's "Full suite"
-  line (Sprint 12 to Sprint 18 plans copy it).
-- **Not adjusted yet (checked 2026-11-21).** The rule here is Sprint 11
-  retrospective I2 (team lead, 2026-10-23): twice, before the Manual
-  Validation hand-over and after the retrospective's improvements. F140 q7
-  (2026-11-07) only skips the second run when the tree and the store are
-  unchanged. No test pins "twice".
-- **How the other repositories adapted (read 2026-11-21):**
-  - spamfilter-multi: the full suite runs ONCE, at Phase 5.2, through
-    `scripts/run-full-suite.py` on an idle machine (Sprint 85 q6, F350
-    R-6); per change, only the changed files' tests plus the high risk
-    tier; "CI keeps the full suite". The origin is Sprint 64 IMP-6, team
-    lead 2026-09-03: "this only needs to be done once per sprint, more of
-    an integration test prior to manual validation as this kind of test is
-    time and token expensive". One leftover there: its 7.7.1 step still
-    says "analyzer + full suite green and push" after review fixes.
-  - hsbc-qfraud-phase2: at the push of the retrospective's improvement
-    commits, CI's full job starts (`gh workflow run ci.yml`), and after
-    `gh pr ready` the completion claim waits for that job
-    (`scripts/check_ci_status.py --wait --require-job full`;
-    `docs/SPRINT_CHECKLIST.md` Phase 7, F177 / Sprint 31 D17). No second
-    local full run.
-- **The difference here:** CI runs `-m "not live_store"` only, because the
-  store is not on CI. So "CI only at the end" would leave a store write
-  made after the hand-over (a Manual Validation regrade or a retrospective
-  apply) unchecked by CI. `run_suite.py --changed` already covers that: it
-  adds every `live_store` test file when the store's stamp changed since
-  the last passed run (Sprint 12 retrospective I1). So after the hand-over,
-  each commit is gated by `--changed`, and the end of the sprint is CI on
-  the PR.
-- The change: the workflow paragraph, the checklist and the runner's
-  docstrings say ONE full run per sprint, before the Manual Validation
-  hand-over; every later commit (Manual Validation fixes, the
-  retrospective's improvements) runs `python scripts/run_suite.py
-  --changed`; `gh pr ready` waits for CI green on the PR. A change to a
-  file every test depends on still makes `--changed` run the full suite,
-  as now. `full_run_already_passed` (F140 q7) stays: it still stops a
-  repeated full run on an unchanged tree.
-- Acceptance: the three places state the same rule; a test fails if
-  `docs/SPRINT_EXECUTION_WORKFLOW.md`, `docs/SPRINT_CHECKLIST.md` or
-  `scripts/run_suite.py` says the full suite runs twice, or if the
-  workflow stops naming `--changed` as the gate after the hand-over;
-  proven red by injection; the next sprint plan's "Full suite" line says
-  once.
-- Depends on: nothing. Target: the Sprint 19 plan (team lead, q18 = b,
-  2026-11-22); Sprint 18 keeps its second full run after the retrospective.
-
-**F151. Every question, decision and improvement stored in full in one file per sprint, and re-asked from it in full (~60m [no-history] timebox) Priority 10** (NEW 2026-11-22, team lead at Sprint 18 Manual Validation: "Add to backlog for next sprint: please store all questions, decisions and Improvement in full. If you still need an answer to one and it has scrolled off the screen, always re-ask with the full contents every time (it is to hard to scroll back to find them).")
-- Phase: Process (presentation)
-- Value: this makes every open question findable in one file, and makes
-  each re-ask an exact copy, so the team lead never scrolls back to find
-  a question or its options.
-- Platform: `docs/sprints/SPRINT_N_DECISIONS.md` (new, one per sprint);
-  `docs/SPRINT_RETROSPECTIVE.md` ("Presenting improvements, questions and
-  decisions (AUTHORITATIVE)"); `docs/SPRINT_EXECUTION_WORKFLOW.md`;
-  `docs/SPRINT_CHECKLIST.md` (Phase 1.4, 3, 5.3, 7);
-  `tests/test_sprint_documents.py`;
-  `.claude/hooks/block_procedural_question_stop.py`; `CLAUDE.md` ("Don't
-  point Harold back").
-- **What exists today (2026-11-22).** CLAUDE.md and the memory file
-  `feedback_represent_dont_reference.md` already say to re-present every
-  open item in full. Nothing stores the items: a q is written only in a
-  terminal message, so a re-ask is retyped from memory or from the
-  transcript, and can drift (in Sprint 18 the hand-over was re-sent after
-  the Stop hook blocked it, by copying from the transcript). Retrospective
-  i items are written to `SPRINT_N_RETROSPECTIVE.md`; q items are written
-  nowhere.
-- **How Phase 2 does it (read 2026-11-22):** its workflow rule 11 (team
-  lead, 2026-10-30, Sprint 29): "Every decision is written before it is
-  asked", in full, to `docs/sprints/SPRINT_n_DECISIONS.md`, with a stable
-  ID; "Re-ask by pasting the entry unchanged"; changed facts go in a dated
-  "Changed since asked" note under the entry, and the original is never
-  edited; the answer is recorded under each entry. Files exist for
-  Sprints 29 to 34. Its retrospective maps a decision's options to an
-  item's letters when one item is both.
-- The change:
-  - Every q and i is written in full, in the AUTHORITATIVE shape (title,
-    What it is, What it prevents and/or catches, Prevention or control,
-    Long-term value, Evidence, Extends, Effort, options a to z with pros
-    and cons, one "(Recommendation)"), to
-    `docs/sprints/SPRINT_N_DECISIONS.md` BEFORE it is shown. Retrospective
-    i items go there too (the retrospective file links to them), so one
-    file holds them all.
-  - Each entry records when it was asked, then the answer verbatim with
-    its date; facts that change after asking go in a dated "Changed since
-    asked" note, never an edit of the original.
-  - Every message that needs an answer re-shows EVERY open entry in full,
-    pasted from the file, never a reference and never a summary.
-  - The file's open entries are its single list: the Manual Validation
-    hand-over and the retrospective read it to know what is still open.
-- Acceptance:
-  - A test fails when a DECISIONS entry lacks a field, has not exactly
-    one "(Recommendation)", or reuses an ID; proven red by injection.
-  - The Stop hook (`block_procedural_question_stop.py`) blocks a reply
-    that asks a q or i which is not in the sprint's DECISIONS file, or
-    that leaves out an open entry, or whose text differs from the stored
-    entry; proven red by injection.
-  - The four process docs and CLAUDE.md name the file and the
-    paste-unchanged rule.
-- Depends on: nothing. Target: the Sprint 19 plan (team lead: "for next
-  sprint"). Sprint 18's q4 to q18 are re-asked in full in each message
-  until answered, under the current rule.
-
-**F152. Re-quote the 20 HIGH assertions whose quotes do not hold them, or grade each LOW (~60m) Priority 20** (NEW 2026-11-22, team lead at Sprint 18 Manual Validation, q10 = a)
-- Phase: Reading (corrections)
-- Value: this makes each of the 20 a HIGH its own quotes support, or a LOW
-  that says why, instead of a HIGH known to be unsupported.
-- Platform: F146's audit results (`D:\Data\Harold\EvidenceBasedDB\work\f146\audit\out\`,
-  verdict "not held"); `docs/INTAKE_WORKFLOW.md` section 79 lists them (9
-  are lemmas from one paper, run a034); `store.ingest.sync_decided_assertion`
-  (F147); `store/quotes.py`.
-- In each of the 20, the quotes hold only a lead-in, a title or a fragment.
-  Each item is re-read in its paper: new quotes that hold the value are
-  added (decided field: the quotes), or, where none can, the item is graded
-  LOW with the reason (decided fields: certainty and its reason).
-- Acceptance: all 20 decided, written through `sync_decided_assertion` with
-  a verified backup; a second apply writes nothing; the F146 checker's
-  audit, run again on the 20, gives "held" for every HIGH that remains.
-- Depends on: nothing.
-
-**F153. A sample triage of 100 "held in part" from the HIGH audit, to measure the real defect rate (~60m) Priority 30** (NEW 2026-11-22, Sprint 18 Manual Validation q11 = a, taken as recommended under the team lead's "just do as recommended"; confirmed by the team lead 2026-11-23, "q11. a")
-- Phase: Reading (quality)
-- Value: this tells whether the 4,672 "held in part" items are worth fixing
-  one by one, before anyone spends days on them.
-- Platform: F146's audit results; `scripts/f146_checks.py`.
-- In each "held in part" item the value says something its quotes do not
-  (a method name, a condition, a formula). The readers' strictness ran from
-  about 50 to about 90 of each 200, so 4,672 is a list to review, not a
-  defect rate.
-- A random sample of 100 (seeded, so it can be drawn again), stratified by
-  run so no one reader's strictness dominates, is classified by the
-  coordinator: a real overstatement, wording only, or the reader was
-  wrong. The rate, with its 95% interval, decides a next card or none.
-- Acceptance: the sample, each item's class with its why, and the rate,
-  recorded in `docs/INTAKE_WORKFLOW.md`; nothing written to the store.
-- Depends on: nothing.
-
 **F154. A semantic pair screen for the agreement map, measured against the 24 known relations before any run (~180m [no-history] timebox) Priority 30** (NEW 2026-11-22, team lead at Sprint 18 Manual Validation, q13 = a)
 - Phase: Reading (cross-paper analysis)
 - Value: this lets the map find agreement and conflict between papers that
@@ -1092,37 +954,6 @@ and in git. Remaining items below.
 - Acceptance: recall on the 24 recorded, with the setting chosen; if a map
   runs, its pairs checked by `f146_checks.py`, and any upgrade written
   through `sync_decided_assertion` with a verified backup.
-- Depends on: nothing.
-
-**F155. Every new assertion id is unique when the reader chooses it, and the checkers name a near-miss id (~75m) Priority 20** (NEW 2026-11-23, Sprint 18 retrospective i3; revised 2026-11-24, team lead "i3. a" after asking "Is there a way to ensure ID's are unique when chosen (next_source_id or unique_source_id)?")
-- Phase: Reading (F114 reads; F152 and F153 checks)
-- Value: a reader's id is free by construction when it is chosen, so no
-  rename has to follow it through the review's decisions; an id one
-  character off a given id is named at once.
-- What exists (2026-11-24): the store refuses a duplicate (`records.id` is
-  the PRIMARY KEY, `store/schema.sql`), and
-  `scripts/f117_build_groups.py` renames a taken id before review
-  (`prefixed`, `held_elsewhere`: the paper's author and year before the
-  id). Neither runs when the reader chooses the id.
-- Platform: one function, `unique_assertion_id(record_id, name)`, using
-  `prefixed`'s rule against the store and every group file;
-  `scripts/sprint13_g_check.py` (the local read checker, run by each
-  reader) prints the free id and refuses a taken one;
-  `scripts/f146_checks.py` (`problems`), read-only on the store.
-- Sprint 18 evidence (`docs/INTAKE_WORKFLOW.md` section 78): five reader
-  ids in g510 and g352 (`data-availability-on-request`, `review-scope`,
-  `vqe-definition`, `qaoa-definition`, `schwinger-model-definition`) were
-  already other sources' and were renamed after review. Audit runs a018
-  and a030 each mistyped one given id; it was found only when the item was
-  handed out again.
-- The read checker refuses a new assertion id already held by another
-  source (in the store, or new in another group of the same release) and
-  names the free id `unique_assertion_id` gives; the reader prompt tells
-  the reader to take it. The audit and map checkers name, for an answered
-  id that was not given, the given id at an edit distance of 1.
-- Acceptance: `unique_assertion_id` and both checks proven red by
-  injection; a Sprint 18 collision (g352's `vqe-definition`) reproduced
-  against a copy of its group file and given a free id.
 - Depends on: nothing.
 
 **F156. A resolver for the values read from code: the 2 Cyc HIGH items computed from their sources, not stored (~120m) Priority 40** (NEW 2026-11-28, Sprint 19 q8 = a, taken as recommended under the team lead's "do as recommended"; confirmed by the team lead 2026-11-29, "q8. a")
@@ -1180,41 +1011,6 @@ and in git. Remaining items below.
 - Acceptance per batch: every requoted item "held" in the re-run audit;
   a second apply writes nothing; the count left recorded with its date.
 - Depends on: nothing.
-
-**F158. The sprint plan shown in full for approval, and every open question re-asked in full before its answer is asked for, both hook-enforced (~60m) Priority 10** (NEW 2026-11-29, team lead in Sprint 19 Phase 4.2: "Remember and add to sprint exedution documents as needed (ok to write a sprint card, then exedute the sprint card) 1) always present the sprint plan for approval 2) always re-ask the full questions/decisions/improvements before asking for their answers")
-- Phase: Process (presentation). Executed in Sprint 19 on the team
-  lead's instruction, beside Task D.
-- Value: the team lead approves a plan shown in the message, and answers
-  a question shown in the message, never one found only by scrolling
-  back or opening a file.
-- Platform: `.claude/hooks/block_procedural_question_stop.py`;
-  `tests/test_block_procedural_question_stop.py`;
-  `docs/SPRINT_EXECUTION_WORKFLOW.md`; `docs/SPRINT_CHECKLIST.md`;
-  `CLAUDE.md`; memory `feedback_represent_dont_reference.md`.
-- **What happened (2026-11-29).** After the full q8 to q12 hand-over, two
-  later messages asked for q12's answer with a three-line summary of its
-  options and a pointer to the DECISIONS file. F151's Stop hook let both
-  through: it counts an item as asked only when a line starts with its
-  title ("q12. Title"), and these named q12 inside a sentence
-  ("Answer "q12. a""). The rule was right; the check had a hole.
-- **Plan approval today.** Phase 3.7 requires the team lead's explicit
-  "plan approved", but nothing requires the plan itself in the message
-  that asks for it; a request can point at `SPRINT_N_PLAN.md`.
-- The change:
-  - The Stop hook treats a message as asking when it names an open
-    DECISIONS entry anywhere ("q12", "i3") and asks for an answer
-    ("Answer with", "Answer "q12. a"", "your answer", "waits on your").
-    Every open entry must then be pasted unchanged, as F151 already
-    requires of a titled ask.
-  - The Stop hook blocks a message that asks for plan approval (it names
-    "plan approved", "approve the plan" or "plan approval") while
-    `plan_approved` is not true, unless every task title in the plan's
-    Tasks table is in the message.
-  - The workflow, the checklist (Phase 3.7) and CLAUDE.md say both.
-- Acceptance: each new block proven red by injection; the allowed
-  cases (a report that names an answered item, a message with no answer
-  request) still pass.
-- Depends on: F151.
 
 **F159. A paper's "Checked against source" agrees with its reads (~90m) Priority 40** (NEW 2026-11-30, Sprint 19 retrospective i4, taken as recommended under the team lead's "do as recommended")
 - Phase: Store (paper fields)
