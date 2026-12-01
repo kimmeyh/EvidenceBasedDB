@@ -78,6 +78,66 @@ def test_finalize_writes_the_applier_tables(review):
     assert (out["tag"], out["reader"]) == (review.TAG, review.READER)
 
 
+def test_a_whole_group_never_lists_what_its_parts_read_as_unread(review, monkeypatch):
+    """Sprint 19 (scripts/part_groups.py): a part g050-r9 read "u" on its own. g050's review must not list "u"
+    unread, or a re-entry would have to read it again. Proven red 2026-11-29: with the parts_of filter removed from
+    finalize (INJECTED), the review's unread held "u" (fresh-eyes review of 8b4d83a)."""
+    monkeypatch.setattr(review.build.part_groups, "parts", lambda *a, **k: {"g050-r9": ("g050", ["u"])})
+    _decide(review, GOOD)
+    assert "unread" not in review.finalize("g050", "2026-11-29", review.STORED)
+
+
+def test_a_grade_the_team_lead_sets_over_a_low_is_written_from_the_store_with_its_decision(review):
+    """Sprint 19 q12 (team lead, 2026-11-29: "for all the 39 that were high, move them to MODERATE"). The reviewer's
+    LOW stays the cause; the decision is a "settled" entry with its note, and a confirmed stored row is never
+    rebuilt from the read for it (no requote): the 2026-11-29 dry run found rebuilt values their quotes did not hold.
+    Proven red 2026-11-29: with the team-lead branch removed from finalize (INJECTED), the settled form was refused
+    as malformed; with the requote written for it (INJECTED), "st-hi" was in requote."""
+    _decide(review, {**GOOD, "st-hi": {"decision": "low", "why": "an empirical result"}})
+    with pytest.raises(ValueError, match="certainty changes wait"):
+        review.finalize("g050", "2026-11-29", review.STORED)
+    esc = review.REVIEW / "escalations" / "g050.json"
+    esc.write_text(json.dumps({"st-hi": {"grade": "moderate", "decided": "Sprint 19 (q12), 2026-11-29",
+                                         "why": "one level down"}}), encoding="utf-8")
+    out = review.finalize("g050", "2026-11-29", review.STORED)
+    assert out["settled"] == {"st-hi": ["moderate", "Set MODERATE, the team lead's decision at Sprint 19 (q12), "
+                                                    "2026-11-29: one level down"]}
+    assert "st-hi" not in out["requote"] and "st-hi" not in out["graded_high"]
+    esc.write_text(json.dumps({"st-hi": {"grade": "moderate", "why": "no date"}}), encoding="utf-8")
+    with pytest.raises(ValueError, match="a settled decision is"):
+        review.finalize("g050", "2026-11-29", review.STORED)
+
+
+def test_a_claim_type_the_sign_off_corrects_is_the_one_a_team_lead_grade_is_checked_against(review):
+    """Sprint 19 q13 (team lead, 2026-11-29: "q13 a"): g920's organizer statement was read as a vendor's own claim,
+    which is never MODERATE; the sign-off's claim_type_fix corrects it to the store's "positive" before the check.
+    Proven red 2026-11-29: with the fix not applied to the items (INJECTED), finalize refused the MODERATE as a
+    vendor's claim; with the CLAIM_TYPES check removed (INJECTED), "vendor" was taken as a claim type; with
+    result_type_fix left out of REGRADED_EDITS (INJECTED), it was refused as "an id the applier does not write"."""
+    path = review.READS_DIR / "group_g050.json"
+    reads = json.loads(path.read_text(encoding="utf-8"))
+    reads["papers"][0]["existing"][0]["claim_type"] = "vendor-self-claim"
+    path.write_text(json.dumps(reads), encoding="utf-8")
+    _decide(review, {**GOOD, "st-hi": {"decision": "low", "why": "an organizer's statement"}})
+    (review.REVIEW / "escalations").mkdir(parents=True)
+    (review.REVIEW / "escalations" / "g050.json").write_text(json.dumps({"st-hi": {
+        "grade": "moderate", "decided": "Sprint 19 (q12, q13), 2026-11-29", "why": "one level down"}}),
+        encoding="utf-8")
+    with pytest.raises(ValueError, match="vendor's own claim is LOW"):
+        review.finalize("g050", "2026-11-29", review.STORED)
+    signoff = review.REVIEW / "signoff" / "g050.json"
+    signoff.parent.mkdir(parents=True)
+    # g920's sign-off also corrects the read's result type "vendor", so its reason is not the vendor text
+    signoff.write_text(json.dumps({"claim_type_fix": {"st-hi": "positive"}, "result_type_fix": {"st-hi": "claim"}}),
+                       encoding="utf-8")
+    out = review.finalize("g050", "2026-11-29", review.STORED)
+    assert out["claim_type_fix"] == {"st-hi": "positive"} and out["settled"]["st-hi"][0] == "moderate"
+    assert out["result_type_fix"] == {"st-hi": "claim"}
+    signoff.write_text(json.dumps({"claim_type_fix": {"st-hi": "vendor"}}), encoding="utf-8")
+    with pytest.raises(ValueError, match="claim_type_fix names a claim type not in"):
+        review.finalize("g050", "2026-11-29", review.STORED)
+
+
 def test_a_split_review_is_merged_from_its_parts_and_a_double_decision_is_refused(review):
     """F142 part 3 (Sprint 17 Task C): a proof appendix over 30 pages is split across reviewers by page from the
     start, each writing `decisions/<g>.pN.json`. Sprint 16: Monaco's 70-page supplement was graded from statements,

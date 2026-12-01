@@ -1,0 +1,138 @@
+{
+ "group": "g251-r1",
+ "reviewed_on": "2026-11-29",
+ "tag": "Sprint 19 Task D, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint19_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "def-feature-map": [
+   "definition",
+   "Definition 1, Section II.A, p.2: the paper defines feature map and feature vectors."
+  ],
+  "def-kernel-gram-psd": [
+   "definition",
+   "Definition 2, Section II.A, p.2: the paper defines a kernel by a positive semidefinite Gram matrix."
+  ],
+  "def-rkhs": [
+   "definition",
+   "Definition 3, Section II.B, p.3: the paper defines an RKHS by continuous point evaluation, equivalent to a reproducing kernel."
+  ],
+  "quantum-feature-map-defined": [
+   "definition",
+   "Section II.C, pp.3-4: the paper names input encoding a quantum feature map ('which we call')."
+  ],
+  "feature-embedding-circuit-defined": [
+   "definition",
+   "Section III.A, p.4: the paper names U_phi(x) the feature-embedding circuit."
+  ],
+  "model-circuit-hyperplane": [
+   "definition",
+   "Section III.A, p.4: W|0..0> = |w> is named the model circuit. That it specifies the hyperplane follows from its own definition of f = <w|phi(x)>."
+  ],
+  "basis-encoding-kronecker-kernel": [
+   "proved result",
+   "Section III.A a, p.4, with the derivation in Appendix A, p.10: orthonormal basis states give <i|j> = delta_ij. Condition is a discrete orthonormal basis; encoding is injective."
+  ],
+  "implicit-approach-requirements": [
+   "scope",
+   "Section III.B, p.5: the paper states what its implicit strategy requires of the quantum computer."
+  ],
+  "implicit-approach-classical-training": [
+   "scope",
+   "Section III.B, p.5: the paper states the split of work, with model computation and training left to a classical device."
+  ],
+  "explicit-model-output-not-necessarily-linear": [
+   "scope",
+   "Section III.B, p.5: the paper states its explicit strategy is more general than a linear model, depending on the measurement. Note Figure 7 caption (p.7) calls the circuit with photon detection a linear model; the value follows the text, hedged."
+  ],
+  "squeezing-feature-map-single-mode": [
+   "definition",
+   "Section III.C, pp.5-6: the paper defines x -> |(c,x)> as a feature map, with c a constant hyperparameter and x the phase."
+  ],
+  "squeezing-feature-map-multimode-phase": [
+   "definition",
+   "Section III.C, p.6, Eq. (6): the paper defines the joint multimode state and names it the squeezing feature map with phase encoding."
+  ],
+  "squeezing-svm-simulated-classically": [
+   "setup",
+   "Section III.D, p.6: the authors state they used the classical kernel instead of a real quantum device. This is a statement of their own setup; its true type is setup, not measured."
+  ],
+  "squeezing-svm-setup": [
+   "setup",
+   "Figure 5 caption, p.6: datasets, sample counts, scikit-learn SVC and the custom kernel of Eq. (8) are as stated. The value copies the caption's wording, including its test/train order."
+  ],
+  "perceptron-fock-space-setup": [
+   "setup",
+   "Figure 6 caption, p.6: c = 1.5, real subspace, no regularisation, blobs 70 train and 20 test, Strawberry Fields and scikit-learn, all as stated."
+  ],
+  "explicit-classifier-output-construction": [
+   "setup",
+   "Section III.E, p.7: the two squeezed vacuum modes, the model circuit, the one-hot output from p(2,0) and p(0,2), and the normalisation are as the paper states."
+  ],
+  "explicit-circuit-gate-block": [
+   "setup",
+   "Section III.E, pp.7-8: beam splitter, then displacement, quadratic and cubic phase gates, as the paper states."
+  ],
+  "moons-fock-classifier-setup": [
+   "setup",
+   "Figure 8 caption p.8 and Section IV p.8: 4 repetitions, 32 parameters, 150 train and 50 test, 5000 SGD steps, batch 5, adaptive rate, square loss, gentle l2, as stated."
+  ],
+  "prop1-all-independent-implies-separable": [
+   "proved result",
+   "Appendix C, p.11: if M vectors in R^N are linearly independent, the rank of [X|1] equals M, so X w + b = y is solvable for any labels, hence separable. The condition is quoted. The proof uses only textbook linear algebra."
+  ],
+  "appendix-a-discrete-basis-kernel-delta": [
+   "proved result",
+   "Appendix A, p.10: derived from the resolution of identity for a discrete orthonormal basis, giving kappa(s_i,s_j) = delta_ij. The condition is stated."
+  ],
+  "open-question-variational-circuit-design": [
+   "scope",
+   "Section IV, p.8: the authors state design and training of variational circuits as an open question."
+  ],
+  "efficient-computation-defined": [
+   "definition",
+   "Section I, p.1: the paper defines 'efficient' as at most polynomial growth in operations with system size."
+  ],
+  "qml-field-defined": [
+   "definition",
+   "Section I, p.1: the paper defines QML, 'in the definition we employ here', as the use of quantum computing as a resource for machine learning."
+  ],
+  "qml-feature-map-kernel-equivalence": [
+   "proved result",
+   "Theorem 1, Section II.A, p.2: stated and proved in the paper (sum c_m c_m'* kappa = ||sum c_m phi(x_m)||^2 >= 0). The quantum case follows from Section II.C, p.4, by applying it. The proof says 'positive definite' where it shows semidefinite."
+  ],
+  "qml-implicit-explicit-quantum-classifiers": [
+   "scope",
+   "The narrowed value matches Section III.B, p.5: the paper's implemented output is set by measurements and 'not necessarily a linear model'. The introduction (p.2) calls the explicit approach linear. This is a statement of the paper's own method and scope. Figure 7 caption (p.7) says linear; the paper is not consistent, and the value hedges it."
+  ],
+  "qml-squeezing-example-not-classically-hard": [
+   "stated limit",
+   "Section III.D, p.7 (stored quote page 6 is p.7): the authors state squeezed (Gaussian) states can be efficiently simulated classically, which they used, and that non-Gaussian elements are needed for more. 'No quantum advantage' here means no classical-intractability advantage; the paper allows constant speed advantages."
+  ]
+ },
+ "theory_low": {
+  "thm2-rkhs-of-feature-map": "textbook, stated not proved (F129): Theorem 2, p.3, is standard RKHS theory (refs [17,18]). The paper gives no proof.",
+  "quantum-feature-map-linear-model": "textbook, stated not proved (F129): a consequence the paper draws from Theorem 2, which has no proof in the paper. Section II.C, p.4.",
+  "quantum-feature-map-representer-expansion": "textbook, stated not proved (F129): applies the representer theorem (Theorem 3, p.3), which is stated and cited to [20], not proved here.",
+  "amplitude-encoding-linear-kernel": "textbook, stated not proved (F129): the paper writes <psi_x|psi_x'> = x^T x' with no derivation, p.4.",
+  "copies-of-state-polynomial-kernel": "a cited result: Section III.A c, p.4, takes the polynomial kernel from [9] and gives only the formula, no derivation.",
+  "product-encoding-cosine-kernel": "textbook, stated not proved (F129): the cosine kernel formula is stated with no derivation; the encoding is cited to [22,23]. Section III.A d, p.4.",
+  "squeezing-kernel-classically-easy": "an authors' claim with a textbook citation [27]: p.6 gives the closed-form overlap, Eq. (8), and says the kernel is easy to compute classically, with no derivation or cost argument.",
+  "squeezing-kernel-c-sets-variance": "an authors' interpretation read from the Figure 4 plot, p.5; no derivation in the text.",
+  "fig4-kernel-narrows-with-c": "from_figure: never HIGH on a figure alone. Checked against the rendered page 5: the reading matches (broad hill at c = 1.0, sharper peaks at 1.5 and 2.0, colour scale 0.0 to 1.0).",
+  "prop1-statement-m-minus-one": "Proposition 1 (p.10) is stated for M-1 independent vectors. Appendix C (p.11) proves only the all-independent case by a rank argument. The one-extra-dependent-point case is argued informally in its last paragraph.",
+  "prop2-squeezed-states-independent": "Proposition 2 (p.10) and Appendix D (pp.11-12): phases only 'not equal' lets phases differing by 2 pi give identical states, so the statement is false as printed. The proof also writes a complex determinant as > 0, and treats the M by infinity matrix as square.",
+  "multimode-independence-by-overlap-argument": "Appendix B, p.11: non-zero overlaps between distinct states do not by themselves imply linear independence. The multimode extension is argued, not proved.",
+  "appendix-a-continuous-basis-not-rkhs": "textbook, stated not proved (F129): Appendix A, p.10, derives the kernel delta(s-s'), then asserts it is not square integrable. That fact and 'L2 is not an RKHS' are standard and cited to [37], not proved.",
+  "appendix-a-coherent-states-rkhs": "Appendix A, p.10: the argument is informal ('we do not run into the same problem'). It takes the two coherent-state properties from [40] and does not check that kappa(l,.) lies in the space or that point evaluation is continuous.",
+  "qml-squeezing-map-linearly-separable": "The reader's narrowed value matches Appendix B (p.10) and D (pp.11-12) and is better than the stored 'any dataset with distinct inputs'. It stays LOW: Proposition 2 as printed fails for phases differing by 2 pi, the proof treats a complex determinant as > 0, the multimode extension is argued only by non-zero overlaps, and the Mathematica rank check is a single-mode computation up to M = 10."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "qml-squeezing-map-linearly-separable": [
+   "low",
+   "Set LOW, the team lead's decision at Sprint 19 (q12), 2026-11-29: the review's LOW (\"Move the MODERATE to LOW\")"
+  ]
+ }
+}

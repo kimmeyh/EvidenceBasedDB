@@ -35,6 +35,9 @@ from store import script_paths  # noqa: E402
 _, DB_PATH, _ = script_paths(__file__)
 _spec = importlib.util.spec_from_file_location("f114_cloud", ROOT / "scripts" / "f114_cloud.py")
 cloud = importlib.util.module_from_spec(_spec)
+_parts_spec = importlib.util.spec_from_file_location("part_groups", ROOT / "scripts" / "part_groups.py")
+part_groups = importlib.util.module_from_spec(_parts_spec)
+_parts_spec.loader.exec_module(part_groups)
 _spec.loader.exec_module(cloud)
 
 READS_DIR = ROOT / "manifests" / "sprint13_g_reads"
@@ -246,11 +249,14 @@ def buildable(exclude: set[str] = frozenset()) -> dict[str, list[str]]:
     are unread; groups in `exclude` are left out."""
     have = ({p.stem for p in (cloud.WORK / "results").glob("*.json")} - NOT_A_READ) | set(local_reads())
     wait = waiting()
+    split = part_groups.parts()
     out = {}
     for g, v in sorted(json.loads(cloud.LEDGER.read_text(encoding="utf-8"))["groups"].items()):
         if g < cloud.FIRST_GROUP or g in exclude or g in wait:
             continue
-        rids = [r["record_id"] for r in v["records"]]
+        # A record one of the group's parts read is that part's, never the whole group's too (Sprint 19, section 82)
+        taken = part_groups.parts_of(g, split)
+        rids = [r["record_id"] for r in v["records"] if r["record_id"] not in taken]
         if all(r in have or r in UNREAD for r in rids) and any(r in have for r in rids):
             out[g] = [r for r in rids if r in have and r not in UNREAD]
     # F125 (Sprint 15 Task C): a re-entry group ("g113-r1") has no ledger entry; its local brief names the records its
@@ -268,9 +274,10 @@ def reentry_briefs() -> dict[str, tuple[list[str], dict[str, str]]]:
     exactly what its predecessor's review left unread, checked here, before a group file or review exists (review of
     34034bd: only the applier's dry run caught a wrong brief, after its review file was written)."""
     out = {}
+    split = part_groups.parts()
     for brief in sorted((LOCAL / "briefs").glob("g*-r*.json")):
         m = REENTRY.match(brief.stem)
-        if not m:
+        if not m or brief.stem in split:  # a part group (scripts/part_groups.py) re-enters nothing
             continue
         body = json.loads(brief.read_text(encoding="utf-8"))
         rids = [r["record_id"] for r in body["records"]]

@@ -1,0 +1,100 @@
+{
+ "group": "g763",
+ "reviewed_on": "2026-11-29",
+ "tag": "Sprint 19 Task D, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint19_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "havlicek-feature-map-definition": [
+   "definition",
+   "Quantum feature map section, p.2: the paper defines U_Phi(x) = U H^n U H^n with the diagonal gate, and states the |0>^n initial state."
+  ],
+  "havlicek-artificial-data-gap-and-size": [
+   "setup",
+   "The data section, p.2, states n = d = 2, the coefficients, the gap 0.3 and 20 points per label for training and classification sets."
+  ],
+  "havlicek-data-perfectly-classifiable-limit": [
+   "stated limit",
+   "Figure 1 caption, p.2, and the introduction state that the data is made perfectly classifiable with the feature map, so the results do not cover real data. The reader keeps type measured; it is a scope caveat."
+  ],
+  "havlicek-only-two-qubits-of-five-used": [
+   "scope",
+   "Introduction p.1-2 and Figure 2 caption p.3 state that two of five transmons (Q0, Q1) are used."
+  ],
+  "havlicek-variational-classifier-protocol": [
+   "definition",
+   "Quantum variational classification, p.2-3: the four-step protocol, Z-basis measurement with boolean function f, and bias b in [-1, 1] are the paper's own definitions."
+  ],
+  "havlicek-ansatz-entanglers-and-rotations": [
+   "setup",
+   "Figure 2 caption p.3 and Supplement p.15 state the alternating CZ entanglers along chip edges, the Y and Z rotation limit, and one CZ per depth for n = 2."
+  ],
+  "havlicek-depths-and-data-sets-trained": [
+   "setup",
+   "Main text p.3: depths l = 0 to 4, three data sets per depth, 20 training points per label."
+  ],
+  "havlicek-shots-training-vs-cost-function": [
+   "setup",
+   "Main text p.3-4: R = 200 fixed in the cost function, 2000 shots in training, 10,000 shots in classification. Fig S4 gives only orders of magnitude, with no conflict."
+  ],
+  "havlicek-zero-noise-extrapolation-setup": [
+   "setup",
+   "Main text p.3: first-order zero-noise extrapolation in all experiments, copy slowed by 1.5, applied at each trial step; the mitigated cost goes to the optimizer."
+  ],
+  "havlicek-classification-test-protocol": [
+   "setup",
+   "Main text p.3-4: trained parameters with b* = 0, 20 random test sets per data set, error-mitigated and repeated twice with averaged success ratios."
+  ],
+  "havlicek-kernel-estimation-uses-qc-twice": [
+   "definition",
+   "Quantum kernel estimation, p.5: the paper defines its own two-use protocol with a classical dual QP in between."
+  ],
+  "havlicek-kernel-entry-from-zero-string-frequency": [
+   "definition",
+   "Quantum kernel estimation, p.5, and Supplement Fig S5.b p.19: the paper defines the estimator as the all-zero frequency after the composed circuit."
+  ],
+  "havlicek-kernel-experiment-shots-and-mitigation": [
+   "setup",
+   "Main text p.5: time-stretched copy, mitigated entry, 50,000 shots per matrix entry."
+  ],
+  "havlicek-binary-labels-only-experiment": [
+   "scope",
+   "Supplement Fig S1 caption p.8 (C = {+1, -1}) and Quantum kernel estimation p.9 ('we restrict ourselves to the binary label case')."
+  ],
+  "havlicek-implemented-circuit-larger-than-hidden-shift": [
+   "setup",
+   "Supplement p.14: 'The final circuit we implement to estimate the overlap is still larger. This circuit has four layers of Hadamard gates and 3 diagonal layers.' The composed circuit of Fig 2(c) matches."
+  ],
+  "havlicek-conjecture-unproven-fallback-stated": [
+   "stated limit",
+   "Supplement p.14: the authors state that the hardness of the kernel is a conjecture, unproven, and that they would need a more complex circuit family if it can be classically evaluated. A caveat on their own work."
+  ],
+  "havlicek-gate-times-and-cnot-duration": [
+   "setup",
+   "Supplement Gate characterization, p.20: 83 ns single-qubit, 333 ns cross-resonance, 858 ns CNOT with buffers."
+  ],
+  "havlicek-stretched-gate-times": [
+   "setup",
+   "Supplement Gate characterization, p.20: second gate-time set is the first stretched by 1.5, CNOT 1.287 us, single-qubit about 125 ns."
+  ],
+  "havlicek-readout-correction-method": [
+   "setup",
+   "Supplement Readout correction, p.20: calibration sequences, measurement matrix inversion, readout assignment fidelity about 95% for both qubits."
+  ],
+  "havlicek-mitigation-sensitive-to-sampling-noise": [
+   "stated limit",
+   "Supplement Error mitigation for kernel estimation, p.20: the authors state that their zero-noise extrapolation is particularly sensitive to measurement sampling noise. A caveat on their own technique."
+  ]
+ },
+ "theory_low": {
+  "havlicek-product-state-map-classical": "An author statement that a product-state map is classically implementable. Supplement p.13 only notes the product kernel costs linear resources. No theorem and no proof.",
+  "havlicek-empirical-risk-sigmoid-cost": "Two claims. The empirical risk definition is HIGH on definition. The claim that the binomial CDF is approximated by a sigmoid for large R is an informal approximation chain (normal, erf, sigmoid; Supplement p.16-17), not a proved result with error bounds. Graded by the weaker.",
+  "havlicek-variational-svm-form-feature-space": "The Pauli-basis expansion (eq 19-21, Supplement p.12) is a derivation, but the claims that the correct feature space is the density-matrix space and that the Hilbert space would be a conceptual problem are the authors' interpretation ('This means that...'). Not a stated theorem.",
+  "havlicek-kernel-shot-scaling-total": "The Supplement p.19 calls the bound crude (Frobenius norm bound, union over entries) and says a careful analysis could use matrix concentration. An informal bound, not a proved result.",
+  "havlicek-kernel-per-entry-shot-scaling": "Supplement p.19: a crude bound argued informally from the largest sampling error and the Frobenius norm. Not a stated and proved theorem.",
+  "havlicek-product-map-linear-cost-no-advantage": "Supplement p.13: a brief remark that the product kernel is evaluable with linear resources, with 'no quantum advantage can be expected'. Hedged, with no theorem and no proof.",
+  "havlicek-single-layer-kernel-classically-estimable": "Supplement p.14-15, eq 30: a short uniform-sampling argument with a variance bound, stated as 'scales as O(eps)'. It is not a stated and proved theorem with conditions, and the main text credits reference [22] for the same claim. An informal argument."
+ },
+ "keep_stored": {},
+ "requote": {}
+}
