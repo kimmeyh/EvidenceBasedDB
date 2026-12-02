@@ -15,6 +15,10 @@ this project keeps having to replace with a step.
 
 ### 2026-11-30 to 2026-12-01 (Sprint 20, in progress)
 
+- **docs**: Sprint 20 plan (Phase 3): Tasks A to E (F114 at 60, F159,
+  F156, F157 one batch, F154), about 659 minutes plus background reads;
+  q3 to q5 stored in `SPRINT_20_DECISIONS.md` for approval
+
 - **docs**: Backlog refinement 2026-12-01: Sprint 20 scope selected by
   the team lead (F114 at 60, F154, F157 one batch, F156, F159); q1 = a
   and q2 = a recorded; F162 carded (the 173 GitHub repository records)

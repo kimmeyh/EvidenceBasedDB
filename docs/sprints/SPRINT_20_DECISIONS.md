@@ -99,3 +99,117 @@ The rules:
     - Con: 173 records with no card and no reason.
 - **Answer** (team lead, 2026-12-01): "q2. a". F162 is carded; it is not
   in Sprint 20's selected scope.
+
+## q3. The 8 QCi web pages at the top of the reading list, whose figures are remote images
+- Asked: 2026-12-01 (the Sprint 20 plan)
+- What it is: the reading list's top 8 are QCi web pages read in part. 4
+  were read in Sprint 19 and stayed partial because their figures are
+  images on QCi's site, not in the saved HTML. They rank first (Dirac
+  context), so every release takes them first and reads them in part
+  again.
+- What it prevents and/or catches: it prevents the same 8 pages taking 8
+  of each sprint's 60 places and staying partial every time.
+- Prevention or control: prevention.
+- Long-term value: the list's top always holds papers that can be read in
+  full.
+- Evidence: snapshot as of 2026-12-01: `python scripts/reading_list.py`
+  ranks the 8 first, all "read in part", each with its saved HTML in
+  `D:\Data\Harold\EvidenceBasedDB\References\QCi-site\` or
+  `References\`. Sprint 19: 56 full reads, 4 partial, the 4 being these.
+- Extends: F114's order (Sprint 19 q5 = b) and the full-read rule
+  (2026-10-25).
+- Effort: a. about 30m: the images fetched once from QCi's public pages
+  (a few dozen requests), saved beside each HTML outside the repository,
+  and the 8 read in full inside the 60. b. about 15m, once: a rule in
+  `reading_list.py` and its test. c. none.
+- Options:
+  - **a. (Recommendation)** Fetch each page's figures once, save them
+    beside its HTML, and read the 8 in full as the first 8 of the 60.
+    - Pro: the 8 Dirac pages, the store's most relevant context, are read
+      in full; the list's top is then clear.
+    - Con: about 30m more; 52 `qml` papers instead of 60 this sprint.
+  - **b.** Record the 8 as read as far as the saved copy allows (the
+    figures named as not read, with why), and take them off the list.
+    - Pro: 60 `qml` papers read; about 15m.
+    - Con: the figures' content never enters the store.
+  - **c.** Skip the 8 this sprint and take the next 60.
+    - Pro: no effort now.
+    - Con: the 8 stay first and the question returns next sprint.
+
+## q4. How F154's semantic screen gets its embeddings
+- Asked: 2026-12-01 (the Sprint 20 plan)
+- What it is: F154 compares assertions by meaning, which needs a text
+  embedding model. None is installed: the Python at `C:\python312` has
+  numpy only (no sentence-transformers, torch or fastembed), and no
+  embedding model is in the local model cache. The machine has an RTX
+  4070 laptop GPU (8 GB).
+- What it prevents and/or catches: it prevents F154 starting on a tool
+  that is not there (the capability pre-flight), and an install that
+  changes the global Python every other script uses.
+- Prevention or control: prevention.
+- Long-term value: one local, free screen that every later map run uses.
+- Evidence: checked 2026-12-01: `importlib.util.find_spec` finds none of
+  the libraries; `~/.cache/huggingface/hub` holds only speech and image
+  models. The store holds 43,404 assertions (snapshot as of 2026-11-30).
+- Extends: F154's card ("a local embedding model, no API spend unless the
+  team lead decides one").
+- Effort: a. about 10m to set up, about 150 MB on disk, the embedding of
+  every assertion in minutes on the CPU; once. b. about 20m to set up,
+  about 3 GB on disk, faster on the GPU; once. c. no install, but about
+  several hundred agent minutes per map run.
+- Options:
+  - **a. (Recommendation)** fastembed (ONNX, no torch) with the
+    `BAAI/bge-small-en-v1.5` model, in its own virtual environment outside
+    the repository (`D:\Data\Harold\EvidenceBasedDB\work\f154\venv`). The
+    first step is a 5-minute spike that embeds 100 assertions.
+    - Pro: small, local, free; the global Python and the repository's
+      dependencies do not change.
+    - Con: a small model; if recall on the 24 is poor, a larger model is
+      a later step.
+  - **b.** sentence-transformers with CUDA torch on the GPU, in the same
+    kind of separate environment, with a larger model.
+    - Pro: larger models and faster runs.
+    - Con: about 3 GB; a CUDA install can fail on a driver mismatch.
+  - **c.** No embeddings: Claude Code subagents propose related pairs
+    inside each context.
+    - Pro: nothing installed.
+    - Con: it is not a screen; its recall cannot be tuned, and every run
+      costs agent time.
+
+## q5. Where F156's resolvers are recorded
+- Asked: 2026-12-01 (the Sprint 20 plan)
+- What it is: F156's card says "the record holds the resolver, not a
+  copy". The store has no field for a resolver today: resolvers are
+  functions in `store/resolvers.py` (for example
+  `consumer_amendment_count`), not linked to a record.
+- What it prevents and/or catches: it prevents a stored value drifting
+  from its source, and a schema change made without its ADR amendment.
+- Prevention or control: prevention.
+- Long-term value: each later value read from code or data joins the
+  same mechanism.
+- Evidence: `store/resolvers.py` and `store/schema.sql` read 2026-12-01.
+  The two values: 13 scaling factors in
+  `D:\Data\Harold\EvidenceBasedDB\GitHubRepos\larkc-cyc-engine-source\cycl\inference\harness\inference_strategic_heuristics.java`;
+  22 HLPredicate instances in
+  `D:\Data\Harold\EvidenceBasedDB\work\f152\opencyc\opencyc-latest.owl.gz`
+  (downloaded 2026-11-25; the local clone `opencycasanchez75` does not
+  hold it).
+- Extends: CLAUDE.md "Determinate facts are COMPUTED, never stored";
+  `store/resolvers.py`.
+- Effort: a. about 120m, 2 files and a test; no schema change. b. about
+  180m, a schema change, a migration and an ADR-0004 amendment.
+- Options:
+  - **a. (Recommendation)** A table in `store/resolvers.py` maps each
+    assertion id to its resolver. The view shows the value as "computed
+    from <file>"; a test fails when a stored value differs from its
+    resolver; F146's audit skips these ids with that reason. The OWL
+    archive moves from `work\f152\` to
+    `D:\Data\Harold\EvidenceBasedDB\GitHubRepos\opencyc-owl\`, a stable
+    place, with its SHA-256 recorded.
+    - Pro: no schema change; the same pattern the store's other
+      resolvers use.
+    - Con: the link is in code, not in the record.
+  - **b.** A `resolver` field on the record, with a schema change and an
+    ADR-0004 amendment.
+    - Pro: the record itself names its resolver.
+    - Con: about 60m more and a migration, for 2 records today.
