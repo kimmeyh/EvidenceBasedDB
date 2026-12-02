@@ -15,6 +15,10 @@ this project keeps having to replace with a step.
 
 ### 2026-11-30 to 2026-12-01 (Sprint 20, in progress)
 
+- **docs**: Backlog refinement 2026-12-01: Sprint 20 scope selected by
+  the team lead (F114 at 60, F154, F157 one batch, F156, F159); q1 = a
+  and q2 = a recorded; F162 carded (the 173 GitHub repository records)
+
 - **docs**: Sprint 20 Phase 1.2 correction: F57's card removed, as
   Sprint 19 q7 = a decided (Task D step 5, not done in Sprint 19); F114's
   card records q1, q2, q5, q6 and q7 and a 2026-12-01 snapshot; F160

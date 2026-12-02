@@ -56,6 +56,7 @@ The rules:
   - **c.** Skip F159 this sprint and track it.
     - Pro: no effort now.
     - Con: the stale date stays on every paper read since intake.
+- **Answer** (team lead, 2026-12-01): "q1. a"
 
 ## q2. What happens to the 173 GitHub repository records still at "seen"
 - Asked: 2026-12-01 (Sprint 20 Phase 1.4, after the team lead asked what
@@ -96,3 +97,5 @@ The rules:
   - **c.** Leave them at `seen` and track them.
     - Pro: no effort now.
     - Con: 173 records with no card and no reason.
+- **Answer** (team lead, 2026-12-01): "q2. a". F162 is carded; it is not
+  in Sprint 20's selected scope.

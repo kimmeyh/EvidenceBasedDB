@@ -427,8 +427,13 @@ F25 D1-D3 so it measures adjudication of corrected records.
 Sprint 19 carry-forward, after PR #191 merged to develop and PR #198 merged
 develop to main).
 
-- **Scope**: pending the team lead's selection at Phase 1.4.
-- **Plan**: `docs/sprints/SPRINT_20_PLAN.md` (Phase 3, after selection).
+- **Scope** (selected by the team lead 2026-12-01, Phase 1.4; defined,
+  never additive): F114 at 60 papers, F154, F157 (one batch), F156 and
+  F159. q1 = a (F159: the line computed from the newest coordinator
+  read) and q2 = a (F162 carded, not in scope). F160, F161 and F39 were
+  not selected.
+- **Plan**: `docs/sprints/SPRINT_20_PLAN.md` (Phase 3, drafted
+  2026-12-01).
 
 ## Next Sprint Candidates
 
@@ -909,6 +914,22 @@ and in git. Remaining items below.
   confirmed one stores a theoretical result's reason with its cause,
   through a correction that keeps the earlier live tests holding; a
   second apply writes nothing.
+- Depends on: nothing.
+
+**F162. Give the 173 GitHub repository records at "seen" a reason: a code repository's claims are read from its paper (~30m) Priority 50** (NEW 2026-12-01, team lead at Sprint 20 Phase 1.4, q2 = a)
+- Phase: Store (paper dispositions)
+- Value: every record at `seen` has a card or a stated reason, so the
+  count of records still to read has a true end.
+- Platform: `paper_fields.disposition`, a write-shaped script that runs
+  dry by default, a verified backup.
+- Snapshot as of 2026-12-01: 173 GitHub repository records at `seen`;
+  161 say "released with" a named paper; 12 are other code repositories
+  (Cycorp archives, MerLin, a Common Lisp port, blog companions).
+- How: each of the 161 gets the reason "a code repository; its claims are
+  read from its paper", naming its paper. The 12 others are listed for
+  the team lead to decide one by one.
+- Acceptance: the 161 carry the reason and name their paper; the 12 are
+  decided; a second apply writes nothing.
 - Depends on: nothing.
 
 ## Design documents governing this repository
