@@ -217,6 +217,7 @@ The rules:
   Abbas assertions that link a barren plateau to the Fisher matrix trace,
   a real relation. Recall on the 24 known relations is not measured yet;
   that is Task E's first step after the answer.
+- **Answer** (team lead, 2026-12-04): "q4 a"
 
 ## q5. Where F156's resolvers are recorded
 - Asked: 2026-12-01 (the Sprint 20 plan)
@@ -275,3 +276,4 @@ The rules:
     date. Effort unchanged, about 180m.
   - The recommendation stays a: the four things the amended rule needs
     fit in one table row per value, with no schema change.
+- **Answer** (team lead, 2026-12-04): "q5. a"

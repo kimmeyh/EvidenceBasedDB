@@ -15,6 +15,11 @@ this project keeps having to replace with a step.
 
 ### 2026-11-30 to 2026-12-04 (Sprint 20, in progress)
 
+- **process**: Sprint 20 plan approved (team lead, 2026-12-04); q4 = a
+  and q5 = a recorded; issues #200 to #204 created; PR #199 body updated;
+  the plan's reading runtime corrected to about 1,715 agent minutes with
+  the 61st paper, read by local Claude Code subagents (no API spend)
+
 - **docs**: F163 carded (4af4173, 2026-12-03, another session, at the
   team lead's "Can you add this paper for the next sprint"): Mancilla's
   post on the bar for quantum credit models. That commit wrote no
