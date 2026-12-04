@@ -250,6 +250,10 @@ def cmd_assertion(conn, assertion_id: str, corroboration: dict | None = None) ->
         "supports": supports,
         "contradicts": contradicts,
         "yielded_by_paper": yielding_paper["paper_id"] if yielding_paper else None,
+        # F156 (Sprint 20 Task C, ADR-0004 A11): a value computed by a resolver says how; its test recomputes it
+        # when the source's SHA-256 changes.
+        "computed": ({k: v for k, v in resolvers.COMPUTED[assertion_id].items() if k != "value"}
+                     if assertion_id in resolvers.COMPUTED else None),
     }
 
 
@@ -318,6 +322,10 @@ def _print_text(data: dict, mode: str, full: bool = False) -> None:
         print(f"  Provenance: {data['provenance']}")
         print(f"  Evidence tag: {data['evidence_tag']}")
         print(f"  Certainty:  {data['certainty']}  ({data['certainty_reasons']})")
+        if data.get("computed"):
+            c = data["computed"]
+            print(f"  Computed:   from {c['source']} on {c['computed_on']} by {c['resolver']} "
+                  f"(source SHA-256 {c['sha256']})")
         if data["corroborated_by"]:
             print("  Corroborated (computed; the stored certainty is unchanged until an assessor decides):")
             for c in data["corroborated_by"]:

@@ -15,6 +15,14 @@ this project keeps having to replace with a step.
 
 ### 2026-11-30 to 2026-12-04 (Sprint 20, in progress)
 
+- **feat**: Sprint 20 Task C (F156, #202, q5 = a, under ADR-0004 A11): two Cyc resolvers in `store/resolvers.py`,
+  `strategic_heuristic_factors` (the 13 scaling factors from the `$list` constants of
+  `inference_strategic_heuristics.java`) and `hl_predicate_count` (22 `rdf:type HLPredicate` lines in
+  `opencyc-latest.owl.gz`, moved to `GitHubRepos\opencyc-owl\` with its SHA-256 unchanged); `COMPUTED` records each
+  value with its resolver, source, SHA-256 and date; `check_computed` compares the SHA first and recomputes only when
+  it differs; `scripts/view.py` shows "Computed: from <file> on <date>"; `scripts/f146_checks.py audit` lists the 2
+  ids and never sends them; `tests/test_cyc_resolvers.py` proven red (SHA check bypassed; audit filter removed)
+
 - **feat**: Sprint 20 Task B (F159, #201, q1 = a): a paper's "Checked against source" is computed from its newest
   coordinator read (`store/source_checks.py`), in `scripts/view.py` and in the export (`last_checked_against_source`,
   a derived key `store/rebuild.py` accepts); the stored field is shown as "Checked when first read"; ADR-0005 A13;

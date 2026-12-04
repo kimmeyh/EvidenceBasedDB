@@ -46,7 +46,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from store import script_paths  # noqa: E402
+from store import resolvers, script_paths  # noqa: E402
 from store.assertion_ids import near_miss  # noqa: E402
 
 _, DB_PATH, _ = script_paths(__file__)
@@ -283,7 +283,12 @@ def audit(args: list[str], today: str | None = None) -> int:
         A = assertions(conn)
     high = {r: a for r, a in A.items() if a["certainty"] == "high"}
     unquoted = sorted(r for r, a in high.items() if not a["quotes"].strip())
-    checkable = {r: a for r, a in high.items() if a["quotes"].strip()}
+    # F156 (Sprint 20 Task C): a value computed by a resolver is checked by recomputing it, never by its quotes.
+    computed = sorted(r for r in high if r in resolvers.COMPUTED)
+    checkable = {r: a for r, a in high.items() if a["quotes"].strip() and r not in resolvers.COMPUTED}
+    if computed:
+        print(f"computed by a resolver (listed, never sent; tests/test_cyc_resolvers.py recomputes them): "
+              f"{', '.join(computed)}")
     texts = {r: sha(a["value"], a["quotes"]) for r, a in checkable.items()}
     state = load_state()
     keys = todo(state, "audit", texts)
