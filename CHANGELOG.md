@@ -15,6 +15,11 @@ this project keeps having to replace with a step.
 
 ### 2026-11-30 to 2026-12-04 (Sprint 20, in progress)
 
+- **feat**: Sprint 20 Task B (F159, #201, q1 = a): a paper's "Checked against source" is computed from its newest
+  coordinator read (`store/source_checks.py`), in `scripts/view.py` and in the export (`last_checked_against_source`,
+  a derived key `store/rebuild.py` accepts); the stored field is shown as "Checked when first read"; ADR-0005 A13;
+  `tests/test_source_checks.py` proven red by injection (the view showing the stored field; the oldest read kept)
+
 - **feat**: Sprint 20 Task A (F114, #200) set up: `scripts/sprint20_page_bundles.py` writes one text bundle per
   web page (the page, its linked documents and its images' OCR text, each with its SHA-256; written once, never
   rewritten; line endings normalized after a bare carriage return made a bundle read back different), 8 bundles;
