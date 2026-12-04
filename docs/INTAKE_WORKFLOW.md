@@ -5211,3 +5211,29 @@ result; the inputs and results are kept outside git, in
   (each needs its value cut or its grade lowered). The two disagreeing
   passes are not one rate: pass 1 measures quotes, pass 2 measures the
   claim, and pass 2 is the one that answers F153.
+
+## 85. Rule from 2026-12-04: a web page is read with its images
+
+Team lead, 2026-12-04 (Sprint 20 q3): "please also update future reading
+of web pages to include capturing and reading (as best possible) the
+images".
+
+- **Before the read, the coordinator captures the images.** For each web
+  page on a sprint's selection, every image the saved HTML names (an
+  `<img>` source, a linked figure file) is fetched once from its public
+  address and saved in an `images\` folder beside the HTML, outside the
+  repository. A list beside it names each image's address, file, size,
+  SHA-256 and fetch date. Readers still never download: the capture is the
+  coordinator's step.
+- **The reader reads every captured image** as it reads a PDF's figures
+  (section 64, Sprint 15's figure rule): what it shows, its numbers and axes, and any
+  claim it carries, with the image's file name as the anchor.
+- **"As best possible."** An image that cannot be fetched (gone, behind a
+  login, a bot challenge) or that is decoration (a logo, an icon) is listed
+  with the reason. A page with one or more data images not fetched is a
+  partial read, and the reason names them; a page whose only missing
+  images are decoration is a full read.
+- **Enforced** on the reader prompts from Sprint 20 on by
+  `tests/test_reader_prompts.py` (built in Sprint 20 Task A).
+- Sprint 19's 4 partial QCi pages (section 82) are the case that led to
+  it.

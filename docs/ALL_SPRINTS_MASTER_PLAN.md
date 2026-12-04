@@ -433,7 +433,14 @@ develop to main).
   read) and q2 = a (F162 carded, not in scope). F160, F161 and F39 were
   not selected.
 - **Plan**: `docs/sprints/SPRINT_20_PLAN.md` (Phase 3, drafted
-  2026-12-01).
+  2026-12-01). q3 = a (2026-12-04: the 8 QCi pages' images fetched and
+  the 8 read in full; every later web page read with its images,
+  INTAKE_WORKFLOW.md section 85). The same day the team lead amended the
+  "computed, never stored" rule (CLAUDE.md, ADR-0004 A11, ADR-0005 A12)
+  and asked for F164 (Python 3.14), carded, not in scope. The team lead
+  also took F163 into this sprint (2026-12-04) as F114's 61st paper:
+  Mancilla, "The bar for quantum credit models moved, and it is no longer
+  XGBoost" (Substack, 2026-12-03).
 
 ## Next Sprint Candidates
 
@@ -935,6 +942,16 @@ and in git. Remaining items below.
 ### Carded during Sprint 20 (2026-12-03 onward)
 
 **F163. Enter and read Mancilla's post "The bar for quantum credit models moved, and it is no longer XGBoost" (~45m) Priority 12** (NEW 2026-12-03, team lead: "Can you add this paper for the next sprint"; not in Sprint 20's scope, which is defined and never additive)
+- **Changed 2026-12-04: taken into Sprint 20 by the team lead.** Team
+  lead, at Sprint 20 Phase 3.7: "can you add this paper to be read (web
+  page) and include it in this sprint at one of the 60 or add as the
+  61st". It is Task A's 61st paper, so none of the 60 from the ranked
+  list is displaced. Scope steps (1), (2) and (4) are done in Task A; the
+  page and its 3 images were saved on 2026-12-04 in
+  `D:\Data\Harold\EvidenceBasedDB\References\2026-12_Mancilla_The-bar-for-quantum-credit-models\`
+  (`images\IMAGES.txt` lists each image's address and SHA-256). Step (3),
+  whether the UnderwriteBench leaderboard gets its own record, stays on
+  this card for Sprint 21's Phase 1.4.
 - Phase: Sourcing / intake, then reading (one of F114's new papers)
 - Value: the store gets a dated, sourced claim that tabular foundation
   models, not tuned XGBoost, are now the classical bar a quantum credit
@@ -982,6 +999,49 @@ and in git. Remaining items below.
   checked against the saved copy before any write; or at `seen` with the
   reason it was not read.
 - Depends on: nothing.
+
+**F164. Move this repository from Python 3.12 to Python 3.14, every script, hook, test, package and virtual environment checked (~240m [no-history]) Priority 50** (NEW 2026-12-04, team lead at Sprint 20 Phase 3.7: "add to backlog - upgrade from python 3.12 to python 3.14 - needs to be very thorough and may need updates to other packages used"; the priority is Claude's proposal, for the team lead to set at refinement)
+- Phase: Process / platform
+- Value: the repository runs on a supported Python with current
+  packages, and the move is proven by the full suite, not assumed.
+- Platform: `C:\Python314` (installed), the requirements files,
+  `.claude/settings.json` hook commands, `.github/workflows/ci.yml`,
+  `D:\Data\Harold\EvidenceBasedDB\ocr-venv`, `scripts/run_suite.py`.
+- Snapshot as of 2026-12-04:
+  - `python` on the PATH is 3.12.10 (`C:\python312`); the `py` launcher's
+    default is already 3.14 (`C:\Python314\python.exe`, 3.14.10); 3.9,
+    3.10, 3.11 and 3.13 are also installed.
+  - The 3.12 interpreter holds 129 packages (`pip list`), installed
+    globally with `uv pip install --system` (`requirements-batch.txt`,
+    `requirements-dev.txt`).
+  - `D:\Data\Harold\EvidenceBasedDB\ocr-venv` is built on 3.12.10
+    (`requirements-ocr.txt`: rapidocr 3.10.0, onnxruntime 1.31.1).
+  - CI pins `python-version: "3.12"` (`.github/workflows/ci.yml`).
+  - Every hook in `.claude/settings.json` runs as `python ...`, so the
+    PATH decides which interpreter the hooks use.
+- How:
+  1. Inventory: every import in `scripts/`, `store/`, `tests/` and
+     `.claude/hooks/`, mapped to its package and version; each package's
+     3.14 wheel and support checked against its own release notes (primary
+     source, with the date).
+  2. Read the Python 3.13 and 3.14 "What's New" removals and deprecations
+     and search the code for each one used (for example, modules removed
+     in 3.13 by PEP 594).
+  3. Install the packages into 3.14 (or a 3.14 virtual environment, a
+     decision for the team lead at planning), the global 3.12 left as it
+     is until the move is proven.
+  4. Run the full suite, every hook's own tests, and one dry run of each
+     write-shaped script under 3.14; rebuild `ocr-venv` on 3.14 and run
+     the OCR tests.
+  5. Switch the PATH or the hook commands, CI's `python-version`, and the
+     requirements files; record each package version changed and why.
+- Acceptance: the full suite passes under 3.14 locally and on CI; each
+  hook is proven to fire under 3.14 (one injected block each); the
+  OCR environment runs on 3.14; a list of every package version changed,
+  with its reason, in the CHANGELOG; 3.12 stays installed as a fallback
+  until the team lead removes it.
+- Depends on: nothing. Risk: a package with no 3.14 wheel (checked in
+  step 1 before anything is installed).
 
 ## Design documents governing this repository
 

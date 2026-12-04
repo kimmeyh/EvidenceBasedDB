@@ -13,8 +13,31 @@ this project keeps having to replace with a step.
 
 ## [Unreleased]
 
-### 2026-11-30 to 2026-12-01 (Sprint 20, in progress)
+### 2026-11-30 to 2026-12-04 (Sprint 20, in progress)
 
+- **docs**: F163 carded (4af4173, 2026-12-03, another session, at the
+  team lead's "Can you add this paper for the next sprint"): Mancilla's
+  post on the bar for quantum credit models. That commit wrote no
+  CHANGELOG entry; this one is it. On 2026-12-04 the team lead took F163
+  into Sprint 20 as Task A's 61st paper
+
+- **process**: "Determinate facts are COMPUTED, never stored" amended
+  (team lead, 2026-12-04): a fact is still computed by a resolver, and the
+  result may be stored with its resolver, source, the source's
+  fingerprint and the date, computed again only on evidence. CLAUDE.md,
+  README.md, ADR-0004 A11, ADR-0005 A12
+- **process**: a web page is read with its images, captured by the
+  coordinator before the read (team lead with q3 = a, 2026-12-04;
+  INTAKE_WORKFLOW.md section 85)
+- **docs**: Sprint 20 q3 answered (a); q4 and q5 re-asked with dated
+  "Changed since asked" lines (q4: the team lead's question answered, an
+  option d added; q5: the amended rule); the plan absorbs q3 (Task A, total
+  about 674 minutes) and the amended rule (Task C); F164 carded (Python
+  3.12 to 3.14, team lead), not in scope; `sprint_status.json` names
+  PR #199; Task A gains a 61st paper, F163, which the team lead took into
+  Sprint 20 (Mancilla's Substack post on quantum credit models,
+  2026-12-03), its page and 3 images saved outside the repository; total
+  about 687 minutes
 - **docs**: Sprint 20 plan (Phase 3): Tasks A to E (F114 at 60, F159,
   F156, F157 one batch, F154), about 659 minutes plus background reads;
   q3 to q5 stored in `SPRINT_20_DECISIONS.md` for approval

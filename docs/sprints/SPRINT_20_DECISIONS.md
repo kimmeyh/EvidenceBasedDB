@@ -135,6 +135,12 @@ The rules:
   - **c.** Skip the 8 this sprint and take the next 60.
     - Pro: no effort now.
     - Con: the 8 stay first and the question returns next sprint.
+- **Answer** (team lead, 2026-12-04): "q3. a - please also update future
+  reading of web pages to include capturing and reading (as best possible)
+  the images". The second part is a standing rule from this date: every
+  web page read is read with its images, which the coordinator saves
+  before the read (INTAKE_WORKFLOW.md section 85; Task A builds the
+  reader prompt and its test).
 
 ## q4. How F154's semantic screen gets its embeddings
 - Asked: 2026-12-01 (the Sprint 20 plan)
@@ -175,6 +181,42 @@ The rules:
     - Pro: nothing installed.
     - Con: it is not a screen; its recall cannot be tuned, and every run
       costs agent time.
+- Changed since asked (2026-12-04): the team lead asked "can't claude Code
+  do the genai analysis needed and then store the 'assertions by meaning'
+  in the DB?". The answer: yes, for the judging, and option a already
+  uses it there; no, for the first cut, at this store's size.
+  - Claude Code judges meaning well. In option a it does that judging: for
+    each pair the screen finds, a subagent reads both assertions and
+    decides "supports", "contradicts" or "unrelated", and that decision is
+    stored.
+  - The first cut is the problem. 43,404 assertions make about 942
+    million pairs. No agent can read them all. A screen finds the few
+    thousand pairs worth reading; embeddings do that in minutes, free.
+  - Under the amended rule (ADR-0004 A11, 2026-12-04) the embeddings are
+    computed once and stored with the model's name and each assertion's
+    text hash; only new or changed assertions are embedded again.
+  - A new option d does what the question asks without embeddings:
+  - **d.** Claude Code subagents give each assertion a short "meaning
+    key" (what it is about, which quantity, under which condition) from a
+    fixed list, stored in the store with how it was computed. Assertions
+    that share a key are the pairs a subagent then judges.
+    - Pro: nothing installed; each key is readable and can be checked by
+      eye.
+    - Con: about 40 to 70 agent hours once ([no-history]: about 100
+      assertions a run), more than F154's 180m timebox, so F154 becomes
+      a multi-sprint item; keys drift between subagents unless the list
+      is fixed first; a new store field needs an ADR-0004 amendment.
+  - The recommendation stays a.
+- Changed since asked (2026-12-04): option a's 5-minute spike was run
+  while the question was open, outside the repository and with the store
+  read only. fastembed 0.9.1 installed in
+  `D:\Data\Harold\EvidenceBasedDB\work\f154\venv` (185 MB, the global
+  Python unchanged). The model loaded in 9.3 seconds; 100 assertions
+  embedded in 1.7 seconds on the CPU, so all 43,404 take about 13
+  minutes. The closest pair among the 100 (similarity 0.902) was two
+  Abbas assertions that link a barren plateau to the Fisher matrix trace,
+  a real relation. Recall on the 24 known relations is not measured yet;
+  that is Task E's first step after the answer.
 
 ## q5. Where F156's resolvers are recorded
 - Asked: 2026-12-01 (the Sprint 20 plan)
@@ -213,3 +255,23 @@ The rules:
     ADR-0004 amendment.
     - Pro: the record itself names its resolver.
     - Con: about 60m more and a migration, for 2 records today.
+- Changed since asked (2026-12-04): the rule this entry rests on was
+  amended at the team lead's direction ("we computed them, then they can
+  be stored and not re-computed every time unless we determine it needs
+  to be re-computed based on some evidence"). CLAUDE.md, README.md,
+  ADR-0004 A11 and ADR-0005 A12 now say: a determinate fact is computed by
+  a resolver and may be stored, with the resolver, the source, the
+  source's fingerprint (a SHA-256) and the date computed; it is computed
+  again only on evidence. F156's card line "the record holds the
+  resolver, not a copy" therefore no longer binds. What changes in each
+  option:
+  - a. The 2 values stay stored as they are. The table in
+    `store/resolvers.py` names each one's resolver, source file and the
+    file's SHA-256 from the day it was computed. The test compares the
+    SHA-256 first and computes the value again only when it differs, then
+    fails if the value differs. The view shows "computed from <file> on
+    <date>". Effort unchanged, about 120m.
+  - b. Unchanged, except the field would also hold the fingerprint and
+    date. Effort unchanged, about 180m.
+  - The recommendation stays a: the four things the amended rule needs
+    fit in one table row per value, with no schema change.

@@ -10,7 +10,7 @@ F160, F161, F162 and F39 were not selected, so model assignments rest on
 `.claude/model_assignment_heuristics.json` (last changed 2026-11-07).
 
 **Decisions**: `docs/sprints/SPRINT_20_DECISIONS.md`. q1 and q2 are
-answered. q3 (the 8 QCi pages), q4 (F154's embeddings) and q5 (where
+answered, and q3 (2026-12-04). q4 (F154's embeddings) and q5 (where
 F156's resolvers are recorded) are open; the tasks below are written for
 each recommended option, and an answer that differs is absorbed in the
 commit that records it.
@@ -20,8 +20,8 @@ commit that records it.
 ## Objective
 
 Read the next 60 papers on the one ranked list in full (F114). Show each
-paper's real last check date (F159). Compute the two Cyc values from
-their sources instead of storing them (F156). Requote one batch of the
+paper's real last check date (F159). Tie the two Cyc values to the
+sources that compute them, so a changed source is found (F156). Requote one batch of the
 "held in part" HIGH items (F157). Find out whether a meaning-based
 screen finds the 24 known relations between papers before any map run
 (F154).
@@ -38,9 +38,9 @@ cycle. Runtime is separate, with its dominant term.
 
 | # | Task | Est | Runtime (dominant term) | Owner |
 |---|---|---|---|---|
-| A | **F114, 60 papers from the one list.** (1) Step 1: `Papers\` checked for PDFs no record names (none new on 2026-12-01). Step 2: Christophe Pere's list checked (head 24853a7acb on 2026-12-01, the commit Sprint 19 recorded, so nothing new). The q7 step: papers intake entered at `seen` since Sprint 19 join the ledger (none on 2026-12-01). (2) q3 = a: the 8 QCi pages' figures fetched once from QCi's public pages and saved beside each HTML outside the repository; the 8 are read in full as the first 8. (3) The next 52 from `python scripts/reading_list.py`, in its order; a paper whose copy cannot be read is noted and the next is taken, until 60 are read. The selection saved in a `manifests/sprint20_reading_selection.json`. (4) Sprint 19's reader prompt; up to 5 local readers; each reviewer reads the paper in full; one apply through `sync_decided_assertion`, verified backup first; a second apply writes nothing | 20m (selection) + 30m (QCi figures) + 144m (review and sign-off, 60 at 2.4m) + 15m (card snapshot) | the reads: 1,653 pages for the 52 `qml` papers (pdfinfo, 2026-12-01) plus the 8 QCi pages, about 1,700 agent minutes in the background at 0.99 per page (no reading budget). The figure fetch: a few dozen requests, minutes | Claude, top tier (sign-off, certainty); Sonnet 5.5 readers and reviewers |
+| A | **F114, 60 papers from the one list.** (1) Step 1: `Papers\` checked for PDFs no record names (none new on 2026-12-01). Step 2: Christophe Pere's list checked (head 24853a7acb on 2026-12-01, the commit Sprint 19 recorded, so nothing new). The q7 step: papers intake entered at `seen` since Sprint 19 join the ledger (none on 2026-12-01). (2) q3 = a (answered 2026-12-04): the 8 QCi pages' images fetched once from QCi's public pages and saved in an `images\` folder beside each HTML outside the repository, with a list of each image's address, SHA-256 and date (INTAKE_WORKFLOW.md section 85); the 8 are read in full as the first 8. (3) The next 52 from `python scripts/reading_list.py`, in its order; a paper whose copy cannot be read is noted and the next is taken, until 60 are read. The selection saved in a `manifests/sprint20_reading_selection.json`. (4) Sprint 19's reader prompt plus the web-page image rule (team lead, 2026-12-04, with q3: every later web page is read with its images); `tests/test_reader_prompts.py` gains a check that every reader prompt from Sprint 20 on carries the rule, proven red on Sprint 19's prompt; up to 5 local readers; each reviewer reads the paper in full; one apply through `sync_decided_assertion`, verified backup first; a second apply writes nothing. (5) A 61st, F163, taken into this sprint by the team lead 2026-12-04: Javier Mancilla, "The bar for quantum credit models moved, and it is no longer XGBoost" (Quantum Fighter, Substack, published 2026-12-03, `https://quantumfighter.substack.com/p/the-bar-for-quantum-credit-models`). Not in the store before 2026-12-04; entered through intake as a web reference (F163's scope steps 1, 2 and 4; the UnderwriteBench leaderboard stays on F163's card), then read in full with its 3 images (saved 2026-12-04 in `D:\Data\Harold\EvidenceBasedDB\References\2026-12_Mancilla_The-bar-for-quantum-credit-models\`, with `images\IMAGES.txt`), in the same apply | 20m (selection) + 30m (QCi images) + 15m (image rule and its test) + 10m (the 61st's intake) + 147m (review and sign-off, 61 at 2.4m) + 15m (card snapshot) | the reads: 1,653 pages for the 52 `qml` papers (pdfinfo, 2026-12-01) plus the 8 QCi pages, about 1,700 agent minutes in the background at 0.99 per page (no reading budget). The figure fetch: a few dozen requests, minutes | Claude, top tier (sign-off, certainty); Sonnet 5.5 readers and reviewers |
 | B | **F159, the check date computed from the reads.** q1 = a: `scripts/view.py` and `store/export.py` show "Checked against source" from the paper's newest coordinator read; the stored field is labeled "at intake". A dated ADR-0005 amendment says the field is the intake date only and the shown date is computed. A test fails when the shown date differs from the newest coordinator read; proven red by injection. No store write | 90m | none | Claude, top tier |
-| C | **F156, two Cyc resolvers.** q5 = a: two functions in `store/resolvers.py`, one reading the 13 `$list` constants from `inference_strategic_heuristics.java` (`GitHubRepos\larkc-cyc-engine-source`), one counting HLPredicate instances in `opencyc-latest.owl.gz` (moved from `work\f152\opencyc\` to `GitHubRepos\opencyc-owl\`, SHA-256 recorded). A table maps each assertion id to its resolver. `view.py` shows the value as "computed from <file>"; `scripts/f146_checks.py` lists these ids as skipped with that reason. Tests: each resolver's result equals the stored value; a changed constant or count in a copy of the source turns its test red | 120m | one parse of a 26 MB archive, about a minute | Claude, top tier |
+| C | **F156, two Cyc resolvers.** q5 = a: two functions in `store/resolvers.py`, one reading the 13 `$list` constants from `inference_strategic_heuristics.java` (`GitHubRepos\larkc-cyc-engine-source`), one counting HLPredicate instances in `opencyc-latest.owl.gz` (moved from `work\f152\opencyc\` to `GitHubRepos\opencyc-owl\`, SHA-256 recorded). A table maps each assertion id to its resolver, its source file and the file's SHA-256 when computed (the amended rule, CLAUDE.md and ADR-0004 A11, 2026-12-04: the 2 values stay stored, with how they were computed). `view.py` shows the value as "computed from <file> on <date>"; `scripts/f146_checks.py` lists these ids as skipped with that reason. Tests: the source's SHA-256 is compared first, and the value is computed again only when it differs, then compared with the stored value; a changed constant or count in a copy of the source turns its test red | 120m | one parse of a 26 MB archive, about a minute | Claude, top tier |
 | D | **F157, one requote batch.** The batch is 470 of the 4,672 "held in part" HIGH items (a tenth, as the card's "about 10 sprints" sizes it), drawn by `scripts/f153_triage.py source` with a fixed seed and controls. Each item read against its paper by Sonnet 5.5 subagents, in runs of 25; every proposed quote checked by `require_verbatim` before any write; a value that says more than its paper is cut to what the paper holds, or graded LOW with its reason, each such change named for sign-off. Written as `scripts/sprint19_f152_requotes.py` does, verified backup first; F146's audit run again on the batch | 60m (re-estimated from the card's 45m: about 10 overstatements to decide at Sprint 19's 2%) | about 19 subagent runs of 25 items, about 10 minutes each | Claude, top tier (sign-off); Sonnet 5.5 subagents |
 | E | **F154, a meaning-based pair screen.** q4 = a: a 5-minute spike first (fastembed with `BAAI/bge-small-en-v1.5` in `D:\Data\Harold\EvidenceBasedDB\work\f154\venv`, 100 assertions embedded). Then every assertion embedded; for each assertion the nearest assertions from other papers listed; recall measured on the 24 known relations (`f146_checks.py known_pairs`) at several cut-offs, and precision sampled. The map runs only if recall is useful; an upgrade under the q12 rule needs a dated ADR-0004 amendment before any write. If the spike fails, the task stops and reports, and the plan asks again | 180m [no-history] timebox | the embedding of 43,404 assertions, minutes on the CPU; a map run, if any, subagent minutes sized after the recall | Claude, top tier |
 
@@ -49,7 +49,9 @@ start at once and run in the background, up to 5 at a time. B, C, D and
 E are worked while they read, in that order. One apply at a time: D's
 when it is ready, then A's.
 
-**Total**: about 659 minutes at the estimates, plus about 1,700 agent
+**Total**: about 687 minutes at the estimates (659 at drafting; plus
+15m on 2026-12-04 for the web-page image rule and its test, with q3, and
+13m for the team lead's 61st paper, about 4,000 words and 3 images), plus about 1,700 agent
 minutes of reading and about 190 subagent minutes of requoting in the
 background (a usage-limit pause is waited out, never cut around). No
 findings allowance: verification does not dominate the scope.
@@ -110,9 +112,13 @@ recorded there, verbatim, dated from the clock.
   (F159): answered "q1. a" (2026-12-01).
 - q2. What happens to the 173 GitHub repository records still at "seen":
   answered "q2. a" (2026-12-01).
-- q3. The 8 QCi web pages at the top of the reading list: open.
-- q4. How F154's semantic screen gets its embeddings: open.
-- q5. Where F156's resolvers are recorded: open.
+- q3. The 8 QCi web pages at the top of the reading list: answered
+  "q3. a" (2026-12-04), with the standing rule that every web page is read
+  with its images.
+- q4. How F154's semantic screen gets its embeddings: open; re-asked
+  2026-12-04 with the team lead's question answered and an option d.
+- q5. Where F156's resolvers are recorded: open; re-asked 2026-12-04
+  after the "computed, never stored" rule was amended (ADR-0004 A11).
 
 ## Premise falsifier
 

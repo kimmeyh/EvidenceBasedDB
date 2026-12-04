@@ -1289,3 +1289,31 @@ two apart, and the test keeps a decision-backed link's text whole.
 *Revisit when* decision-backed links pass a handful, or when one is to be
 weighed in a certainty: then a stored marker, not a phrase in free text,
 should carry the distinction.
+
+**2026-12-04 (A12): a computed field may be stored with how it was
+computed (ADR-0004 A11).** Team lead, 2026-12-04, Sprint 20 Phase 3.7:
+"If this repository 'Determinate facts are COMPUTED' - we computed them,
+then they can be stored and not re-computed every time unless we
+determine it needs to be re-computed based on some evidence." This
+amendment reports no counts.
+
+*(a) What changed.* A4 (b) opens "a determinate fact is computed by a
+resolver, never stored as a copy". From this date a computed field may
+also be stored, when it carries its resolver, its source, the source's
+state when computed (a SHA-256, a commit or a date) and the date
+computed; ADR-0004 A11 states the rule in full. It is computed again on
+evidence: a changed fingerprint, a mismatch found by a check or a read,
+or a re-check date that has passed.
+
+*(b) What it means for this ADR.* A4's probe rule (the last result kept
+with its probe date and provider) was the first case of the rule and
+stands unchanged. A7's schedule and A10's `cites` are computed on every
+use and stay so. The table in A4 (b) keeps its "COMPUTED" and "STORED"
+labels: "COMPUTED" now means "produced by a resolver", whether or not
+the result is also kept.
+
+*(c) F159, decided before this amendment (Sprint 20 q1 = a).* A paper's
+"Checked against source" line is computed from its newest coordinator
+read on each view. The amended rule would also allow storing it on each
+apply (q1's option b); q1 = a stands, because computing it costs one
+query and cannot go stale.

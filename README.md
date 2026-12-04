@@ -31,8 +31,10 @@ moved and the others did not.**
   eight separately checkable claims.
 - **Provenance is mandatory.** A record that cannot say where its value came
   from is the defect this exists against.
-- **Determinate facts are computed, never stored.** If a command can answer it,
-  the database holds a resolver.
+- **Determinate facts are computed, never typed by hand.** If a command can
+  answer it, a resolver computes it. The result may be stored with its
+  resolver, its source and the source's fingerprint, and is computed again
+  when evidence says it may have changed (ADR-0004 A11, 2026-12-04).
 - **Certainty is derived, with named reasons** (GRADE). `62%` cannot be argued
   with; "started low, position paper; upgraded one level for admission against
   interest" can.
