@@ -932,6 +932,57 @@ and in git. Remaining items below.
   decided; a second apply writes nothing.
 - Depends on: nothing.
 
+### Carded during Sprint 20 (2026-12-03 onward)
+
+**F163. Enter and read Mancilla's post "The bar for quantum credit models moved, and it is no longer XGBoost" (~45m) Priority 12** (NEW 2026-12-03, team lead: "Can you add this paper for the next sprint"; not in Sprint 20's scope, which is defined and never additive)
+- Phase: Sourcing / intake, then reading (one of F114's new papers)
+- Value: the store gets a dated, sourced claim that tabular foundation
+  models, not tuned XGBoost, are now the classical bar a quantum credit
+  model must beat. This bears on Phase 2's classical bar and on every
+  quantum-versus-classical assertion the store holds for tabular data.
+- Platform: `scripts/intake.py` (reference path, INTAKE_WORKFLOW.md
+  section 4); `D:\Data\Harold\EvidenceBasedDB\References\`; the F114
+  reading pipeline.
+- Source: Javier Mancilla, "The bar for quantum credit models moved, and
+  it is no longer XGBoost", Quantum Fighter (Substack), 2026-12-03,
+  https://quantumfighter.substack.com/p/the-bar-for-quantum-credit-models
+  (the team lead's link carried email tracking parameters; the card keeps
+  the plain post URL).
+- **Facts at carding (snapshot as of 2026-12-03, from one fetch of the
+  page, read only, not yet checked against a saved copy)**:
+  - Subtitle: 28 models scored on the same 4,500 card clients; tabular
+    foundation models take the top four places with no training on the
+    data; the best simulated quantum model is 2.9 ROC-AUC points below.
+  - Data: UCI Default of Credit Card Clients (30,000 clients); 2,000
+    train, 1,000 validation, a frozen 4,500 test set; three seeds; paired
+    bootstrap intervals against XGBoost; metric ROC-AUC.
+  - Figures as the fetch reported them: two tabular foundation models at
+    0.776, XGBoost (100 Optuna trials) at 0.756 and tenth, the best
+    simulated quantum model (TF-CAQFM, 8 qubits) at 0.747.
+  - The post links no paper by DOI or arXiv id. It links one resource,
+    the UnderwriteBench leaderboard,
+    https://maximer-v.github.io/underwritebench/.
+  - The page shows Subscribe and Sign in prompts, but the fetch returned
+    the full text with no paywall notice.
+- Not found in the repository by title or by "underwritebench" (code
+  search, 2026-12-03). The store itself is local and was not checked.
+  Related records the author already has: `mancilla-2026-fourier-wall-spectra`
+  and `mancilla-2026-spectra-datasets-substack`.
+- Context by intake section 8: `qml` (quantum classifiers compared with
+  classical ones on the same data is the subject). Applicability `ml` for
+  the foundation-model baselines is the reader's to anchor.
+- Scope: (1) save the post's full text to `References\` under section 3's
+  convention, with its SHA-256, because a Substack post can change or go
+  behind a paywall; (2) enter it at `seen` as a hand-origin `Reference:`
+  record, `access` `<local copy> | <post URL>`; (3) decide at Phase 1.4
+  whether the UnderwriteBench leaderboard is entered as its own record;
+  (4) read the post in full as one of F114's new papers in the sprint
+  that selects this card, every figure quoted from the saved copy.
+- Acceptance: the record at `read` with its assertions, every quote
+  checked against the saved copy before any write; or at `seen` with the
+  reason it was not read.
+- Depends on: nothing.
+
 ## Design documents governing this repository
 
 - `docs/adr/0004-evidence-based-db.md` -- ACCEPTED, early-innovation, does NOT
