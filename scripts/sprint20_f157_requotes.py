@@ -10,7 +10,9 @@ paper states, 2 said more than the paper, 3 could not be told. This is the first
   store has changed since the audit (no longer HIGH, or its value or quotes differ). Runs of 25, each with
   `f153_triage.source_controls`' three hidden controls (two "held" items, one value from another paper). Inputs in
   WORK\in\rNNN.json, written once; the controls' answers only in WORK\state.json.
-- `check <run>`: a subagent's result, WORK\out\rNNN.json. Every class and why, the controls, and for each "quotes too
+- `verify <run>`: the reader's own check, the same for every item (never names a control): each answer's shape and
+  each "quotes too short" item's quotes checked whole against the paper. From r011's successors on, readers run this.
+- `check <run>`: the coordinator's check of a subagent's result, WORK\out\rNNN.json. Every class and why, the controls, and for each "quotes too
   short" item its new quotes added to the stored ones and the whole checked by `require_verbatim` against the
   paper's text, value included, exactly as `apply` will write it.
 - `report`: the classes over every checked run, and each "value says more than the source" item with its why and
@@ -178,6 +180,40 @@ def check(run: str) -> int:
     return 1 if bad else 0
 
 
+def reader_problems(given: dict, result, texts: dict[str, str], source=None) -> list[str]:
+    """The check a reader runs (`verify`): the same for every item, so it never tells a control from an item. The
+    shape of each answer, and each "quotes too short" item's quotes, the shown ones plus the new, checked whole by
+    `require_verbatim` against the paper, with the value as shown. Before r011 a reader ran `check`, which names a
+    control answered differently from its key; the r010 reader changed a control's class after seeing that line
+    (Sprint 20 Task D, 2026-12-04)."""
+    source = source_text if source is None else source
+    out = [p for p in t.source_problems(given, result, {}) if "needs the source_quote" not in p]
+    if out and out[0].startswith("the result is not"):
+        return out
+    for x in given["items"]:
+        r = result.get(x["id"])
+        if not isinstance(r, dict) or r.get("class") != SHORT:
+            continue
+        if not isinstance(r.get("source_quotes"), list) or not r["source_quotes"] or not str(r.get("anchor", "")):
+            out.append(f"{x['id']}: '{SHORT}' needs source_quotes (a list) and an anchor")
+            continue
+        try:
+            text = texts.setdefault(x["file"], source(x["file"]))
+            require_verbatim(x["id"], q23.with_added(x["quotes"], q23_cited(r["source_quotes"], r["anchor"])), text,
+                             value=x["value"])
+        except ValueError as e:
+            out.append(f"{x['id']}: {e}")
+    return out
+
+
+def verify(run: str) -> int:
+    given = json.loads((WORK / "in" / f"{run}.json").read_text(encoding="utf-8"))
+    result = json.loads((WORK / "out" / f"{run}.json").read_text(encoding="utf-8"))
+    bad = reader_problems(given, result, {})
+    print("\n".join(bad + [f"{run}: {len(bad)} problems"]))
+    return 1 if bad else 0
+
+
 def checked_runs() -> list[str]:
     """Every run whose result exists and passes its check, in order."""
     state = json.loads((WORK / "state.json").read_text(encoding="utf-8"))
@@ -248,6 +284,8 @@ def main(argv: list[str] | None = None) -> int:
         return draw(args[1:])
     if args[:1] == ["check"]:
         return check(args[1])
+    if args[:1] == ["verify"]:
+        return verify(args[1])
     if args[:1] == ["report"]:
         return report()
     if args[:1] == ["apply"]:

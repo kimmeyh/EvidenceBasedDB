@@ -75,6 +75,20 @@ def test_a_control_shows_the_reader_nothing_taken_from_another_item():
         assert set(shown) == {"id", "value", "quotes", "provenance", "file"}, shown
 
 
+def test_the_readers_check_treats_a_control_like_any_item():
+    """`verify`, the reader's check, gives the same kind of answer for a control and an item: it never names a
+    control. Before, readers ran `check`, which printed "control X: answered ..."; the r010 reader changed a
+    control's class after reading it. Proven red 2026-12-04: with `reader_problems` passing the run's controls to
+    `source_problems` (INJECTED), the control line appeared."""
+    given = {"items": [{"id": "c1", "value": VALUE, "quotes": STORED, "file": "paper.pdf"}]}
+    result = {"c1": {"class": "quotes too short", "why": "w", "anchor": "p.3",
+                     "source_quotes": ["intractable for R above two", "The budget is fixed at 40 hours"]}}
+    assert f157.reader_problems(given, result, {}, source=lambda f: SOURCE) == []
+    wrong = {"c1": {"class": "quotes too short", "why": "w", "anchor": "p.3", "source_quotes": ["not in the paper"]}}
+    got = f157.reader_problems(given, wrong, {}, source=lambda f: SOURCE)
+    assert got and not any("control" in p for p in got), got
+
+
 def test_a_short_item_without_quotes_and_a_wrong_control_are_named(conn):
     result = {"a1": {"class": "quotes too short", "why": "w"},
               "c1": {"class": "quotes hold it", "why": "w"}}

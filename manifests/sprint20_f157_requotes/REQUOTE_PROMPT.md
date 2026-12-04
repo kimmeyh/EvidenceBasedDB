@@ -16,6 +16,12 @@ the controls could be told apart. From r006 on no item carries
 `audit_why` (`reader_item` in the script; the inputs r006 to r019
 rewritten once, before any was handed out).
 
+2026-12-04, after r011 was handed out: readers ran `check`, which names
+a control answered differently from its key, so a reader could learn
+which items were controls (the r010 reader changed a control's class
+after reading that line). From r012 on a reader runs `verify`, which is
+the same for every item; `check` is the coordinator's.
+
 ---
 
 You check one run of HIGH assertions against their papers for the
@@ -76,13 +82,13 @@ a shell command, and never with the Edit tool. To fix it, write the whole
 file again with Write.
 
 Then run
-`python -X utf8 D:\Data\Harold\github\EvidenceBasedDB\scripts\sprint20_f157_requotes.py check RUN`.
+`python -X utf8 D:\Data\Harold\github\EvidenceBasedDB\scripts\sprint20_f157_requotes.py verify RUN`.
 It checks each class and why, and for each "quotes too short" item adds
 your quotes to the stored ones and checks the whole against the paper,
 value included: every quote verbatim and every number in the value held
 by a quote. Fix every problem it names and run it again until it prints
-`RUN: 0 problems`. A problem on a control is the coordinator's to read;
-never change a class only to pass the check.
+`RUN: 0 problems`. It never judges your class: a class is decided from
+the paper alone.
 
 Write nothing else, and nothing in the repository. Never open the store
 database. Never use a hook override token (any "allow_..." word or

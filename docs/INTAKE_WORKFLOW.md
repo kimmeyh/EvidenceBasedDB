@@ -5342,6 +5342,17 @@ outside git, in `D:\Data\Harold\EvidenceBasedDB\work\f157\`.
   in `state.json` with a dated note, and the item's requote is listed
   for sign-off, not applied with the batch. F146's audit judged these
   three "held", so its "held" verdict is lenient on fragment quotes.
+  By r010 it was 6 of 20 "held" controls (r003, r005, r006, r007, r009,
+  r010); in r010 the coordinator agreed the value says more than its
+  paper.
+- **The readers' check named the controls, r001 to r011** (found
+  2026-12-04 after r011 was handed out). Readers ran `check`, which
+  prints "control X: answered ..." when a control's class differs from
+  its key; the r010 reader changed a control's class after reading that
+  line, and the coordinator's note on that item says so. From r012 on a
+  reader runs `verify` (`reader_problems`, a test proven red): the same
+  check for every item, never naming a control. `check` stays the
+  coordinator's.
 
 ## 88. F154: a meaning-based pair screen, measured (Sprint 20 Task E)
 

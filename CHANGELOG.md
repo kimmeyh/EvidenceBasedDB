@@ -15,6 +15,12 @@ this project keeps having to replace with a step.
 
 ### 2026-11-30 to 2026-12-04 (Sprint 20, in progress)
 
+- **fix**: Sprint 20 Task D (F157): the readers' own check named the hidden controls. `check` prints "control X:
+  answered ..." and readers ran it, so the r010 reader changed a control's class after seeing that line. New
+  `verify` subcommand (`reader_problems`): the same check for every item, never naming a control; the prompt now
+  says to run it, and its history says why (test proven red). `check` stays the coordinator's. INTAKE_WORKFLOW.md
+  section 87
+
 - **feat**: Sprint 20 Task E (F154): `scripts/sprint20_f154_screen.py`, a meaning-based pair screen. 43,404 assertion
   values embedded locally (fastembed, `BAAI/bge-small-en-v1.5`), stored with their fingerprint. Recall 5 of 24 known
   relations at the nearest neighbor and 12 of 24 in the nearest 50 (the word-overlap screen found 0), but the nearest
