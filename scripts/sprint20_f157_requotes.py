@@ -83,6 +83,17 @@ def pool(conn, skip: set[str]) -> tuple[dict[str, list[dict]], Counter]:
     return out, left
 
 
+READER_FIELDS = ("id", "value", "quotes", "provenance")
+
+
+def reader_item(x: dict, file: str) -> dict:
+    """What a subagent is shown of an item: its own id, value, quotes and provenance, and the paper's file. Never
+    `audit_why`: `f153_triage.source_controls` gives each "held" control the why of another item, and the r001 to
+    r005 readers named that mismatch on every control (the controls could be told apart), so from r006 on no item
+    carries it (Sprint 20 Task D, advisor review 2026-12-04)."""
+    return {**{k: x[k] for k in READER_FIELDS}, "file": file}
+
+
 def draw(args: list[str]) -> int:
     state_path = WORK / "state.json"
     if state_path.exists():
@@ -97,10 +108,8 @@ def draw(args: list[str]) -> int:
     for i in range(0, len(picked), PER_RUN):
         run = f"r{i // PER_RUN + 1:03d}"
         ctl = t.source_controls(p, held, chosen | {c for r in state["runs"].values() for c in r["controls"]}, run)
-        body = [dict(x) for x in picked[i:i + PER_RUN]] + [c for c, _ in ctl.values()]
-        for x in body:
-            x["file"] = t.source_file(conn, x["id"])
-            x.pop("audit_run", None)
+        body = [reader_item(x, t.source_file(conn, x["id"]))
+                for x in [*picked[i:i + PER_RUN], *(c for c, _ in ctl.values())]]
         body.sort(key=lambda x: t.sha(run, x["id"]))
         state["runs"][run] = {"items": [x["id"] for x in picked[i:i + PER_RUN]],
                               "controls": {k: want for k, (_, want) in ctl.items()}}

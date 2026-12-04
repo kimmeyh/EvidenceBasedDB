@@ -61,6 +61,20 @@ def test_a_quote_not_in_the_paper_or_a_number_no_quote_holds_is_named(conn):
     assert any("a1" in p for p in f157.problems(conn, _given(), no_number, {}, {}))
 
 
+def test_a_control_shows_the_reader_nothing_taken_from_another_item():
+    """r001 to r005 showed each "held" control the audit why of another item, and every reader named the mismatch,
+    so the controls could be told apart. Proven red 2026-12-04: with `reader_item` passing every field through
+    (INJECTED, `{**x, "file": file}`), the borrowed why reached the reader."""
+    pool = {"a001": [{"id": f"x{i}", "value": f"v{i}", "quotes": f'"q{i}" (p.1)', "provenance": f"paper{i}, p.1",
+                      "audit_why": f"why of x{i}", "audit_run": "a001"} for i in range(6)]}
+    held = [{"id": f"h{i}", "value": f"hv{i}", "quotes": f'"hq{i}" (p.2)', "provenance": f"hp{i}, p.2"}
+            for i in range(2)]
+    ctl = f157.t.source_controls(pool, held, set(), "r900")
+    for c, _ in ctl.values():
+        shown = f157.reader_item(c, "paper.pdf")
+        assert set(shown) == {"id", "value", "quotes", "provenance", "file"}, shown
+
+
 def test_a_short_item_without_quotes_and_a_wrong_control_are_named(conn):
     result = {"a1": {"class": "quotes too short", "why": "w"},
               "c1": {"class": "quotes hold it", "why": "w"}}

@@ -15,6 +15,18 @@ this project keeps having to replace with a step.
 
 ### 2026-11-30 to 2026-12-04 (Sprint 20, in progress)
 
+- **feat**: Sprint 20 Task E (F154): `scripts/sprint20_f154_screen.py`, a meaning-based pair screen. 43,404 assertion
+  values embedded locally (fastembed, `BAAI/bge-small-en-v1.5`), stored with their fingerprint. Recall 5 of 24 known
+  relations at the nearest neighbor and 12 of 24 in the nearest 50 (the word-overlap screen found 0), but the nearest
+  neighbors give 39,349 pairs to judge; at a cosine of 0.9 or more, 1,694 pairs holding 2 of the 24. No map run:
+  that is q6. Tests proven red (a pair from one paper, or with no shared context, is never listed).
+  INTAKE_WORKFLOW.md section 88
+- **fix**: Sprint 20 Task D (F157): the hidden controls of r001 to r005 could be told apart, because each "held"
+  control carried another item's audit why. `reader_item` now shows a reader only id, value, quotes, provenance and
+  file (test proven red); inputs r006 to r019 rewritten once before hand-out; the prompt says so. Three "held"
+  controls' keys corrected by the coordinator with dated notes (F146's audit judged fragment quotes held).
+  INTAKE_WORKFLOW.md section 87
+
 - **fix**: Sprint 20 fresh-eyes review of 43fcdc4, 0af6383 and f2cbeb0. (1) `f117_build_groups.local_reads()` refused
   every second read, because its file and its parent's both hold the record, so the review builder and
   `f117_review.py` would have crashed: a second read (`part_groups.second_reads`) now takes the record; any other

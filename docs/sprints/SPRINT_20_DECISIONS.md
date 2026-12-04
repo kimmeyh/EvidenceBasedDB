@@ -277,3 +277,64 @@ The rules:
   - The recommendation stays a: the four things the amended rule needs
     fit in one table row per value, with no schema change.
 - **Answer** (team lead, 2026-12-04): "q5. a"
+
+## q6. Whether F154's meaning-based screen feeds an agreement-map run
+- Asked: 2026-12-04 (Sprint 20 Task E, after recall and precision were
+  measured)
+- What it is: F154's card says "the map runs only if recall is useful"
+  and does not define useful. The screen is built and measured; this is
+  the choice of whether, and at what size, subagents judge its pairs.
+- What it prevents and/or catches: it prevents spending many subagent
+  hours on pairs that are mostly unrelated, and it prevents dropping a
+  screen that does find real relations.
+- Prevention or control: control (a measured gate before a run).
+- Long-term value: the map finds agreement and conflict across papers
+  that word one finding differently; F154 is the first screen that finds
+  any of the store's known relations.
+- Evidence: a snapshot as of 2026-12-04; 43,404 assertions embedded with
+  `BAAI/bge-small-en-v1.5`; `scripts/sprint20_f154_screen.py`.
+  - Recall on the 24 known relations between two papers: 5 of 24 (95%
+    interval 9% to 40%) at each assertion's nearest neighbor; 12 of 24 in
+    the nearest 50. Sprint 18's word-overlap screen found 0 of 24.
+  - The cost: each assertion's nearest neighbor alone gives 39,349
+    distinct pairs to judge. Sprint 18's map judged 490.
+  - A smaller set: 1,694 pairs at a cosine of 0.9 or more (116 at 0.95).
+    It holds only 2 of the 24 known relations, both QCi's Dirac-3 against
+    Dirac-3S (one vendor under two records). The other known relations
+    sit at cosines of 0.56 to 0.76, among more than a million pairs: they
+    link related claims on one topic, not restatements.
+  - Precision, the coordinator's reading of 30 pairs drawn by a fixed
+    rule: at the nearest neighbor, 7 of 30 related (12% to 41%); at a
+    cosine of 0.9 or more, 19 of 30 related (46% to 78%), about 8 of them
+    from independent papers and the rest one work under two records, a
+    citation, or boilerplate (two "data on request" sentences).
+  - A grade changes only on a "supports" pair whose two sides are
+    independent and each rest on an experiment or a proof (q12 rule,
+    Sprint 18); most pairs at 0.9 or more are definitions, claims or
+    restatements, so few upgrades are likely.
+- Extends: F154; F146's map (`scripts/f146_checks.py map`); the q12 rule;
+  `docs/INTAKE_WORKFLOW.md` sections 81 and 88.
+- Effort: a. about 17 runs of 100 pairs, about 75 to 100 subagent
+  minutes on the subscription, about 60m of coordinator checking, and an
+  ADR-0004 amendment before any grade change. b. about 30m: the record,
+  the card and a follow-up card. c. about 394 runs, about 28 subagent
+  hours and 50 million subagent tokens.
+- Options:
+  - **a.** Run the map on the 1,694 pairs at a cosine of 0.9 or more,
+    this sprint.
+    - Pro: about 1,000 related pairs judged, about 400 of them between
+      independent papers; any contradiction among them surfaces.
+    - Con: it finds 2 of the 24 known relations; most pairs restate one
+      work; it adds about 100 subagent minutes to the sprint; few grade
+      changes expected.
+  - **b. (Recommendation)** No map run this sprint. Record the measures,
+    close F154 as measured, and card a follow-up: rerank each
+    assertion's nearest 20 (12 of 24 known relations are there) with a
+    stronger judge before any map.
+    - Pro: no subagent time spent on a screen that misses most known
+      relations; the follow-up targets the gap the measures show.
+    - Con: no map results this sprint; the 1,694 pairs wait.
+  - **c.** Run the map on all 39,349 nearest-neighbor pairs.
+    - Pro: the widest coverage the screen gives.
+    - Con: about 28 subagent hours for about 23% related pairs and 5 of
+      24 known relations.

@@ -9,6 +9,13 @@ subagent per run of 25 items plus 3 hidden controls; the coordinator
 (Opus 5.5) checks every run and signs off; the team lead decides every
 value that says more than its paper. INTAKE_WORKFLOW.md section 87.
 
+2026-12-04, after r005 was handed out: runs r001 to r005 showed each
+item the audit's `audit_why`, and each "held" control carried the why
+of another item; the readers named that mismatch on every control, so
+the controls could be told apart. From r006 on no item carries
+`audit_why` (`reader_item` in the script; the inputs r006 to r019
+rewritten once, before any was handed out).
+
 ---
 
 You check one run of HIGH assertions against their papers for the
@@ -19,8 +26,8 @@ job is to read each item's paper and decide which of these is true.
 RUN is given in your task message. Read
 `D:\Data\Harold\EvidenceBasedDB\work\f157\in\RUN.json`. Each item has
 `id`, `value`, `quotes` (the stored quotes, each `"quote" (anchor)`),
-`provenance`, `audit_why` (what the audit found missing) and `file`
-(the paper's local copy).
+`provenance` and `file` (the paper's local copy). Judge each value
+against its paper yourself: the input does not say what is missing.
 
 Get a paper's text with
 `python -X utf8 -c "import sys; sys.path.insert(0, r'D:\Data\Harold\github\EvidenceBasedDB'); from store.quotes import source_text; print(source_text(sys.argv[1]))" "<file>"`

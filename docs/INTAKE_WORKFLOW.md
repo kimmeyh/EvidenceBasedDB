@@ -5327,3 +5327,52 @@ outside git, in `D:\Data\Harold\EvidenceBasedDB\work\f157\`.
   through `sync_decided_assertion`, after a verified backup. A value
   that says more than its paper is never changed here: each is listed by
   `report` for the coordinator's sign-off and the team lead's decision.
+- **The controls could be told apart, r001 to r005** (found 2026-12-04
+  after r005 was handed out). `f153_triage.source_controls` shows each
+  "held" control the `audit_why` of another item, and the readers named
+  that mismatch on every control. From r006 on no item carries
+  `audit_why` (`reader_item`, a test proven red); the inputs r006 to
+  r019 were rewritten once, before any was handed out. The r001 to r005
+  requotes still pass the verbatim check; their controls do not show
+  that the readers judged each item on its merits.
+- **The "held" key is wrong on some controls.** On 3 of the first 12
+  "held" controls (r003, r005, r006) the reader answered "quotes too
+  short", and the coordinator read each and agreed: the stored quotes
+  leave out the value's subject or its condition. The key is corrected
+  in `state.json` with a dated note, and the item's requote is listed
+  for sign-off, not applied with the batch. F146's audit judged these
+  three "held", so its "held" verdict is lenient on fragment quotes.
+
+## 88. F154: a meaning-based pair screen, measured (Sprint 20 Task E)
+
+Every count is a snapshot as of 2026-12-04.
+`scripts/sprint20_f154_screen.py` embeds, measures recall and draws
+precision samples. It runs with the venv at
+`D:\Data\Harold\EvidenceBasedDB\work\f154\venv` (fastembed 0.9.1, numpy
+2.5.5, Python 3.12.10); its outputs are kept there, outside git.
+
+- **The vectors**: the value of each of the 43,404 assertions, embedded
+  with `BAAI/bge-small-en-v1.5` on the CPU (no API spend). Stored in
+  `vectors.npy` with `vectors.json`: the model, the resolver, the source,
+  a SHA-256 over every id and value, and the date. `embed` computes them
+  again only when that fingerprint changes, and `recall` refuses stale
+  vectors (ADR-0004 A11).
+- **Recall** on the store's 24 judged relations between extracted
+  assertions of two papers (`f146_checks.known_pairs`): 5 of 24 at each
+  assertion's nearest neighbor from another paper, 12 of 24 in its
+  nearest 50. With only assertions that share a context compared (the
+  Sprint 18 rule), 3 of 24 and 15 of 24. Sprint 18's word-overlap
+  screen found 0.
+- **The cost** is the limit. The nearest neighbors alone give 39,349
+  distinct pairs to judge; Sprint 18's map judged 490. At a cosine of
+  0.9 or more there are 1,694 pairs (116 at 0.95), and they hold only 2
+  of the 24 known relations, both Dirac-3 against Dirac-3S (one vendor
+  under two records). The other known relations sit at cosines of 0.56
+  to 0.76, among more than a million pairs: they link related claims on
+  one topic, not restatements.
+- **Precision**, the coordinator's reading of 30 pairs drawn by a fixed
+  rule (`sample`): at the nearest neighbor 7 of 30 related; at a cosine
+  of 0.9 or more 19 of 30, about 8 of them from independent papers.
+- **No map has run.** Whether one runs, and at what size, is q6 in
+  `docs/sprints/SPRINT_20_DECISIONS.md`. No grade changes before the
+  ADR-0004 amendment the card names.
