@@ -102,7 +102,14 @@ def test_a_changed_constant_in_a_copy_of_the_real_source_turns_red(live_conn, tm
 
 
 def test_the_audit_never_sends_a_computed_value():
-    """`scripts/f146_checks.py audit` leaves both ids out of what it hands out. A text check on the filter line.
-    Proven red 2026-12-04: with the filter removed (INJECTED), this test failed."""
-    text = (ROOT / "scripts" / "f146_checks.py").read_text(encoding="utf-8")
-    assert "r not in resolvers.COMPUTED" in text
+    """`scripts/f146_checks.py audit` hands out `sendable(high)`: both computed ids are left out, a quoted item is
+    kept, an unquoted one is not. The fresh-eyes review of f2cbeb0 found the first version of this test only searched
+    the file's text. Proven red 2026-12-04: with `sendable` keeping computed ids (INJECTED, its `and r not in
+    resolvers.COMPUTED` removed), this test named both."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("f146_checks", ROOT / "scripts" / "f146_checks.py")
+    f146 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(f146)
+    high = {HEUR: {"quotes": '"q" (p.1)'}, HL: {"quotes": '"q" (p.1)'}, "kept": {"quotes": '"q" (p.1)'},
+            "unquoted": {"quotes": " "}}
+    assert set(f146.sendable(high)) == {"kept"}

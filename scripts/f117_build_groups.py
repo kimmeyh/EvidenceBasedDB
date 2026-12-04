@@ -71,14 +71,24 @@ NEXT_RELEASE = ("left for F114's next release: Sprint 14 Task F read 50 papers (
                 "records were among them")
 
 
-def local_reads() -> dict[str, Path]:
-    """record -> the local reader's group file that holds it."""
+def local_reads(second: set[str] | None = None) -> dict[str, Path]:
+    """record -> the local reader's group file that holds it. A second read (`part_groups.second_reads`, Sprint 20
+    Task A: the QCi pages read again with their images) is the later read of a record its parent already read and
+    applied, so its file takes the record; any other pair of files holding one record is refused (fresh-eyes review
+    of 43fcdc4: every second read collided with its parent's file here, so the builder and f117_review crashed)."""
+    second = part_groups.second_reads() if second is None else second
     out: dict[str, Path] = {}
     for f in sorted((LOCAL / "reads").glob("group_g*.json")):
+        brief = f.stem[len("group_"):]
         for p in json.loads(f.read_text(encoding="utf-8"))["papers"]:
-            if p["record_id"] in out:
-                raise ValueError(f"{p['record_id']}: read by two local readers: {out[p['record_id']].name}, {f.name}")
-            out[p["record_id"]] = f
+            rid = p["record_id"]
+            if rid in out:
+                held = out[rid].stem[len("group_"):]
+                if held in second and brief not in second:
+                    continue  # the second read already holds it
+                if brief not in second or held in second:
+                    raise ValueError(f"{rid}: read by two local readers: {out[rid].name}, {f.name}")
+            out[rid] = f
     return out
 
 

@@ -404,6 +404,19 @@ def test_the_builders_three_edge_cases(tmp_path, monkeypatch):
     assert b.same_source("v-2", "v-2, p.1")
 
 
+def test_a_second_read_takes_its_record_and_any_other_shared_record_is_refused(tmp_path, monkeypatch):
+    """Fresh-eyes review of 43fcdc4 (Sprint 20 Task A): group_g848.json and group_g848-r1.json both hold the QCi
+    page, and local_reads() raised on the pair, so the builder and f117_review crashed. Proven red 2026-12-04: with
+    the second-read branch removed (INJECTED, back to refusing every pair), the first assertion raised."""
+    b = _build(tmp_path, monkeypatch, {})
+    reads = tmp_path / "work" / "local" / "reads"
+    for g in ("g848", "g848-r1"):
+        (reads / f"group_{g}.json").write_text(json.dumps({"papers": [{"record_id": "p"}]}), encoding="utf-8")
+    assert b.local_reads(second={"g848-r1"})["p"].name == "group_g848-r1.json"
+    with pytest.raises(ValueError, match="read by two local readers"):
+        b.local_reads(second=set())
+
+
 def test_a_re_entry_group_is_built_from_its_local_reads(tmp_path, monkeypatch):
     """F125 (Sprint 15 Task C): a local brief named "g080-r1" holds records a reviewed group left unread; once its
     reader's group file exists, the group is built under that name, though its parent's brief marks the records for

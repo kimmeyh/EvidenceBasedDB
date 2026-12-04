@@ -15,6 +15,15 @@ this project keeps having to replace with a step.
 
 ### 2026-11-30 to 2026-12-04 (Sprint 20, in progress)
 
+- **fix**: Sprint 20 fresh-eyes review of 43fcdc4, 0af6383 and f2cbeb0. (1) `f117_build_groups.local_reads()` refused
+  every second read, because its file and its parent's both hold the record, so the review builder and
+  `f117_review.py` would have crashed: a second read (`part_groups.second_reads`) now takes the record; any other
+  shared record is still refused (test proven red). (2) Task C's audit test only searched the file's text: the
+  filter is now `f146_checks.sendable()`, and the test checks what it hands out (proven red). Not changed: the live
+  test takes the recorded value while the OWL file's SHA-256 is unchanged, and never runs `hl_predicate_count` on
+  the real file; that is the amended rule (recompute only on evidence), and the count's resolver is tested on a
+  synthetic archive. The review found Task B clean
+
 - **feat**: Sprint 20 Task D (F157, #203) set up: `scripts/sprint20_f157_requotes.py` draws 470 of the "held in part"
   HIGH items (fixed seed; F153's 104 and 29 changed since the audit left out) in 19 runs with hidden controls, checks
   each subagent result with `require_verbatim` on the requoted whole, reports the values that say more than their
