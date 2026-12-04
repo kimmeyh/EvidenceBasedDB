@@ -15,6 +15,17 @@ this project keeps having to replace with a step.
 
 ### 2026-11-30 to 2026-12-04 (Sprint 20, in progress)
 
+- **feat**: Sprint 20 Task A (F114, #200) set up: `scripts/sprint20_page_bundles.py` writes one text bundle per
+  web page (the page, its linked documents and its images' OCR text, each with its SHA-256; written once, never
+  rewritten; line endings normalized after a bare carriage return made a bundle read back different), 8 bundles;
+  F163's post entered at `seen` (`manifests/sprint20_f163_mancilla.json`, verified backup, 7/7) and added to the
+  ledger as g971; `scripts/sprint20_f114_local.py` selects 61 (7 QCi items from their bundles, 53 from the list,
+  F163; the space-logistics page skipped as a version of a paper read in full) and writes the briefs; a second
+  read of a group already applied is a part marked `second_read_of`, so `part_groups.parts_of` never takes its
+  record out of the first read; `manifests/sprint20_f114_reads/` prompts with the web-page image rule; tests
+  proven red (`test_sprint20_page_bundles.py`, `test_part_groups.py`, `test_reader_prompts.py`);
+  INTAKE_WORKFLOW.md section 86
+
 - **process**: Sprint 20 plan approved (team lead, 2026-12-04); q4 = a
   and q5 = a recorded; issues #200 to #204 created; PR #199 body updated;
   the plan's reading runtime corrected to about 1,715 agent minutes with

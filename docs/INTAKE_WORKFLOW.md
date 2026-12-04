@@ -12,13 +12,13 @@ typed; `tests/test_doc_counts.py` fails when it no longer matches the store.
 The counts in the dated sections below are snapshots as of their own dates.
 
 <!-- doc_counts: begin (written by scripts/doc_counts.py; do not edit by hand) -->
-Counts from the store as of 2026-11-30, printed by `scripts/doc_counts.py` (never typed):
+Counts from the store as of 2026-12-04, printed by `scripts/doc_counts.py` (never typed):
 
 - Assertions: 43,404 (HIGH 13,412, MODERATE 130, LOW 29,859, VERY-LOW 1, UNGRADED 2).
 - HIGH by the basis it started from: the paper's own setup 4,161; the paper's own definition 2,911; the paper's own stated limit 2,445; the paper's own proved result 1,756; the paper's own scope 1,600; a result proved in the paper 367; other 172.
 - LOW by the basis it started from: an empirical result from one study 9,159; the authors' own claim 8,555; a claim the source cites from other work 6,160; a theoretical result 4,565; vendor primary documentation of its own product 862; a statement about the field 389; the authors' own claim or a claim they cite 129; other 40.
-- Papers and other sources: 2,374 (read 1,854, seen 520).
-- Ledger groups: 970; with a read file 247; with a review file 234.
+- Papers and other sources: 2,375 (read 1,854, seen 521).
+- Ledger groups: 971; with a read file 247; with a review file 234.
 <!-- doc_counts: end -->
 
 ## 1. The one rule
@@ -5237,3 +5237,66 @@ images".
   `tests/test_reader_prompts.py` (built in Sprint 20 Task A).
 - Sprint 19's 4 partial QCi pages (section 82) are the case that led to
   it.
+
+## 86. F114 at 61 papers: 7 QCi items with their images, 53 more, and F163 (Sprint 20 Task A)
+
+Every count is a snapshot as of 2026-12-04. This section is written
+before any of its manifests is applied, and is added to as the release
+runs.
+
+- **One bundle per web page** (section 85). A reader's quotes are checked
+  against one file, so `scripts/sprint20_page_bundles.py` writes one
+  text bundle per page to
+  `D:\Data\Harold\EvidenceBasedDB\References\bundles\<record id>.md`:
+  the page's text, then each linked document's text page by page, then
+  each image's OCR text, each part under a header naming its file and
+  SHA-256. The reader also views each image with the Read tool. A
+  bundle is written once and never rewritten with other text
+  (`tests/test_sprint20_page_bundles.py`, guards proven red). The first
+  build found a bare carriage return in the portfolio case study's text
+  layer, which made a written bundle read back different; line endings
+  are now normalized, and the 7 unused first bundles were rebuilt.
+- **The 8 QCi items at the top of the list (q3 = a).** Section 82 shows
+  that Sprint 19 read 4 of them in part (their figures were remote) and
+  skipped the other 4. q3's text said all 8 were read in part; it was
+  right for 4. Each is read from its bundle:
+  - graph partitioning: the page, the 4 figures embedded in the saved
+    HTML (4 more were byte copies) and 1 fetched figure;
+  - portfolio optimization on Dirac-3 and risk-based UAS trajectory
+    optimization: each page, its case-study PDF and its 4 figures;
+  - fraud detection using Dirac-3: the page, its PDF and its ROC figure;
+  - eqc-direct and qci-client: the saved menu page and every saved
+    sub-page of the package's documentation (12 and 19), which Sprint 19
+    did not find; copies of the same pages under the site's other
+    sections are left out;
+  - eqc-models: the README and the 5 documentation sources in the
+    package archive.
+  - **The space-logistics page is not read again.** Its saved page holds
+    the site's menus and no article. Its one linked document, the SciTech
+    2025 PDF, is a version of `bahengam-2025-quantum-assisted-space-logistics-mission`
+    (arXiv 2501.05046, read in full; 80% of the words match), so its
+    claims are that record's. It is skipped with that reason, and the
+    next paper on the list is taken.
+- **F163, the 61st** (team lead, 2026-12-04): Mancilla's post, entered
+  at `seen` by `manifests/sprint20_f163_mancilla.json`, its access the
+  bundle, the saved page and the URL. Applied 2026-12-04 after a
+  verified backup; a second apply wrote nothing; `--verify` 7/7. It
+  joined the ledger as g971 (`scripts/sprint19_f114_ledger.py --write`),
+  and its ranking entry was added by hand with no count (it has no DOI
+  or arXiv id), not by `reading_list.py rank --write`, which would
+  recount all 1,250 papers (F160's work) and drop the manifest's
+  `skipped` list.
+- **The selection** (`scripts/sprint20_f114_local.py`, saved in
+  `manifests/sprint20_reading_selection.json`): the 7 QCi items, 53 from
+  the list in its order (Killoran 2019 to Zaman 2025; the space-logistics
+  page skipped), then F163 as the 61st. A paper whose group was already
+  read and applied under the group's name is read again under
+  `<g>-rN` and marked `second_read_of` (g848-r1, g851-r1, g854-r1,
+  g860-r1), so `scripts/part_groups.py` treats it as a part and never
+  takes its record out of the first read (a test proven red). Without
+  that mark, a re-apply of g848 would have refused its own Sprint 19
+  reader file. The applier's dry run over every earlier group still
+  enters 38,650 assertions and writes nothing new.
+- **Prompts**: `manifests/sprint20_f114_reads/READER_PROMPT.md` and
+  `REVIEW_PROMPT.md`, Sprint 19's with the web-page image rule
+  (`tests/test_reader_prompts.py`, proven red on Sprint 19's prompt).
