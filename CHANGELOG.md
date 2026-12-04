@@ -15,6 +15,13 @@ this project keeps having to replace with a step.
 
 ### 2026-11-30 to 2026-12-04 (Sprint 20, in progress)
 
+- **feat**: Sprint 20 Task D (F157, #203) set up: `scripts/sprint20_f157_requotes.py` draws 470 of the "held in part"
+  HIGH items (fixed seed; F153's 104 and 29 changed since the audit left out) in 19 runs with hidden controls, checks
+  each subagent result with `require_verbatim` on the requoted whole, reports the values that say more than their
+  paper for sign-off, and applies the requotes (`citation_context` only); the subagent prompt
+  `manifests/sprint20_f157_requotes/REQUOTE_PROMPT.md`; `tests/test_sprint20_f157_requotes.py` proven red;
+  INTAKE_WORKFLOW.md section 87
+
 - **feat**: Sprint 20 Task C (F156, #202, q5 = a, under ADR-0004 A11): two Cyc resolvers in `store/resolvers.py`,
   `strategic_heuristic_factors` (the 13 scaling factors from the `$list` constants of
   `inference_strategic_heuristics.java`) and `hl_predicate_count` (22 `rdf:type HLPredicate` lines in

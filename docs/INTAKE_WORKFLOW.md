@@ -5300,3 +5300,30 @@ runs.
 - **Prompts**: `manifests/sprint20_f114_reads/READER_PROMPT.md` and
   `REVIEW_PROMPT.md`, Sprint 19's with the web-page image rule
   (`tests/test_reader_prompts.py`, proven red on Sprint 19's prompt).
+
+## 87. F157, one batch: 470 "held in part" HIGH items requoted from their papers (Sprint 20 Task D)
+
+Every count is a snapshot as of 2026-12-04. `scripts/sprint20_f157_requotes.py`
+draws, checks, reports and applies; its inputs and results are kept
+outside git, in `D:\Data\Harold\EvidenceBasedDB\work\f157\`.
+
+- **The draw** (`draw --write`, written once): of F146's 4,672 "held in
+  part" items, 104 are left out as F153's sample and its controls, and
+  29 because the store changed them after the audit (no longer HIGH, or
+  their value or quotes differ). From the 4,539 left, 470 are drawn by
+  `f153_triage.sample` with the seed `F157-sprint20-2026-12-04`, spread
+  across the audit's runs in proportion to each run's count. 19 runs of
+  up to 25, each with F153's three hidden controls (two items the audit
+  judged "held", one value from another paper). Every item has a local
+  copy of its paper.
+- **The reads**: one Sonnet 5.5 subagent per run, under
+  `manifests/sprint20_f157_requotes/REQUOTE_PROMPT.md`. Each item is
+  read against its paper and classed as F153's pass 2 classed it.
+- **The check** (`check <run>`): every class and why, the controls, and
+  for each "quotes too short" item, its new quotes added to the stored
+  ones and the whole checked by `require_verbatim` against the paper,
+  value included, as the apply will write it (a test proven red).
+- **The apply**: only "quotes too short" items, `citation_context` only,
+  through `sync_decided_assertion`, after a verified backup. A value
+  that says more than its paper is never changed here: each is listed by
+  `report` for the coordinator's sign-off and the team lead's decision.
