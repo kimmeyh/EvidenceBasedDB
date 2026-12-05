@@ -13,7 +13,140 @@ this project keeps having to replace with a step.
 
 ## [Unreleased]
 
-### 2026-11-24 to 2026-12-01 (Sprint 19, in progress)
+### 2026-11-30 to 2026-12-04 (Sprint 20, in progress)
+
+- **docs**: Sprint 20 Task D (F157): the planned re-check of the 459 requotes with F146's audit prompt (3 Sonnet 5.5
+  runs, 9 controls all right): 442 held, 17 held in part, 0 not held. The 17 go to the team lead as q14.
+  INTAKE_WORKFLOW.md section 87
+
+- **feat**: Sprint 20 Task A (F114): the 61 reads (60 papers and F163) checked with 0 problems, and their reviews.
+  `manifests/sprint13_g_reads/` gains the group files and `manifests/sprint13_g_reviews/` the finalized reviews (48
+  groups; 13 wait on certainty changes for the team lead, q10 to q13). Sign-off: 45 result-type fixes, 4 values whose
+  symbols the text layer lost, 3 claim-type fixes, 1 extra quote. Partial reviews were sent back to read in full.
+  Task D (F157) results recorded: 459 requoted and applied, 6 values that say more (q7), 12 of 38 "held" controls
+  wrong (q8). Not yet applied: the F114 groups, after the team lead's answers. INTAKE_WORKFLOW.md sections 86 and 87;
+  SPRINT_20_DECISIONS.md q7 to q13
+- **fix**: `full_read_apply.py` refused every apply once the second reads' reviews existed: g848-r1 to g860-r1 grade
+  stored rows their parents graded ("graded HIGH by two groups"), and g860 and g860-r1 both built
+  `qci-fraud-qboost-vs-xgboost-table`. A second read (`part_groups.second_read_parents`) now replaces its parent's
+  review entries and assertions on the ids its read names, and only there (test proven red both ways). Dry run: 41,960
+  assertions from 938 records, 0 refused
+- **fix**: `store.ingest.sync_assertion` kept only a full read's or a Manual Validation's row from an older script, so
+  re-running 7 one-time appliers of Sprints 9 to 13 would have put their older quotes back on rows F157 requoted
+  (their second-apply tests went red). A sync dated before a row's latest requote note (`REQUOTE_MARK`, F152 and
+  F157) is now refused (test proven red); those tests skip requoted rows as they skip full-read ones. Counts block
+  refreshed
+- **fix**: `f117_review.later_prompt` had no Sprint 20 entry, so the 48 reviews were finalized naming Sprint 15's
+  reader tag (the Sprint 19 q10 defect again). `S20_TAG` and `S20_READER` added from
+  `manifests/sprint20_reading_selection.json`; all 48 finalized again. Caught by
+  `test_no_reviewed_group_after_sprint17_names_sprint15s_tag`, red at the gate
+
+- **fix**: Sprint 20 Task D (F157): the readers' own check named the hidden controls. `check` prints "control X:
+  answered ..." and readers ran it, so the r010 reader changed a control's class after seeing that line. New
+  `verify` subcommand (`reader_problems`): the same check for every item, never naming a control; the prompt now
+  says to run it, and its history says why (test proven red). `check` stays the coordinator's. INTAKE_WORKFLOW.md
+  section 87
+
+- **feat**: Sprint 20 Task E (F154): `scripts/sprint20_f154_screen.py`, a meaning-based pair screen. 43,404 assertion
+  values embedded locally (fastembed, `BAAI/bge-small-en-v1.5`), stored with their fingerprint. Recall 5 of 24 known
+  relations at the nearest neighbor and 12 of 24 in the nearest 50 (the word-overlap screen found 0), but the nearest
+  neighbors give 39,349 pairs to judge; at a cosine of 0.9 or more, 1,694 pairs holding 2 of the 24. No map run:
+  that is q6. Tests proven red (a pair from one paper, or with no shared context, is never listed).
+  INTAKE_WORKFLOW.md section 88
+- **fix**: Sprint 20 Task D (F157): the hidden controls of r001 to r005 could be told apart, because each "held"
+  control carried another item's audit why. `reader_item` now shows a reader only id, value, quotes, provenance and
+  file (test proven red); inputs r006 to r019 rewritten once before hand-out; the prompt says so. Three "held"
+  controls' keys corrected by the coordinator with dated notes (F146's audit judged fragment quotes held).
+  INTAKE_WORKFLOW.md section 87
+
+- **fix**: Sprint 20 fresh-eyes review of 43fcdc4, 0af6383 and f2cbeb0. (1) `f117_build_groups.local_reads()` refused
+  every second read, because its file and its parent's both hold the record, so the review builder and
+  `f117_review.py` would have crashed: a second read (`part_groups.second_reads`) now takes the record; any other
+  shared record is still refused (test proven red). (2) Task C's audit test only searched the file's text: the
+  filter is now `f146_checks.sendable()`, and the test checks what it hands out (proven red). Not changed: the live
+  test takes the recorded value while the OWL file's SHA-256 is unchanged, and never runs `hl_predicate_count` on
+  the real file; that is the amended rule (recompute only on evidence), and the count's resolver is tested on a
+  synthetic archive. The review found Task B clean
+
+- **feat**: Sprint 20 Task D (F157, #203) set up: `scripts/sprint20_f157_requotes.py` draws 470 of the "held in part"
+  HIGH items (fixed seed; F153's 104 and 29 changed since the audit left out) in 19 runs with hidden controls, checks
+  each subagent result with `require_verbatim` on the requoted whole, reports the values that say more than their
+  paper for sign-off, and applies the requotes (`citation_context` only); the subagent prompt
+  `manifests/sprint20_f157_requotes/REQUOTE_PROMPT.md`; `tests/test_sprint20_f157_requotes.py` proven red;
+  INTAKE_WORKFLOW.md section 87
+
+- **feat**: Sprint 20 Task C (F156, #202, q5 = a, under ADR-0004 A11): two Cyc resolvers in `store/resolvers.py`,
+  `strategic_heuristic_factors` (the 13 scaling factors from the `$list` constants of
+  `inference_strategic_heuristics.java`) and `hl_predicate_count` (22 `rdf:type HLPredicate` lines in
+  `opencyc-latest.owl.gz`, moved to `GitHubRepos\opencyc-owl\` with its SHA-256 unchanged); `COMPUTED` records each
+  value with its resolver, source, SHA-256 and date; `check_computed` compares the SHA first and recomputes only when
+  it differs; `scripts/view.py` shows "Computed: from <file> on <date>"; `scripts/f146_checks.py audit` lists the 2
+  ids and never sends them; `tests/test_cyc_resolvers.py` proven red (SHA check bypassed; audit filter removed)
+
+- **feat**: Sprint 20 Task B (F159, #201, q1 = a): a paper's "Checked against source" is computed from its newest
+  coordinator read (`store/source_checks.py`), in `scripts/view.py` and in the export (`last_checked_against_source`,
+  a derived key `store/rebuild.py` accepts); the stored field is shown as "Checked when first read"; ADR-0005 A13;
+  `tests/test_source_checks.py` proven red by injection (the view showing the stored field; the oldest read kept)
+
+- **feat**: Sprint 20 Task A (F114, #200) set up: `scripts/sprint20_page_bundles.py` writes one text bundle per
+  web page (the page, its linked documents and its images' OCR text, each with its SHA-256; written once, never
+  rewritten; line endings normalized after a bare carriage return made a bundle read back different), 8 bundles;
+  F163's post entered at `seen` (`manifests/sprint20_f163_mancilla.json`, verified backup, 7/7) and added to the
+  ledger as g971; `scripts/sprint20_f114_local.py` selects 61 (7 QCi items from their bundles, 53 from the list,
+  F163; the space-logistics page skipped as a version of a paper read in full) and writes the briefs; a second
+  read of a group already applied is a part marked `second_read_of`, so `part_groups.parts_of` never takes its
+  record out of the first read; `manifests/sprint20_f114_reads/` prompts with the web-page image rule; tests
+  proven red (`test_sprint20_page_bundles.py`, `test_part_groups.py`, `test_reader_prompts.py`);
+  INTAKE_WORKFLOW.md section 86
+
+- **process**: Sprint 20 plan approved (team lead, 2026-12-04); q4 = a
+  and q5 = a recorded; issues #200 to #204 created; PR #199 body updated;
+  the plan's reading runtime corrected to about 1,715 agent minutes with
+  the 61st paper, read by local Claude Code subagents (no API spend)
+
+- **docs**: F163 carded (4af4173, 2026-12-03, another session, at the
+  team lead's "Can you add this paper for the next sprint"): Mancilla's
+  post on the bar for quantum credit models. That commit wrote no
+  CHANGELOG entry; this one is it. On 2026-12-04 the team lead took F163
+  into Sprint 20 as Task A's 61st paper
+
+- **process**: "Determinate facts are COMPUTED, never stored" amended
+  (team lead, 2026-12-04): a fact is still computed by a resolver, and the
+  result may be stored with its resolver, source, the source's
+  fingerprint and the date, computed again only on evidence. CLAUDE.md,
+  README.md, ADR-0004 A11, ADR-0005 A12
+- **process**: a web page is read with its images, captured by the
+  coordinator before the read (team lead with q3 = a, 2026-12-04;
+  INTAKE_WORKFLOW.md section 85)
+- **docs**: Sprint 20 q3 answered (a); q4 and q5 re-asked with dated
+  "Changed since asked" lines (q4: the team lead's question answered, an
+  option d added; q5: the amended rule); the plan absorbs q3 (Task A, total
+  about 674 minutes) and the amended rule (Task C); F164 carded (Python
+  3.12 to 3.14, team lead), not in scope; `sprint_status.json` names
+  PR #199; Task A gains a 61st paper, F163, which the team lead took into
+  Sprint 20 (Mancilla's Substack post on quantum credit models,
+  2026-12-03), its page and 3 images saved outside the repository; total
+  about 687 minutes
+- **docs**: Sprint 20 plan (Phase 3): Tasks A to E (F114 at 60, F159,
+  F156, F157 one batch, F154), about 659 minutes plus background reads;
+  q3 to q5 stored in `SPRINT_20_DECISIONS.md` for approval
+
+- **docs**: Backlog refinement 2026-12-01: Sprint 20 scope selected by
+  the team lead (F114 at 60, F154, F157 one batch, F156, F159); q1 = a
+  and q2 = a recorded; F162 carded (the 173 GitHub repository records)
+
+- **docs**: Sprint 20 Phase 1.2 correction: F57's card removed, as
+  Sprint 19 q7 = a decided (Task D step 5, not done in Sprint 19); F114's
+  card records q1, q2, q5, q6 and q7 and a 2026-12-01 snapshot; F160
+  (q5 = b, papers with no citation count) and F161 (Sprints 9 to 11's
+  theoretical results stored LOW) carded from F57's open parts;
+  `SPRINT_20_DECISIONS.md` with q1 (F159) and q2 (the 173 GitHub
+  repository records)
+- **docs**: Sprint 20 Phase 1.1 to 1.3: sprint-19 tagged on 72fdedf
+  (PR #198), status advanced to Sprint 20, the Sprint 19 heading closed,
+  Sprint 19's shipped cards pruned by hand
+
+### 2026-11-24 to 2026-11-30 (Sprint 19, PR #191, merged to develop 2026-11-30 and to main via PR #198 the same day; tagged sprint-19)
 
 - **process**: Sprint 19 Phase 7.7: the Copilot review complete; its
   one finding, "quesitons" in `docs/SPRINT_RETROSPECTIVE.md`, corrected

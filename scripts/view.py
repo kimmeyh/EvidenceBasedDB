@@ -26,7 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from store import connect, recheck, resolvers, script_paths  # noqa: E402
+from store import connect, recheck, resolvers, script_paths, source_checks  # noqa: E402
 from store.links import links_of  # noqa: E402
 
 # Windows consoles commonly default to cp1252, which cannot encode most
@@ -165,7 +165,10 @@ def cmd_paper(conn, paper_id: str) -> dict:
         "citation": paper["provenance"],
         "access": fields["access"] if fields else None,
         "disposition": fields["disposition"] if fields else None,
-        "checked_against_source": fields["checked_against_source"] if fields else None,
+        # F159 (Sprint 20 Task B, ADR-0005 A13): computed from the reads on every view, never the stored field,
+        # which is written once when the paper first became "read" and is shown under its own label.
+        "checked_against_source": source_checks.shown(source_checks.newest_coordinator_read(conn, paper_id)),
+        "checked_when_first_read": fields["checked_against_source"] if fields else None,
         "applicability": [{"context": r["context_id"], "rationale": r["rationale"]} for r in applicability],
         # ADR-0005 A7 (F64): computed on every view, never stored.
         # A paper with no date to start from is due now (PR #77 review: it
@@ -247,6 +250,10 @@ def cmd_assertion(conn, assertion_id: str, corroboration: dict | None = None) ->
         "supports": supports,
         "contradicts": contradicts,
         "yielded_by_paper": yielding_paper["paper_id"] if yielding_paper else None,
+        # F156 (Sprint 20 Task C, ADR-0004 A11): a value computed by a resolver says how; its test recomputes it
+        # when the source's SHA-256 changes.
+        "computed": ({k: v for k, v in resolvers.COMPUTED[assertion_id].items() if k != "value"}
+                     if assertion_id in resolvers.COMPUTED else None),
     }
 
 
@@ -276,7 +283,8 @@ def _print_text(data: dict, mode: str, full: bool = False) -> None:
         print(f"  Citation:   {data['citation']}")
         print(f"  Access:     {data['access']}")
         print(f"  Disposition: {data['disposition']}")
-        print(f"  Checked against source: {data['checked_against_source']}")
+        print(f"  Checked against source: {data['checked_against_source']} (computed from the reads)")
+        print(f"  Checked when first read: {data['checked_when_first_read']} (stored when the paper became 'read')")
         rc = data["recheck"]
         print(f"  Re-check:   section {rc['section']} of 24; last checked {rc['last_check'] or 'never'}; "
               f"next re-check {rc['next_recheck'] or 'now'}")
@@ -314,6 +322,10 @@ def _print_text(data: dict, mode: str, full: bool = False) -> None:
         print(f"  Provenance: {data['provenance']}")
         print(f"  Evidence tag: {data['evidence_tag']}")
         print(f"  Certainty:  {data['certainty']}  ({data['certainty_reasons']})")
+        if data.get("computed"):
+            c = data["computed"]
+            print(f"  Computed:   from {c['source']} on {c['computed_on']} by {c['resolver']} "
+                  f"(source SHA-256 {c['sha256']})")
         if data["corroborated_by"]:
             print("  Corroborated (computed; the stored certainty is unchanged until an assessor decides):")
             for c in data["corroborated_by"]:

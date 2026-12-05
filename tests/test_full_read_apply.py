@@ -992,3 +992,45 @@ def test_a_record_left_unread_is_entered_later_by_a_re_entry_group(tmp_path, mon
     monkeypatch.setattr(g, "ONLY", ["g999-r1"])
     with pytest.raises(ValueError, match="not in the ledger"):
         g.load_groups()
+
+
+def _review(path, g, high, **tables):
+    import json
+    path.write_text(json.dumps({"group": g, "reviewed_on": "2026-12-04", "graded_high": high, **tables}),
+                    encoding="utf-8")
+
+
+def test_a_second_read_takes_its_parents_place_on_the_ids_it_reads(tmp_path, monkeypatch):
+    """Sprint 20's gate: the second reads (g848-r1 to g860-r1) grade stored rows their parents graded, and the
+    applier refused every apply ("graded HIGH by two groups"). A second read now replaces its parent's entries on
+    the ids its read names, and only there; any other group naming an id twice is still refused. Proven to fail,
+    2026-12-04: with the parent's entries not removed, this test failed (the module's own load of the committed
+    reviews raised on dirac3-portfolio-average-over-overlapping-periods, "graded HIGH by two groups"). The
+    assertions a second read names are written from it, never from its parent (`superseded`): proven to fail,
+    2026-12-04, when the dry run built qci-fraud-qboost-vs-xgboost-table from both g860 and g860-r1 ("duplicate
+    assertion ids")."""
+    import json
+    g = _script()
+    monkeypatch.setattr(g, "_TABLES", {k: {} for k in g._TABLES})
+    for name in ("REVIEWED_ON", "GROUP_TAG", "GROUP_READER", "RECORD_READER", "RECORD_TAG", "UNREAD", "ADD",
+                 "CORRECTED"):
+        monkeypatch.setattr(g, name, {})
+    reviews, reads = tmp_path / "reviews", tmp_path / "reads"
+    reviews.mkdir()
+    reads.mkdir()
+    _review(reviews / "g851.json", "g851", {"shared": ["setup", "parent"], "only-parent": ["setup", "kept"]},
+            theory_low={"shared-theory": "parent"})
+    _review(reviews / "g851-r1.json", "g851-r1", {"shared": ["setup", "second"], "shared-theory": ["setup", "now"]})
+    (reads / "group_g851-r1.json").write_text(json.dumps({"papers": [{"assertions": [], "existing": [
+        {"id": "shared"}, {"id": "shared-theory"}]}]}), encoding="utf-8")
+    high = g._load_reviews(reviews, reads, {"g851-r1": "g851"})
+    assert high["shared"] == ("setup", "second")
+    assert high["only-parent"] == ("setup", "kept")
+    assert "shared-theory" not in g._TABLES["theory_low"] and high["shared-theory"] == ("setup", "now")
+    monkeypatch.setattr(g, "READS_DIR", reads)
+    monkeypatch.setattr(g, "groups", lambda: ["g851", "g851-r1"])
+    assert g.superseded({"g851-r1": "g851"}) == {("g851", "shared"), ("g851", "shared-theory")}
+    _review(reviews / "g999.json", "g999", {"only-parent": ["setup", "again"]})
+    g._TABLES = {k: {} for k in g._TABLES}
+    with pytest.raises(ValueError, match="graded HIGH by two groups"):
+        g._load_reviews(reviews, reads, {"g851-r1": "g851"})

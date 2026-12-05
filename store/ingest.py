@@ -198,6 +198,18 @@ _DECISION_NOTE = re.compile(r"(\d{4}-\d{2}-\d{2}) \(Sprint \d+ Manual Validation
 _DECISION_BODY = re.compile(r"the team lead's decision at Sprint \d+ Manual Validation\b")
 
 
+# The note a coordinator requote writes (Sprint 19 F152, Sprint 20 F157): quotes added from the paper that hold the
+# value. A sync dated before it is a re-apply of older work and would put the older quotes back (Sprint 20 gate: 7
+# one-time appliers of Sprints 9 to 13 would have undone F157's requotes on the rows they entered).
+REQUOTE_MARK = "quotes added that hold the value"
+
+
+def requote_day(updated_reason: str | None) -> str:
+    """The day of the latest requote note (REQUOTE_MARK) in a record's history; "" when none."""
+    return max((n[:10] for n in (updated_reason or "").split(" | ") if REQUOTE_MARK in n and _DATE.match(n[:10])),
+               default="")
+
+
 def decided_day(updated_reason: str | None) -> str:
     """The day of the latest Manual Validation decision note in a record's history; "" when none."""
     days = []
@@ -793,6 +805,8 @@ def sync_assertion(conn: sqlite3.Connection, wanted: AssertionRecord, note: str,
         # older work and is refused, as a full read's is. Without it, re-running sprint12_reading.py (dated
         # 2026-10-23) moved qng-study-scope-toy-model's context back from qc, the team lead's Q6 = 2. A sync dated
         # on or after the decision goes through.
+        return []
+    if today < requote_day(reason):  # a re-apply of older work would put the older quotes back (REQUOTE_MARK)
         return []
     if FULL_READ_MARK in (reason or "") and (today < when or
                                              (FULL_READ_MARK in last and FULL_READ_MARK not in note

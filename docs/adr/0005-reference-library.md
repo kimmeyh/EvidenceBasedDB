@@ -1289,3 +1289,65 @@ two apart, and the test keeps a decision-backed link's text whole.
 *Revisit when* decision-backed links pass a handful, or when one is to be
 weighed in a certainty: then a stored marker, not a phrase in free text,
 should carry the distinction.
+
+**2026-12-04 (A12): a computed field may be stored with how it was
+computed (ADR-0004 A11).** Team lead, 2026-12-04, Sprint 20 Phase 3.7:
+"If this repository 'Determinate facts are COMPUTED' - we computed them,
+then they can be stored and not re-computed every time unless we
+determine it needs to be re-computed based on some evidence." This
+amendment reports no counts.
+
+*(a) What changed.* A4 (b) opens "a determinate fact is computed by a
+resolver, never stored as a copy". From this date a computed field may
+also be stored, when it carries its resolver, its source, the source's
+state when computed (a SHA-256, a commit or a date) and the date
+computed; ADR-0004 A11 states the rule in full. It is computed again on
+evidence: a changed fingerprint, a mismatch found by a check or a read,
+or a re-check date that has passed.
+
+*(b) What it means for this ADR.* A4's probe rule (the last result kept
+with its probe date and provider) was the first case of the rule and
+stands unchanged. A7's schedule and A10's `cites` are computed on every
+use and stay so. The table in A4 (b) keeps its "COMPUTED" and "STORED"
+labels: "COMPUTED" now means "produced by a resolver", whether or not
+the result is also kept.
+
+*(c) F159, decided before this amendment (Sprint 20 q1 = a).* A paper's
+"Checked against source" line is computed from its newest coordinator
+read on each view. The amended rule would also allow storing it on each
+apply (q1's option b); q1 = a stands, because computing it costs one
+query and cannot go stale.
+
+**2026-12-04 (A13): "Checked against source" is computed from the
+reads; the stored field is the first check only.** Sprint 20 Task B
+(F159, q1 = a). Every count below is a snapshot as of 2026-12-04.
+
+*(a) What forced it.* Section 2 requires `checked_against_source` on a
+"read" paper. It is written once, when the paper first reaches the
+"read" tier (at intake, or by `scripts/full_read_apply.py` at a
+first-pass read), and no later apply updates it. Sprint 19 Manual
+Validation step 3 showed
+`qci-applications-portfolio-optimization-on-dirac-3` "Checked against
+source: 2026-10-15" while its reads held a coordinator check on
+2026-11-29.
+
+*(b) What changed.* The date shown is computed by
+`store/source_checks.py` on every view and export: the paper's newest
+read whose reader is the coordinator, "Claude". A subagent's read is a
+first pass, not a check against the source, and never moves it.
+`scripts/view.py` shows it as "Checked against source ... (computed
+from the reads)", and the stored field beneath it as "Checked when
+first read". The export keeps `checked_against_source` as stored and
+adds `last_checked_against_source`, a derived key the rebuild accepts
+and never writes back (ADR-0004 A6 (e)). The schema and section 2's
+rule are unchanged.
+
+*(c) A label that differs from the plan.* The plan named the stored
+field "at intake". 189 of the 1,854 "read" papers reached the tier at
+a first-pass read after intake (counted by the applier's wording in
+the field), so the view labels it "when first read" instead.
+
+*(d) Measured.* 1,855 papers carry the stored field; 2,575 reads are
+the coordinator's. `tests/test_source_checks.py` compares the computed
+date with a separate SQL maximum for every paper with a coordinator
+read, and was proven red by injection.

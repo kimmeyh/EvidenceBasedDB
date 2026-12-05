@@ -1,0 +1,997 @@
+{
+ "papers": [
+  {
+   "record_id": "wan-2017-quantum-generalisation-feedforward-neural-networks",
+   "file": "D:\\Data\\Harold\\EvidenceBasedDB\\Papers\\2016-12_Wan_Quantum-generalisation-of-feedforward-neural-networks.pdf",
+   "title_in_file": "Quantum generalisation of feedforward neural networks",
+   "version_note": "The file is arXiv:1612.01045v1 (4 Dec 2016), the paper the record names.",
+   "pages": 10,
+   "read_extent": "full",
+   "not_read": "",
+   "sections_read": [
+    "Abstract",
+    "Introduction",
+    "Quantum neural networks",
+    "The classical neuron",
+    "The network",
+    "Efficient training with gradient descent",
+    "Example: Autoencoder for data compression (Classical autoencoder, Quantum autoencoder)",
+    "Example: Neural network discovers teleportation protocol",
+    "Discussion: Quantum vs. classical",
+    "Scaling to bigger networks",
+    "Visualising the cost function landscape",
+    "Quantum photonics neuron module",
+    "Summary and outlook",
+    "Acknowledgments",
+    "References",
+    "Fig. 11 page (p.10)"
+   ],
+   "figure_count": 11,
+   "figures": [
+    {
+     "figure": "Figure 1",
+     "page": 2,
+     "kind": "block diagram",
+     "shows": "A classical neuron: two inputs in1 and in2, each carrying a weight (w with subscripts j1 and j2) into a circle containing a step-function symbol, and one output out. No numeric axes or values.",
+     "confirmed_by": "A classical neuron is depicted in FIG. 1.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 2",
+     "page": 2,
+     "kind": "block diagram",
+     "shows": "Three stacked stages joined by arrows: the irreversible step-function neuron with inputs in1, in2 and output out; then a box P (permutation matrix) with inputs in1, in2 and a 0 ancilla and outputs in1, in2, out; then a box U (unitary) with the same ports. No numeric values.",
+     "confirmed_by": "The generalisation recipe summarised in FIG. 2 also illustrates how any irreversible classical computation can be recovered as a special case from reversible classical computation",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 3",
+     "page": 3,
+     "kind": "block diagram",
+     "shows": "A classical autoencoder: two inputs in1 and in2 feed two identity neurons, which feed one bottleneck neuron (labelled 1), which feeds two output neurons labelled 2 and 3 giving out1 and out2. A dotted blue box encloses the part kept as the compression device; weights are labelled on the links. No numeric values.",
+     "confirmed_by": "In FIG. 3 a basic autoencoder designed to compress two bits into a single bit is shown.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 4",
+     "page": 5,
+     "kind": "circuit diagram",
+     "shows": "Quantum autoencoder circuit: an entangled two-qubit input |in12 enters two identity neurons (outputs 1 and 2) with |0> ancillas; their outputs go into bottleneck unitary U1 (output 3), then a fan-out unitary UF (output 4); U2 and U3 with |0> ancillas produce outputs 5, 6 and 7, 8. A dotted blue box encloses the compression part. No plotted data.",
+     "confirmed_by": "We generalise the neurons labelled 1, 2 and 3 in FIG. 3 into unitary matrices U1, U2 and U3, respectively,",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 5",
+     "page": 5,
+     "kind": "circuit diagram",
+     "shows": "Teleportation network: Alice holds |psi> and a |0> ancilla into U1 and U2 (output out1); Bob holds half of an entangled pair (|00>+|11>)/sqrt2; two connections cross the Alice/Bob boundary (dotted blue line), each through a dephasing box D; U3 acts on Bob's side giving out6. No plotted data.",
+     "confirmed_by": "We propose a quantum neural network structure that can, on its own, work out the standard protocol for quantum teleportation",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 6",
+     "page": 6,
+     "kind": "line plot",
+     "shows": "Teleportation cost (y, 0 to about 0.6) against training steps (x, 0 to about 2500). One noisy blue series starts near about 0.5 at step 0, falls steeply, is near about 0.1 by about 500 steps and is close to about 0 from about 1500 steps on; the decrease is not monotonic. The caption states mean 5.0371 x 10^-4 and standard deviation 1.7802 x 10^-4 over 1000 Haar-random states.",
+     "confirmed_by": "FIG. 6 shows the convergence of the cost function during training, simulated on a classical computer.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 7",
+     "page": 6,
+     "kind": "other",
+     "shows": "3-D surface plot of the cost (vertical, 0 to about 2) of a 2-qubit unitary against theta (0 to pi) and phi (0 to 2 pi). The surface is wavy with valleys and ridges; a red line descends from a high point on the surface into a valley, the gradient descent path.",
+     "confirmed_by": "We performed gradient descent along the variables θ and φ as shown by the red path in FIG. 7.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 8",
+     "page": 6,
+     "kind": "circuit diagram",
+     "shows": "A quantum neuron with M inputs and N outputs: a block U[M+1] acting on M+1 qubits (one a |0> dummy), and a fan-out block U[N] on the final output port plus N-1 |0> ancillas, giving M+N output lines.",
+     "confirmed_by": "FIG. 8 illustrates an M -qubit input quantum neuron with a subsequent N -qubit fan-out gate.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 9",
+     "page": 7,
+     "kind": "circuit diagram",
+     "shows": "Three qubit lines: |in>, |0>, |0>. Unitary U1 acts on the first two lines; unitary U2 acts on the second and third lines, so U1's designated output feeds U2.",
+     "confirmed_by": "We will ensure that the designated output qubit can be fed into another neuron, as in FIG. 9 and FIG. 10.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 10",
+     "page": 7,
+     "kind": "circuit diagram",
+     "shows": "Neural module circuit: input |in> through V-dagger, a controlled U-prime on the |0> line, then V, forming U1; two SWAP stages (SWAP 1, SWAP 2) route the output to the polarisation qubit of the next module U2; a |0> enters at the swaps.",
+     "confirmed_by": "We will ensure that the designated output qubit can be fed into another neuron, as in FIG. 9 and FIG. 10.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 11",
+     "page": 10,
+     "kind": "block diagram",
+     "shows": "Optical layout of the neuron module: input spatial modes 00 and 10; variable beamsplitters at A and D (bold); phase shifters B (phi1) and E (phi2); polarisation shifters C; polarising beamsplitter H implementing SWAP1; second-level components I, J, K, L implementing SWAP gates (SWAP 2,0 and SWAP 2,1) feeding U2. Labelled regions U1, SWAP 1, SWAP 2. No numeric data.",
+     "confirmed_by": "rotators, and spatial phase shifters in a set of MachZehnder interferometers as shown in FIG. 11.",
+     "no_text_confirms": false
+    }
+   ],
+   "what_it_is": "A 2016 proposal that generalises classical feedforward step-function neural networks to quantum networks built from unitary neurons trained by gradient descent, simulated on a quantum autoencoder and a learned teleportation protocol, with a photonic implementation design.",
+   "bears_on_context": "qml",
+   "why_not": "",
+   "existing": [
+    {
+     "id": "wan-qnn-advantage-claim-quantum-inputs",
+     "verdict": "confirmed",
+     "note": "The paper states both quotes in the Discussion on p.5, with no test of faster classical-input processing.",
+     "value": "",
+     "anchor": "Discussion, Quantum vs. classical, p.5",
+     "quotes": [
+      "A key type of quantum supremacy is that the quantum network can take and process quantum inputs",
+      "We anticipate that they will moreover, in some cases be able to process classical inputs faster, by turning them into superpositions"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' own anticipation, not tested in the paper.",
+     "result_type": "claim",
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id": "wan-qnn-autoencoder-converges-in-simulation",
+     "verdict": "confirmed",
+     "note": "Right as stored. The paper reports convergence for a variety of orthogonal input pairs; the entangled case is the example of Figure 4. No numbers of runs are given.",
+     "value": "",
+     "anchor": "Example: Autoencoder, Quantum autoencoder, p.5",
+     "quotes": [
+      "the cost function of the quantum autoencoder converged towards zero through global gradient descent in every case",
+      "For 2 non-orthogonal inputs and a 1-qubit bottleneck the cost-function will not converge to zero as is to be expected"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical simulation result from one study.",
+     "result_type": "measured",
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id": "wan-qnn-learns-teleportation-in-simulation",
+     "verdict": "confirmed",
+     "note": "Right as stored. The mean is in the Figure 6 caption on p.6. Training inputs were axis intersection states on the Bloch sphere; the 1000 Haar-random states are the test.",
+     "value": "",
+     "anchor": "Teleportation example, p.5; Figure 6 caption, p.6",
+     "quotes": [
+      "picking 1000 states at random from the Haar measure (uniform distribution over the Bloch sphere) gives a cost function distribution with mean 5.0371 × 10−4"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical simulation result from one study.",
+     "result_type": "measured",
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id": "wan-qnn-training-cost-polynomial-evaluations",
+     "verdict": "narrowed",
+     "note": "The paper adds that its efficiency statements refer to a physical quantum implementation, and that classical simulation is in general inefficient. The stored value omits that scope.",
+     "value": "The authors state that the number of cost-function evaluations per gradient-descent step grows polynomially in the number of neurons, give no proof that convergence takes polynomially many iterations, and state that the efficiency statements refer to a physical quantum implementation, since classical simulation of quantum systems is in general inefficient with the best known methods.",
+     "anchor": "Efficient training with gradient descent, p.4",
+     "quotes": [
+      "Thus the number of evaluations of the cost function for a given iteration of the gradient descent grows polynomially in the number of neurons",
+      "We do not here attempt to provide a proof that the convergence to zero cost-function, where possible, will always take a number of iterations that grows polynomially in the number of neurons",
+      "the simulation of quantum systems with a classical computer is, with the best known methods, in general ineﬃcient"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' own argument, with convergence unproved.",
+     "result_type": "claim",
+     "context": "qml",
+     "reader_inference": ""
+    }
+   ],
+   "assertions": [
+    {
+     "id_suggestion": "wan-qnn-recipe-reversible-then-unitary",
+     "value": "The authors state that the classical neurons are first made reversible by adding ancillary bits and then generalised to being quantum reversible, that is unitary.",
+     "anchor": "Abstract, p.1",
+     "quotes": [
+      "The classical neurons are ﬁrstly rendered reversible by adding ancillary bits. Then they are generalised to being quantum reversible, i.e. unitary."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper's statement of its own construction.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-classical-neuron-definition",
+     "value": "The paper defines the classical neuron as outputting 1 if the weighted sum of its inputs is above a set threshold, else 0.",
+     "anchor": "The classical neuron, p.2",
+     "quotes": [
+      "if the weighted sum of inputs is above a set threshold, the output is 1, else it is 0."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper's own definition of the neuron it generalises.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-reversible-neuron-needs-dummy-bit",
+     "value": "The authors state that some of the 2 bits in, 1 bit out functions a neuron can implement require 3 bits to be made reversible in their way.",
+     "anchor": "The classical neuron, p.2",
+     "quotes": [
+      "some of the ‘2 bits in – 1 bit out’ functions the neuron can implement require 3 bits to be made reversible in this manner"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A statement without a proof in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-reversible-gate-is-permutation-matrix",
+     "value": "The authors state that the reversible gate built from an n-input classical neuron, with one extra input fixed at 0, can always be represented by a permutation matrix.",
+     "anchor": "The classical neuron, p.2",
+     "quotes": [
+      "create a classical reversible gate taking (in1, in2, ..., inn, 0) → (in1, in2, ..., inn, out). Such an operation can always be represented by a permutation matrix"
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A statement the paper cites to other work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-classical-special-case-simulation",
+     "value": "The authors state that a quantum neuron whose input is a mixture of computational-basis states and whose unitary is a permutation matrix outputs a mixture of |0 and |1, which they call the classical special case, so the quantum neuron can simulate any classical neuron as defined.",
+     "anchor": "The classical neuron, p.2",
+     "quotes": [
+      "the output qubit will be a mixture of |0 or |1 : this we call the classical special case",
+      "This way the quantum neuron can simulate any classical neuron as deﬁned above."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "The paper states the special case by construction, with its conditions (mixed computational-basis input, permutation unitary).",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-fan-out-unitary-definition",
+     "value": "The authors define a general 2-qubit fan-out unitary UF, with one dummy input set to |0, in place of copying, because it does not in general copy non-orthogonal quantum states; it distributes information about the input state into several output qubits.",
+     "anchor": "The network, p.3",
+     "quotes": [
+      "The classical CNOT is generalised to a general 2-qubit ‘fan-out’ unitary UF , with one dummy input set to |0 ,",
+      "As this unitary does not in general copy quantum states that are non-orthogonal we call it a ‘fan-out’ operation rather than a copying operation"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper's own definition of the fan-out operation.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-entanglement-needed-motivates-fan-out",
+     "value": "The authors state that, when investigating applications, they realised there are scenarios, the autoencoder in particular, where entanglement between different neurons is needed to perform the task, so they chose the fan-out unitary over a CNOT.",
+     "anchor": "The network, p.3",
+     "quotes": [
+      "we realised that there are scenarios (the autoencoder in particular) where entanglement between diﬀerent neurons is needed to perform the task"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' own statement, with no test of the alternative in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-unitaries-continuous-parameters-gradient-descent",
+     "value": "The authors argue that, in contrast with the discrete set of permutation matrices, there exist an infinite number of unitaries, so unitaries can be parametrised by continuous variables, which allows gradient descent again.",
+     "anchor": "Efficient training with gradient descent, p.3",
+     "quotes": [
+      "This means that the unitaries can be parametrised by continuous variables, which once again allows the application of gradient descent."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' argument, stated without a formal theorem.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-general-unitary-pauli-parametrisation",
+     "value": "The authors state that, since any unitary matrix can be written as the exponential of i times a Hermitian matrix H, and such matrices are linear combinations of tensor products of Pauli matrices and the identity, a general N-qubit unitary can be expressed as an exponential of a real-parameter sum of Pauli tensor products.",
+     "anchor": "Efficient training with gradient descent, p.3",
+     "quotes": [
+      "Given that any unitary matrix U can be expressed as U = eiH , where H is a Hermitian matrix",
+      "it follows that a general N -qubit unitary can be expressed as"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper defines the parametrisation its training uses.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-training-rule-unitary-parameters",
+     "value": "The authors use the training rule of Eq. 3, replacing the weight with a general parameter of the unitary.",
+     "anchor": "Efficient training with gradient descent, p.4",
+     "quotes": [
+      "use of the training rule of Eq. 3, but replacing the weight wj(lk) with a general parameter αj1,...,jN of the unitary UN :"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper's own definition of its training rule.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-simpler-unitary-sufficient-for-tasks",
+     "value": "The authors state that a simpler and less general form of the N-qubit unitary has been sufficient for the tasks discussed in the paper.",
+     "anchor": "Efficient training with gradient descent, p.4",
+     "quotes": [
+      "A simpler and less general form of UN has been suﬃcient for the tasks discussed in this paper:"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state the scope of the form used.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-cost-function-local-pauli-expectations",
+     "value": "The authors state that the cost function they use for the quantum networks is determined by the expectation values of local Pauli matrices on individual output qubits, chosen with experimental feasibility in mind.",
+     "anchor": "Efficient training with gradient descent, p.4",
+     "quotes": [
+      "the expectation values of local Pauli matrices"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper's own definition of its cost function.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-cost-function-classical-mode-reduces",
+     "value": "The authors state that in the classical mode of operation the quantum cost function becomes the same as in the classical case up to a simple transformation.",
+     "anchor": "Efficient training with gradient descent, p.4",
+     "quotes": [
+      "the cost function becomes the same as in the classical case (Eq. 2) up to a simple transformation"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A statement without a derivation in the paper.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-efficiency-refers-to-physical-implementation",
+     "value": "The authors state that their statements about the efficiency of the training procedure refer to the physical implementation with quantum technology, because classical simulation of quantum systems is in general inefficient with the best known methods.",
+     "anchor": "Efficient training with gradient descent, p.4",
+     "quotes": [
+      "Note also that the statements about the eﬃciency of the training procedure refer to the physical implementation with quantum technology: the simulation of quantum systems with a classical computer is, with the best known methods, in general ineﬃcient."
+     ],
+     "kind": "claimed",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state the scope of their efficiency claim.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-autoencoder-compressed-bit-diagonal",
+     "value": "The authors add as a requirement of the quantum autoencoder that the compressed bit, the output of the bottleneck unitary U1, is diagonal in the computational basis.",
+     "anchor": "Quantum autoencoder, p.4; p.5",
+     "quotes": [
+      "We add as an extra desideratum that the compressed bit, the output of U1, is diagonal",
+      "in the computational basis."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own autoencoder setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-autoencoder-training-setup",
+     "value": "The authors state that during autoencoder training the network was fed states from the given input set, picked independently and identically for each step, starting with uniformly randomised weights in the interval [−1, 1].",
+     "anchor": "Quantum autoencoder, p.5",
+     "quotes": [
+      "During the training the network was fed states from the given input set, picked independently and identically for each step (i.i.d).",
+      "starting with uniformly randomised weights, αj1,...,jN ∈ [−1, 1]."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own training setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-autoencoder-momentum-term",
+     "value": "The authors state that standard speed-up techniques for learning were used, for example a momentum term.",
+     "anchor": "Quantum autoencoder, p.5",
+     "quotes": [
+      "Standard speed-up techniques for learning were used, e.g. a momentum term"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own training setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-autoencoder-handles-entangled-inputs",
+     "value": "The authors present a network that implements a quantum autoencoder able to accommodate two input qubits that are entangled, and state in the summary that the networks can compress entangled inputs.",
+     "anchor": "Quantum autoencoder, Figure 4 caption, p.5; Summary and outlook, p.8",
+     "quotes": [
+      "Neural network implementing a quantum autoencoder that can accomodate two input qubits that are entangled.",
+      "being able for example to compress entangled inputs."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical simulation result from one study; the paper shows no plot of the autoencoder's cost.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "Figure 4 is a circuit diagram only; the paper gives no cost curve for the autoencoder."
+    },
+    {
+     "id_suggestion": "wan-qnn-autoencoder-force-diagonal-basis",
+     "value": "The authors state that one can force the compressed output to be diagonal in a particular basis by adding an extra term to the cost function.",
+     "anchor": "Quantum autoencoder, p.5",
+     "quotes": [
+      "One can force the compressed output to be diagonal in a particular basis by adding an extra term to the cost-function"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A statement without a test in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-teleportation-setup-two-classical-connections",
+     "value": "The authors enforce the standard teleportation protocol's limit of 2 bits of classical communication by allowing only two connections between Alice and Bob, each dephased in the Z-basis.",
+     "anchor": "Teleportation example, Figure 5 caption, p.5",
+     "quotes": [
+      "The standard teleportation protocol allows only classical communication of 2 bits [18]; this is enforced by only allowing two connections, which are dephased in the Z-basis (D)."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own network setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-teleportation-training-inputs",
+     "value": "The authors state that, to train teleportation for any arbitrary state and avoid the network simply learning to copy the state, the training inputs are randomly picked from the axis intersection states on the surface of the Bloch sphere.",
+     "anchor": "Teleportation example, p.5",
+     "quotes": [
+      "the training inputs are randomly picked from the axis intersection states on the surface of the Bloch sphere"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own training setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-teleportation-cost-spread-haar-states",
+     "value": "The authors report that over 1000 states picked at random from the Haar measure the teleportation cost distribution has standard deviation 1.7802 × 10−4, and describe the result as effectively zero.",
+     "anchor": "Teleportation example, Figure 6 caption, p.6",
+     "quotes": [
+      "picking 1000 states at random from the Haar measure (uniform distribution over the Bloch sphere) gives a cost function distribution with mean 5.0371 × 10−4 and standard deviation 1.7802 × 10−4, which is eﬀectively zero."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical simulation result from one study.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-teleportation-cost-curve-figure6",
+     "value": "Read from Figure 6: the teleportation cost starts near about 0.5, falls steeply to about 0.1 by about 500 training steps, and is close to about 0 from about 1500 steps to about 2500 steps; the decrease is noisy and not monotonic.",
+     "anchor": "Figure 6, p.6",
+     "quotes": [
+      "The cost function can be seen to converge to zero. The non-monotonic decrease is to be expected as we are varying the input states."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A value read by eye from a plot of one simulation study.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-cost-landscape-gradient-descent-path",
+     "value": "The authors sampled the cost surface and gradient descent path of a one-input neuron and performed gradient descent along the variables θ and φ, shown as a red path in Figure 7.",
+     "anchor": "Visualising the cost function landscape, p.6",
+     "quotes": [
+      "We sampled the cost surface and gradient descent path of a one-input neuron",
+      "We performed gradient descent along the variables θ and φ as shown by the red path in FIG. 7."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An illustration from one simulation.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-cost-landscape-red-path-valley",
+     "value": "Read from Figure 7: the cost surface over θ and φ has several valleys and ridges with cost between about 0 and about 2, and the red gradient descent path runs from a high-cost region down into a valley where the cost is about 0.",
+     "anchor": "Figure 7, p.6",
+     "quotes": [
+      "A 3-D plot of the cost function (vertical axis) of a 2qubit unitary as a function of θ and φ (horizontal axes). The red line represents the path taken when carrying out gradient descent from a particular starting point."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A value read by eye from one 3-D plot.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-classical-learning-parameters-term",
+     "value": "The authors call their design a quantum neural network with classical learning parameters, since the parameters in the unitaries are classical.",
+     "anchor": "Scaling to bigger networks, p.6",
+     "quotes": [
+      "we term our above design a quantum neural network with classical learning parameters, as the parameters in the unitaries are classical."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper's own term and definition for its design.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-superposed-parameters-may-give-advantages",
+     "value": "The authors state it seems plausible that allowing the parameters to be in superpositions, though experimentally more challenging, could give further advantages.",
+     "anchor": "Scaling to bigger networks, p.6",
+     "quotes": [
+      "It seems plausible that allowing these parameters to be in superpositions, whilst experimentally more challenging, could give further advantages."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A speculation of the authors, untested in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-strict-generalisation-claim",
+     "value": "The authors state that adding the ancillary qubits ensures the network is a strict generalisation of the classical network, and that the networks provide a clear framework for comparing the power of quantum and classical neural networks.",
+     "anchor": "Introduction, p.1; Scaling to bigger networks, p.6",
+     "quotes": [
+      "Moreover they are strict generalisations of the classical networks, providing a clear framework for comparing the power of quantum and classical neural networks.",
+      "Whilst adding the ancillary qubits ensures that the network is a strict generalisation of the classical network"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' own claim, untested in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-omitting-ancillas-costs-classical-performance",
+     "value": "The authors state that omitting the ancillary qubits can be experimentally and numerically simpler, but one would then sacrifice performance in the classical mode of operation, and the network may not be as good as a classical network with the same number of neurons for all tasks.",
+     "anchor": "Scaling to bigger networks, p.6",
+     "quotes": [
+      "Then one would sacriﬁce performance in the classical mode of operation, and the network may not be as good as a classical network with the same number of neurons for all tasks."
+     ],
+     "kind": "claimed",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state a limit of the simplified design.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-polynomial-parameter-restriction",
+     "value": "The authors state that, for the number of free parameters of a neuron to grow no more than polynomially in the number of inputs, one needs to restrict the unitary, and that it is natural to demand a polynomial length circuit of some elementary universal gates.",
+     "anchor": "Scaling to bigger networks, p.6",
+     "quotes": [
+      "If one wishes the number of free parameters of a neuron to grow no more than polynomially in the number of inputs, one needs to restrict the unitary.",
+      "It is natural to demand it to be a polynomial length circuit of some elementary universal gates"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A design statement without a proof in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-local-observables-keep-cost-scaling",
+     "value": "The authors state that the evaluation of the cost function can be kept to a sensible scaling if it is restricted to a function of local Pauli expectation values, for which a vector of 3n expectation values suffices for n qubits.",
+     "anchor": "Scaling to bigger networks, p.7",
+     "quotes": [
+      "The evaluation of the cost function can be kept to a sensible scaling if we restrict it to be a function of local observables on each qubit",
+      "for which case a vector of 3n expectation values suﬃces for n qubits."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A scaling statement without a proof in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-photonic-module-cak-three-qubits",
+     "value": "The authors design a photonic neuron module using the Cerf-Adami-Kwiat protocol, in which a single photon with polarisation and four spatial modes implements 3 qubits, one being the polarisation and the others digital encodings of the spatial mode labels.",
+     "anchor": "Quantum photonics neuron module, p.7",
+     "quotes": [
+      "With four spatial modes this implements 3 qubits, with basis",
+      "One qubit is the polarisation; digital encodings of the spatial mode labels give rise to the others."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own module design.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-photonic-module-one-input-restriction",
+     "value": "The authors make the simplifying restriction that the neuron module has one input qubit and one dummy input.",
+     "anchor": "Quantum photonics neuron module, p.7",
+     "quotes": [
+      "we make the simplifying restriction that there is one input qubit to the neuron and one dummy input."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "scope",
+     "certainty_reason": "The paper states the scope of its module design.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-photonic-module-tuning-elements",
+     "value": "The authors propose to update the network by adjusting variable polarisation rotators and spatial phase shifters in a set of Mach-Zehnder interferometers, as shown in Figure 11.",
+     "anchor": "Quantum photonics neuron module, p.7",
+     "quotes": [
+      "We propose to update the neural network by adjusting both variable polarisation",
+      "rotators, and spatial phase shifters in a set of MachZehnder interferometers as shown in FIG. 11."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own proposed design.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-photonic-single-photon-scaling-limit",
+     "value": "The authors state that in the single photon scenario the module does not scale well, because the number of spatial modes grows exponentially in the number of qubits.",
+     "anchor": "Quantum photonics neuron module, p.7",
+     "quotes": [
+      "In such a single photon scenario they do not scale well however. The number of spatial modes grows exponentially in the number of qubits."
+     ],
+     "kind": "claimed",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state a limit of their own design.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-photonic-training-speed-milliseconds",
+     "value": "The authors state that their tuning requires in the region of a few thousand steps, meaning learning tasks for neural networks this small could be completed in milliseconds.",
+     "anchor": "Quantum photonics neuron module, p.7",
+     "quotes": [
+      "our tuning only requires (in the region of) a few thousand steps of tuning, meaning learning tasks for neural networks this small could be completed in milliseconds."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An estimate by the authors, untested in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-photonic-component-speeds-cited",
+     "value": "The authors state, citing other work, that photodetectors are able to reach reset times in the tens of nanoseconds, while single photon production through parametric down conversion has megahertz repetition rates.",
+     "anchor": "Quantum photonics neuron module, p.7",
+     "quotes": [
+      "photodetectors are able to reach reset times in the tens of nanoseconds, while the production of single photons through parametric down conversion have megahertz repetion rates"
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A result the paper attributes to other work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-claim-resolves-nonlinear-unitary-clash",
+     "value": "The authors state that making neurons reversible and then quantum reversible resolves the clash between the nonlinear dissipative dynamics of neural network computing and the linear reversible dynamics of quantum computing, which they attribute to a cited review.",
+     "anchor": "Introduction, p.1",
+     "quotes": [
+      "A key challenge to overcome is the clash between the nonlinear, dissipative dynamics of neural network computing and the linear, reversible dynamics of quantum computing",
+      "This resolves the classicalquantum clash mentioned above"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' own claim, with the challenge cited to other work.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-photonic-implementation-claim",
+     "value": "The authors state that the quantum neuron module can naturally be implemented photonically.",
+     "anchor": "Abstract, p.1",
+     "quotes": [
+      "The quantum neuron module can naturally be implemented photonically."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' own claim; no photonic experiment is run.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-quantum-vs-classical-well-defined",
+     "value": "The authors state that the comparison of classical and quantum neural networks is well-defined within their set-up, as the classical networks correspond to a particular parameter regime of the quantum networks.",
+     "anchor": "Discussion, Quantum vs. classical, p.5",
+     "quotes": [
+      "The comparison of classical and quantum neural networks is well-deﬁned within our set-up, as the classical networks correspond to a particular parameter regime for the quantum networks."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' own claim.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-conclusion-protocol-for-quantum-inputs",
+     "value": "The authors state that they have given a protocol for generalising classical feedforward step-function neural networks to networks that take and process quantum inputs.",
+     "anchor": "Summary and outlook, p.8",
+     "quotes": [
+      "We have given a protocol for generalising classical feedforward step-function neural networks to networks that take and process quantum inputs."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' own conclusion.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-conclusion-teleportation-discovered",
+     "value": "The authors state that they have shown the networks can be used to work out a quantum information processing protocol, teleportation, without being told how to do it, only the task.",
+     "anchor": "Summary and outlook, p.8",
+     "quotes": [
+      "We have shown that they can be used to work out a quantum information processing protocol: teleportation, without being told how to do it, only the task."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' own conclusion from a simulation.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "wan-qnn-conclusion-versatile-tools",
+     "value": "The authors state that, based on their results, they think these networks will be highly versatile tools for quantum information scientists, similar to the classical networks' role in classical information processing.",
+     "anchor": "Summary and outlook, p.8",
+     "quotes": [
+      "we think that these networks will be highly versatile tools for quantum information scientists"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An opinion of the authors, untested.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    }
+   ]
+  }
+ ],
+ "read_sha256": "a33eb310f8b7c2078d93e4c5da1f61f9b325de7864538015538fd001af50573e"
+}

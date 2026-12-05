@@ -28,6 +28,7 @@ import sqlite3
 from collections import defaultdict
 from pathlib import Path
 
+from store import source_checks
 from store.resolvers import certainty_caps, corroboration
 
 
@@ -243,6 +244,7 @@ def _export_papers(conn: sqlite3.Connection, rows: list[sqlite3.Row], contexts, 
         "ORDER BY y.paper_id, y.assertion_id",
         (), "record_id", "assertion_id",
     )
+    checks = source_checks.newest_coordinator_reads(conn)
     out = []
     for row in rows:
         record = _spine(row, contexts, prerequisites)
@@ -258,6 +260,10 @@ def _export_papers(conn: sqlite3.Connection, rows: list[sqlite3.Row], contexts, 
             record["access"] = f["access"]
             record["disposition"] = f["disposition"]
             _copy_nonnull(record, f, "evidence", "mined_by", "checked_against_source")
+        # F159 (Sprint 20 Task B, ADR-0005 A13): DERIVED, computed from the reads on every export; the stored
+        # `checked_against_source` above is the first check, written when the paper became "read".
+        if row["id"] in checks:
+            record["last_checked_against_source"] = {**checks[row["id"]], "computed_from": source_checks.COMPUTED_FROM}
         app = applicability.get(row["id"], [])
         if app:
             record["applicability"] = [{"context": a["context_id"], "rationale": a["rationale"]} for a in app]

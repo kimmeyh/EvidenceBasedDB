@@ -1,0 +1,919 @@
+{
+ "papers": [
+  {
+   "record_id": "tacchino-2018-artificial-neuron-implemented-actual-quantum",
+   "file": "D:\\Data\\Harold\\EvidenceBasedDB\\QMLPapers\\2019\\Tacchino-et-al._2019_An-artificial-neuron-implemented-on-an-actual-quantum-processor__1811.02266.pdf",
+   "title_in_file": "An Artiﬁcial Neuron Implemented on an Actual Quantum Processor",
+   "version_note": "arXiv:1811.02266v1, dated 6 Nov 2018 (header: November 7, 2018). It is the paper the record names.",
+   "pages": 8,
+   "read_extent": "full",
+   "not_read": "",
+   "sections_read": [
+    "Abstract",
+    "Introduction",
+    "Quantum circuit modeling of a classical perceptron",
+    "Implementation of the unitary transformations",
+    "Numerical results and quantum simulations",
+    "Conclusions and discussion",
+    "Acknowledgements",
+    "References [1] to [39]"
+   ],
+   "figure_count": 4,
+   "figures": [
+    {
+     "figure": "Figure 1",
+     "page": 2,
+     "kind": "block diagram",
+     "shows": "(a) A classical perceptron: inputs i0 to i(m-1) are each multiplied by a weight w0 to w(m-1), summed (sum of w_j i_j), passed through a threshold block, and give one output. (b) The quantum circuit: N encoding qubits start in |0>, pass through a block Ui and then a block Uw, then a multi-controlled NOT onto an ancilla qubit that starts in |0>; the ancilla is measured and the label under the meter is the squared modulus of the sum of i_j w_j. No numeric values are marked.",
+     "confirmed_by": "Schematic outline of the classical perceptron as a model of artiﬁcial neuron",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 2",
+     "page": 4,
+     "kind": "circuit diagram",
+     "shows": "A 4-qubit plus ancilla circuit: H on all 4 qubits, three single-qubit Z gates and several multi-controlled Z gates inside the Ui block (red dashed box), more Z and multi-controlled Z gates inside the Uw block (blue dashed box), then H on all 4 qubits, X on all 4 qubits, a 4-controlled NOT onto ancilla a, and a measurement. The caption gives the example input vector (i0 = i1 = -1, others +1) and weight vector (w2 = w3 = w4 = -1, others +1).",
+     "confirmed_by": "An example of a typical quantum circuit for a perceptron model with N = 4 qubits",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 3",
+     "page": 5,
+     "kind": "other",
+     "shows": "(a) The 2x2 pixel labelling scheme n0 n1 / n2 n3 and four example patterns labelled 9, 6, 12 and 10. (b) A sketch of the IBM Q-5 Tenerife chip. (c) The N = 2 gate sequence for ki = 11 and kw = 7: H on both qubits, Z and multi-controlled Z gates, H and X on both qubits, then a doubly controlled NOT onto ancilla a and a measurement. (d) to (f) are three-dimensional bar charts, z axis |sum w_j i_j|^2 from 0 to 1, x and y axes the labels ki and kw from 0 to 15 (ticks 0 to 14 in steps of 2), with a colour bar from 0 (dark blue) to 1 (yellow). (d) Ideal result: a ridge along i = w and its negative (bars near 1) and low bars elsewhere. (e) Tenerife, sign-flip-block algorithm: a flat field of mid-height teal bars with the ridge only weakly visible. (f) Tenerife, hypergraph-state algorithm: a clear ridge of orange and yellow bars and dark blue low bars, close to panel (d).",
+     "confirmed_by": "All combinations of i and w yield results either larger than 0.75 or smaller than 0.3, in very good quantitative agreement with the expected results plotted in panel 3d.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 4",
+     "page": 6,
+     "kind": "other",
+     "shows": "A 4x4 pixel weight pattern (a cross, top left) and eight 4x4 input patterns. Above each input the figure prints the exact value from linear algebra and the value from the simulated quantum algorithm (q. alg.): 0.7656 and 0.7671; 0.7656 and 0.7628; 0.5625 and 0.5559; 0.7656 and 0.7758; 0.0156 and 0.0160; 0.0625 and 0.0642; 0 and 0; 0.1406 and 0.1354, reading left to right, top to bottom.",
+     "confirmed_by": "Some results are reported in Fig. 4 for a selected choice of input vectors",
+     "no_text_confirms": false
+    }
+   ],
+   "what_it_is": "A proposal for a quantum circuit perceptron that encodes 2^N binary inputs and weights in N qubits using hypergraph-state preparation, tested on all 16 by 16 input and weight pairs on the 5-qubit IBM Tenerife chip (N = 2) and simulated for N = 4.",
+   "bears_on_context": "qml",
+   "why_not": "",
+   "existing": [
+    {
+     "id": "qml-qperceptron-exponential-cost-limit",
+     "verdict": "confirmed",
+     "note": "Confirmed. One nuance: the paper says approximate encoding 'might be possible' as a design for a version of the algorithm; it does not test it. The stored anchor page for the first quote (p.5) is right.",
+     "value": "",
+     "anchor": "Implementation section, p.5; Conclusions, p.7",
+     "quotes": [
+      "even if it still involves an exponential cost in terms of circuit depth or clock cycles on the quantum processor in the worst case",
+      "This currently represents a general problem of most quantum machine learning algorithms."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state the exponential worst-case cost of their own method on p.5 and p.7.",
+     "result_type": "theoretical",
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id": "qml-qperceptron-exponential-encoding",
+     "verdict": "confirmed",
+     "note": "Confirmed. The first quote is on p.1 (Introduction), the probability quote on p.3, and the inner product in the coefficient c(m-1) on p.3; the stored anchor says p.2-3.",
+     "value": "",
+     "anchor": "Introduction, p.1; Quantum circuit modeling of a classical perceptron, p.3",
+     "quotes": [
+      "the equivalent of m-dimensional classical input and weight vectors is encoded on the quantum hardware by using N qubits, where m = 2N",
+      "by measuring the state of the ancilla qubit in the computational basis produces the output |1 a (i.e., an activated perceptron) with probability |cm−1|2"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper defines its own encoding and readout on p.1 and p.3.",
+     "result_type": "theoretical",
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id": "qml-qperceptron-hardware-2qubit",
+     "verdict": "confirmed",
+     "note": "Confirmed against the text and Figure 3(f). The brute-force degradation is a second claim; it is entered as its own new assertion (tacchino-bruteforce-degrades-with-blocks).",
+     "value": "",
+     "anchor": "Numerical results and quantum simulations, Fig. 3, p.5-6",
+     "quotes": [
+      "All combinations of i and w yield results either larger than 0.75 or smaller than 0.3, in very good quantitative agreement with the expected results plotted in panel 3d."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study on one chip.",
+     "result_type": "measured",
+     "context": "qml",
+     "reader_inference": ""
+    }
+   ],
+   "assertions": [
+    {
+     "id_suggestion": "tacchino-binary-vectors-scope",
+     "value": "The authors state that the input and weight vectors are limited to binary values -1 or 1, as in McCulloch-Pitts neurons.",
+     "anchor": "Quantum circuit modeling of a classical perceptron, p.2",
+     "quotes": [
+      "limited to binary values, ij, wj ∈ {−1, 1}, as in McCulloch-Pitts neurons"
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "scope",
+     "certainty_reason": "The paper states the scope of its own model on p.2.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-pm1-encoding-definition",
+     "value": "The authors define the encoding: with N qubits there are m = 2^N basis states, and the factors plus or minus 1 encode an m-dimensional classical vector into a uniformly weighted superposition of the full computational basis.",
+     "anchor": "Quantum circuit modeling of a classical perceptron, p.2",
+     "quotes": [
+      "if N qubits are used in the register, there are m = 2N basis states labelled |j",
+      "we can use factors ±1 to encode the mdimensional classical vectors into an uniformly weighted superposition of the full computational basis"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "A definition the paper's results depend on, stated on p.2 (Eq. 2).",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The exponent is printed flat ('2N') in the text layer; the page image shows 2 to the power N."
+    },
+    {
+     "id_suggestion": "tacchino-ui-any-unitary-first-column",
+     "value": "The authors state that, in principle, any m x m unitary matrix having the input vector i in the first column can be used as the input-state preparation Ui.",
+     "anchor": "Quantum circuit modeling of a classical perceptron, p.2",
+     "quotes": [
+      "any m × m unitary matrix having i in the ﬁrst column can be used to this purpose"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "A definition of the preparation step, stated on p.2.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-uw-any-unitary-last-row",
+     "value": "The authors state that any m x m unitary matrix having the transposed weight vector in the last row satisfies the condition that defines the weight transformation Uw.",
+     "anchor": "Quantum circuit modeling of a classical perceptron, p.2",
+     "quotes": [
+      "any m × m unitary matrix having wT in the last row satisﬁes this condition"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "A definition of the weight transformation, stated on p.2.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-inner-product-in-last-coefficient",
+     "value": "The authors derive that the inner product of the input and weight vectors is contained, up to a normalization factor, in the coefficient c(m-1) of the final state.",
+     "anchor": "Quantum circuit modeling of a classical perceptron, Eq. 6, p.3",
+     "quotes": [
+      "Therefore, the desired result is contained, up to a normalization factor, in the coeﬃcient cm−1 of the ﬁnal state"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "The paper derives it in Eq. 6 on p.3 from the definitions on p.2.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-parallel-antiparallel-activate",
+     "value": "The authors state that both parallel and anti-parallel i-w vectors produce an activation of the perceptron, while orthogonal vectors always result in the ancilla being measured in the state 0.",
+     "anchor": "Quantum circuit modeling of a classical perceptron, p.3",
+     "quotes": [
+      "We also notice that both parallel and anti-parallel i-w vectors produce an activation of the perceptron, while orthogonal vectors always result in the ancilla being measured in the state |0 a."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "It follows from the paper's activation probability on p.3.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-quadratic-vs-linear-classifier",
+     "value": "The authors state that the parallel and anti-parallel behavior is a direct consequence of the probability being a quadratic function, in contrast with classical perceptrons that can only be employed as linear classifiers in their simplest realizations.",
+     "anchor": "Quantum circuit modeling of a classical perceptron, p.3",
+     "quotes": [
+      "This is a direct consequence of the probability being a quadratic function, i.e. |cm−1|2 in the present case, at diﬀerence with classical perceptrons that can only be employed as linear classiﬁers in their simplest realizations."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author statement comparing with classical perceptrons, with no experiment for the comparison.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-global-sign-symmetry",
+     "value": "The authors state that the intrinsic symmetry of the model reflects the invariance of the encoded input and weight states under addition of a global -1 factor.",
+     "anchor": "Quantum circuit modeling of a classical perceptron, p.3",
+     "quotes": [
+      "Formally, this intrinsic symmetry reﬂects the invariance of the encoding |ψi and |ψw states under addition of a global −1 factor."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "A property of the paper's own encoding, stated on p.3.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-refined-thresholds-possible",
+     "value": "The authors state that refined threshold functions can be applied once the inner product information is stored on the ancilla, citing other work.",
+     "anchor": "Quantum circuit modeling of a classical perceptron, p.3",
+     "quotes": [
+      "it should be noticed that reﬁned threshold functions can be applied once the inner product information is stored on the ancilla"
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A statement attributed to cited work and not tested in the paper.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-bruteforce-worst-case-blocks",
+     "value": "The authors state that there can be at most m/2 = 2^(N-1) independent -1 factors, and that 2^(N-1) sign flip blocks are needed in the worst case of the brute-force approach.",
+     "anchor": "Implementation of the unitary transformations, p.4",
+     "quotes": [
+      "there can be only at most m/2 = 2N−1 independent −1 factors, and 2N−1 sign ﬂip blocks are needed in the worst case"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "A counting result the paper argues on p.4 from the global sign symmetry.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The exponent is printed flat ('2N-1') in the text layer; the page image shows 2 to the power N-1."
+    },
+    {
+     "id_suggestion": "tacchino-bruteforce-exponential-depth",
+     "value": "The authors state that the brute-force sign-flip strategy is exponentially expensive in circuit depth as a function of the number of qubits.",
+     "anchor": "Implementation of the unitary transformations, p.4",
+     "quotes": [
+      "the above strategy is exponentially expensive in terms of circuit depth as a function of the number of qubits"
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state this limit of the brute-force strategy on p.4.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-encoded-states-are-hypergraph",
+     "value": "The authors state that the class of possible input- and weight-encoding states coincides with the set of the so-called hypergraph states.",
+     "anchor": "Implementation of the unitary transformations, Eq. 2, p.4",
+     "quotes": [
+      "the class of possible input- and weight-encoding states, Eq. (2), coincides with the set of the so called hypergraph states"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "The paper states the identification on p.4 and relies on it for the preparation method.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-hypergraph-gate-count",
+     "value": "The authors state that hypergraph states can be prepared with single-qubit and multi-controlled Z gates, with at most a single N-controlled Z gate and with the possibility of performing many p-controlled Z gates in parallel.",
+     "anchor": "Implementation of the unitary transformations, p.4",
+     "quotes": [
+      "can be prepared by using single qubit and (multi)-controlled Z gates, with at most a single N controlled CN Z"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A property attributed to the hypergraph-state literature (cited as [20, 26]), restated by the paper.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The parallel p-controlled gates are in the sentence after the quote, which the value paraphrases; the quote holds the 'at most a single N-controlled' part."
+    },
+    {
+     "id_suggestion": "tacchino-hsgs-iterates-p-to-n",
+     "value": "The authors describe the hypergraph states generation subroutine (HSGS): for p from 2 to N it considers the components of the computational basis with exactly p qubits in the excited state, and as a consequence, when p = N all the signs are the desired ones.",
+     "anchor": "Implementation of the unitary transformations, p.4",
+     "quotes": [
+      "Then, for p = 2, . . . , N , we consider the components of the computational basis with exactly p qubits in state",
+      "As a consequence, when p = N all the signs are the desired ones."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper defines its own subroutine on p.4.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-uw-cancels-ui-transformations",
+     "value": "The authors state that the role of Uw is essentially to cancel some of the transformations performed to prepare the input state, or even all of them if i = w.",
+     "anchor": "Implementation of the unitary transformations, p.5",
+     "quotes": [
+      "which is essentially to cancel some of the transformations performed to prepare |ψi , or even all of them if the condition i = w is satisﬁed"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "A property of the paper's own circuit, stated on p.5.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-compile-optimization-open",
+     "value": "The authors state that further optimization of the algorithm, beyond the scope of the work, might be pursued at the compiling stage, and that the input and weight vectors can in practical applications remain unknown or hidden until runtime.",
+     "anchor": "Implementation of the unitary transformations, p.5",
+     "quotes": [
+      "Further optimization of the algorithm, lying beyond the scope of the present work, might therefore be pursued at the compiling stage.",
+      "the input and weight vectors can, in practical applications, remain unknown or hidden until runtime"
+     ],
+     "kind": "claimed",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state this as outside the scope of their work on p.5.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-hardware-limited-to-n2",
+     "value": "The authors state that, because of the constraints of the IBM hardware in terms of connectivity between the different qubits, they limited the real quantum run to the N = 2 case.",
+     "anchor": "Numerical results and quantum simulations, p.5",
+     "quotes": [
+      "Due to the constraints imposed by the actual IBM hardware in terms of connectivity between the diﬀerent qubits, we limited the real quantum simulation to the N = 2 case."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state the limit of their hardware experiment on p.5.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-tenerife-5-qubit-device",
+     "value": "The authors ran the algorithm on the IBM Q 5 Tenerife quantum processor, which the conclusions describe as a 5-qubits IBM quantum computer based on superconducting technology.",
+     "anchor": "Numerical results, p.6; Conclusions and discussion, p.7",
+     "quotes": [
+      "the same algorithm is run on the IBM Q 5 “Tenerife” quantum processor",
+      "experimentally tested it on a 5-qubits IBM quantum computer based on superconducting technology"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own hardware setup, on p.6 and p.7.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-all-pairs-tested-n2",
+     "value": "The authors state that the Hilbert space of 2 qubits has a total of 16 possible values for i and w, so the model could be tested on the IBM quantum computer for all possible combinations of input and weights.",
+     "anchor": "Numerical results and quantum simulations, p.6",
+     "quotes": [
+      "The Hilbert space of 2 qubits is relatively small, with a total of 16 possible values for i and w",
+      "the quantum perceptron model could be experimentally tested on the IBM quantum computer for all possible combinations of input and weights"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own experimental design, on p.6.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-2x2-pattern-labels",
+     "value": "The authors state that, in the pixel labelling, the numbers 3 and 12 label patterns with horizontal lines, 5 and 10 label patterns with vertical lines, and 6 and 9 label checkerboard-like patterns.",
+     "anchor": "Numerical results and quantum simulations, p.6",
+     "quotes": [
+      "numbers 3 and 12 are used to label patterns with horizontal lines, while 5 and 10 denote patterns with vertical lines, and 6 and 9 are used to label images with checkerboard-like pattern"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "A labelling definition the paper's results depend on, on p.6.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "Figure 3(a) draws label 12 with a black bottom row and label 10 with a black right column, and labels 9 and 6 as the opposite diagonals to the n_j = 1 black rule in the text. Each drawing is the negative of the text rule, which is an equivalent pattern under the global sign symmetry."
+    },
+    {
+     "id_suggestion": "tacchino-ideal-n2-singles-out-w",
+     "value": "The authors state that in the ideal outcome, for any given weight vector, the perceptron singles out from the 16 possible input patterns only the input equal to the weight and its negative (output 1, perfect activation), and all other inputs give outputs smaller than 0.25.",
+     "anchor": "Numerical results and quantum simulations, Fig. 3d, p.6",
+     "quotes": [
+      "for any given weight vector w, the perceptron is able to single out from the 16 possible input patterns only i = w and its negative",
+      "(with output |cm−1|2 = 1, i.e. the perfect activation of the neuron)",
+      "while all other inputs give outputs smaller than 0.25"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A classical-simulation result for the two-qubit case shown in Figure 3(d).",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-bruteforce-degrades-with-blocks",
+     "value": "The authors report that on the Tenerife processor the brute-force sign-flip algorithm performs worse and worse with increasing number of blocks, even in this elementary example.",
+     "anchor": "Numerical results and quantum simulations, Fig. 3e, p.6",
+     "quotes": [
+      "We notice that even in such an elementary example the algorithm performs worse and worse with increasing number of blocks."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study on one chip.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-bruteforce-structure-still-clear",
+     "value": "The authors state that, despite the quantitative inaccuracy of the quantum outputs from the brute-force algorithm, the underlying structure of the output is already quite clear.",
+     "anchor": "Numerical results and quantum simulations, Fig. 3e, p.6",
+     "quotes": [
+      "despite the quantitative inaccuracy of the quantum simulated outputs, the underlying structure of the output is already quite clear"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author reading of one hardware run.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-hypergraph-better-accuracy",
+     "value": "The authors report that the hypergraph-states algorithm on the Tenerife processor gave a remarkably better accuracy, also on the quantitative side and with small errors, and that this result (Figure 3f) is the main result of the work.",
+     "anchor": "Numerical results and quantum simulations, Fig. 3f, p.6",
+     "quotes": [
+      "a remarkably better accuracy, also on the quantitative side and with small errors, is obtained when using the algorithm based on the hypergraph states formalism",
+      "represent the main result of this work"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study on one chip.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-hypergraph-symmetric-performance",
+     "value": "The authors report that with the hypergraph-states algorithm the global phase symmetry is naturally embedded and the results show symmetric performances over the whole range of possible inputs and weights.",
+     "anchor": "Numerical results and quantum simulations, Fig. 3f, p.6",
+     "quotes": [
+      "the global phase symmetry is naturally embedded in the algorithm itself, and the results show symmetric performances all over the range of possible inputs and weights"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study on one chip.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-fig3e-read-flat-field",
+     "value": "Read from Figure 3(e): in the Tenerife result for the sign-flip-block algorithm, most bars are in the teal range of the colour scale, about 0.3 to about 0.5, a much flatter field than panel (d), and the ridge for i = w and its negative rises only to about 0.5 or about 0.6.",
+     "anchor": "Fig. 3e, pp.5-6",
+     "quotes": [
+      "(e) Results from the Tenerife processor using the algorithm with multi-controlled",
+      "We notice that even in such an elementary example the algorithm performs worse and worse with increasing number of blocks."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A value read by eye from a 3D bar chart.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qml",
+     "reader_inference": "The page is a 150 dpi render; bar heights of a 3D chart are hard to read exactly."
+    },
+    {
+     "id_suggestion": "tacchino-fig3f-read-ridge-and-floor",
+     "value": "Read from Figure 3(f): in the Tenerife result for the hypergraph-states algorithm, the ridge for i = w and its negative is made of orange and yellow bars at about 0.8 to about 1, and the off-ridge bars are dark blue to blue, about 0.0 to about 0.2, close to the ideal panel (d).",
+     "anchor": "Fig. 3f, pp.5-6",
+     "quotes": [
+      "(f) Results from the Tenerife processor using the algorithm for the generation of hypergraph states",
+      "in very good quantitative agreement with the expected results plotted in panel 3d"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A value read by eye from a 3D bar chart.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qml",
+     "reader_inference": "The text says all combinations give results larger than 0.75 or smaller than 0.3, so the off-ridge bars may reach up to about 0.3 in places."
+    },
+    {
+     "id_suggestion": "tacchino-cpz-built-with-hadamards",
+     "value": "The authors state that in all three cases of Figure 3 panels d to f, the CpZ operations were obtained by adding single-qubit Hadamard gates on the target qubit before and after the corresponding CpNOT gate.",
+     "anchor": "Numerical results and quantum simulations, p.6",
+     "quotes": [
+      "the CpZ operations were obtained by adding single qubit Hadamard gates on the target qubit before",
+      "and after the corresponding CpNOT gate."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of how its own gates were built, on p.6.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-cnot-native-ibm",
+     "value": "The authors state that for p = 1 the CpNOT is a CNOT gate, which is natively implemented on the IBM quantum hardware.",
+     "anchor": "Numerical results and quantum simulations, p.6",
+     "quotes": [
+      "For p = 1 this is a CNOT gate, which is natively implemented on the IBM quantum hardware"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of the hardware setup, on p.6.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-toffoli-six-cnots",
+     "value": "The authors state that the case p = 2 is known as the Toffoli gate, for which a standard decomposition into 6 CNOTs and single qubit rotations is known, citing Nielsen and Chuang.",
+     "anchor": "Numerical results and quantum simulations, p.6",
+     "quotes": [
+      "while the case p = 2 is known as the Toﬀoli gate, for which a standard decomposition into 6 CNOTs and single qubit rotations is known"
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A result the paper attributes to a cited textbook.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-n4-simulated-not-hardware",
+     "value": "The authors state that they applied the algorithm to the N = 4 case with the circuit simulator feature of Qiskit, and that there are a total of 232 possible combinations of i and w vectors, far too many to explore the whole combinatorial space.",
+     "anchor": "Numerical results and quantum simulations, p.6",
+     "quotes": [
+      "we have applied the algorithm to the N = 4 qubits case by using the circuit simulator feature available in Qiskit",
+      "there are a total 232 possible combinations of i and w vectors, far too many to explore the whole combinatorial space"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own N = 4 setup, on p.6: a classical simulator, not hardware.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The count is printed flat ('232') in the text layer; the page image shows 2 to the power 32."
+    },
+    {
+     "id_suggestion": "tacchino-fig4-exact-vs-simulated-values",
+     "value": "The authors report, in Figure 4 for the four-qubit case with a cross-shaped weight pattern, exact and simulated quantum-algorithm outputs for eight input patterns: 0.7656 and 0.7671; 0.7656 and 0.7628; 0.5625 and 0.5559; 0.7656 and 0.7758; 0.0156 and 0.0160; 0.0625 and 0.0642; 0 and 0; 0.1406 and 0.1354, and state an overall excellent agreement within statistical inaccuracy from nshots = 8192 repetitions.",
+     "anchor": "Figure 4, p.6; Numerical results and quantum simulations, p.6",
+     "quotes": [
+      "exact = 0.7656 exact = 0.7656 q. alg. = 0.7671 q. alg. = 0.7628",
+      "exact = 0.5625 exact = 0.7656 exact = 0.0156 q. alg. = 0.5559 q. alg. = 0.7758 q. alg. = 0.0160",
+      "exact = 0.0625 q. alg. = 0.0642",
+      "exact = 0 q. alg. = 0",
+      "exact = 0.1406 q. alg. = 0.1354",
+      "there is an overall excellent agreement when comparing the two values for each pattern",
+      "(nshots = 8192)"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A simulation result for one weight pattern and a selected set of inputs.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The largest gap in the printed pairs is 0.0102 (0.7656 against 0.7758). The inputs are 'a selected choice', not a sample, so the agreement is not an average over the input space."
+    },
+    {
+     "id_suggestion": "tacchino-n4-discriminates-within-two-bits",
+     "value": "The authors report that the four-qubit perceptron discriminates the weight pattern (and its negative), giving an output larger than 0.5 for all images that differ from the weight or its negative by 2 bits or less.",
+     "anchor": "Numerical results and quantum simulations, p.7",
+     "quotes": [
+      "The perceptron is able to discriminate the weight pattern (and its negative) giving an output larger than 0.5 for all images that diﬀer from the weight or its negative by 2 bits or less."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A simulation result for one weight pattern.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "Stated for the one cross-shaped weight pattern of Figure 4, not for all weights."
+    },
+    {
+     "id_suggestion": "tacchino-abstract-encoding-advantage-claim",
+     "value": "The authors state in the abstract that the quantum perceptron shows exponential advantage in encoding resources over alternative realizations.",
+     "anchor": "Abstract, p.1",
+     "quotes": [
+      "which shows exponential advantage in encoding resources over alternative realizations"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author claim; the paper itself states an exponential circuit cost in the worst case.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The claim is about encoding resources (qubit count), not about runtime."
+    },
+    {
+     "id_suggestion": "tacchino-conclusion-exponential-advantage",
+     "value": "The authors state in the conclusions that their algorithm presents an exponential advantage over classical perceptron models, shown by representing and classifying 4 bits strings using 2 qubits, and 16 bits strings using only 4 qubits.",
+     "anchor": "Conclusions and discussion, p.7",
+     "quotes": [
+      "Our algorithm presents an exponential advantage over classical perceptron models, as we have explicitly shown by representing and classifying 4 bits strings using 2 qubits, and 16 bits strings using only 4 qubits."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author claim drawn from two small cases, one of them a classical simulation.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The next paragraph of the paper says the advantage question needs separate discussion because generic states need exponentially many gates."
+    },
+    {
+     "id_suggestion": "tacchino-generic-states-exponential-gates",
+     "value": "The authors state that, in principle, generic quantum states or unitary transformations require an exponentially large number of elementary gates to be implemented, and this could hinder the effective advantages of quantum computers for machine learning applications.",
+     "anchor": "Conclusions and discussion, p.7",
+     "quotes": [
+      "In principle, generic quantum states or unitary transformations require an exponentially large number of elementary gates to be implemented, and this could somehow hinder the eﬀective advantages brought by quantum computers for machine learning applications."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state the limit of their own claimed advantage on p.7.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-multicontrolled-decomposition-issue",
+     "value": "The authors state that with increasing N severe issues can arise from the practical necessity to decompose multiply controlled operations by only using single- and two-qubit gates.",
+     "anchor": "Conclusions and discussion, p.7",
+     "quotes": [
+      "with increasing N , severe issues can arise from the practical necessity to decompose multiply controlled operations by only using single- and two-qubit gates"
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state this limit of their method on p.7.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-approx-state-prep-cited",
+     "value": "The authors state, citing other work, that it has been shown that several classes of quantum states can be approximated efficiently with arbitrary precision, with oracle based approaches or by using a number of multi-controlled rotations that is linear with the number of qubits.",
+     "anchor": "Conclusions and discussion, p.7",
+     "quotes": [
+      "it has been shown that several classes of quantum states can be approximated eﬃciently with arbitrary precision, with oracle based approaches",
+      "or by using a number of multi-controlled rotations that is linear with the number of qubits"
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A result the paper attributes to cited work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-approx-encoding-possible-untested",
+     "value": "The authors state that, using these results, it might be possible to design a version of the quantum perceptron working with approximated encoding quantum states instead of exact ones, which would have the potential to scale exponentially better than any classical algorithm implementing a perceptron model.",
+     "anchor": "Conclusions and discussion, p.7",
+     "quotes": [
+      "it might then be possible to design a version of our proposed quantum perceptron algorithm working with approximated encoding quantum states instead of exact ones",
+      "which would have the potential to scale exponentially better than any classical algorithm implementing a perceptron model"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A speculative author claim with no experiment or proof in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The paper does not build or run this version."
+    },
+    {
+     "id_suggestion": "tacchino-any-universal-platform",
+     "value": "The authors state that their procedure is fully general and could be implemented and run on any platform capable of performing universal quantum computation.",
+     "anchor": "Conclusions and discussion, p.7",
+     "quotes": [
+      "our procedure is fully general and could be implemented and run on any platform capable of performing universal quantum computation"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author claim; only a superconducting chip was run.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-binary-only-analysis",
+     "value": "The authors state that in the present work they restricted the whole analysis to binary input and weight vectors, mainly for clarity and simplicity of implementation.",
+     "anchor": "Conclusions and discussion, p.7",
+     "quotes": [
+      "we restricted the whole analysis to binary inputs and weight vectors"
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "scope",
+     "certainty_reason": "The paper states the scope of its own analysis on p.7.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "tacchino-continuous-values-future",
+     "value": "The authors state that encoding continuously valued vectors (equivalent to grey scale images) could be achieved by using continuously valued phase factors in the input and weight states, as a possible improvement.",
+     "anchor": "Conclusions and discussion, p.7-8",
+     "quotes": [
+      "This could be achieved by using continuously valued phase factors in |ψi and |ψw"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A proposal with no experiment or proof in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The sentence that names grey scale images is split across the p.7 to p.8 text; only the sentence quoted is relied on."
+    },
+    {
+     "id_suggestion": "tacchino-multilayer-network-future",
+     "value": "The authors state that a potentially very exciting continuation of this work would be to connect multiple layers of their quantum perceptrons to build a feedforward deep neural network that could be fully run on dedicated quantum hardware.",
+     "anchor": "Conclusions and discussion, p.7",
+     "quotes": [
+      "a potentially very exciting continuation of this work would be to connect multiple layers of our quantum perceptrons to build a feedforward deep neural network"
+     ],
+     "kind": "claimed",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state that multilayer networks are future work, on p.7.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The paper builds and tests a single perceptron only."
+    }
+   ]
+  }
+ ],
+ "read_sha256": "cefa41266878c5da882d3d1392626067ea0b67c3d69fca840fc8ed649e8ae306"
+}

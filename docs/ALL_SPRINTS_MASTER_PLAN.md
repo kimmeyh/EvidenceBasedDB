@@ -56,10 +56,29 @@ repository exists. No other F# from either source repository applies here.
 | 16 | docs/sprints/SPRINT_16_SUMMARY.md | [OK] Complete | 2026-11-05 to 2026-11-07 |
 | 17 | docs/sprints/SPRINT_17_SUMMARY.md | [OK] Complete | 2026-11-07 to 2026-11-10 |
 | 18 | docs/sprints/SPRINT_18_SUMMARY.md | [OK] Complete | 2026-11-13 to 2026-11-23 |
+| 19 | docs/sprints/SPRINT_19_SUMMARY.md | [OK] Complete | 2026-11-24 to 2026-11-30 |
 
 ## Last Completed Sprint
 
-Sprint 18 is below; Sprint 17 follows it for continuity.
+Sprint 19 is below; Sprint 18 follows it for continuity.
+
+### Sprint 19: Questions Kept in Full, Free Ids, One Full Suite, and 60 Papers from One List (2026-11-24 to 2026-11-30, PR #191, merged to develop and to main via PR #198 on 2026-11-30; tagged sprint-19)
+
+Six tasks, six issues (#192-#197). **Process**: every q and i stored in
+full in `SPRINT_N_DECISIONS.md` before it is shown, hook-enforced (F151);
+the plan shown in full for approval and every open item re-asked in full
+(F158); the full suite once per sprint (F150). **Ids**: a new assertion
+id is free by construction (F155). **Reading**: 456 papers joined the
+ledger; one ranked list; 60 papers read, reviewed and applied once (3,292
+assertions; F114 with F57). **Audit**: 18 of the 20 "not held" HIGH items
+requoted and held (F152); 100 "held in part" triaged, 95 short quotes
+(F153). Store (snapshot 2026-11-30): 40,112 -> 43,404 assertions (12,528
+-> 13,412 HIGH); 2,374 papers. Manual Validation: q12 lowered 39 stored
+grades by the team lead's decision; q14 fixed 41 grade reasons; q15 lists
+every read of a paper. Retrospective: team lead all "Very Good"; i1
+(every validation step run before the hand-over), i2 (prose questions
+blocked), F159 carded (i4). Full detail:
+`docs/sprints/SPRINT_19_SUMMARY.md`.
 
 ### Sprint 18: The Agreement Map and the HIGH Audit, 30 Papers, and Safer Applies (2026-11-13 to 2026-11-23, PR #183, merged to develop and to main via PR #190 on 2026-11-24; tagged sprint-18)
 
@@ -404,32 +423,39 @@ F25 D1-D3 so it measures adjudication of corrected records.
 
 ## Current sprint
 
-**Sprint 19** (branch `feature/20261124_Sprint_19`, cut 2026-11-24 at the
-Sprint 18 carry-forward, after PR #183 merged to develop and PR #190 merged
+**Sprint 20** (branch `feature/20261130_Sprint_20`, cut 2026-11-30 at the
+Sprint 19 carry-forward, after PR #191 merged to develop and PR #198 merged
 develop to main).
 
-- **Scope** (selected by the team lead 2026-11-24, Phase 1.4; defined,
-  never additive): F151, F114 at 40 papers this sprint ("do 40 papers
-  this sprint"), F150, F155, F152, F153 and F57 (a release of the
-  highest-priority 30). F150 is a one-time change to the standard
-  process: the team lead, "This changes the standard process so that
-  F150 does not need to be included in future sprints". F57: "Update the
-  list in case any have been read since F57 was originally created and
-  don't overlap the F114 40 papers for this sprint. Let me know how many
-  total papers still need to be read. Read in full the highest priority
-  30 papers."
-- **Plan**: `docs/sprints/SPRINT_19_PLAN.md` (Phase 3, drafted
-  2026-11-24).
+- **Scope** (selected by the team lead 2026-12-01, Phase 1.4; defined,
+  never additive): F114 at 60 papers, F154, F157 (one batch), F156 and
+  F159. q1 = a (F159: the line computed from the newest coordinator
+  read) and q2 = a (F162 carded, not in scope). F160, F161 and F39 were
+  not selected.
+- **Plan**: `docs/sprints/SPRINT_20_PLAN.md` (Phase 3, drafted
+  2026-12-01). q3 = a (2026-12-04: the 8 QCi pages' images fetched and
+  the 8 read in full; every later web page read with its images,
+  INTAKE_WORKFLOW.md section 85). The same day the team lead amended the
+  "computed, never stored" rule (CLAUDE.md, ADR-0004 A11, ADR-0005 A12)
+  and asked for F164 (Python 3.14), carded, not in scope. The team lead
+  also took F163 into this sprint (2026-12-04) as F114's 61st paper:
+  Mancilla, "The bar for quantum credit models moved, and it is no longer
+  XGBoost" (Substack, 2026-12-03).
 
 ## Next Sprint Candidates
 
-Refined 2026-11-24 after Sprint 18 (Sprint 19 Phase 1.2); Sprint 18's
-shipped cards F145, F146, F147, F148 and F149 pruned BY HAND (Edit tool,
-card by card) the same day, and F144 with them, since F146, the card that
-depended on its rules, has shipped (the rules live on in
-`scripts/batch_read.py`, its tests and intake section 79). F114 stays:
-Sprint 18 read 30 of its papers. Sprint 18's retrospective i3 became F155
-(team lead, "i2. a i3. a i4. b q19. a").
+Refined 2026-11-30 after Sprint 19 (Sprint 20 Phase 1.2); Sprint 19's
+shipped cards F150, F151, F152, F153, F155 and F158 pruned BY HAND (Edit
+tool, card by card). F57 is removed too: Sprint 19 folded it into F114
+(q7 = a, team lead 2026-11-25), its ranking became F114's order, and its
+card history is in git. Sprint 19 Task D step 5 was to make that card
+change and was not done in Sprint 19; it was done 2026-12-01. Two
+parts of F57's card that were still open became F160 (q5 = b: papers
+with no citation count) and F161 (Sprints 9 to 11's theoretical results
+stored LOW). F114 stays: Sprint 19 read 60 of its papers. F156 and F157
+(Sprint 19 q8 and q9) and F159 (retrospective i4) were carded during
+Sprint 19. Refined 2026-11-24 after Sprint 18: F144 to
+F149 pruned, and Sprint 18's retrospective i3 became F155.
 Shipped and pruned per convention: F1 (Sprint 1); F3, F4, F75, F76 (Sprint
 2); F2 Phase 1, F6, F7-F10, F13, F14 (Sprint 3); F11, F15-F18, F20, F25,
 F26, F27 (Sprint 4); F5, F28, F30, F31 (Sprint 5); F32-F38, F40-F43, F47
@@ -449,10 +475,12 @@ F120 and the released copies F122 and F123 (Sprint 14; F114's first
 release shipped there, and the card stays for the rest); F115, F116,
 F124 to F130 and the released copies F131 to F133 (Sprint 15); F51,
 F134 to F137 and F139 (Sprint 16); F140 to F143 (Sprint 17); F144 to F149
-(Sprint 18). F121 (a spike
+(Sprint 18); F150 to F153, F155 and F158 (Sprint 19); F57, folded into
+F114 (Sprint 19 q7 = a). F121 (a spike
 carded 2026-10-30) merged into F118 the same day, team lead: "Update
-card F118 and sit this in sprint 14 after F117 completes". F39 and F57
-are permanent and stay; F95 and F98 were permanent until 2026-11-05,
+card F118 and sit this in sprint 14 after F117 completes". F39 is
+permanent and stays; F57 was permanent until 2026-11-25, when the team
+lead folded it into F114; F95 and F98 were permanent until 2026-11-05,
 when the team lead folded both into F114. Closed without
 implementation: F19, F29 (Sprint 5 scope selection, reasons under Sprint 5
 in "Last Completed Sprint"); F49 (Sprint 8 scope selection, Q3 = 1: moot
@@ -527,206 +555,6 @@ and in git. Remaining items below.
   appendix) and applied, or given its reason; the counts before and after.
 - Depends on: the team lead's release from HOLD
 
-### Carded at Sprint 6 Manual Validation, 2026-10-05
-
-**F57. Read for claims: the records still at `seen` and `screened`, each read in full (no estimate: as long as the reads take; permanent, no reading budget since 2026-10-25) Priority 90** (NEW 2026-10-05, team lead at Sprint 6 MV)
-- Phase: Sourcing / extraction (permanent item, like F39)
-- Platform: the store; first-pass readers under the parallel-reading
-  pattern (`.claude/model_assignment_heuristics.json`), every quote checked
-  in the write path
-- Value: this enables the store's claims to cover the papers it already
-  holds, not only the 224 read by 2026-10-21.
-- Team lead, 2026-10-05: "what else has not been read for claims - if not
-  in backlog, add backlog item to do any missing 'read for claims' entries".
-- **No reading budget, and every read is full (team lead, 2026-10-25, at
-  Sprint 13 Manual Validation).** "fully read all the papers that are not
-  marked 'read' and update all conclusions ... remove the budget ... It is
-  far more important to read them all, get all the conclusions, profs,
-  assertions... than some budget ... ensure that all future paper reads
-  have no budget."
-  - Until then the reader prompt said "read at least the abstract,
-    introduction, results and conclusion" and "2 to 4 assertions per
-    paper", and releases were planned at a per-record rate (Sprint 13's
-    F112: 1,310 minutes for 806 records, about 1.6 minutes each). Of
-    Sprint 13's 795 reads, 551 said "in part" and 109 more listed only
-    some sections (snapshot as of 2026-10-25).
-  - From now on a reader reads every section, appendix and proof of the
-    paper; `read_extent` is `full` only then, and anything not read is
-    named with why (a page the text layer lost, not a choice of time).
-    There is no cap on assertions: every result, theorem with its
-    statement and conditions, definition, setup, stated limit and
-    conclusion is entered.
-  - An estimate in a plan is a forecast for the team lead, never a limit
-    on a read. A release is no longer a slice sized to a budget: the
-    remaining records are read in full (Sprint 13 Task G, F113), and a
-    usage-limit pause is waited out, not cut around.
-  - `tests/test_reader_prompts.py` fails on a reader prompt from Sprint 13
-    Task G onward that names a part-read or an assertion cap.
-- **Sprint 16's release follows F57's relevance ranking** (team lead,
-  2026-11-04, Sprint 15 Manual Validation Q7 = 2). Sprint 15's F133
-  release read the next 100 ledger records with a local file instead,
-  because no unread record outside the ledger had a local copy (Changed
-  Commitment 9). So Sprint 16's release first fetches free copies of the
-  ranking's top records (the paced fetcher; a paywalled one goes on the
-  hand-download list), then reads them in ranking order.
-- **Sprint 16's release reads one named paper first** (team lead,
-  2026-11-05): the white paper `Quantum_NeuralNetwork.pdf` in
-  `github.com/wangy8205165/Quantum-NeuralNetwork-WhitePaper`. Sprint 12
-  (F103) entered that repository as a GitHub repository record only; the
-  PDF in it has no paper record and no local copy (checked 2026-11-05).
-  The release fetches it once into `Papers\`, enters it as a paper record
-  whose access names the repository and file, links the repository
-  record to it, and reads it in full before the ranking's records.
-- **And a second named paper** (team lead, 2026-11-05: "unless already
-  read ... get from arxiv for our purposes"): `qboost.pdf` in
-  `github.com/wangy8205165/QuantumBoost`, which the team lead identified
-  as arXiv 2108.13346 (given as "2108.133346"; 2108.13346 is "QBoost for
-  regression problems: solving partial differential equations", Goes et
-  al., 2021, checked on arXiv 2026-11-05). No local copy in `Papers\`, no
-  manifest names it, and the store has no record of it (all checked
-  2026-11-05), so it is not already read. The team lead: "only need to
-  read v2 of the paper". arXiv lists only v1 (2021-08-30;
-  `arxiv.org/abs/2108.13346v2` returns 404, checked 2026-11-05), so
-  which copy is read is a Sprint 16 plan question. It is read in full
-  after the white paper. This is not Neven et al.'s
-  2012 QBoost paper, which has a local copy.
-- **Snapshot as of 2026-10-05**: 1,875 papers; 24 at `read`, all with
-  yielded assertions; 14 `screened`; 1,837 `seen`. F45 and F46 cover only
-  the handoff's pending facts, not these.
-- Too large for one sprint. Each release: (1) screen a slice (applicability
-  from the source, the Sprint 4 Task F tests); (2) rank by relevance to the
-  consumer's open questions (`hsbc-2026`, `platform:dirac-3`, then `qml`);
-  (3) read the top of the ranking directly and extract, under ADR-0005 A4's
-  read gate. Records that do not bear on any context stay `seen` with the
-  reason.
-- Acceptance per release: the slice screened, the ranking recorded, every
-  promoted record read and yielding, every refused one with its reason.
-- **Release size: 74 records per sprint, every sprint, until no record is
-  left at `seen` or `screened`** (team lead, 2026-10-15, Sprint 9 approval
-  Q7: "we need to read all that have not been read, so backlog a repeated
-  item to read in chunck of 74 until they have all been read"). Sprint 9's
-  release (F80) is 76 records, as approved at Q7 = 2; from Sprint 10 each
-  release is 74. Snapshot as of 2026-10-14: 2,055 records at `seen` or
-  `screened`, so about 27 more releases at 74 each. The item closes when
-  the count is 0, not before. Refresh the count at each release, because
-  intake adds records.
-- **Snapshot as of 2026-10-21** (Sprint 11 Phase 1.2): 2,284 papers; 224
-  at `read`; 2,060 at `seen` or `screened`, of which 2,057 have no read row
-  (3 are read and refused). Sprint 10's discovery re-run added 91 at
-  `seen`. About 28 more releases at 74 each.
-- **Release size raised to 200** (team lead, 2026-10-21, Sprint 11 Phase
-  1.4): "Re-add the F57 that reads an additional 75 records each sprint
-  ... should be copied from the backlog to each sprint (don't duplicate if
-  skipped in one sprint) and increase the number to 200 each sprint.
-  Continue until all records that are marked as 'seen' and 'screened' are
-  marked 'read'."
-  - Each sprint gets ONE released copy with the next free F# (Sprint 10's
-    was F89; Sprint 11's is F96). A skipped sprint does not leave a second
-    copy waiting.
-  - **Order stays the relevance ranking in step (2).** The same message
-    asked for newest paper first; the team lead withdrew that the same
-    day: "sorry for F57 switch back to the relavance ranking".
-  - **Up to 5 reading agents in parallel** (team lead, 2026-10-21: "these
-    can run by up to 5 agents as everything else will likely not touch in
-    a way that would negatively affect this item"). The sprint's other
-    reading items (F95's release, a single-paper read card) run under the
-    same release, from one ledger that gives each record to exactly one
-    agent: "no 2 'read's should impact the same record." A test fails if
-    any record appears in two groups.
-  - At 200 per sprint: about 11 releases from the 2026-10-21 count of
-    2,060.
-  - **Snapshot as of 2026-10-23** (Sprint 12 Phase 1.2): 2,302 papers;
-    455 at `read`; 1,847 at `seen` or `screened` (1,845 and 2). About 10
-    more releases at 200.
-  - **Snapshot as of 2026-10-25** (Sprint 13 Phase 1.2): 2,334 papers;
-    869 at `read`; 1,465 at `seen` or `screened` (1,463 and 2), of which
-    1,449 have no read row. About 8 more releases at 200, or 4 at
-    Sprint 12's 400. Sprint 12's release of 400 ran inside a sprint
-    that took about 24 percent of its estimate.
-  - **Snapshot as of 2026-10-25, after Sprint 13's release (F112)**:
-    2,335 papers; 1,653 at `read`; 682 at `seen` or `screened` (681 and
-    1), of which 654 have no read row. F112 read 795 records (12 refused
-    with no assertions, each with its reason) and listed 11 with no copy.
-    About 4 more releases at 200.
-  - **Snapshot as of 2026-10-29** (Sprint 14 Phase 1.2): unchanged since
-    Sprint 13's apply. 2,335 papers; 1,653 at `read`; 682 at `seen` or
-    `screened` (681 and 1), of which 654 have no read row; 10,735
-    assertions (4,059 HIGH). F114 holds the full reads still to do, and
-    F117 the 302 cloud results waiting for review.
-  - **Snapshot as of 2026-11-01** (Sprint 15 Phase 1.2; store unchanged
-    since Sprint 14's last apply, counts from `SPRINT_14_SUMMARY.md`):
-    2,345 papers; 1,789 at `read`; 524 at `seen` or `screened` with no
-    read row; 23,653 assertions (8,167 HIGH). F114's 1,091 records not
-    yet read in full overlap this count: a record read in part in Sprint
-    13 has a read row and is F114's, not F57's.
-  - **Snapshot as of 2026-11-05** (Sprint 16 Phase 1.2): 2,358 papers;
-    1,836 with a read row; 522 with none; 34,891 assertions (11,071
-    `high`, 97 `moderate`, 23,720 `low`). F114's 892 records not yet read
-    in full overlap this count as before. arXiv 2108.13346 has no record
-    in the store (id and title searched, 2026-11-05), so the release
-    enters it new.
-  - **Snapshot as of 2026-11-07** (Sprint 17 Phase 1.2): 2,367 papers
-    (1,813 at `read`, 554 at `seen`); 1,845 with a read row; 522 with
-    none (Sprint 16's 8 new papers entered with their reads); 36,209
-    assertions (11,491 `high`, 97 `moderate`, 24,618 `low`). Sprint 16
-    read F57's two named papers inside F114.
-  - **Snapshot as of 2026-11-24** (Sprint 19 planning; the team lead
-    asked for the list to be refreshed): 2,373 papers (1,853 at `read`,
-    520 at `seen`, none at `screened`). Of the 520: 177 are F114 ledger
-    records (F114's, not F57's); 173 are GitHub repository records; 2
-    have a read row (read and refused); 168 have no read row and name
-    an arXiv id or a DOI. Of the 168: 6 withdrawn and 2 retracted (kept
-    as records only), 2 books (F138), and F90's other 7 (HOLD, no free
-    copy), so **151 papers are F57's to read**. None has a local copy.
-    A dry run of the free-copy fetcher on 2026-11-24 (OpenAlex lookups,
-    nothing downloaded): 29 of the 151 have a free copy OpenAlex knows
-    of, 122 have none (96 closed, the rest with no PDF link). Sprint
-    17's F144 slice (`manifests/sprint17_f144_slice.json`) holds F57's
-    order for them: `qml`, `qc`, `ml`, `world`, then most cited.
-  - **Not on any card (found 2026-11-24)**: 306 papers at `read` whose
-    only reads are partial (Sprints 9 to 12, before the 2026-10-25
-    full-read rule), outside F114's ledger; 279 have a local copy. The
-    Sprint 19 plan asks where they belong.
-  - Known limit (Sprint 10 finding): a record with no free copy, or one
-    refused at reading, cannot reach `read`. Each release reports those
-    separately, so the count that closes the item is visible.
-  - **Not in any slice so far (the fresh-eyes review of e621771; snapshot
-    as of 2026-10-25)**: every release's candidates came from
-    `sprint9_f80_slice.qml_candidates`, which keeps only records whose
-    access names an arXiv id or a DOI. Of 1,007 `qml` records at `seen`
-    or `screened` with no read row, Sprint 13's 806 are those; 24 are
-    earlier no-copy records; 166 are GitHub repositories; 11 name only a
-    local file that exists (among them neven-2012's QBoost paper,
-    aaronson's "read the fine print", four kawchak-2023 records). A later
-    release reads the 11 (they need no fetch) and decides how a GitHub
-    repository is read for claims, or that it is refused with a reason.
-- **From Sprint 12's release: HIGH needs a named basis (Sprint 11
-  retrospective I3; team lead, 2026-10-23: "i3 as recommended"; ~30m in
-  the release).** In Sprint 11 each reading script kept its own
-  `HIGH_REVIEWED` set with no reason per id, and the fresh-eyes review moved
-  5 measured results from HIGH to LOW after the first apply. A shared helper
-  in `store/` grades HIGH only with a basis named per id: setup, scope,
-  definition, proved result, or stated limit. `store/write_path.py`'s rule
-  requires every new reading script to use it. Acceptance: the release's
-  HIGH grades each carry their basis; the rule proven by injection.
-- **From Sprint 13's release: LOW names its reason too (Sprint 12
-  retrospective I2; team lead, 2026-10-24: "q2 1"; ~30m in the release).**
-  In Sprint 12 a LOW took its stored reason from a default branch, so 3
-  proved results stored "an empirical result". `store/grading.py` takes a
-  named reason for every LOW as well: measured result, statement about the
-  field, or proved result not checked by the reader. Acceptance: no LOW in
-  the release stores the default reason; the rule proven by injection.
-- **Earlier sprints' theoretical results kept LOW as "an empirical result"
-  (carded 2026-10-25, Sprint 13 Task F; INTAKE_WORKFLOW.md section 49).**
-  Sprint 13's I2 corrected Sprint 12's 29. A classifier over the 499 such
-  LOW assertions from Sprints 9 to 11 proposed 13 theoretical and 14 mixed
-  (snapshot 2026-10-25); none is checked by the coordinator, and their
-  reading scripts are legacy. Acceptance: each candidate's quotes read by
-  the coordinator; each confirmed one stores a theoretical result's reason
-  with its cause, through a correction that keeps the earlier live tests
-  holding. ~60m.
-- Depends on: none
-
 ### Carded at Sprint 10 Manual Validation (2026-10-19)
 
 **F90. Read the eight F89 papers with no free copy, once the team lead has downloaded them (~30m) Priority HOLD** (NEW 2026-10-19, Sprint 10 Manual Validation step 5; HOLD from 2026-10-25)
@@ -771,7 +599,33 @@ and in git. Remaining items below.
 
 ### Carded during Sprint 13 (2026-10-26 to 2026-10-28)
 
-**F114. Read in full the new papers (Papers folder, Christophe Pere's list) and the Task G ledger's papers, 30 per sprint, books excluded (no estimate: as long as the reads take) Priority 10** (NEW 2026-10-26, team lead at Sprint 13 Task G: "pause after the 5 current agents complete and backlog the remaining for the next sprint"; F95 and F98 folded in, 30 per sprint, books moved to F138, team lead 2026-11-05)
+**F114. Read in full the new papers (Papers folder, Christophe Pere's list) and every paper on the one ranked list, 60 per sprint, books excluded (no estimate: as long as the reads take) Priority 10** (NEW 2026-10-26, team lead at Sprint 13 Task G: "pause after the 5 current agents complete and backlog the remaining for the next sprint"; F95 and F98 folded in, books moved to F138, team lead 2026-11-05; F57 folded in, 60 per sprint, team lead 2026-11-25)
+- **Changed 2026-11-25 (team lead, Sprint 19 q1, q2, q5, q6, q7; the
+  card text was updated 2026-12-01, Sprint 20 Phase 1.2).** F57 is folded
+  into this card, and its card is removed:
+  - **One list** (q1, q6 = a): F57's never-read papers and the 306 papers
+    read only in part joined the ledger as one-paper groups.
+    `python scripts/reading_list.py` prints every ledger paper not read
+    in full, with what it needs and where its copy is. It is computed
+    each time, never kept by hand.
+  - **Order** (q5 = b): steps (1) to (3) below first, then F57's ranking
+    across the whole list: context (`hsbc-2026`, the Dirac platforms,
+    `qml`, `qc`, `ml`, `world`, `method`), then citation count (most
+    cited first; no count last), then record id. The counts are saved in
+    `manifests/sprint19_reading_ranking.json`, never in the store.
+  - **Size** (q2): 60 papers per sprint, all with a copy that can be
+    read. A paper with no copy is noted and the next one is taken.
+  - **New `seen` papers** (q7 = a): at each release, the papers that
+    intake entered at `seen` since the last release join the ledger.
+  - The papers with no citation count are F160's (q5 = b).
+- **Snapshot as of 2026-12-01** (Sprint 20 Phase 1.2, after Sprint 19's
+  60): 1,250 papers on the list are not read in full. 942 of them were
+  read in part, 28 have no citation count, and 299 have no local copy.
+  No new `seen` paper is outside the ledger: the 190 `seen` records
+  outside it are 173 GitHub repositories, 6 withdrawn and 2 retracted
+  papers, 2 books (F138) and F90's 7. The top 8 are QCi web pages read in
+  part; 4 of them are Sprint 19's partial reads, whose missing parts are
+  figures held as remote images.
 - **Changed 2026-11-05 (team lead, Sprint 16 scope selection)**: "combine
   F95 and F98 into F114 and default to 30 total papers per sprint (but
   only 20 for this sprint in order to test out the new reading updates)
@@ -926,152 +780,6 @@ and in git. Remaining items below.
 
 ### Carded during Sprint 18 (2026-11-21)
 
-**F150. The full suite runs once per sprint, before the Manual Validation hand-over; after that, only the changed tests and CI (~30m) Priority 20** (NEW 2026-11-21, team lead at Sprint 18 Manual Validation: "all the other repositories have converted to only running the full suite once per sprint - once after development is complete and before the PR runs, prior to manual validation. At the end all that runs is a CI suite run. Have we adjusted to that and if not, can you write a sprint card for it")
-- Phase: Process (testing)
-- Value: this removes the second local full suite (about 6 minutes, and a
-  wait before `gh pr ready`) and gives this repository the same test rule
-  as spamfilter-multi and Phase 2.
-- Platform: `docs/SPRINT_EXECUTION_WORKFLOW.md` (the "full suite runs
-  twice per sprint" paragraph, line 78 on 2026-11-21);
-  `docs/SPRINT_CHECKLIST.md` (Phase 5 and Phase 7); `scripts/run_suite.py`
-  (module docstring, "the full suite runs twice a sprint", and
-  `full_run_already_passed`'s docstring); the sprint plan's "Full suite"
-  line (Sprint 12 to Sprint 18 plans copy it).
-- **Not adjusted yet (checked 2026-11-21).** The rule here is Sprint 11
-  retrospective I2 (team lead, 2026-10-23): twice, before the Manual
-  Validation hand-over and after the retrospective's improvements. F140 q7
-  (2026-11-07) only skips the second run when the tree and the store are
-  unchanged. No test pins "twice".
-- **How the other repositories adapted (read 2026-11-21):**
-  - spamfilter-multi: the full suite runs ONCE, at Phase 5.2, through
-    `scripts/run-full-suite.py` on an idle machine (Sprint 85 q6, F350
-    R-6); per change, only the changed files' tests plus the high risk
-    tier; "CI keeps the full suite". The origin is Sprint 64 IMP-6, team
-    lead 2026-09-03: "this only needs to be done once per sprint, more of
-    an integration test prior to manual validation as this kind of test is
-    time and token expensive". One leftover there: its 7.7.1 step still
-    says "analyzer + full suite green and push" after review fixes.
-  - hsbc-qfraud-phase2: at the push of the retrospective's improvement
-    commits, CI's full job starts (`gh workflow run ci.yml`), and after
-    `gh pr ready` the completion claim waits for that job
-    (`scripts/check_ci_status.py --wait --require-job full`;
-    `docs/SPRINT_CHECKLIST.md` Phase 7, F177 / Sprint 31 D17). No second
-    local full run.
-- **The difference here:** CI runs `-m "not live_store"` only, because the
-  store is not on CI. So "CI only at the end" would leave a store write
-  made after the hand-over (a Manual Validation regrade or a retrospective
-  apply) unchecked by CI. `run_suite.py --changed` already covers that: it
-  adds every `live_store` test file when the store's stamp changed since
-  the last passed run (Sprint 12 retrospective I1). So after the hand-over,
-  each commit is gated by `--changed`, and the end of the sprint is CI on
-  the PR.
-- The change: the workflow paragraph, the checklist and the runner's
-  docstrings say ONE full run per sprint, before the Manual Validation
-  hand-over; every later commit (Manual Validation fixes, the
-  retrospective's improvements) runs `python scripts/run_suite.py
-  --changed`; `gh pr ready` waits for CI green on the PR. A change to a
-  file every test depends on still makes `--changed` run the full suite,
-  as now. `full_run_already_passed` (F140 q7) stays: it still stops a
-  repeated full run on an unchanged tree.
-- Acceptance: the three places state the same rule; a test fails if
-  `docs/SPRINT_EXECUTION_WORKFLOW.md`, `docs/SPRINT_CHECKLIST.md` or
-  `scripts/run_suite.py` says the full suite runs twice, or if the
-  workflow stops naming `--changed` as the gate after the hand-over;
-  proven red by injection; the next sprint plan's "Full suite" line says
-  once.
-- Depends on: nothing. Target: the Sprint 19 plan (team lead, q18 = b,
-  2026-11-22); Sprint 18 keeps its second full run after the retrospective.
-
-**F151. Every question, decision and improvement stored in full in one file per sprint, and re-asked from it in full (~60m [no-history] timebox) Priority 10** (NEW 2026-11-22, team lead at Sprint 18 Manual Validation: "Add to backlog for next sprint: please store all questions, decisions and Improvement in full. If you still need an answer to one and it has scrolled off the screen, always re-ask with the full contents every time (it is to hard to scroll back to find them).")
-- Phase: Process (presentation)
-- Value: this makes every open question findable in one file, and makes
-  each re-ask an exact copy, so the team lead never scrolls back to find
-  a question or its options.
-- Platform: `docs/sprints/SPRINT_N_DECISIONS.md` (new, one per sprint);
-  `docs/SPRINT_RETROSPECTIVE.md` ("Presenting improvements, questions and
-  decisions (AUTHORITATIVE)"); `docs/SPRINT_EXECUTION_WORKFLOW.md`;
-  `docs/SPRINT_CHECKLIST.md` (Phase 1.4, 3, 5.3, 7);
-  `tests/test_sprint_documents.py`;
-  `.claude/hooks/block_procedural_question_stop.py`; `CLAUDE.md` ("Don't
-  point Harold back").
-- **What exists today (2026-11-22).** CLAUDE.md and the memory file
-  `feedback_represent_dont_reference.md` already say to re-present every
-  open item in full. Nothing stores the items: a q is written only in a
-  terminal message, so a re-ask is retyped from memory or from the
-  transcript, and can drift (in Sprint 18 the hand-over was re-sent after
-  the Stop hook blocked it, by copying from the transcript). Retrospective
-  i items are written to `SPRINT_N_RETROSPECTIVE.md`; q items are written
-  nowhere.
-- **How Phase 2 does it (read 2026-11-22):** its workflow rule 11 (team
-  lead, 2026-10-30, Sprint 29): "Every decision is written before it is
-  asked", in full, to `docs/sprints/SPRINT_n_DECISIONS.md`, with a stable
-  ID; "Re-ask by pasting the entry unchanged"; changed facts go in a dated
-  "Changed since asked" note under the entry, and the original is never
-  edited; the answer is recorded under each entry. Files exist for
-  Sprints 29 to 34. Its retrospective maps a decision's options to an
-  item's letters when one item is both.
-- The change:
-  - Every q and i is written in full, in the AUTHORITATIVE shape (title,
-    What it is, What it prevents and/or catches, Prevention or control,
-    Long-term value, Evidence, Extends, Effort, options a to z with pros
-    and cons, one "(Recommendation)"), to
-    `docs/sprints/SPRINT_N_DECISIONS.md` BEFORE it is shown. Retrospective
-    i items go there too (the retrospective file links to them), so one
-    file holds them all.
-  - Each entry records when it was asked, then the answer verbatim with
-    its date; facts that change after asking go in a dated "Changed since
-    asked" note, never an edit of the original.
-  - Every message that needs an answer re-shows EVERY open entry in full,
-    pasted from the file, never a reference and never a summary.
-  - The file's open entries are its single list: the Manual Validation
-    hand-over and the retrospective read it to know what is still open.
-- Acceptance:
-  - A test fails when a DECISIONS entry lacks a field, has not exactly
-    one "(Recommendation)", or reuses an ID; proven red by injection.
-  - The Stop hook (`block_procedural_question_stop.py`) blocks a reply
-    that asks a q or i which is not in the sprint's DECISIONS file, or
-    that leaves out an open entry, or whose text differs from the stored
-    entry; proven red by injection.
-  - The four process docs and CLAUDE.md name the file and the
-    paste-unchanged rule.
-- Depends on: nothing. Target: the Sprint 19 plan (team lead: "for next
-  sprint"). Sprint 18's q4 to q18 are re-asked in full in each message
-  until answered, under the current rule.
-
-**F152. Re-quote the 20 HIGH assertions whose quotes do not hold them, or grade each LOW (~60m) Priority 20** (NEW 2026-11-22, team lead at Sprint 18 Manual Validation, q10 = a)
-- Phase: Reading (corrections)
-- Value: this makes each of the 20 a HIGH its own quotes support, or a LOW
-  that says why, instead of a HIGH known to be unsupported.
-- Platform: F146's audit results (`D:\Data\Harold\EvidenceBasedDB\work\f146\audit\out\`,
-  verdict "not held"); `docs/INTAKE_WORKFLOW.md` section 79 lists them (9
-  are lemmas from one paper, run a034); `store.ingest.sync_decided_assertion`
-  (F147); `store/quotes.py`.
-- In each of the 20, the quotes hold only a lead-in, a title or a fragment.
-  Each item is re-read in its paper: new quotes that hold the value are
-  added (decided field: the quotes), or, where none can, the item is graded
-  LOW with the reason (decided fields: certainty and its reason).
-- Acceptance: all 20 decided, written through `sync_decided_assertion` with
-  a verified backup; a second apply writes nothing; the F146 checker's
-  audit, run again on the 20, gives "held" for every HIGH that remains.
-- Depends on: nothing.
-
-**F153. A sample triage of 100 "held in part" from the HIGH audit, to measure the real defect rate (~60m) Priority 30** (NEW 2026-11-22, Sprint 18 Manual Validation q11 = a, taken as recommended under the team lead's "just do as recommended"; confirmed by the team lead 2026-11-23, "q11. a")
-- Phase: Reading (quality)
-- Value: this tells whether the 4,672 "held in part" items are worth fixing
-  one by one, before anyone spends days on them.
-- Platform: F146's audit results; `scripts/f146_checks.py`.
-- In each "held in part" item the value says something its quotes do not
-  (a method name, a condition, a formula). The readers' strictness ran from
-  about 50 to about 90 of each 200, so 4,672 is a list to review, not a
-  defect rate.
-- A random sample of 100 (seeded, so it can be drawn again), stratified by
-  run so no one reader's strictness dominates, is classified by the
-  coordinator: a real overstatement, wording only, or the reader was
-  wrong. The rate, with its 95% interval, decides a next card or none.
-- Acceptance: the sample, each item's class with its why, and the rate,
-  recorded in `docs/INTAKE_WORKFLOW.md`; nothing written to the store.
-- Depends on: nothing.
-
 **F154. A semantic pair screen for the agreement map, measured against the 24 known relations before any run (~180m [no-history] timebox) Priority 30** (NEW 2026-11-22, team lead at Sprint 18 Manual Validation, q13 = a)
 - Phase: Reading (cross-paper analysis)
 - Value: this lets the map find agreement and conflict between papers that
@@ -1092,37 +800,6 @@ and in git. Remaining items below.
 - Acceptance: recall on the 24 recorded, with the setting chosen; if a map
   runs, its pairs checked by `f146_checks.py`, and any upgrade written
   through `sync_decided_assertion` with a verified backup.
-- Depends on: nothing.
-
-**F155. Every new assertion id is unique when the reader chooses it, and the checkers name a near-miss id (~75m) Priority 20** (NEW 2026-11-23, Sprint 18 retrospective i3; revised 2026-11-24, team lead "i3. a" after asking "Is there a way to ensure ID's are unique when chosen (next_source_id or unique_source_id)?")
-- Phase: Reading (F114 reads; F152 and F153 checks)
-- Value: a reader's id is free by construction when it is chosen, so no
-  rename has to follow it through the review's decisions; an id one
-  character off a given id is named at once.
-- What exists (2026-11-24): the store refuses a duplicate (`records.id` is
-  the PRIMARY KEY, `store/schema.sql`), and
-  `scripts/f117_build_groups.py` renames a taken id before review
-  (`prefixed`, `held_elsewhere`: the paper's author and year before the
-  id). Neither runs when the reader chooses the id.
-- Platform: one function, `unique_assertion_id(record_id, name)`, using
-  `prefixed`'s rule against the store and every group file;
-  `scripts/sprint13_g_check.py` (the local read checker, run by each
-  reader) prints the free id and refuses a taken one;
-  `scripts/f146_checks.py` (`problems`), read-only on the store.
-- Sprint 18 evidence (`docs/INTAKE_WORKFLOW.md` section 78): five reader
-  ids in g510 and g352 (`data-availability-on-request`, `review-scope`,
-  `vqe-definition`, `qaoa-definition`, `schwinger-model-definition`) were
-  already other sources' and were renamed after review. Audit runs a018
-  and a030 each mistyped one given id; it was found only when the item was
-  handed out again.
-- The read checker refuses a new assertion id already held by another
-  source (in the store, or new in another group of the same release) and
-  names the free id `unique_assertion_id` gives; the reader prompt tells
-  the reader to take it. The audit and map checkers name, for an answered
-  id that was not given, the given id at an edit distance of 1.
-- Acceptance: `unique_assertion_id` and both checks proven red by
-  injection; a Sprint 18 collision (g352's `vqe-definition`) reproduced
-  against a copy of its group file and given a free id.
 - Depends on: nothing.
 
 **F156. A resolver for the values read from code: the 2 Cyc HIGH items computed from their sources, not stored (~120m) Priority 40** (NEW 2026-11-28, Sprint 19 q8 = a, taken as recommended under the team lead's "do as recommended"; confirmed by the team lead 2026-11-29, "q8. a")
@@ -1181,41 +858,6 @@ and in git. Remaining items below.
   a second apply writes nothing; the count left recorded with its date.
 - Depends on: nothing.
 
-**F158. The sprint plan shown in full for approval, and every open question re-asked in full before its answer is asked for, both hook-enforced (~60m) Priority 10** (NEW 2026-11-29, team lead in Sprint 19 Phase 4.2: "Remember and add to sprint exedution documents as needed (ok to write a sprint card, then exedute the sprint card) 1) always present the sprint plan for approval 2) always re-ask the full questions/decisions/improvements before asking for their answers")
-- Phase: Process (presentation). Executed in Sprint 19 on the team
-  lead's instruction, beside Task D.
-- Value: the team lead approves a plan shown in the message, and answers
-  a question shown in the message, never one found only by scrolling
-  back or opening a file.
-- Platform: `.claude/hooks/block_procedural_question_stop.py`;
-  `tests/test_block_procedural_question_stop.py`;
-  `docs/SPRINT_EXECUTION_WORKFLOW.md`; `docs/SPRINT_CHECKLIST.md`;
-  `CLAUDE.md`; memory `feedback_represent_dont_reference.md`.
-- **What happened (2026-11-29).** After the full q8 to q12 hand-over, two
-  later messages asked for q12's answer with a three-line summary of its
-  options and a pointer to the DECISIONS file. F151's Stop hook let both
-  through: it counts an item as asked only when a line starts with its
-  title ("q12. Title"), and these named q12 inside a sentence
-  ("Answer "q12. a""). The rule was right; the check had a hole.
-- **Plan approval today.** Phase 3.7 requires the team lead's explicit
-  "plan approved", but nothing requires the plan itself in the message
-  that asks for it; a request can point at `SPRINT_N_PLAN.md`.
-- The change:
-  - The Stop hook treats a message as asking when it names an open
-    DECISIONS entry anywhere ("q12", "i3") and asks for an answer
-    ("Answer with", "Answer "q12. a"", "your answer", "waits on your").
-    Every open entry must then be pasted unchanged, as F151 already
-    requires of a titled ask.
-  - The Stop hook blocks a message that asks for plan approval (it names
-    "plan approved", "approve the plan" or "plan approval") while
-    `plan_approved` is not true, unless every task title in the plan's
-    Tasks table is in the message.
-  - The workflow, the checklist (Phase 3.7) and CLAUDE.md say both.
-- Acceptance: each new block proven red by injection; the allowed
-  cases (a report that names an answered item, a message with no answer
-  request) still pass.
-- Depends on: F151.
-
 **F159. A paper's "Checked against source" agrees with its reads (~90m) Priority 40** (NEW 2026-11-30, Sprint 19 retrospective i4, taken as recommended under the team lead's "do as recommended")
 - Phase: Store (paper fields)
 - Platform: `paper_fields.checked_against_source`, `paper_reads`,
@@ -1237,6 +879,169 @@ and in git. Remaining items below.
 - Acceptance: for every paper with a coordinator read, the line shown
   matches its newest one; a test fails when they differ.
 - Depends on: nothing.
+
+**F160. A citation count and an abstract for each paper on the list that has none, so it is ranked by relevance (~25m a sprint, 4 sprints) Priority 20** (NEW 2026-11-25, team lead at Sprint 19 q5 = b; carded 2026-12-01, Sprint 20 Phase 1.2, because Sprint 19 Task D step 5 did not write it)
+- Phase: Sourcing / extraction (F114's ranking)
+- Value: this prevents a relevant paper waiting at the bottom of F114's
+  list only because no source gave it a citation count.
+- Platform: `scripts/reading_list.py`,
+  `manifests/sprint19_reading_ranking.json`, the paper's local copy or
+  its landing page (read only); F57's old ranking process (its card in
+  git before 2026-12-01).
+- Team lead, 2026-11-25: "for all the papers with no abstracts and
+  citations in order to relative prioritize - add a backlog item across
+  4 sprints to read the abstract and citations (see the old F57 ranking
+  process) and update the F114 list item with the updated priority."
+- Snapshot as of 2026-12-01: 28 papers on the list have no count
+  (OpenAlex and Semantic Scholar gave none). 19 have a local copy; 6 are
+  never read. By context: 8 Dirac platform, 7 `qml`, 5 `ml`, 4 `qc`, 3
+  `method` and 1 `platform:braket`.
+- How: each sprint, about a quarter of them: the abstract read from the
+  copy or landing page; the count from a named source (the paper's page,
+  or a vendor page's own note that no count exists); both saved in the
+  ranking manifest with the source and date, never in the store.
+- Acceptance per sprint: each paper of the sprint's share has a count or
+  a recorded reason why none exists; `reading_list.py` ranks it by the
+  count; the number left recorded with its date.
+- Depends on: nothing.
+
+**F161. Check the 27 Sprints 9 to 11 results stored LOW as "an empirical result" that a classifier called theoretical or mixed (~60m) Priority 50** (NEW 2026-10-25, Sprint 13 Task F, INTAKE_WORKFLOW.md section 49; held on F57's card until 2026-12-01, carded on its own when F57 was removed)
+- Phase: Store (grade reasons)
+- Value: this prevents a proved result keeping the reason "an empirical
+  result", which tells a reader it was measured when it was derived.
+- Platform: `store/grading.py`, `sync_decided_assertion`, a verified
+  backup; the Sprint 13 classifier's output.
+- Evidence: the classifier read the 499 LOW assertions from Sprints 9 to
+  11 stored as "an empirical result" and proposed 13 as theoretical and
+  14 as mixed (snapshot as of 2026-10-25). The coordinator has checked
+  none of them. Sprint 13 corrected Sprint 12's 29 the same way (section
+  49). Some of the 27 may have been re-read in full since; the check
+  skips those.
+- Acceptance: each candidate's quotes read by the coordinator; each
+  confirmed one stores a theoretical result's reason with its cause,
+  through a correction that keeps the earlier live tests holding; a
+  second apply writes nothing.
+- Depends on: nothing.
+
+**F162. Give the 173 GitHub repository records at "seen" a reason: a code repository's claims are read from its paper (~30m) Priority 50** (NEW 2026-12-01, team lead at Sprint 20 Phase 1.4, q2 = a)
+- Phase: Store (paper dispositions)
+- Value: every record at `seen` has a card or a stated reason, so the
+  count of records still to read has a true end.
+- Platform: `paper_fields.disposition`, a write-shaped script that runs
+  dry by default, a verified backup.
+- Snapshot as of 2026-12-01: 173 GitHub repository records at `seen`;
+  161 say "released with" a named paper; 12 are other code repositories
+  (Cycorp archives, MerLin, a Common Lisp port, blog companions).
+- How: each of the 161 gets the reason "a code repository; its claims are
+  read from its paper", naming its paper. The 12 others are listed for
+  the team lead to decide one by one.
+- Acceptance: the 161 carry the reason and name their paper; the 12 are
+  decided; a second apply writes nothing.
+- Depends on: nothing.
+
+### Carded during Sprint 20 (2026-12-03 onward)
+
+**F163. Enter and read Mancilla's post "The bar for quantum credit models moved, and it is no longer XGBoost" (~45m) Priority 12** (NEW 2026-12-03, team lead: "Can you add this paper for the next sprint"; not in Sprint 20's scope, which is defined and never additive)
+- **Changed 2026-12-04: taken into Sprint 20 by the team lead.** Team
+  lead, at Sprint 20 Phase 3.7: "can you add this paper to be read (web
+  page) and include it in this sprint at one of the 60 or add as the
+  61st". It is Task A's 61st paper, so none of the 60 from the ranked
+  list is displaced. Scope steps (1), (2) and (4) are done in Task A; the
+  page and its 3 images were saved on 2026-12-04 in
+  `D:\Data\Harold\EvidenceBasedDB\References\2026-12_Mancilla_The-bar-for-quantum-credit-models\`
+  (`images\IMAGES.txt` lists each image's address and SHA-256). Step (3),
+  whether the UnderwriteBench leaderboard gets its own record, stays on
+  this card for Sprint 21's Phase 1.4.
+- Phase: Sourcing / intake, then reading (one of F114's new papers)
+- Value: the store gets a dated, sourced claim that tabular foundation
+  models, not tuned XGBoost, are now the classical bar a quantum credit
+  model must beat. This bears on Phase 2's classical bar and on every
+  quantum-versus-classical assertion the store holds for tabular data.
+- Platform: `scripts/intake.py` (reference path, INTAKE_WORKFLOW.md
+  section 4); `D:\Data\Harold\EvidenceBasedDB\References\`; the F114
+  reading pipeline.
+- Source: Javier Mancilla, "The bar for quantum credit models moved, and
+  it is no longer XGBoost", Quantum Fighter (Substack), 2026-12-03,
+  https://quantumfighter.substack.com/p/the-bar-for-quantum-credit-models
+  (the team lead's link carried email tracking parameters; the card keeps
+  the plain post URL).
+- **Facts at carding (snapshot as of 2026-12-03, from one fetch of the
+  page, read only, not yet checked against a saved copy)**:
+  - Subtitle: 28 models scored on the same 4,500 card clients; tabular
+    foundation models take the top four places with no training on the
+    data; the best simulated quantum model is 2.9 ROC-AUC points below.
+  - Data: UCI Default of Credit Card Clients (30,000 clients); 2,000
+    train, 1,000 validation, a frozen 4,500 test set; three seeds; paired
+    bootstrap intervals against XGBoost; metric ROC-AUC.
+  - Figures as the fetch reported them: two tabular foundation models at
+    0.776, XGBoost (100 Optuna trials) at 0.756 and tenth, the best
+    simulated quantum model (TF-CAQFM, 8 qubits) at 0.747.
+  - The post links no paper by DOI or arXiv id. It links one resource,
+    the UnderwriteBench leaderboard,
+    https://maximer-v.github.io/underwritebench/.
+  - The page shows Subscribe and Sign in prompts, but the fetch returned
+    the full text with no paywall notice.
+- Not found in the repository by title or by "underwritebench" (code
+  search, 2026-12-03). The store itself is local and was not checked.
+  Related records the author already has: `mancilla-2026-fourier-wall-spectra`
+  and `mancilla-2026-spectra-datasets-substack`.
+- Context by intake section 8: `qml` (quantum classifiers compared with
+  classical ones on the same data is the subject). Applicability `ml` for
+  the foundation-model baselines is the reader's to anchor.
+- Scope: (1) save the post's full text to `References\` under section 3's
+  convention, with its SHA-256, because a Substack post can change or go
+  behind a paywall; (2) enter it at `seen` as a hand-origin `Reference:`
+  record, `access` `<local copy> | <post URL>`; (3) decide at Phase 1.4
+  whether the UnderwriteBench leaderboard is entered as its own record;
+  (4) read the post in full as one of F114's new papers in the sprint
+  that selects this card, every figure quoted from the saved copy.
+- Acceptance: the record at `read` with its assertions, every quote
+  checked against the saved copy before any write; or at `seen` with the
+  reason it was not read.
+- Depends on: nothing.
+
+**F164. Move this repository from Python 3.12 to Python 3.14, every script, hook, test, package and virtual environment checked (~240m [no-history]) Priority 50** (NEW 2026-12-04, team lead at Sprint 20 Phase 3.7: "add to backlog - upgrade from python 3.12 to python 3.14 - needs to be very thorough and may need updates to other packages used"; the priority is Claude's proposal, for the team lead to set at refinement)
+- Phase: Process / platform
+- Value: the repository runs on a supported Python with current
+  packages, and the move is proven by the full suite, not assumed.
+- Platform: `C:\Python314` (installed), the requirements files,
+  `.claude/settings.json` hook commands, `.github/workflows/ci.yml`,
+  `D:\Data\Harold\EvidenceBasedDB\ocr-venv`, `scripts/run_suite.py`.
+- Snapshot as of 2026-12-04:
+  - `python` on the PATH is 3.12.10 (`C:\python312`); the `py` launcher's
+    default is already 3.14 (`C:\Python314\python.exe`, 3.14.10); 3.9,
+    3.10, 3.11 and 3.13 are also installed.
+  - The 3.12 interpreter holds 129 packages (`pip list`), installed
+    globally with `uv pip install --system` (`requirements-batch.txt`,
+    `requirements-dev.txt`).
+  - `D:\Data\Harold\EvidenceBasedDB\ocr-venv` is built on 3.12.10
+    (`requirements-ocr.txt`: rapidocr 3.10.0, onnxruntime 1.31.1).
+  - CI pins `python-version: "3.12"` (`.github/workflows/ci.yml`).
+  - Every hook in `.claude/settings.json` runs as `python ...`, so the
+    PATH decides which interpreter the hooks use.
+- How:
+  1. Inventory: every import in `scripts/`, `store/`, `tests/` and
+     `.claude/hooks/`, mapped to its package and version; each package's
+     3.14 wheel and support checked against its own release notes (primary
+     source, with the date).
+  2. Read the Python 3.13 and 3.14 "What's New" removals and deprecations
+     and search the code for each one used (for example, modules removed
+     in 3.13 by PEP 594).
+  3. Install the packages into 3.14 (or a 3.14 virtual environment, a
+     decision for the team lead at planning), the global 3.12 left as it
+     is until the move is proven.
+  4. Run the full suite, every hook's own tests, and one dry run of each
+     write-shaped script under 3.14; rebuild `ocr-venv` on 3.14 and run
+     the OCR tests.
+  5. Switch the PATH or the hook commands, CI's `python-version`, and the
+     requirements files; record each package version changed and why.
+- Acceptance: the full suite passes under 3.14 locally and on CI; each
+  hook is proven to fire under 3.14 (one injected block each); the
+  OCR environment runs on 3.14; a list of every package version changed,
+  with its reason, in the CHANGELOG; 3.12 stays installed as a fallback
+  until the team lead removes it.
+- Depends on: nothing. Risk: a package with no 3.14 wheel (checked in
+  step 1 before anything is installed).
 
 ## Design documents governing this repository
 

@@ -107,10 +107,22 @@ rather than a qualitative decision.
 - `--no-verify` is banned.
 - Every assertion originates in a source with provenance. **A record that cannot
   say where its value came from is the defect this whole system exists against.**
-- **Determinate facts are COMPUTED, never stored.** If a command or an artifact
-  can answer it, the database holds a resolver, not a copy. This is the rule the
-  consumer repository learned the hard way: one value restated in five documents
-  drifted in three of them.
+- **Determinate facts are COMPUTED, never typed by hand; once computed, they
+  may be stored.** If a command or an artifact can answer it, a resolver
+  computes it. The result may be stored and used without computing it again
+  when it carries four things: the resolver, the source it read (a file, a
+  query, a URL), the source's state when computed (a SHA-256, a commit or a
+  date) and the date computed. It is computed again only on evidence: the
+  source's fingerprint changed, a check or a read found a mismatch, or a
+  re-check date it carries has passed. A value without those four things is
+  a copy, and a copy is the defect. This is the rule the consumer repository
+  learned the hard way: one value restated in five documents drifted in three
+  of them, and none of the five said where it came from. Team lead,
+  2026-12-04: "If this repository 'Determinate facts are COMPUTED' - we
+  computed them, then they can be stored and not re-computed every time
+  unless we determine it needs to be re-computed based on some evidence."
+  Until then the rule read "COMPUTED, never stored ... the database holds a
+  resolver, not a copy". ADR-0004 A11 and ADR-0005 A12 record the change.
 - **A paper is read in full, with no budget.** Every section, appendix and
   proof; no cap on assertions; each theorem entered with its statement and
   conditions quoted. A plan's estimate is a forecast, never a limit on a

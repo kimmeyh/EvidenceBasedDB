@@ -1,0 +1,132 @@
+{
+ "group": "g780",
+ "reviewed_on": "2026-12-04",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "khairy-qaoa-parameters-definition": [
+   "definition",
+   "Section 2, p.2, Eq. (1): the paper writes 'beta, gamma in [-pi, pi] are 2p variational parameters' and p is the number of alternating layers. Its own definition."
+  ],
+  "khairy-qaoa-depth-choice": [
+   "setup",
+   "Section 2, p.2: the paper states the 'expected' 1 <= p <= 5 range and that this motivates choosing p in {1, 2, 4}. The choice is its setup; the expectation is attributed to the authors, as the value does."
+  ],
+  "khairy-maxcut-scope": [
+   "scope",
+   "Section 2.1, p.2: 'In this paper, we explore QAOA applied to the graph maximum cut problem'. Section 4.3 and Table 1 use only Max-Cut graph instances."
+  ],
+  "khairy-rl-state-definition": [
+   "definition",
+   "Section 4.1, p.4, MDP item 1: state is the finite differences in the QAOA objective and the variational parameters between the current iteration and L history iterations. Full passage read; the value matches it."
+  ],
+  "khairy-rl-action-definition": [
+   "definition",
+   "Section 4.1, p.4, MDP item 2: the action space is the set of step vectors used to update the variational parameters."
+  ],
+  "khairy-rl-reward-definition": [
+   "definition",
+   "Section 4.1, p.4, MDP item 3: the reward is the change in the QAOA objective between the next iteration and the current iteration (formula R = f(next) - f(current))."
+  ],
+  "khairy-rl-episode-length": [
+   "setup",
+   "Section 4.1, Training Procedure, p.4: an episode is a trajectory of length T = 64 sampled from a depth-p QAOA objective of one training instance."
+  ],
+  "khairy-rl-epochs": [
+   "setup",
+   "Section 4.1, Training Procedure, p.4: 750 epochs of 128 episodes each, policy updates at the end of each epoch."
+  ],
+  "khairy-rl-reward-normalization": [
+   "setup",
+   "Section 4.1, Training Procedure, p.4: rewards normalized by the mean depth-p objective, estimated a priori by uniform sampling of the 2p parameters."
+  ],
+  "khairy-rl-ppo": [
+   "setup",
+   "Section 4.1, Deep RL Implementation, pp.4-5: trained with actor-critic PPO and an early stop on mean KL divergence at a predefined threshold. Both quotes are in the same passage."
+  ],
+  "khairy-rl-network-architecture": [
+   "setup",
+   "Section 4.1, p.5: fully connected MLPs with two hidden layers for actor and critic, 64 neurons per hidden layer."
+  ],
+  "khairy-rl-hyperparameters": [
+   "setup",
+   "Section 4.1, p.5: discount factor zeta = 0.99 and L = 4 history iterations."
+  ],
+  "khairy-rl-gaussian-policy": [
+   "setup",
+   "Section 4.1, p.5: Gaussian policy with constant noise variance e^-6 throughout training, to maintain constant exploration."
+  ],
+  "khairy-rl-test-policy-mean": [
+   "setup",
+   "Section 4.1, p.5: at testing the mean of the learned Gaussian policy is used, without noise."
+  ],
+  "khairy-kde-meta-distribution": [
+   "setup",
+   "Section 4.2, p.5: the paper learns a meta-distribution of optimal QAOA parameters over GTrain graphs from diverse classes, with a Parzen-Rosenblatt estimate with a Gaussian kernel (Eq. 8)."
+  ],
+  "khairy-kde-optimal-parameter-set": [
+   "setup",
+   "Section 4.2, p.5: derivative-free optimizer started from about 10,000 random points (as in Zhou et al.); only parameters with optimality ratio of 99% or higher are admitted. This is the paper's own construction; the citation only gives the count's precedent."
+  ],
+  "khairy-graph-classes": [
+   "setup",
+   "Section 4.3, p.5: four classes are listed: Erdos-Renyi random, ladder, barbell (two complete graphs joined by an edge) and caveman. The quotes cover classes 2 to 4 and the same sentence names class 1."
+  ],
+  "khairy-train-set-composition": [
+   "setup",
+   "Table 1 and Section 4.3, p.6: GTrain parameters as listed (nR = 8 with four ep values, nL = 4, nB = 4, (2, 4)); |GTrain| = 7 (4+1+1+1)."
+  ],
+  "khairy-test-set-random-ladder-barbell": [
+   "setup",
+   "Table 1, p.6: GTest rows for random, ladder and barbell graphs match the value. Checked against the text layer of the table."
+  ],
+  "khairy-test-set-caveman-total": [
+   "setup",
+   "Table 1, p.6: caveman test sets and |GTest| = 94; Section 4.3 also says GTest contains 94 instances."
+  ],
+  "khairy-train-test-disjoint": [
+   "setup",
+   "Section 4.3, p.6: 'We note that GTrain intersect GTest = {}.' The paper's own statement of its evaluation setup."
+  ],
+  "khairy-benchmark-protocol": [
+   "setup",
+   "Section 5, p.6: 10 random starting parameters, 10 attempts per optimizer, budget B = 192 circuit evaluations, on GTest graphs."
+  ],
+  "khairy-benchmark-baselines": [
+   "setup",
+   "Section 5, p.6: NLopt BOBYQA, COBYLA, Nelder-Mead and a purely random sampling strategy."
+  ],
+  "khairy-benchmark-sampling-protocol": [
+   "setup",
+   "Section 5, p.6: random baseline samples B parameters uniformly, KDE samples from the learned density, and the highest objective value is chosen. Matches the value."
+  ],
+  "khairy-rl-hybrid-nelder-mead": [
+   "setup",
+   "Section 5, p.6: RL generates trajectories of length B/2, then Nelder-Mead uses the other B/2; pure RL results are said to be in the cited other paper (Khairy et al. 2019). The value's 'not pure RL' is supported."
+  ],
+  "khairy-optimality-ratio-definition": [
+   "definition",
+   "Section 5, p.7: the paper defines E[tau_G] = E[f/f_opt], expectation over the highest objective in each of the 10 attempts."
+  ],
+  "khairy-optimal-solution-is-best-found": [
+   "definition",
+   "Section 5, p.7: the optimal solution for a GTest graph is 'the largest known f value found by any optimizer in any of its 10 attempts for a given depth p'. So it is a best-found reference, not a computed optimum."
+  ],
+  "khairy-approximation-ratio-definition": [
+   "definition",
+   "Section 5, p.7: the paper reports E[eta_G] = E[f/Copt] with Copt found by brute force, across GTest graphs."
+  ],
+  "khairy-compare-gradient-free-only": [
+   "scope",
+   "Section 5, p.6: 'We compare our results with gradient-free methods' and gives reasons against gradient-based methods and Bayesian optimization (budget of 192 evaluations)."
+  ],
+  "khairy-future-work-constrained-problems": [
+   "scope",
+   "Section 6, p.8: constrained problems such as maximum independent set and max k colorable subgraphs are future work; the paper itself treats Max-Cut only (Section 2.1)."
+  ]
+ },
+ "theory_low": {},
+ "keep_stored": {},
+ "requote": {}
+}
