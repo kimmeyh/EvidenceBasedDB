@@ -604,3 +604,43 @@ The rules:
   - **b.** Keep it MODERATE, with the corrected value.
     - Pro: no grade change.
     - Con: a derived construction stays below HIGH.
+
+## q14. The 17 F157 requotes that F146's re-check still calls "held in part"
+- Asked: 2026-12-04 (Sprint 20 Task D, the planned re-check)
+- What it is: F146's audit prompt re-checked the 459 requoted items after
+  the apply: 442 held, 17 held in part, 0 not held; all 9 controls right.
+  Each of the 17 leaves out one small detail of its value, or its text
+  layer is at fault: `angle-dense-local-attack-orthogonalises`,
+  `cao26-appendix-b-assumptions`, `cao26-open-systems-purification-loss`,
+  `ch4-unconstrained-quadratic-cases` (a negation lost in the text
+  layer), `chen2023-software-simulation`, `experiment-setup-8-qubits`,
+  `fig3-quantum-solver-is-simulated-annealing` (QC-QUBO in the quote,
+  QP-QUBO in the value), `fourier-sym-qpinn-setup`,
+  `fraudtransformer-time-id-definitions`, `gerlach-experiment-setup`,
+  `giordano-stage2-procedure`, `gong-lemma7-boolean-amplitude`,
+  `gong-lemma8-certificate`, `kdm-classifier-setup`,
+  `ortiz-2design-visible-observables-near-maximally-mixed` (also in q10),
+  `vqe-job-size-limit-and-job-splitting` and
+  `xqml-experiment-data-and-model-setup`.
+- What it prevents and/or catches: it prevents 17 HIGH values staying
+  only part held by their quotes after a pass meant to fix that.
+- Prevention or control: control.
+- Long-term value: the batch ends fully held, and the rate (17 of 459,
+  about 4%) sizes the same step for F157's later batches.
+- Evidence: `D:\Data\Harold\EvidenceBasedDB\work\f157\recheck\out\c001.json`
+  to `c003.json`, 2026-12-04, each with its why; INTAKE_WORKFLOW.md
+  section 87.
+- Extends: F157; F146's audit; Sprint 19's F152 re-check, which fixed its
+  2 "held in part" the same day.
+- Effort: a. about 30m: one Sonnet 5.5 run of 17 under F157's requote
+  prompt, the coordinator's check, and one store write with a verified
+  backup, before the hand-over. b. about 10m, a line on F157's card.
+- Options:
+  - **a. (Recommendation)** Requote the 17 now, as Sprint 19 did: each
+    gets the passage that holds its missing detail, or its value is cut
+    to what the paper holds (a cut is shown at Manual Validation).
+    - Pro: the batch ends fully held this sprint.
+    - Con: about 30 minutes more before the hand-over.
+  - **b.** Add the 17 to F157's next batch.
+    - Pro: no work now.
+    - Con: 17 HIGHs stay part held until then.

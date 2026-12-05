@@ -15,6 +15,10 @@ this project keeps having to replace with a step.
 
 ### 2026-11-30 to 2026-12-04 (Sprint 20, in progress)
 
+- **docs**: Sprint 20 Task D (F157): the planned re-check of the 459 requotes with F146's audit prompt (3 Sonnet 5.5
+  runs, 9 controls all right): 442 held, 17 held in part, 0 not held. The 17 go to the team lead as q14.
+  INTAKE_WORKFLOW.md section 87
+
 - **feat**: Sprint 20 Task A (F114): the 61 reads (60 papers and F163) checked with 0 problems, and their reviews.
   `manifests/sprint13_g_reads/` gains the group files and `manifests/sprint13_g_reviews/` the finalized reviews (48
   groups; 13 wait on certainty changes for the team lead, q10 to q13). Sign-off: 45 result-type fixes, 4 values whose

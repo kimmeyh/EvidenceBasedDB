@@ -5424,6 +5424,18 @@ outside git, in `D:\Data\Harold\EvidenceBasedDB\work\f157\`.
   scrambled in the text layer (the verbatim check cannot see the base),
   and `radio-scope-limit-extended-structure` quotes a run copied from
   two interleaved columns.
+- **The re-check** (F146's audit prompt, as Sprint 19 re-checked F152):
+  the 459 requoted items, from the live store after the apply, in 3
+  Sonnet 5.5 runs of up to 160 with 3 controls each, from F146's own
+  input and check functions, in `work\f157\recheck\` (F146's ledger
+  unchanged). All 3 runs check with 0 problems, and all 9 controls were
+  answered "not held", as known. **442 held, 17 held in part, 0 not
+  held.** The 17 leave out a small detail of the value (for example a
+  premise of a lemma, a "three", 50 boundary points beside the 50
+  interior ones), and in a few the text layer is at fault (a lost
+  negation in `ch4-unconstrained-quadratic-cases`; QC-QUBO against
+  QP-QUBO in `fig3-quantum-solver-is-simulated-annealing`). They go to the
+  team lead (q14).
 - **Readers' tool slips**: the r015 and r018 readers first wrote with the
   Edit tool and then rewrote the whole file with Write; the r012 reader
   ran `sed -i` on a scratch script and the hook blocked it. No result
