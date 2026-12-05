@@ -338,3 +338,269 @@ The rules:
     - Pro: the widest coverage the screen gives.
     - Con: about 28 subagent hours for about 23% related pairs and 5 of
       24 known relations.
+
+## q7. The 6 F157 values that say more than their papers
+- Asked: 2026-12-04 (Sprint 20 Task D, after the batch of 470 was applied)
+- What it is: F157 checked 470 HIGH assertions whose quotes held only
+  part of their values. 459 were "quotes too short" and are requoted
+  (applied 2026-12-04, verified backup
+  `evidence-20261204T194421664978-sprint20-sprint-20-f157-requotes.db`). 6
+  real items say more than their papers. Each reader proposed a cut
+  value that the paper holds. The 6, with what the paper does not hold:
+  - `f114-calibrated-plugin-misses-known-ceiling`: the closing
+    "Compare f108-... (a different model and fitting set; not linked,
+    ADR-0004 A8 (b))" pointer is not in the source document.
+  - `gqa-local-decoupling-condition`: Appendix C.2.a says the property
+    "allows" efficient learning; the value says learning "needs" it.
+  - `gr-sequential-learning-50`: the paper says "usually less than 50";
+    the value drops "usually".
+  - `park-qmp-future-work`: the paper does not leave systematic
+    qubit-mapping algorithms to the authors' future work (it cites them
+    as studied elsewhere).
+  - `qil-small-scale-limit`: the paper never says the simulated circuits
+    are "small".
+  - `uavqd-operator-pool`: Section 3.2 gives the six-qubit pool for the
+    FMO example only; the Dicke section names "operator pool P2" without
+    its contents.
+- What it prevents and/or catches: it prevents 6 HIGH assertions saying
+  something their papers do not say.
+- Prevention or control: control.
+- Long-term value: every HIGH value in the batch is held by its paper.
+- Evidence: `python scripts/sprint20_f157_requotes.py report`, snapshot as
+  of 2026-12-04: 470 items; 459 quotes too short, 6 value says more, 4
+  quotes hold it, 1 cannot tell. Each cut value is in
+  `D:\Data\Harold\EvidenceBasedDB\work\f157\out\<run>.json` with the
+  passages that hold it.
+- Extends: F157; F146's audit; ADR-0004 (a HIGH value is held by its
+  quotes).
+- Effort: a. about 20m, one store write with a verified backup. b. about
+  10m, one store write. c. none.
+- Options:
+  - **a. (Recommendation)** Replace each of the 6 values with its cut value
+    and its added quotes; each stays HIGH.
+    - Pro: each value says only what its paper says, and keeps its grade.
+    - Con: the 6 values lose detail the paper does not support (that is
+      the point).
+  - **b.** Keep the 6 values as they are and regrade each LOW.
+    - Pro: no value text changes.
+    - Con: 6 assertions keep saying more than their papers, now marked
+      LOW.
+  - **c.** Leave the 6 as they are and track them.
+    - Pro: no effort now.
+    - Con: 6 HIGH values stay unsupported in part.
+
+## q8. The 12 F157 control assertions whose audit answer was wrong
+- Asked: 2026-12-04 (Sprint 20 Task D)
+- What it is: each F157 run hid 3 controls, stored assertions that
+  F146's audit had judged "held" by their quotes (2 of the 3 controls in
+  each run, 38 in all). The readers found 12 of the 38 were not held. The coordinator checked each against
+  its paper and agreed. 11 are "quotes too short": `cha-multiqubit-single-parameter-scaling`,
+  `limit-data-and-code-availability`, `gpsr-full-reconstruction-2r-plus-1`,
+  `bowles-entanglement-test-design`, `setup-graphs-and-benchmarks`,
+  `hqnn-classical-branch-and-combination`, `paoa-markov-flow-formalism`,
+  `def-qml-informal` (borderline: only the qualifier "informal" is
+  missing), `step-to-solution-definition`, `qnn-nonlinearity-obstacle`
+  and `ghosh-compute-resources`. 1 says more than its paper:
+  `cerezo25-no-data-generated` (the value adds "from the literature, with
+  no numerical experiments reported"; the cut value is "The authors state
+  that no data was generated."). The apply wrote the 459 real items only,
+  never the controls.
+- What it prevents and/or catches: it prevents 12 assertions that the
+  audit wrongly called "held" staying with quotes that do not hold their
+  values.
+- Prevention or control: control.
+- Long-term value: the controls get the same fix as the batch; F146's
+  audit is shown to call about 1 in 3 of its "held" controls wrongly
+  (12 of 38).
+- Evidence: `D:\Data\Harold\EvidenceBasedDB\work\f157\state.json`, the
+  coordinator notes of runs r003 to r019, dated 2026-12-04; each added
+  quote passed `require_verbatim`.
+- Extends: F157; F146's audit; q7.
+- Effort: a. about 20m, one store write with a verified backup. b. about
+  10m, a card. c. none.
+- Options:
+  - **a. (Recommendation)** Apply the 11 requotes, and the cut value for
+    `cerezo25-no-data-generated`, as the batch was applied; each stays
+    HIGH.
+    - Pro: the 12 get the fix their checked answers support.
+    - Con: about 20 minutes more before the hand-over.
+  - **b.** Card the 12 for a later sprint.
+    - Pro: no work now.
+    - Con: 12 known gaps stay in the store.
+  - **c.** Leave them as they are.
+    - Pro: no effort.
+    - Con: the same as b, with no card.
+
+## q9. Whether a paper's list of open problems in its field is HIGH or LOW
+- Asked: 2026-12-04 (Sprint 20 Task A, F114 sign-off)
+- What it is: review papers end with open problems of the field ("it
+  remains open whether ..."). The reviewers graded these LOW as field
+  statements, because the rule for a HIGH "stated limit" is a limit of
+  the paper's own work. This sprint applied that to about 20 items: 9 in
+  g289-r1 (Zhang 2025), and others in g209-r1, g806, g284-r1 and g166-r1.
+- What it prevents and/or catches: it prevents two graders grading the
+  same kind of sentence differently.
+- Prevention or control: prevention.
+- Long-term value: one rule for every later review paper.
+- Evidence: the review files `manifests/sprint13_g_reviews/g289-r1.json`,
+  `g209-r1.json`, `g806.json`, `g284-r1.json` and `g166-r1.json`
+  (finalized 2026-12-04); `manifests/sprint20_f114_reads/REVIEW_PROMPT.md`.
+- Extends: the REVIEW_PROMPT grading bases; F129.
+- Effort: a. none. b. about 60m: the prompt, its test, and the about 20
+  items regraded.
+- Options:
+  - **a. (Recommendation)** Keep the rule: a field's open problems are
+    LOW field statements; only limits of the paper's own work are HIGH.
+    - Pro: HIGH keeps meaning "the paper settles this"; no rework.
+    - Con: a reliable fact ("this review lists X as open") is graded LOW.
+  - **b.** A new HIGH basis, "stated open problem", for a value worded
+    "the authors list X as open".
+    - Pro: those facts are HIGH.
+    - Con: almost any sentence can be made HIGH by wording it as "the
+      authors state"; about 60m of rework.
+
+## q10. 10 stored HIGH assertions that F114's reviewers would regrade LOW
+- Asked: 2026-12-04 (Sprint 20 Task A, F114 sign-off)
+- What it is: a full read and its review found 10 stored HIGH assertions
+  whose support is weaker than HIGH. Only the team lead changes a stored
+  grade. Each, with the reviewer's reason:
+  - g195-r1 `carleman-quadratic-ode-exponential-improvement-in-T`: the
+    proof of Theorem 1 takes the solver cost from Theorem 5 of a cited
+    paper [18]; the "exponential improvement" is the authors' reading of
+    a cited result [39].
+  - g237-r1 `ragone-variance-inverse-dla-dimension`: Theorem 1 gives the
+    variance only for simple algebras, with purities that depend on the
+    algebra; "inversely proportional to dim(g)" and "proves the
+    conjecture of Ref. [17]" are the authors' reading.
+  - g248-r1 `sn-equivariant-qnn-guarantees`: the abstract's summary drops
+    the conditions the body carries (the 2-design depth, the dataset
+    condition) and rests on cited steps.
+  - g248-r1 `sn-equivariant-qnn-poly-overparam`: Theorem 3's proof uses
+    Lemma 3 from Refs [92] and [139] and the criterion of Ref [32].
+  - g251-r5 `schuld-circuit-design`: "computes the distance between data
+    points in quantum parallel" is the authors' description, shown by
+    informal equations; the circuit structure is the paper's own.
+  - g265-r1 `tang-input-assumption`: the stored value adds "only", which
+    the abstract does not say.
+  - g265-r1 `tang-no-exponential-speedup`: Theorem 1's proof relies on
+    FKV04 steps; "no exponential speedup" is the authors' consequence.
+  - g279-r1 `qperceptron-margin-scaling`: rests on Theorem 3, which
+    depends on an informal Theorem 2 and on Lemma 2 from [5].
+  - g279-r1 `qperceptron-sublinear-in-data-points`: rests on Theorem 1,
+    whose bound uses Novikoff's theorem and Lemma 2 from [5].
+  - g833 `ortiz-2design-visible-observables-near-maximally-mixed`: the
+    proof of Proposition 2 takes its key step from Theorem 2 of Popescu,
+    Short and Winter [20].
+- What it prevents and/or catches: it prevents a HIGH on a result whose
+  proof rests on another paper's theorem, or on a summary that drops its
+  conditions.
+- Prevention or control: control.
+- Long-term value: stored HIGHs match the rule the reviews use (a proof
+  that takes a step from another paper is LOW until that paper is read).
+- Evidence: `D:\Data\Harold\EvidenceBasedDB\work\f114\review\escalations\<group>.pending.json`
+  for each group, written 2026-12-04, with each value and anchor.
+- Extends: F114; F129; the REVIEW_PROMPT grading bases.
+- Effort: a. none beyond the planned apply. b. none. c. about 5m a reply.
+- Options:
+  - **a. (Recommendation)** Regrade all 10 LOW, each with its reviewer's
+    reason. Name any you want kept HIGH ("q10. a except <id>").
+    - Pro: one rule for every grade; the reasons are recorded.
+    - Con: 10 fewer HIGHs; some rest on well-known cited results.
+  - **b.** Keep all 10 HIGH as stored.
+    - Pro: no grade changes.
+    - Con: 10 HIGHs rest on steps from papers the store has not read.
+  - **c.** Decide each one in a later message.
+    - Pro: a decision on each.
+    - Con: 10 more answers before the apply.
+
+## q11. 2 stored HIGH assertions whose values hold one strong and one weak claim
+- Asked: 2026-12-04 (Sprint 20 Task A, F114 sign-off)
+- What it is: in each, the first half is a scope statement (HIGH) and the
+  second half is the authors' claim (LOW). The reviewer graded the whole
+  by the weaker half, which would make it LOW:
+  - g237-r2 `gqml-label-invariance-setting`: "they focus on the
+    supervised QML problem of classifying labeled quantum data" (scope),
+    and "the tools can broadly be used in unsupervised learning,
+    reinforcement learning and generative modeling" (a claim the paper
+    does not test).
+  - g848-r1 `dirac1-gp-results-summary`: "the tutorial ran a QciClient
+    job on two graph instances" (scope), and "the returned solutions are
+    amenable to NetworkX's drawing method" (the vendor's claim about its
+    own demo).
+- What it prevents and/or catches: it prevents a HIGH on a value with a
+  claim its paper does not support, and it prevents losing the HIGH half.
+- Prevention or control: control.
+- Long-term value: each value says one thing at one grade.
+- Evidence: `escalations\g237-r2.pending.json` and
+  `escalations\g848-r1.pending.json` in
+  `D:\Data\Harold\EvidenceBasedDB\work\f114\review\`, 2026-12-04.
+- Extends: F114; q10.
+- Effort: a. about 20m: 2 values cut to their first halves and 2 new LOW
+  assertions added, in the planned apply. b. none.
+- Options:
+  - **a. (Recommendation)** Split each: the first half stays HIGH on
+    scope, and the second half becomes a new LOW assertion with its
+    reason.
+    - Pro: nothing is lost; each grade fits its claim.
+    - Con: about 20 minutes more.
+  - **b.** Regrade each whole value LOW.
+    - Pro: no new assertions.
+    - Con: the HIGH scope fact is recorded as LOW.
+
+## q12. 4 stored MODERATE assertions that F114's reviewers would regrade LOW
+- Asked: 2026-12-04 (Sprint 20 Task A, F114 sign-off)
+- What it is: each has a corrected value the reviewer accepted, graded
+  LOW:
+  - g726 `egger-warm-start-qaoa-inherits-gw-guarantee`: a short
+    constructive argument, not a stated theorem; "any depth p" is cited
+    to [58].
+  - g833 `ortiz-lipschitz-gradient-bound-scales-with-hidden-dimension`:
+    Theorem 3's proof follows Popescu, Short and Winter [20] for the
+    2-design average.
+  - g857 `eqc-direct-package-v2-0-2`: QCi's own documentation describing
+    its product (a vendor's own claim is LOW, `store.grading`).
+  - g858 `qci-client-package-v5-0-0`: the same, for the qci-client
+    package.
+- What it prevents and/or catches: it prevents a MODERATE that the rule
+  makes LOW.
+- Prevention or control: control.
+- Long-term value: the same as q10.
+- Evidence: `escalations\g726.pending.json`, `g833.pending.json`,
+  `g857.pending.json` and `g858.pending.json` in
+  `D:\Data\Harold\EvidenceBasedDB\work\f114\review\`, 2026-12-04.
+- Extends: F114; q10.
+- Effort: a. none beyond the planned apply. b. none.
+- Options:
+  - **a. (Recommendation)** Regrade all 4 LOW with their corrected values.
+    - Pro: the values are corrected and graded by one rule.
+    - Con: 4 fewer MODERATEs.
+  - **b.** Keep each at MODERATE, with its corrected value.
+    - Pro: no grade change.
+    - Con: two vendor descriptions stay above the vendor rule.
+
+## q13. 1 stored MODERATE assertion that its reviewer would regrade HIGH
+- Asked: 2026-12-04 (Sprint 20 Task A, F114 sign-off)
+- What it is: g783 `killoran-cvqnn-embeds-classical-network`. The
+  corrected value carries the conditions the paper states (a full-rank
+  weight matrix, idealized position eigenstates, a polynomial activation
+  of fixed degree). The reviewer graded it HIGH as the paper's own
+  construction, derived in Section III B, Eqs. (18) to (29), pp.6-7. The
+  paper has a sign inconsistency in Eq. (28) that does not change the
+  construction.
+- What it prevents and/or catches: it prevents a construction the paper
+  derives itself staying below HIGH.
+- Prevention or control: control.
+- Long-term value: the same rule as q10, applied upward.
+- Evidence: `D:\Data\Harold\EvidenceBasedDB\work\f114\review\escalations\g783.pending.json`,
+  2026-12-04.
+- Extends: F114; q10.
+- Effort: none beyond the planned apply.
+- Options:
+  - **a. (Recommendation)** Regrade it HIGH on "proved result", with the
+    corrected value.
+    - Pro: the grade fits a derivation the paper gives in full.
+    - Con: the derivation uses textbook Gaussian-optics relations it
+      does not prove.
+  - **b.** Keep it MODERATE, with the corrected value.
+    - Pro: no grade change.
+    - Con: a derived construction stays below HIGH.

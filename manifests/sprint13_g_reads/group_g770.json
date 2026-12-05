@@ -1,0 +1,1041 @@
+{
+ "papers": [
+  {
+   "record_id": "huang-2021-experimental-quantum-generative-adversarial-networks",
+   "file": "D:\\Data\\Harold\\EvidenceBasedDB\\Papers\\2020-10_Huang_Experimental-Quantum-Generative-Adversarial-Networks-for-Image-Generation.pdf",
+   "title_in_file": "Experimental Quantum Generative Adversarial Networks for Image Generation",
+   "version_note": "arXiv:2010.06201v3, 7 Sep 2021: 6 pages of main text and references, then Supplemental Material (pages 7 to 21). The text layer holds the paper once. Every page has a text layer; no page needed OCR.",
+   "pages": 21,
+   "read_extent": "full",
+   "not_read": "",
+   "sections_read": [
+    "Abstract",
+    "Main text (Introduction, Results: quantum patch GAN, hand-written digit experiment, gray-scale bar experiment, quantum batch GAN)",
+    "Discussion and conclusion",
+    "Acknowledgments and references [1] to [41]",
+    "SM I. SM (A): Preliminaries (A. Notations, B. Fully-connected neural network, C. Generative adversarial network, D. Box plot, E. Parameterized quantum circuit)",
+    "SM II. SM (B): An overview of our quantum GAN",
+    "SM III. SM (C): The implementation of quantum patch GAN (A. Quantum generator, B. Discriminator, C. Loss function and optimization rule)",
+    "SM IV. SM (D): The convergence guarantee of quantum patch GAN (Lemmas 1 to 3, Theorem 4, Corollary 1)",
+    "SM V. SM (E): The implementation of quantum batch GAN",
+    "SM VI. SM (F): Experiment details (A. Superconducting quantum processor, B. Hand-written digit image generation, 1. number of measurements, C. Gray-scale bar image generation, 1. dataset, 2. experimental details)",
+    "SM references [1] to [48]"
+   ],
+   "figure_count": 11,
+   "figures": [
+    {
+     "figure": "Figure 1",
+     "page": 2,
+     "kind": "block diagram",
+     "shows": "Schematic of the resource-efficient quantum GAN. Panel (a): latent space feeding a generator drawn in two halves, patch (sub-generators G1 to GT whose outputs are tiled into one digit image) and batch (one generator G producing a superposed batch of digit images), then a discriminator drawn in two halves (a classical neural network for patch, a quantum circuit D for batch) that outputs Fake or Real, with a training feedback loop and a grid of real digit images with one sample. Panel (b): the PQC layer (single-qubit gates U(theta) and chains of controlled-Z). Panel (c): the quantum generator, a latent-state register of RY rotations then a PQC on a feature register and an ancillary register. Panel (d): the quantum discriminator, a PQC with an ancillary register. No numeric values are plotted.",
+     "confirmed_by": "The mechanism of quantum batch GAN is almost identical to the quantum patch GAN, except for three modiﬁcations",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 2",
+     "page": 3,
+     "kind": "other",
+     "shows": "Two panels of pixel images for the hand-written digits '0' (a) and '1' (b). Each panel has three rows of about ten small gray-scale images: real data (top), quantum patch GAN trained on the superconducting processor (middle), and quantum patch GAN trained on a noiseless simulator (bottom). The generated images are coarse gray-scale blobs with the right overall shape (a ring for 0, a vertical bar for 1) but visibly noisier than the real row; the middle and bottom rows look alike. No score or axis is shown.",
+     "confirmed_by": "As shown in Fig. 2, the experimental quantum GAN output similar quality images to the simulated quantum GAN, suggesting that our proposal is insensitive to noise at our current noise levels and for this system size.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 3",
+     "page": 4,
+     "kind": "other",
+     "shows": "Panel (a): left, four rows of 2 x 2 gray-scale bar images, real data beside experimental generated data (two dark-blue pixels in the left column, near-white right column). Right, two rows of three box plots of FD score (y, log scale, about 1e-4 to about 1) against number of iteration (x, 50 to 350 in steps of 50); series Para_ell (classical GAN, orange/red), Q_Sim (dark green), Q_Exp (olive green), with star marker Min_Clc and plus marker Min_Exp. Top row classical GAN-MLP, second row GAN-CNN; columns ell = 10, ell = 18 and ell = 60 (MLP) or 57 (CNN). With ell = 10 the classical box sits above the quantum boxes at most iterations; at ell = 18 and especially ell = 60 or 57 the classical box falls to below the quantum boxes by about iteration 300 to 350 and Min_Clc reaches about 1e-3 or lower. Panel (b): the same for quantum batch GAN against GAN-CNN, three plots; the quantum boxes sit roughly between about 0.005 and about 0.1 and stay flat across iterations.",
+     "confirmed_by": "Figure 3 (a) shows our experimental results.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure S1",
+     "page": 8,
+     "kind": "block diagram",
+     "shows": "Left: a fully-connected neural network with an input layer of 2 neurons, hidden layers of 5, 3 and 2 neurons, and an output layer of 3 neurons, arrows between adjacent layers. Right: a single neuron computed as f of the inner product of weights theta1 to theta3 with inputs x1 to x3. Background illustration only.",
+     "confirmed_by": "The basic architecture of FCNN is shown in the left panel of Fig. S1",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure S2",
+     "page": 10,
+     "kind": "other",
+     "shows": "An annotated box plot: median (Q2), upper hinge (Q3), lower hinge (Q1), upper extreme (Q3+1.5IQR), lower extreme (Q1-1.5IQR) and one outlier circle. It defines how to read the box plots of Figure 3. No data.",
+     "confirmed_by": "As shown in Fig. S2, the ﬁve components are the median, the upper hinge, the lower hinge, the upper extreme, and the lower extreme.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure S3",
+     "page": 10,
+     "kind": "circuit diagram",
+     "shows": "Multilayer parameterized quantum circuit. (a) L layers U1(theta) to UL(theta) acting on |0> qubits followed by measurement. (b) One layer: single-qubit rotation gates Rz, Ry, Rz with trainable angles on every qubit, then controlled-Z gates between adjacent qubits.",
+     "confirmed_by": "Fig. S3 (a) illustrates the general framework of",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure S4",
+     "page": 11,
+     "kind": "circuit diagram",
+     "shows": "(a) The sub-generator Gt for the quantum patch GAN: RY(alpha_z) latent-state gates on every qubit, then L repeated layers of U(theta) gates and a staircase of controlled-Z gates, then measurement of every qubit; some qubits are labelled ancillary for G and the rest feature register. (b) The quantum batch GAN: index register, feature register with ancillary qubits for G and for D; blocks U(alpha_z), U_G(theta) and U_D(gamma) applied in sequence, then measurement.",
+     "confirmed_by": "Figure S4(a) shows the implementation of U",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure S5",
+     "page": 17,
+     "kind": "block diagram",
+     "shows": "Layout of the 12-qubit superconducting chip: a transmission line on top, a row of 12 readout resonators, 12 qubits in a 1D chain, and control lines below (XY and Z per qubit). Six adjacent qubits Q1 to Q6 with resonators R1 to R6 are highlighted in color; the other six are gray.",
+     "confirmed_by": "In all experiments, the six qubits (see Fig. S5) are chosen from a 12-qubit superconducting quantum processor.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Table S1",
+     "page": 17,
+     "kind": "table",
+     "shows": "Performance of qubits Q1 to Q6 and their average: frequency omega10/2pi (4.210 to 5.132 GHz), T1 (30.1 to 39.4 microseconds, average 35.4), T2* (1.5 to 8.6 microseconds, average 4.2), readout fidelity f00 (average 0.964) and f11 (average 0.905), X/2 gate fidelity (average 0.9994) and CZ gate fidelity for the five adjacent pairs (0.987, 0.985, 0.986, 0.972, 0.994; average 0.985).",
+     "confirmed_by": "The performances of the six qubits we chosen in our experiment are listed in Table. S1.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure S6",
+     "page": 18,
+     "kind": "line plot",
+     "shows": "Left: probability (y, 0 to about 0.22) against outcome x (0 to 31) for a target discrete Gaussian (dashed yellow, peak about 0.20 near x about 17) and the quantum generator trained with K=3000 shots and learning rate 0.01 (green, peak about 0.22 near x about 17, with small spurious bumps of about 0.01 to 0.03 at several x values). Right: training loss (y, 0 to about 0.6) against iteration (x, 0 to 800): the K=3000, lr=0.01 curve (red dashed) falls from about 0.58 to about 0.03; a gray curve labelled target N=5 falls from about 0.3 to about 0 within about 100 iterations.",
+     "confirmed_by": "Figure S6 illustrates the simulation results.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure S7",
+     "page": 19,
+     "kind": "block diagram",
+     "shows": "Generators of the two classical baselines. (a) GAN-MLP: an input layer of two neurons, a hidden layer with ReLU, and an output layer of four neurons with a Softmax. (b) GAN-CNN: a single input node, convolution kernels in a hidden layer, and a 2 x 2 output grid.",
+     "confirmed_by": "As shown in Fig. S7(a), the input layer of MLP consists of one or two neurons",
+     "no_text_confirms": false
+    }
+   ],
+   "what_it_is": "A superconducting-processor demonstration (up to 6 of 12 qubits) of a quantum patch GAN that generates 8 x 8 hand-written digit images of 0 and 1, plus a 2 x 2 gray-scale bar benchmark scored by Frechet Distance against classical MLP and CNN GANs, and a quantum batch GAN variant.",
+   "bears_on_context": "qml",
+   "why_not": "",
+   "existing": [
+    {
+     "id": "qgan-digit-generation-on-hardware",
+     "verdict": "narrowed",
+     "note": "The claim is right but the paper limits it: the digit images are only the two classes '0' and '1' (8 x 8 pixels), and quality is shown by eye in Figure 2 with no score.",
+     "value": "The authors state that they experimentally achieve, for the first time, the learning and generating of real-world hand-written digit images on a superconducting quantum processor; the digits generated are the two classes '0' and '1', and up to 6 adjacent qubits of a 12-qubit device are used.",
+     "anchor": "Abstract, p.1; Results, p.3",
+     "quotes": [
+      "For the ﬁrst time, we experimentally achieve the learning and generating of real-world hand-written digit images on a superconducting quantum processor.",
+      "we implement it on a superconducting quantum processor to accomplish the real-world hand-written digit image generation for ‘0’ and ‘1’",
+      "the superconducting quantum processor has 12 transmon qubits on a 1D chain, and up to 6 adjacent qubits are chosen in the entire experiment."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "",
+     "result_type": "measured",
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id": "qgan-fewer-parameters-than-classical",
+     "verdict": "confirmed",
+     "note": "Right as stored. The result is for the 2 x 2 gray-scale bar dataset with 9 quantum generator parameters; the caption numbers are entered as new assertions.",
+     "value": "",
+     "anchor": "",
+     "quotes": [],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "",
+     "result_type": "measured",
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id": "qgan-noise-insensitivity-at-this-size",
+     "verdict": "confirmed",
+     "note": "Right as stored. The comparison is by eye on Figure 2 (no score for the digits), which the paper itself says is a weaker test than the bar dataset.",
+     "value": "",
+     "anchor": "",
+     "quotes": [],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "",
+     "result_type": "measured",
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id": "qgan-trainability-open",
+     "verdict": "confirmed",
+     "note": "Right as stored.",
+     "value": "",
+     "anchor": "",
+     "quotes": [],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The Discussion, p.5, states this open question in the authors' own words.",
+     "result_type": "claim",
+     "context": "qml",
+     "reader_inference": ""
+    }
+   ],
+   "assertions": [
+    {
+     "id_suggestion": "qgan-patch-gan-regime",
+     "value": "The authors define the quantum patch GAN for the regime N < log M, where it consists of a quantum generator and a classical discriminator.",
+     "anchor": "Results, p.2",
+     "quotes": [
+      "The quantum patch GAN with N < log M consists of the quantum generator and the classical discriminator."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper defines its own scheme here.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-batch-gan-regime",
+     "value": "The authors define the quantum batch GAN for the regime N > log M, where it consists of both a quantum generator and a quantum discriminator.",
+     "anchor": "Results, p.4",
+     "quotes": [
+      "The quantum batch GAN with N > log M consists of both a quantum generator and discriminator (see Fig. 1)."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper defines its own scheme here.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-patch-subgenerator-scaling",
+     "value": "The authors state that the number of sub-generators T scales as order of log M divided by N, and that the sub-generators can be built on distributed quantum devices to train in parallel or on a single quantum device to train in sequence.",
+     "anchor": "Results, p.3",
+     "quotes": [
+      "All sub-generators that scale with T ∼ O( log M /N ) can",
+      "either be eﬀectively built on distributed quantum devices to train in parallel or on a single quantum device to train in sequence"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A design statement with no derivation in the main text.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-nash-convergence-main-text-claim",
+     "value": "The authors state that they can easily prove that the quantum patch GAN can converge to Nash equilibrium in the optimal case, and refer to the Supplemental Material.",
+     "anchor": "Results, p.3",
+     "quotes": [
+      "we can easily prove that quantum patch GAN can converge to Nash equilibrium in the optimal case"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The main-text claim; the supporting argument is Theorem 4 and Corollary 1 of the Supplemental Material, entered separately.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-theorem4-optimal-discriminator",
+     "value": "The paper states and proves, as Theorem 4, that in the quantum patch GAN with the generator fixed, the optimal discriminator equals the data density divided by the sum of the generated density and the data density, the same form as for the classical GAN.",
+     "anchor": "Theorem 4, SM (D), p.14; proof, p.14 to p.15",
+     "quotes": [
+      "Theorem 4. In quantum patch GAN, for G ﬁxed, the optimal discriminator D is",
+      "Pdata(x) Pg(x) + Pdata(x)",
+      "Since both Pg(x) and Pdata(x) are ﬁxed, the minimum of the above equation is"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "SM (D), p.14 to p.15 states the theorem with its condition (fixed G) and gives the proof by rewriting the loss as an integral over x.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The proof says 'minimum' where the discriminator maximizes the loss; this reads as a slip in the wording, not in the result. The statement is Goodfellow et al.'s Proposition 1 carried to the patch generator."
+    },
+    {
+     "id_suggestion": "qgan-corollary1-convergence",
+     "value": "The paper states, as Corollary 1, that for the quantum GAN the global minimum is achieved if and only if Pg equals Pdata, and that under conditions of enough capacity, an optimal discriminator at each iteration, and a Pg updated to improve the criterion, Pg converges to Pdata; its proof is one sentence that the same optimal discriminator, loss function and updating rule carry over the classical convergence results.",
+     "anchor": "Corollary 1, SM (D), p.15",
+     "quotes": [
+      "For quantum GAN, the global minimum is achieved if and only if Pg = Pdata.",
+      "If the generator G and discriminator D have enough capacity, and the discriminator can reach its optimum given G at each iteration, and the generated distribution Pg is updated so as to improve the criterion C(D) then Pg(x) converges to Pdata(x).",
+      "The same optimal discriminator (as indicated by Lemma 1 and Theorem 4), loss function, and updating rule imply that the convergence results obtained by classical GAN are also satisﬁed to quantum patch GAN."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The proof is a one-sentence reduction to the cited classical lemmas; the conditions (enough capacity, optimal discriminator at every step) are idealised.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The corollary says 'quantum GAN' but Theorem 4 is stated for the quantum patch GAN with a classical discriminator; the batch GAN with a quantum discriminator is not covered by the stated proof."
+    },
+    {
+     "id_suggestion": "qgan-lemma1-classical-optimal-discriminator",
+     "value": "The paper restates from Goodfellow et al. that for a classical GAN with the generator fixed, the optimal discriminator equals the data density divided by the sum of the generated density and the data density.",
+     "anchor": "Lemma 1, SM (D), p.14",
+     "quotes": [
+      "Lemma 1 (Proposition 1, [11]). For classical GAN, when G is ﬁxed, the optimal discriminator D is",
+      "Pdata(x) Pg(x) + Pdata(x)"
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A cited result, attributed to reference [11].",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "ml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-lemma2-classical-global-minimum",
+     "value": "The paper restates from Goodfellow et al. that the global minimum of the virtual training criterion C(G) is achieved if and only if Pg equals Pdata, at which point C(G) achieves the value minus log 4.",
+     "anchor": "Lemma 2, SM (D), p.14",
+     "quotes": [
+      "Lemma 2 (Theorem 1, [11]).",
+      "The global minimum of the virtual training criterion C(G) is achieved if and only if Pg = Pdata.",
+      "At that point, C(G) achieves the value − log 4."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A cited result, attributed to reference [11].",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "ml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-lemma3-classical-convergence",
+     "value": "The paper restates from Goodfellow et al. that if the generator and discriminator have enough capacity, the discriminator reaches its optimum given the generator at each iteration, and the generated distribution is updated to improve the criterion C(D), then Pg converges to Pdata.",
+     "anchor": "Lemma 3, SM (D), p.14",
+     "quotes": [
+      "Lemma 3 (Proposition 2,[11]).",
+      "If the generator G and discriminator D have enough capacity, and at each iteration of GAN, the discriminator is allowed to reach its optimum given G, and the generated distribution Pg is updated so as to improve the criterion C(D) then Pg(x) converges to Pdata(x)."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A cited result, attributed to reference [11].",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "ml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-digit-experiment-setup",
+     "value": "The authors report that in the digit experiment each training example is an 8 × 8 pixel image with M = 64, and the quantum patch GAN uses T = 4 and N = 5 with 100 trainable parameters.",
+     "anchor": "Results, p.3",
+     "quotes": [
+      "Each training example is an 8 × 8 pixel image with M = 64.",
+      "In the experimental settings for quantum patch GAN, we set T = 4, N = 5, and the total number of trainable parameters is 100."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own experimental setup on p.3.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-digit-hyperparameters",
+     "value": "The authors report that for the digit experiment the generator has T = 4 sub-generators with L = 5 layers each and RY gates, the classical discriminator is a fully-connected network with hidden layers of 64 and 16 neurons, the learning rates are 0.05 for the generator and 0.001 for the discriminator, and 3000 measurements read out the state.",
+     "anchor": "SM (F) B, p.17",
+     "quotes": [
+      "The number of sub-generators and layers for each UGt are set as T = 4 and L = 5, respectively.",
+      "The number of measurements to readout the quantum state is set as 3000.",
+      "the number of hidden neurons for the ﬁrst and second hidden layer is 64 and 16, respectively.",
+      "we set the learning rates as ηG = 0.05 and ηD = 0.001 for quantum patch GAN."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own hyper-parameters in SM (F) B, p.17.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-digit-fig2-visual-only",
+     "value": "Read from Figure 2: the generated '0' and '1' images from the processor are coarse gray-scale pixel patterns with the right overall shape, visibly noisier than the real-data row and similar in look to the noiseless-simulation row; the figure gives no quantitative score for them.",
+     "anchor": "Figure 2, p.3",
+     "quotes": [
+      "(a) and (b) show the experimental results for the handwritten digit ‘0’ and ‘1’, respectively.",
+      "As shown in Fig. 2, the experimental quantum GAN output similar quality images to the simulated quantum GAN"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A result read by eye from a figure.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qml",
+     "reader_inference": "The digit result is judged by eye; the paper gives no score for it."
+    },
+    {
+     "id_suggestion": "qgan-digit-dataset-too-small-for-metric",
+     "value": "The authors state that the hand-written digit dataset is not a good choice for measuring the distance between real and generated distributions, because of its limited size and its implicit distribution, and so they build a synthetic gray-scale bar dataset for the quantitative comparison.",
+     "anchor": "Results, p.3",
+     "quotes": [
+      "However, the hand-written digit dataset is not a good choice to achieve this goal, hampered by its limited size and the implicit distribution.",
+      "we construct a synthetic dataset, as so-called the gray-scale bar image dataset."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "scope",
+     "certainty_reason": "The authors state the scope limit of the digit experiment on p.3.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The hardware digit result therefore has no quantitative score in the paper."
+    },
+    {
+     "id_suggestion": "qgan-hardware-gate-fidelities",
+     "value": "The authors report that the average fidelities of the single-qubit gates and the controlled-Z gate on the processor are approximately 0.9994 and 0.985.",
+     "anchor": "Results, p.3",
+     "quotes": [
+      "The average ﬁdelities of single-qubit gates and controlled-Z gate are approximately 0.9994 and 0.985, respectively."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own device parameters on p.3.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-table-s1-qubit-averages",
+     "value": "The authors report in Table S1 that across the six chosen qubits the average T1 is 35.4 and the average T2* is 4.2 (microseconds), the average readout fidelities f00 and f11 are 0.964 and 0.905, the average X/2 gate fidelity is 0.9994, and the controlled-Z fidelities for the adjacent pairs are 0.987, 0.985, 0.986, 0.972 and 0.994, averaging 0.985.",
+     "anchor": "Table S1, SM (F) A, p.17",
+     "quotes": [
+      "ω10/2π (GHz) T1 (µs) T2∗ (µs) f00 f11",
+      "35.4 4.2 0.964 0.905",
+      "X/2 gate ﬁdelity 0.9993 0.9993 0.9992 0.9995 0.9993 0.9996 0.9994",
+      "0.987 0.985 0.986 0.972 0.994 0.985"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's table of its own device parameters, p.17.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The average T2* of about 4 microseconds is short next to T1; the paper does not discuss it."
+    },
+    {
+     "id_suggestion": "qgan-no-gate-recalibration",
+     "value": "The authors state that during the experiments they calibrated qubit readouts every hour but did not calibrate the quantum gate operations, even over four days of training.",
+     "anchor": "SM (F) A, p.17",
+     "quotes": [
+      "During the experiments, we only calibrated qubit readouts every hour but did not calibrate the quantum gate operations, even over four days of training."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own experimental procedure, p.17.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-robust-to-noise-claim",
+     "value": "The authors state that, because gate operations were not recalibrated over four days of training, the optimization of their quantum GAN scheme is very robust to noise.",
+     "anchor": "SM (F) A, p.17",
+     "quotes": [
+      "even over four days of training.",
+      "Thus, the optimization of our quantum GAN scheme is very robust to noise."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author's inference from one device and one run; no drift or noise-sweep measurement is given.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The paper shows no comparison with a recalibrated run, so robustness is inferred from the procedure, not measured."
+    },
+    {
+     "id_suggestion": "qgan-bar-dataset-definition",
+     "value": "The authors define a valid gray-scale bar image as one whose pixel in column index 0 of each row is drawn uniformly from 0.4 to 0.6, whose pixel in column index 1 equals one minus that value, and whose other pixels are 0.",
+     "anchor": "SM (F) C 1, p.19",
+     "quotes": [
+      "satisﬁes xi0 ∼ unif(0.4, 0.6), xi1 = 1 − xi0, and xij = 0, ∀i ∈ [m] and ∀j ∈ [m]"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper defines its own synthetic dataset, p.19.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-bar-experiment-setup",
+     "value": "The authors report that the bar experiment uses a training set of 1000 examples of the 2 × 2 gray-scale bar dataset, and the quantum patch GAN uses T = 1 and N = 3 with 9 trainable generator parameters.",
+     "anchor": "Results, p.3",
+     "quotes": [
+      "we collect a training dataset with Ne = 1000 examples for the 2 × 2 gray-scale bar image dataset.",
+      "Experimental parameter settings for quantum patch GAN are T = 1, N = 3, and the number of trainable parameters for the quantum generator is Np = 9."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own experimental setup on p.3.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-fd-score-definition",
+     "value": "The authors use the Frechet Distance (FD) score to measure the Frechet distance, which they equate to the 2-Wasserstein distance, between the real and generated distributions, and a lower FD score equates to a better generative model.",
+     "anchor": "Results, p.3; Figure 3 caption, p.4",
+     "quotes": [
+      "directly measure the Fr´echet distance (i.e., 2-Wasserstein distance) between real and generated distributions",
+      "A lower FD score equates to better performance of the generative model."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper states the metric it uses, p.3 and p.4.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "method",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-bar-evaluation-protocol",
+     "value": "The authors report that the bar experiment runs 350 iterations, samples 1000 generated examples to compute the FD score after every 50 iterations, and repeats each setting five times to collect statistics.",
+     "anchor": "Figure 3 caption, p.4",
+     "quotes": [
+      "the number of iterations as 350, sample 1000 generated examples to evaluate the FD score after every 50 iterations, and repeat each setting ﬁve times to collect statistical results."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own evaluation protocol, p.4.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "method",
+     "reader_inference": "Five repeats per setting is a small sample for the box plots."
+    },
+    {
+     "id_suggestion": "qgan-bar-quantum-better-at-similar-parameters",
+     "value": "The authors report in the Figure 3 caption that, where the classical generator parameter count ell approximates the quantum generator's Np and equals 10, the quantum GAN has a better performance than GAN-MLP and GAN-CNN with a similar number of parameters.",
+     "anchor": "Figure 3 caption, p.4",
+     "quotes": [
+      "approximates to Np, i.e., = 10, and the results show that quantum GAN have a better performance than GAN-MLP and GAN-CNN with similar number of parameters."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study on a 2 x 2 synthetic dataset.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-bar-classical-needed-parameters",
+     "value": "The authors report in the Figure 3 caption that the classical generators need 18 (GAN-MLP) and 18 (GAN-CNN) parameters in the middle plots and 60 (GAN-MLP) and 57 (GAN-CNN) in the right plots to achieve comparable and even better performance than the quantum GANs, against 9 trainable parameters for the quantum generator.",
+     "anchor": "Figure 3 caption, p.4",
+     "quotes": [
+      "= 18(18) and = 60(57) for GAN-MLP (GAN-CNN), which enables the classical GANs to achieve the comparable and even better performance over quantum GANs.",
+      "we set the number of trainable parameters for G as Np = 9"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study on a 2 x 2 synthetic dataset.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The caption reads 'ell = 18(18) and ell = 60(57)': the first number is the MLP count and the bracket the CNN count. The text layer dropped the symbol ell."
+    },
+    {
+     "id_suggestion": "qgan-bar-fig3-box-plots",
+     "value": "Read from Figure 3(a): with classical generators of about 18 parameters the classical box plots reach about 0.01 to about 0.05 by the last plotted iteration against quantum boxes of about 0.03 to about 0.15, and with the largest classical parameter counts the classical FD scores fall to about 0.005 or lower with Min_Clc near about 0.001 or below, lower than the best experimental quantum value (Min_Exp) shown.",
+     "anchor": "Figure 3(a), p.4",
+     "quotes": [
+      "The performance is evaluated by the average score (middle line of the shaded box) and the minimal FD score.",
+      "A lower FD score equates to better performance of the generative model."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "Values read by eye from log-scale box plots; the figure gives no table.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qml",
+     "reader_inference": "The classical GANs with enough parameters beat the quantum GAN at the end of training in the plots; the paper's headline is the parameter count needed, not this ordering."
+    },
+    {
+     "id_suggestion": "qgan-classical-baseline-setup",
+     "value": "The authors report that the classical GAN-MLP baseline uses a generator with one hidden layer and a Softmax output, and that the classical discriminator in the GAN-MLP, the GAN-CNN and the quantum patch GAN has 96 parameters.",
+     "anchor": "SM (F) C 2, p.19; p.20",
+     "quotes": [
+      "The classical discriminator used in the classical GAN-MLP, classical GAN-CNN and quantum patch GAN has 96 parameters",
+      "we built multilayer perceptron (MLP) generators with one hidden layer."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own baseline setup in the Supplemental Material.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-classical-grid-search-protocol",
+     "value": "The authors state that the classical GANs' hyper-parameters were grid-searched, with the learning rate searched from 10^-4 increasing by 10^-4 per step to 5 × 10^-3, while the quantum GAN's hyper-parameters were not searched.",
+     "anchor": "Results, p.4; SM (F) C 2, p.20",
+     "quotes": [
+      "we start searching the learning rate from 10−4, and gradually increase it to 5 × 10−3 by 10−4 each step.",
+      "while we did not search for these hyper-parameters for quantum GAN."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own comparison protocol.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "method",
+     "reader_inference": "The baselines were tuned and the quantum model was not, so the comparison is tilted toward the classical side."
+    },
+    {
+     "id_suggestion": "qgan-classical-best-five-of-ten",
+     "value": "The authors state that, to ensure the classical GANs achieve reasonable results, they trained each hyper-parameter combination 10 times and saved 5 models with higher FD scores.",
+     "anchor": "SM (F) C 2, p.20",
+     "quotes": [
+      "To ensure classical GANs could achieve reasonable results, we trained each parameter combination 10 times, and save 5 models with higher FD scores."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own selection protocol, p.20.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "method",
+     "reader_inference": "The text says 'higher FD scores' although a lower FD score is better; the meaning (best 5 of 10) is the likely intent but the paper's wording is ambiguous. The classical side is selected 5 of 10 per setting; the quantum side is five repeats."
+    },
+    {
+     "id_suggestion": "qgan-batch-experiment-setup",
+     "value": "The authors report that the quantum batch GAN gray-scale bar experiment uses T = 1, N = 3 and batch size 1 (index register of zero qubits), with 9 generator parameters and 12 quantum discriminator parameters.",
+     "anchor": "Results, p.5",
+     "quotes": [
+      "The experimental parameter settings are T = 1, N = 3, |Bk| = 1 (or NI = 0), and total number of trainable parameters for the quantum generator is Np = 9.",
+      "The total number of trainable parameters for the quantum discriminator is 12."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "scope",
+     "certainty_reason": "The paper states the scope of its batch experiment on p.5.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "With batch size 1 the index register is unused, so the experiment does not exercise the superposed-batch parallelism the scheme claims."
+    },
+    {
+     "id_suggestion": "qgan-batch-similar-fd-to-patch",
+     "value": "The authors report that Figure 3(b) shows the quantum batch GAN achieving similar FD scores to the quantum patch GAN on the gray-scale bar task, which they say empirically shows it can tackle image generation problems.",
+     "anchor": "Results, p.5; Figure 3 caption, p.4",
+     "quotes": [
+      "Fig. 3 (b) shows that quantum batch GAN can achieve similar FD scores to the quantum patch GAN, thereby empirically showing that quantum batch GAN can be used to tackle image generation problems."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study on a synthetic dataset.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-batch-degradation-attributed-to-discriminator-size",
+     "value": "The authors state that the slightly degraded performance of the quantum batch GAN compared with the quantum patch GAN is mainly caused by the limited number of training parameters in its quantum discriminator, 12 versus 96 in the two settings.",
+     "anchor": "Results, p.5",
+     "quotes": [
+      "We remark that the slightly degraded performance of the quantum batch GAN compared with the quantum patch GAN is mainly caused by the limited number of training parameters used in its quantum discriminator, i.e., 12 versus 96 in these two settings."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author's explanation; no ablation is reported.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-batch-superposition-gradient-claim",
+     "value": "The authors state that, by quantum superposition, the batch-gradient optimization term can be efficiently calculated for Ne examples simultaneously in the quantum batch GAN, and that this implies a potential advantage for processing big data.",
+     "anchor": "Results, p.5",
+     "quotes": [
+      "can be eﬃciently calculated in quantum GAN since we can naturally train Ne examples simultaneously by using the quantum superposition",
+      "This result implies a potential advantage of quantum batch GAN for eﬃciently processing big data."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A potential advantage stated without a proof or a run; the experiment used batch size 1.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-batch-encoding-runtime-claim",
+     "value": "The authors state that the state-preparation runtime for quantum machine learning using amplitude encoding is basically consistent with that of classical machine learning.",
+     "anchor": "SM (E), p.15",
+     "quotes": [
+      "for quantum machine learning using amplitude encoding is basically consistent with that of classic machine learning,"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author's statement, with a complexity expression cited from references.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The paper concedes no encoding speed-up, only parity; the advantage claimed is in qubit count."
+    },
+    {
+     "id_suggestion": "qgan-batch-measurement-count-claim",
+     "value": "The authors state that in the quantum batch GAN measuring one qubit is theoretically enough to distinguish real from fake images, that the number of measurements required during training theoretically will not increase with the size of the system, and that the statistical error of 10,000 measurements on a qubit is about 0.01.",
+     "anchor": "SM (E), Remark, p.16",
+     "quotes": [
+      "Therefore, the number of measurements required for quantum batch GAN during training procedure is quite small, and theoretically will not increase with the size of the system.",
+      "For example, the statistical error of 10,000 measurements on a qubit is about 0.01, which is basically enough for the training procedure in most cases."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author's claim without an experiment or a derivation.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-shots-3000-simulation",
+     "value": "The authors report a numerical simulation, learning a discrete Gaussian on 5 qubits for 800 iterations at learning rate 0.01 with circuit depth 5, and conclude from it that 3000 measurement shots are sufficient to acquire optimization information for the quantum patch GAN.",
+     "anchor": "SM (F) B 1, p.18",
+     "quotes": [
+      "The total number of iteration is set as T = 800. The learning rate is set as lr = 0.01.",
+      "The circuit depth L is set as L = 5.",
+      "we conclude that K = 3000 is suﬃcient to acquire optimization information, which ensures the performance of quantum patch GAN.",
+      "for the hand-written image generation task that using quantum patch GAN with 5 qubits"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A simulation on a different task (a Gaussian fit) used to justify a shot count.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The simulation fits a different distribution than the digits, so it supports the shot count only indirectly."
+    },
+    {
+     "id_suggestion": "qgan-shots-simulation-fig-s6",
+     "value": "Read from Figure S6: with 3000 shots and learning rate 0.01 the generated Gaussian peaks at about 0.22 near outcome about 17 against a target peak of about 0.20, with small spurious bumps of about 0.01 to 0.03, and the training loss falls from about 0.58 to about 0.03 over the plotted iterations.",
+     "anchor": "Figure S6, p.18",
+     "quotes": [
+      "FIG. S6: The simulation results for approximating discrete Gaussian distribution with ﬁnite measurements K = 3000.",
+      "As shown in upper panel, with setting K = 3000, the approximated"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "Values read by eye from a plot.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-nonlinearity-by-partial-measurement",
+     "value": "The authors state that the quantum generator's post-measurement state after a partial measurement on an ancillary subsystem is a nonlinear map of the latent state, because both the numerator and the denominator of the normalized state expression are functions of the latent state.",
+     "anchor": "SM (C) A, p.13",
+     "quotes": [
+      "since both the nominator and denominator of Eqn. (13) are the function of the variable"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An informal observation, not stated as a theorem.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-parameter-shift-training",
+     "value": "The authors state that the quantum generator's gradients are computed with the parameter shift rule, while the classical discriminator is trained by back-propagation, and the two are updated alternately.",
+     "anchor": "SM (C) C, p.14",
+     "quotes": [
+      "employ the parameter shift rule [35] to compute the gradients of PQC in a way that is compatible with back-propagation.",
+      "we ﬁx parameters θ and use back-propagation to update the parameters γ according to the obtained loss"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own training method, p.14.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-conclusion-first-real-world-digits",
+     "value": "The authors state that, to their best knowledge, theirs is the first experimental study to generate real-world digit images on a real quantum machine.",
+     "anchor": "Discussion, p.5",
+     "quotes": [
+      "To our best knowledge, this is the ﬁrst experimental study to generate real-world digit images on a real quantum machine."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A priority claim by the authors.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-conclusion-noise-resilience",
+     "value": "The authors conclude that the comparison between numerical and experimental results indicates that the quantum GAN is resilient to a certain level of noise sources contained in the deployed quantum device.",
+     "anchor": "Discussion, p.5",
+     "quotes": [
+      "Last, the comparison between numerical and experimental results indicates that quantum GAN is resilient to a certain level of noise sources contained in the deployed quantum device."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical conclusion from one device and small problem sizes.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-conclusion-hardware-quality-still-needed",
+     "value": "The authors state that although quantum GANs can partially adapt to the imperfection of quantum systems, a fundamental principle to enhance their performance is continuously promoting the quality of quantum processors.",
+     "anchor": "Discussion, p.5",
+     "quotes": [
+      "although quantum GANs can partially adapt to the imperfection of quantum systems, a fundamental principle to enhance the performance of quantum GANs is continuously promoting the quality of quantum processors"
+     ],
+     "kind": "claimed",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author's statement of a limit, not of a measured result.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-patch-may-warrant-trainability",
+     "value": "The authors state that through tailoring large-size problems into multiple small-size problems, the trainability of the quantum patch GAN may be warranted.",
+     "anchor": "Discussion, p.5",
+     "quotes": [
+      "Through tailoring the large-size problems into multiple small-size problems, the trainability of quantum patch GAN may be warranted."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A hedged suggestion with no evidence in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-abstract-parallel-training-in-principle",
+     "value": "The authors state that, in principle, their scheme can complete image generation with high-dimensional features and could harness quantum superposition to train multiple examples in parallel.",
+     "anchor": "Abstract, p.1",
+     "quotes": [
+      "In principle, this scheme has the ability to complete image generation with high-dimensional features and could harness quantum superposition to train multiple examples in parallel."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A statement about what the scheme could do; the parallel training was not run.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-intro-cited-exponential-advantage",
+     "value": "The authors cite theoretical works showing that quantum generative models may exhibit an exponential advantage over classical counterparts.",
+     "anchor": "Introduction, p.1",
+     "quotes": [
+      "Recently, theoretical works show that quantum generative models may exhibit an exponential advantage over classical counterparts [17–19]"
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A cited result, attributed to references 17 to 19.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-intro-prior-experiments-single-qubit",
+     "value": "The authors state that previous experiments of quantum GANs on digital quantum computers mainly focus on single-qubit quantum state generation and quantum state loading, which they say cannot be treated as general generative tasks.",
+     "anchor": "Introduction, p.1",
+     "quotes": [
+      "mainly focus on the single-qubit quantum state generation and quantum state loading [21, 22]",
+      "these studies cannot be treated as general generative tasks, since the data space structure is exactly known"
+     ],
+     "kind": "cited",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author's characterization of cited prior work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "qgan-intro-biggan-training-cost",
+     "value": "The authors cite that Big GAN with 158 million parameters is trained to generate 512 × 512 pixel images using 14 million examples and 512 TPU for two days.",
+     "anchor": "Introduction, p.1",
+     "quotes": [
+      "Big GAN with 158 million parameters is trained to generate 512 × 512 pixel images using 14 million examples and 512 TPU for two days [16]."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A cited result, attributed to reference 16.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "ml",
+     "reader_inference": ""
+    }
+   ]
+  }
+ ],
+ "read_sha256": "d0cafc199b00985f26ccac11c804337384691ec90110bd9c3e46afd3e0adbee8"
+}

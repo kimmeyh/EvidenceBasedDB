@@ -1,0 +1,1925 @@
+{
+ "papers": [
+  {
+   "record_id": "thanasilp-2024-exponential-concentration-quantum-kernel-methods",
+   "file": "D:\\Data\\Harold\\EvidenceBasedDB\\QMLPapers\\2022\\Thanasilp-et-al._2022_Exponential-concentration-and-untrainability-in-quantum-kernel-methods__2208.11060.pdf",
+   "title_in_file": "Exponential concentration in quantum kernel methods",
+   "version_note": "The file is arXiv:2208.11060v2 (14 Apr 2024, dated 16 Apr 2024), titled 'Exponential concentration in quantum kernel methods'; the file name carries the earlier title 'Exponential concentration and untrainability in quantum kernel methods'. The record is the same paper.",
+   "pages": 68,
+   "read_extent": "full",
+   "not_read": "",
+   "sections_read": [
+    "Abstract",
+    "I. Introduction",
+    "II.A Framework",
+    "II.B Why exponential concentration is problematic",
+    "II.C Sources of exponential concentration",
+    "II.C.1 Expressivity-induced concentration",
+    "II.C.2 Entanglement-induced concentration",
+    "II.C.3 Global-measurement-induced concentration",
+    "II.C.4 Noise-induced concentration",
+    "II.D Training parameterized quantum kernels",
+    "III. Discussion",
+    "IV. Data availability and V. Code availability",
+    "References [1] to [97]",
+    "VI. Acknowledgements and VII. Competing interests",
+    "Appendix A: Related work (A1 to A4)",
+    "Appendix B: Preliminaries for statistical indistinguishability",
+    "Appendix C: Practical implications of exponential concentration on kernel methods (C1 a, b, c; C2 a, b, c; C3; C4)",
+    "Appendix D: Proof of Theorem 1 (and D1 extensions)",
+    "Appendix E: Proof of Theorem 2",
+    "Appendix F: Proof of Proposition 3 (and F1 extension to arbitrary local unitaries)",
+    "Appendix G: Proof of Theorem 3",
+    "Appendix H: Error Mitigation",
+    "Appendix I: Proof of Proposition 4",
+    "Appendix J: Sources that lead to exponentially flat landscape of parameterized quantum kernels (J1 to J4)"
+   ],
+   "figure_count": 16,
+   "figures": [
+    {
+     "figure": "Table I",
+     "page": 2,
+     "kind": "table",
+     "shows": "Summary table with three columns (sources of concentration, kernels, QNNs). Rows: Expressivity, Theorem 1 for kernels, Ref. [20, 25] for QNNs; Global measurements, Proposition 3, Ref. [21]; Entanglement, Corollary 2, Ref. [23, 35]; Noise, Theorem 3, Ref. [28].",
+     "confirmed_by": "As summarised in Table I each of these theorems has an analogue for QNN.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 1",
+     "page": 3,
+     "kind": "block diagram",
+     "shows": "Three panels. (a) four sources of kernel concentration drawn as icons: expressivity, global measurements, entanglement, noise. (b) a surface of kappa(x, x') over input pairs, exponentially close to mu for x not equal to x'. (c) an estimated Gram matrix whose off-diagonal entries are data independent: zero for the overlap (Loschmidt Echo) test, random for the SWAP test; an input photograph goes into a trained model that outputs the label 'Dog' regardless of input.",
+     "confirmed_by": "This is summarized in Fig. 1.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 2",
+     "page": 6,
+     "kind": "line plot",
+     "shows": "Schematic (no numeric axes) of y against x: a blue target function curve, orange training points on it, blue pentagons on the x axis for Loschmidt Echo predictions (all at zero), green stars scattered slightly above and below zero for SWAP predictions.",
+     "confirmed_by": "A visual illustration of the effect of exponential concentration in the presence of shot noise on model predictions is provided in Fig. 2.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 3",
+     "page": 7,
+     "kind": "line plot",
+     "shows": "Main plot: relative test loss eta (y, log scale, about 0.0001 to about 100) against number of training data Ns (x, about 10 to about 140). Four series: exact (orange circles) falls from about 1 to about 0.0001; est. (Loschmidt Echo) (blue squares) stays flat at about 1; est. (SWAP) (blue diamonds) and random (green triangles) rise from about 1 to about 10 to about 20. Shaded bands are standard deviations. Inset: training loss (y, about -1 to about 1) against Ns, all four series at about 0.",
+     "confirmed_by": "when the Loschmidt Echo test is used to evaluate kernel values, the statistical estimates accumulate at exactly zero, leading to η(Ns) = 1 for all Ns.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 4",
+     "page": 9,
+     "kind": "circuit diagram",
+     "shows": "Hardware Efficient Embedding circuit on four qubits: each layer is a column of single-qubit Rx rotations with angles x1 to x4, followed by CNOT gates on adjacent pairs; two layers drawn, a bracket marks one layer.",
+     "confirmed_by": "comprised of L layers of datadependent single-qubit rotations around the x-axis followed by entangling gates (see Fig. 4).",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 5",
+     "page": 9,
+     "kind": "other",
+     "shows": "(a) a photograph of a handwritten zero (MNIST image) reduced by PCA to an n-component vector x. (b) a scatter diagram in the plane x(1), x(2) over -pi to pi; a square hypercube centred at the origin; circles inside it (label 1) and crosses outside it (label -1).",
+     "confirmed_by": "As sketched in Fig. 5(a), each individual image (i.e., an input data point) is dimensionally reduced to a real-valued vector of length n using principle",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 6",
+     "page": 10,
+     "kind": "line plot",
+     "shows": "Two panels, variance of the kernel (y, log scale, about 0.000001 to about 0.01) against number of qubits n (x, 2 to 12), one series per HEE layer count L (2, 4, 8, 16, 25, 50, 75, 100). (a) fidelity kernel: low-L series decline slowly (about 0.01 to about 0.0003 for L = 2 by n = 12); L = 75 and 100 fall to about 0.000001 by n = 12. (b) projected kernel: variances are larger than the fidelity kernel at the same L; L of 25 and above decline to about 0.000003 by n = 12.",
+     "confirmed_by": "As L increases, the expressivity of the ansatz increases, and for sufficiently large L we observe exponential concentration of both the fidelity and projected quantum kernels.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 7",
+     "page": 12,
+     "kind": "line plot",
+     "shows": "Variance of the fidelity kernel (y, log scale, about 0.000001 to about 0.01) against n (x, 2 to 12). Five series: single layer of Rx, Ry, Hadamard followed by Rz, and HEE with L = 2, 4, 8, 16, 32. All fall roughly exponentially from about 0.05 at n = 2 to between about 0.00001 and about 0.000001 at n = 12.",
+     "confirmed_by": "This is highlighted in Fig. 7 where we additionally consider an L-layered HEE and see that increasing expressivity can accelerate the exponential decay.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 8",
+     "page": 13,
+     "kind": "line plot",
+     "shows": "Two panels, mean deviation of the kernel from its fixed point (y, log scale, about 1e-16 to about 1e-2) against HEE depth L (x, 2 to 20), one series per noise parameter q (0.99, 0.975, 0.95, 0.925, 0.9). (a) fidelity kernel, fixed point 1/2^n; (b) projected kernel, fixed point 1. Each series is a straight line on the log scale; larger noise (smaller q) gives a steeper fall, for q = 0.9 reaching about 1e-14 or below at L = 20 while q = 0.99 stays above about 1e-5.",
+     "confirmed_by": "We observe exponential concentration with L, with the concentration stronger for higher noise levels q, in agreement with Theorem 3.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 9",
+     "page": 14,
+     "kind": "line plot",
+     "shows": "Variance of the kernel target alignment TA (y, log scale, about 0.00001 to about 0.004) against n (x, 2 to 18) for HEE with L = 1 and Ry as a variational layer. The values decline from about 0.004 at n = 2 to about 0.00001 at n = 18.",
+     "confirmed_by": "As expected, since the parametrized block acts globally on all qubits, TA(θ) exponentially concentrates when one averages over the trainable parameters θ.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 10",
+     "page": 23,
+     "kind": "circuit diagram",
+     "shows": "(a) Loschmidt Echo test: n qubits in |0>, apply U(x) then U-dagger(x'), measure all qubits, estimate p(0). (b) SWAP test: ancilla in |0> with Hadamards, controlled SWAP between registers prepared with U(x') and U(x), measure <Z> on the ancilla.",
+     "confirmed_by": "(i) the Loschmidt Echo test or (ii) the SWAP test, as shown in Fig. 10.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 11",
+     "page": 28,
+     "kind": "block diagram",
+     "shows": "Schematic of a binary hypothesis test: samples M drawn from P (null) or Q (alternative) go to a decision robot; both decisions succeed with about 51 percent and fail with about 49 percent.",
+     "confirmed_by": "We will consider the following notion of statistical indistinguishability (also illustrated in Fig. 11).",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 12",
+     "page": 29,
+     "kind": "block diagram",
+     "shows": "Four boxes joined by arrows: exponential concentration in the fidelity kernel (Definition 1); P of the kernel is statistically indistinguishable from P0 (Supplemental Lemma 3); the estimated kernel is statistically indistinguishable from the random average (Definition 3, Eq. C39); indistinguishability of the estimated Gram matrix and model outputs (Supplemental Corollary 2).",
+     "confirmed_by": "This argument is illustrated in Fig. 12 and formalized in the following Supplemental Lemma.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 13",
+     "page": 32,
+     "kind": "line plot",
+     "shows": "Two panels against number of shots N (x, log scale, about 10 to about 2 million). (a) Loschmidt Echo: zero ratio (y, 0 to 1) for n = 5, 7, 10, 15, 20, 30, 40; for n = 5 it falls from about 0.85 to about 0.03; n = 15 falls only to about 0.73; n = 20, 30 and 40 stay at about 1.0. (b) SWAP: success ratio (y, 0 to about 0.55) rises with N for n = 5 (to about 0.55), n = 7 (about 0.23) and n = 10 (about 0.1); n of 15 and above stay at about 0. Vertical dashed lines mark 2^n for each n. Training size Ns = 25.",
+     "confirmed_by": "Fig. 13 demonstrates how kernel concentration affects the statistical estimates of kernel values via the Loschmidt Echo test (in panel (a)) and the SWAP test (in panel (b)) via a numerical example.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 14",
+     "page": 37,
+     "kind": "line plot",
+     "shows": "Success ratio of a binomial test (y) against number of shots N (x, log scale, about 10 to about 100000) for the projected kernel, n = 7 to 12. (a) local SWAP: ratios stay at about 0.01 until N about 10000, then n = 7 rises to about 0.37 and n = 8 to about 0.12; n of 9 and above stay below about 0.04. (b) tomography: ratios rise from about 0 toward about 0.95 (n = 7) and about 0.6 (n = 12) at large N. Vertical dashed lines mark 2^n. Ns = 25.",
+     "confirmed_by": "In Fig. 14, we numerically study the consequences of exponential concentration on the indistinguishability of statistical estimates for projected quantum kernels.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 15",
+     "page": 38,
+     "kind": "line plot",
+     "shows": "Main plot: relative test loss eta (y, log scale, about 1e-7 to about 1e5) against number of training data Ns (x, about 10 to about 190) for the projected kernel. exact (orange circles) falls from about 1 to about 1e-7; est(SWAP), est(Tomo.), rand(SWAP) and rand(Tomo.) do not fall: SWAP-estimated and random(SWAP) scatter between about 1 and about 1e5 (rising), the Tomography series stay at about 0.3 to 1. Inset: training loss at about 0 for all series.",
+     "confirmed_by": "More practical matters of trainability and generalizability are numerically studied in Fig. 15 for a 12-qubit simulation.",
+     "no_text_confirms": false
+    }
+   ],
+   "what_it_is": "A theory paper with numerical checks showing that fidelity and projected quantum kernel values can concentrate exponentially in qubit number (from expressivity, global measurements, entanglement and noise), so that a polynomial number of shots yields data-independent models, and that kernel target alignment training has an exponentially flat landscape under similar conditions.",
+   "bears_on_context": "qml",
+   "why_not": "",
+   "existing": [
+    {
+     "id": "kernel-exponential-concentration",
+     "verdict": "confirmed",
+     "note": "The value is right. The conditions (concentration towards an exponentially small value, a polynomial number of shots, Loschmidt Echo or SWAP estimation) are stated in Proposition 1 and Proposition 2 and entered as new assertions, as are Theorem 1 and Theorem 3.",
+     "value": "",
+     "anchor": "Abstract, p.1",
+     "quotes": [
+      "values of quantum kernels over different input data can be exponentially concentrated (in the number of qubits) towards some fixed value",
+      "Thus on training with a polynomial number of measurements, one ends up with a trivial model where the predictions on unseen inputs are independent of the input data."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A theoretical result; the abstract summarizes theorems entered separately.",
+     "result_type": "theoretical",
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id": "kernel-four-sources",
+     "verdict": "narrowed",
+     "note": "Each source has a bound, but with limits the stored value omits. Entanglement concentration (Theorem 2, Corollary 2) is stated for the projected kernel only, and fidelity kernels are not affected by entanglement in that way. Global-measurement concentration is shown for a specific tensor-product embedding (Proposition 3), with the paper expecting similar results for other unstructured embeddings, and global measurements do not always concentrate the kernel.",
+     "value": "The paper identifies four sources of concentration (expressivity of the data embedding, entanglement, global measurements and noise) and derives a concentration bound for each; the entanglement bound applies to the projected kernel only, and the global-measurement bound is shown for a tensor-product embedding of single-qubit rotations.",
+     "anchor": "Section II.C, p.7; Section II.C.2, p.10-11; Section II.C.3, p.11-12",
+     "quotes": [
+      "For each source, we derive an associated concentration bound.",
+      "We note that fidelity kernels (with pure input states) are not affected by entanglement in this manner as they do not require tracing qubit out.",
+      "While Proposition 1 is derived with a tensor product embedding, similar results are expected when dealing with more general unstructured embeddings such as hardware efficient embeddings.",
+      "Nonetheless, it is important to stress that global measurements do not always lead to exponential concentration."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A summary of several theorems, each entered separately.",
+     "result_type": "theoretical",
+     "context": "qml",
+     "reader_inference": "The text says 'While Proposition 1 is derived with a tensor product embedding'; from the context this is Proposition 3, so it reads as a typographical slip in the paper."
+    },
+    {
+     "id": "kernel-noisy-deep-embedding-barrier",
+     "verdict": "narrowed",
+     "note": "The paper says its study of noise suggests the barrier (not that the results show it), the bound is for a layerwise Pauli noise model, and the simulations put noise only around single-qubit gates with noiseless entangling gates.",
+     "value": "The authors state that their study of noise suggests that polynomial-depth data embeddings in noisy hardware suffer from exponential concentration, a serious barrier to a meaningful quantum advantage in the near-term; the noise model is a Pauli noise channel applied before and after every layer, and in the numerical simulations noise acts only before and after single-qubit gates.",
+     "anchor": "Section III, p.15; Section II.C.4, p.12-13",
+     "quotes": [
+      "Finally, our study of noise suggests that polynomial-depth data embeddings in noisy hardware suffer from exponential concentration, thus presenting a serious barrier to achieve a meaningful quantum advantage in the near-term.",
+      "We model the hardware noise as a Pauli noise channel applied before and after every layer of the embedding",
+      "We note that in our numerical simulations, noise only acts before and after single-qubit gates and we assume noiseless implementations of entangling gates."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "Reading of Theorem 3 by the authors.",
+     "result_type": "theoretical",
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id": "kernel-scope-not-a-condemnation",
+     "verdict": "confirmed",
+     "note": "",
+     "value": "",
+     "anchor": "Section II.A, p.2; Section III, p.15",
+     "quotes": [
+      "Our results apply generally to any method that involves quantum kernels.",
+      "we stress our results should not be understood as condemning quantum kernel methods"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "scope",
+     "certainty_reason": "The paper's own statement of scope, Sections II.A and III.",
+     "result_type": "setup",
+     "context": "qml",
+     "reader_inference": ""
+    }
+   ],
+   "assertions": [
+    {
+     "id_suggestion": "thanasilp-two-kernels-studied",
+     "value": "The paper studies two quantum kernels, the fidelity quantum kernel and the projected quantum kernel, the second of which is built from reduced single-qubit states and so reduces the dimension of the feature space.",
+     "anchor": "Section II.A, p.3; Section II.C.2, p.10",
+     "quotes": [
+      "Here, we consider two common choices of quantum kernels.",
+      "This issue can be mitigated using projected kernels, which reduce the dimension of the feature space."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper's definition of its two kernels, Section II.A.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-scope-supervised-classical",
+     "value": "The authors state that their results cover supervised and unsupervised learning tasks, and that for concreteness they focus on supervised learning on classical data.",
+     "anchor": "Section II.A, p.2",
+     "quotes": [
+      "This includes both supervised learning tasks such as regression and classification tasks, as well as unsupervised learning tasks such as generative modeling and dimensional reduction.",
+      "However, for concreteness we focus on supervised learning on classical data."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "scope",
+     "certainty_reason": "The paper's statement of scope, Section II.A.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-svm-poly-iterations-exact-gram",
+     "value": "The authors state that, if the Gram matrix can be accurately and efficiently obtained, solving for the optimal parameters of the support vector machine formulation can be done with a number of iterations in O(poly(Ns)).",
+     "anchor": "Section II.A, p.4",
+     "quotes": [
+      "Assuming that the Gram matrix K can be accurately and efficiently obtained, solving for the optimal parameters can done with a number of iterations in O(poly(Ns))."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author statement made without a proof in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-def1-exponential-concentration",
+     "value": "The paper defines that a quantity measurable as the expectation of an observable is deterministically exponentially concentrated in the number of qubits n towards a certain α-independent value µ when its deviation from µ is bounded by a term exponentially small in n for all α; it is probabilistically exponentially concentrated when the probability that it deviates from µ by a small amount δ is exponentially small for all α.",
+     "anchor": "Definition 1, Section II.B, p.4",
+     "quotes": [
+      "X(α) is said to be deterministically exponentially concentrated in the number of qubits n towards a certain α-independent value µ if",
+      "That is, the probability that X(α) deviates from µ by a small amount δ is exponentially small for all α."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper's own definition, Section II.B.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-mean-small-implies-concentration",
+     "value": "The authors state that, for a quantity between 0 and 1 as for quantum kernels, exponential concentration can be shown by showing that the mean is exponentially small.",
+     "anchor": "Section II.B, p.4",
+     "quotes": [
+      "If 0 ⩽ X(α) ⩽ 1 for all α (as for quantum kernels)",
+      "one can demonstrate exponential concentration by showing that the mean µ = Eα[X(α)] is exponentially small"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "Stated in the main text without its derivation.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-supprop2-loschmidt-identity-gram",
+     "value": "Supplemental Proposition 2 (the full version of Proposition 1) states that, if the fidelity kernel concentrates exponentially towards an exponentially small value and the Loschmidt Echo test is used with a polynomial number of shots, then for a training set of polynomial size the estimated Gram matrix equals the identity matrix with probability exponentially close to 1.",
+     "anchor": "Supplemental Proposition 2, Appendix C 1 a, p.25; Proposition 1, Section II.B, p.5",
+     "quotes": [
+      "Supplemental Proposition 2 (A full version of Proposition 1).",
+      "exponentially concentrate towards some exponentially small value",
+      "Given that the Loschmidt Echo test is used to estimate the kernel value between an input data pair x and x′ with a polynomial number of measurement shots N",
+      "In addition, for any training dataset S = {xi, yi} of size Ns ∈ O(poly(n)), with a probability exponentially close to 1, the statistical estimate of the Gram matrix K is equal to the identity matrix."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statement and conditions quoted from Supplemental Proposition 2, proved in Appendix C 1 a.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-prop2-swap-random-gram",
+     "value": "Proposition 2 states that, if the fidelity kernel concentrates exponentially towards an exponentially small value and a polynomial-shot SWAP test is used, then with probability exponentially close to 1 the estimated Gram matrix is statistically indistinguishable from a data-independent random matrix whose diagonal elements are 1.",
+     "anchor": "Proposition 2, Section II.B, p.5",
+     "quotes": [
+      "Proposition 2. Assume that the fidelity quantum kernel",
+      "Suppose an N ∈ O(poly(n)) shot SWAP test is used to estimate the Gram matrix for a training dataset S = {xi, yi} of size Ns.",
+      "the estimate of the Gram matrix Kˆ is statistically indistinguishable from the matrix KN(rand) whose diagonal elements are 1 and off-diagonal elements are instances of"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statement and conditions quoted; proof is Supplemental Lemma 3 and Supplemental Corollary 2.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-supcor1-loschmidt-krr-fixed-point",
+     "value": "Supplemental Corollary 1 states that, for kernel ridge regression with the fidelity kernel and a polynomial number of shots under the concentration assumptions, with probability exponentially close to 1 the optimal parameters equal a data-independent fixed point a0(y, λ), and the prediction on an unseen input is 0.",
+     "anchor": "Supplemental Corollary 1, Appendix C 1 a, p.26",
+     "quotes": [
+      "Supplemental Corollary 1 (A full version of the Loschmidt Echo part of Corollary 1).",
+      "Consider implementing kernel ridge regression with the fidelity quantum kernel, a squared loss function",
+      "with probability exponentially close to 1, the optimal parameters aopt are identical to the fixed point a0(y, λ)",
+      "will, with a probability exponentially close to 1, be 0,"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statement and conditions quoted; proof follows in Appendix C 1 a.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-supcor2-swap-krr-indistinguishable",
+     "value": "Supplemental Corollary 2 states that, for kernel ridge regression with the fidelity kernel estimated by the SWAP test under the assumptions of Supplemental Lemma 3, with probability exponentially close to 1 the estimated Gram matrix, the optimal parameters and the prediction on an unseen input are statistically indistinguishable from data-independent random quantities.",
+     "anchor": "Supplemental Corollary 2, Appendix C 1 b, p.30-31",
+     "quotes": [
+      "Supplemental Corollary 2. [Full version of Proposition 2 and the SWAP part of Corollary 1]",
+      "Given that the kernel value is estimated using the SWAP test and under the same assumptions as in Supplemental Lemma 3, the following statements hold with probability exponentially close to 1",
+      "The model prediction on an unseen input data x is statistically indistinguishable (Def. 3) from the"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statement and conditions quoted; proof by union bound follows on p.31.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-corollary1-any-measurement-strategy",
+     "value": "The authors state that, regardless of the measurement strategy used to estimate the kernel value, exponential concentration leads to a trained model whose predictions on unseen inputs are independent of the training data.",
+     "anchor": "Corollary 1 discussion, Section II.B, p.6",
+     "quotes": [
+      "Corollary 1 shows that, regardless of the measurement strategy to estimate the kernel value, exponential concentration leads to a trained model where the predictions on unseen inputs are independent of the training data."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "Summary of Corollary 1 for two strategies; the statement is derived in the appendix.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-estimated-gram-convex-still",
+     "value": "The authors state that the estimated Gram matrix is still positive semi-definite, so the loss landscape remains convex when the model is trained and the optimal model for the estimated Gram matrix is guaranteed to be obtained.",
+     "anchor": "Section II.B, p.6",
+     "quotes": [
+      "Since the estimated Gram matrix is still positive semi-definite, the loss landscape remains convex when the model is trained and the optimal model with respect to this estimated Gram matrix is guaranteed to be obtained."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author statement in the discussion, not a numbered result.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-small-training-error-hardcoded",
+     "value": "The authors state that the trained model, although independent of the input data, can still achieve small training errors in the limit of small regularization.",
+     "anchor": "Section II.B, p.6",
+     "quotes": [
+      "Although this trained model is independent of input data (as explained above), the model can still perform well on the training phase and achieve small training errors in the limit of small regularization."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author statement supported by the numerics in Figure 3.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-generalizes-terribly-unseen",
+     "value": "The authors state that the predictions of the trained model are completely independent of the training data, so the trained model in general performs trivially on unseen data and generalizes terribly.",
+     "anchor": "Section II.B, p.6",
+     "quotes": [
+      "the trained model in general performs trivially on unseen data.",
+      "That is, the model generalizes terribly."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author conclusion drawn from Corollary 1.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-barrier-is-shots-not-data",
+     "value": "The authors state that this barrier to generalization arises from using not enough shots rather than not enough training data, and that it cannot be resolved by training on more input data points.",
+     "anchor": "Section II.B, p.6-7; Section III, p.15",
+     "quotes": [
+      "By incorporating the effect of shot noise, this has a different flavor to typical barriers to generalization in that crucially it arises from using not enough shots (rather than not enough training data).",
+      "that this barrier cannot be resolved by training on more input data points."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author conclusion supported by the numerics in Figure 3.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-projected-kernel-trained-model-independent",
+     "value": "The authors state that, using a hypothesis testing framework for the tomography and local SWAP strategies, they find for the projected kernel that the final trained model is in effect independent of the training data.",
+     "anchor": "Section II.B, p.7",
+     "quotes": [
+      "Two common strategies to to do so include (i) the full tomography of the single qubit reduced density matrices and (ii) the local SWAP tests.",
+      "Similarly to the fidelity kernel we find that the final trained model is in effect independent of the training data."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A summary in the main text of the results of Appendix C 2.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-fig3-setup",
+     "value": "The Figure 3 experiment is a 40 qubit simulation on an engineered dataset; the authors train on Ns = 150 data points, estimate each kernel value with N = 1000, use 20 test data points, repeat the experiment 10 times and train with no regularization.",
+     "anchor": "Figure 3 and Section II.B, p.7",
+     "quotes": [
+      "neered dataset for a 40 qubit simulation.",
+      "We train on Ns = 150 data points.",
+      "mated with N = 1000 and the number testing data points is 20.",
+      "this experiment 10 times."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own experimental setup, Figure 3 caption and text.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-fig3-loschmidt-swap-results",
+     "value": "The authors report that with the Loschmidt Echo test the statistical estimates accumulate at exactly zero, leading to relative test loss η(Ns) = 1 for all Ns; with the SWAP strategy there is no improvement with increasing data and η(Ns) aligns with a model trained on a random matrix; the trained model achieves zero training errors in all cases.",
+     "anchor": "Figure 3, Section II.B, p.7",
+     "quotes": [
+      "when the Loschmidt Echo test is used to evaluate kernel values, the statistical estimates accumulate at exactly zero, leading to η(Ns) = 1 for all Ns.",
+      "In addition, for the SWAP measurement strategy, there is no improvement with increasing data and the behavior of η(Ns) aligns with the one where the model is trained on a random matrix",
+      "the trained model performs perfectly on the training set SNs and achieves zero training errors in all cases."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one simulation.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-fig3-exact-kernel-improves",
+     "value": "The authors report that training on the exact kernel value gradually generalizes better with increasing data; the learning task is synthesized so that, with exact kernel values on the whole dataset, the trained model generalizes perfectly.",
+     "anchor": "Figure 3, Section II.B, p.7",
+     "quotes": [
+      "In fact, this learning task is",
+      "synthesized such that when training on the whole dataset,",
+      "with an access to the exact kernel values, the trained model"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one simulation.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The three quotes are consecutive text lines of one sentence in the text layer."
+    },
+    {
+     "id_suggestion": "thanasilp-fig3-curves-read",
+     "value": "Read from Figure 3: the relative test loss for the exact kernel falls from about 1 at about 10 training points to about 0.0001 at about 140 training points; the Loschmidt Echo curve stays flat at about 1; the SWAP-estimated and random-matrix curves rise to about 10 to about 20; the training loss is about 0 for all series.",
+     "anchor": "Figure 3, p.7",
+     "quotes": [
+      "when the Loschmidt Echo test is used to evaluate kernel values, the statistical estimates accumulate at exactly zero, leading to η(Ns) = 1 for all Ns."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A value read from a figure.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-theorem1-expressivity",
+     "value": "Theorem 1 states that, for the fidelity and projected quantum kernels with input data x and x′ drawn from the same distribution giving an ensemble of unitaries Ux, the probability that the kernel deviates from its mean by at least a threshold is bounded by Gn(εUx) divided by the threshold squared, where εUx is the data-dependent expressivity measure; Gn(εUx ) = βHaar + εUx (εUx + 2 βHaar) for the fidelity kernel and Gn(εUx ) = 4γn(β˜Haar + εUx ) for the projected kernel.",
+     "anchor": "Theorem 1, Section II.C.1, p.8",
+     "quotes": [
+      "Theorem 1 (Expressivity-induced concentration).",
+      "Assume that input data x and x′ are drawn from the same distribution, leading to an ensemble of unitaries Ux as defined in Eq. (17).",
+      "Gn(εUx ) = βHaar + εUx (εUx + 2 βHaar)",
+      "Gn(εUx ) = 4γn(β˜Haar + εUx )"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statement and conditions quoted; proved in Appendix D.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-theorem1-2design-limit",
+     "value": "The authors state that, in the limit where Ux forms an ensemble exponentially close to a 2design (εUx in O(1/bn) for b > 1), the kernel exponentially concentrates, so exponentially many measurement shots are required to evaluate the kernel on a quantum device.",
+     "anchor": "Theorem 1 discussion, Section II.C.1, p.8",
+     "quotes": [
+      "Theorem 1 establishes that higher embedding expressivity leads to greater quantum kernel concentration.",
+      "In the limit where Ux forms an ensemble that is exponentially close to a 2design (corresponding to εUx ∈ O(1/bn) for b > 1), the kernel exponentially concentrates, and so exponentially many measurement shots are required to evaluate the kernel on a quantum device."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author reading of Theorem 1.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The exponent in O(1/bn) is printed flat in the text layer; it is b to the power n."
+    },
+    {
+     "id_suggestion": "thanasilp-theorem1-haar-mean",
+     "value": "The authors state that the fidelity kernel exponentially concentrates to an exponentially small value, the mean over Haar-random pairs, which is one over two to the power n.",
+     "anchor": "Theorem 1 discussion, Section II.C.1, p.8",
+     "quotes": [
+      "Note that the fidelity kernel exponentially concentrates to some exponentially small value",
+      "i.e., µ = Ex,x′∼Haar[κFQ(x, x′)] = 1/2n."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A statement beside Theorem 1, derived in Appendix D.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The text layer prints the exponent flat: 1/2n stands for 1 over 2 to the power n."
+    },
+    {
+     "id_suggestion": "thanasilp-theorem1-no-embedding-form-assumed",
+     "value": "The authors state that the proof of Theorem 1 makes no assumptions on the form of U(x), so the theorem holds for a wide range of embedding architectures, including problem-agnostic and problem-inspired embeddings.",
+     "anchor": "Theorem 1 discussion, Section II.C.1, p.8",
+     "quotes": [
+      "We stress that the proof of Theorem 1 makes no assumptions on the form of U (x).",
+      "This means the theorem holds for a wide range of embedding architectures"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "scope",
+     "certainty_reason": "The paper's statement of the scope of Theorem 1.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-theorem1-applies-quantum-data",
+     "value": "The authors state that Theorem 1, although stated for the unitary embedding of classical data, is also applicable to quantum data.",
+     "anchor": "Theorem 1 discussion, Section II.C.1, p.9",
+     "quotes": [
+      "Although Theorem 1 is stated in terms of the unitary embedding of classical data, the theorem is also applicable to quantum data."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "scope",
+     "certainty_reason": "The paper's statement of the scope of Theorem 1.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-theorem1-different-distributions",
+     "value": "The paper extends Theorem 1 to inputs x and x′ drawn from different distributions: for the fidelity kernel Gn(εUx , εUx′ ) = βHaar + εUx εUx′ + βHaar(εUx + εUx′ ), and for the projected kernel Gn(εUx , εUx′ ) = 2γn(2β˜Haar + εUx + εUx′ ).",
+     "anchor": "Appendix D 1, p.51",
+     "quotes": [
+      "In Theorem 1, we assume that both x and x′ are averaged over all possible input data, implying that they are drawn from the same distribution.",
+      "1. For the fidelity quantum kernel, Gn(εUx , εUx′ ) = βHaar + εUx εUx′ + βHaar(εUx + εUx′ ).",
+      "2. For the projected quantum kernel, Gn(εUx , εUx′ ) = 2γn(2β˜Haar + εUx + εUx′ )."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statement quoted with its proof in Appendix D 1.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-fig6-setup",
+     "value": "The Figure 6 experiment encodes classical MNIST data with Ns = 40 data points through an L-layer hardware efficient embedding of data-dependent single-qubit rotations around the x-axis followed by entangling gates, on the binary task of distinguishing handwritten 0 and 1 digits.",
+     "anchor": "Figure 6, Section II.C.1, p.9-10",
+     "quotes": [
+      "The classical data from the MNIST dataset (Ns = 40) is encoded via an L-layer HEE.",
+      "comprised of L layers of datadependent single-qubit rotations around the x-axis followed by entangling gates (see Fig. 4).",
+      "distinguishing handwritten ‘0’ and ‘1’ digits from the MNIST dataset"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own experimental setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-fig6-expressivity-concentration-observed",
+     "value": "The authors report that as L increases the expressivity of the ansatz increases and, for sufficiently large L, exponential concentration of both the fidelity and projected quantum kernels is observed.",
+     "anchor": "Figure 6, Section II.C.1, p.9",
+     "quotes": [
+      "As L increases, the expressivity of the ansatz increases, and for sufficiently large L we observe exponential concentration of both the fidelity and projected quantum kernels."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one simulation.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-fig6-projected-earlier-fidelity-smaller",
+     "value": "The authors report that the projected quantum kernel reaches the exponential decay regime at shorter depths (roughly L ⩾ 16 for the projected kernel, compared to L ⩾ 75 for the fidelity kernel), while the variances, and so the concentration, are generally stronger for the fidelity kernel than the projected kernel.",
+     "anchor": "Figure 6, Section II.C.1, p.9",
+     "quotes": [
+      "(i.e., roughly L ⩾ 16 for the projected kernel, compared to L ⩾ 75 for the fidelity kernel)",
+      "we generally observe smaller variances (and so stronger concentration) for the fidelity kernel than the projected kernel."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one simulation.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-avoid-expressive-embeddings",
+     "value": "The authors state that highly expressive encodings (whether using fidelity or projected kernels) should be avoided.",
+     "anchor": "Section II.C.1, p.9",
+     "quotes": [
+      "Namely, highly expressive encodings (whether using fidelity or projected kernels) should be avoided."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author recommendation based on Theorem 1 and Figure 6.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-theorem2-entanglement",
+     "value": "Theorem 2 states that, for the projected quantum kernel and a given pair of data-encoded states associated with x and x′, one minus the kernel is bounded by (2 ln 2)γΓs(x, x′), where Γs sums over qubits a square of the sum of the square roots of the quantum relative entropies of the reduced states to the maximally mixed state; the authors describe it as an upper bound on the deviation of kernel values from a fixed value of 1.",
+     "anchor": "Theorem 2, Section II.C.2, p.10",
+     "quotes": [
+      "Theorem 2 (Entanglement-induced concentration).",
+      "Consider the projected quantum kernel as defined in Eq. (4). For a given pair of data-encoded states associated with x and x′, we have",
+      "(2 ln 2)γΓs(x, x′)",
+      "Theorem 2 upper bounds the deviation of kernel values from a fixed value of 1 with the relative entropy between the reduced states of the encoded data and a maximally mixed state of a single qubit."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statement and conditions quoted; proved in Appendix E.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-theorem2-area-law-limit",
+     "value": "The authors state that for encoded states obeying an area-law scaling the story is more complex: Theorem 2, as an upper bound, allows but does not guarantee that such data states do not concentrate exponentially.",
+     "anchor": "Theorem 2 discussion, Section II.C.2, p.10",
+     "quotes": [
+      "area-law scaling, i.e.",
+      "Theorem 2, as an upper bound, allows (but does not guarantee) that such data states do not concentrate exponentially."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state the limit of Theorem 2 themselves.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-corollary2-volume-law",
+     "value": "Corollary 2 states that for the projected quantum kernel, if all the states in the ensemble generated from the training dataset obey volume law scaling, then 1 − κPQ(x, x′) is in O(n2−n) (n times 2 to the power minus n) for all x and x′ in the training data.",
+     "anchor": "Corollary 2, Section II.C.2, p.11",
+     "quotes": [
+      "If all the states in the ensemble Strain generated from the training dataset obey volume law scaling, we have",
+      "1 − κP Q(x, x′) ∈ O(n2−n) ,",
+      "for all x and x′ in the training data."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statement and conditions quoted; follows from Theorem 2.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The exponent is printed flat in the text layer: n2−n is n times 2 to the power minus n."
+    },
+    {
+     "id_suggestion": "thanasilp-avoid-entangling-projected",
+     "value": "The authors state that, when using projected kernels, highly entangling encodings should be avoided to ensure predictability on unseen data.",
+     "anchor": "Section II.C.2, p.11",
+     "quotes": [
+      "Thus, when using projected kernels, highly entangling encodings should be avoided to ensure predictability on unseen data."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author recommendation based on Corollary 2.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-haar-evolution-projected-fails",
+     "value": "The authors state that, since Haar random evolution leads to a volume-law scaling, classifying whether a given state is evolved by U1 or U2 cannot be done efficiently using projected quantum kernels.",
+     "anchor": "Section II.C.2, p.11",
+     "quotes": [
+      "Since Haar random evolution leads to a volume-law scaling, classifying whether a given state is evolved by U1 or U2 cannot be done efficiently using projected quantum kernels."
+     ],
+     "kind": "claimed",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An example stated by the authors without a separate proof.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-proposition3-global-measurement",
+     "value": "Proposition 3 states that, for the fidelity kernel with a tensor-product embedding of single-qubit rotations about the y-axis, independent components of x uniformly sampled in a range, and a product initial state, the kernel exponentially concentrates around one over two to the power n.",
+     "anchor": "Proposition 3, Section II.C.3, p.11",
+     "quotes": [
+      "Proposition 3 (Global-measurement-induced concentration ).",
+      "Consider the fidelity quantum kernel as defined in Eq. (3) where the data embedding is of the form U (x) = n k=1 Uk (xk ) with xk being an input component encoded in the qubit k",
+      "assume that all components of x are independent",
+      "Given a product initial state"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The numerical bound of the statement could not be quoted because the text layer splits it across lines.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The bound printed in the paper is (3/8)n times 1/δ2 for the deviation from 1/2n; the text layer breaks it into separate lines, so it is not quoted."
+    },
+    {
+     "id_suggestion": "thanasilp-global-measurement-limit-and-message",
+     "value": "The authors state that global measurements do not always lead to exponential concentration, and that the MNIST classification task does not satisfy the assumptions of Proposition 3.",
+     "anchor": "Section II.C.3, p.12",
+     "quotes": [
+      "Nonetheless, it is important to stress that global measurements do not always lead to exponential concentration.",
+      "For example, the MNIST classification task does not satisfy the assumptions of Proposition 3."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state the limit of Proposition 3 themselves.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-fidelity-must-be-poly-large",
+     "value": "The authors state that, when global measurements are used to evaluate the kernel, the embedding must be chosen so that the fidelity between any pair of encoded quantum states is at least in Ω(1/poly(n)).",
+     "anchor": "Section II.C.3, p.12",
+     "quotes": [
+      "the embedding must be chosen particularly carefully such that the fidelity between any pair of encoded quantum states is at least in Ω(1/poly(n))"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author recommendation.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-supprop6-general-local-unitaries",
+     "value": "Supplemental Proposition 6 generalizes the global-measurement result to a data embedding that is a product of general single-qubit unitaries; the authors state that in the limit where all single-qubit unitaries are random the upper bound takes the value one over three to the power n, so the kernel exponentially concentrates probabilistically.",
+     "anchor": "Supplemental Proposition 6, Appendix F 1, p.54-55",
+     "quotes": [
+      "Supplemental Proposition 6 (Generalized global-measurement-induced concentration). Consider the fidelity quantum",
+      "In the limit where all single-qubit unitaries are random (i.e. εUk = 0 ∀k), the upper bound in (26) takes the value 1/3n and therefore the kernel exponentially concentrates probabilistically."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The full bound of the proposition could not be quoted from the text layer.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The text calls the bound '(26)', which is the bound of Proposition 3 in the main text."
+    },
+    {
+     "id_suggestion": "thanasilp-fig7-global-measurement-decay",
+     "value": "The authors report that, for the hypercube classification task with a single layer of one-qubit rotations, they observe an exponential decay in the variance of the fidelity kernel in good agreement with their theoretical predictions, and that using an L-layered HEE increasing expressivity can accelerate the exponential decay.",
+     "anchor": "Figure 7, Section II.C.3, p.11-12",
+     "quotes": [
+      "We observe an exponential decay in the variance of the fidelity kernel in a good agreement with our theoretical predictions.",
+      "This is highlighted in Fig. 7 where we additionally consider an L-layered HEE and see that increasing expressivity can accelerate the exponential decay."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one simulation.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-fig7-setup",
+     "value": "The Figure 7 experiment uses Ns = 40 input data points whose components are independent and uniformly drawn from [−π, π], with a single layer of one qubit rotations (Rx, Ry, Hadamard followed by Rz) or an L-layer HEE.",
+     "anchor": "Figure 7, p.12",
+     "quotes": [
+      "The components of Ns = 40 input data points are independent and uniformly drawn from [−π, π])."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own experimental setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-noise-model-setup",
+     "value": "The authors model the hardware noise as a Pauli noise channel applied before and after every layer of the embedding, with unital channels and a characteristic noise parameter q defined as the largest absolute value of the Pauli decay factors.",
+     "anchor": "Section II.C.4, p.12",
+     "quotes": [
+      "We model the hardware noise as a Pauli noise channel applied before and after every layer of the embedding, similar to the model considered in Ref. [28].",
+      "Specifically, in this work we consider unital channels"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own noise model.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-theorem3-fidelity-noise",
+     "value": "Theorem 3 states that, for the L-layered data embedding circuit with layerwise Pauli noise of characteristic noise parameter q < 1, the noisy fidelity kernel deviates from its fixed point µ = 1/2n by at most F (q, L) = q2L+1 times the 2-norm of ρ0 minus the maximally mixed state.",
+     "anchor": "Theorem 3, Section II.C.4, p.12",
+     "quotes": [
+      "Theorem 3 (Noise-induced concentration).",
+      "Consider the L-layered data embedding circuit defined in Eq. (27) with input state ρ0 and the layerwise Pauli noise model defined in Eq. (28) with characteristic noise parameter q < 1.",
+      "we have µ = 1/2n, and",
+      "F (q, L) = q2L+1"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statement and conditions quoted; proved in Appendix G.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The exponents are printed flat: q2L+1 is q to the power 2L+1, and 1/2n is 1 over 2 to the power n."
+    },
+    {
+     "id_suggestion": "thanasilp-theorem3-projected-noise",
+     "value": "Theorem 3 states that, under the same conditions, the noisy projected kernel deviates from the fixed point µ = 1 by at most F (q, L) = (8 ln 2)γnqb(L+1)S2 of ρ0 relative to the maximally mixed state, where S2 is the sandwiched 2-Rényi relative entropy and b = 1/(2 ln(2)) ≈ 0.72.",
+     "anchor": "Theorem 3, Section II.C.4, p.12-13",
+     "quotes": [
+      "Theorem 3 (Noise-induced concentration).",
+      "we have µ = 1, and",
+      "F (q, L) = (8 ln 2)γnqb(L+1)S2",
+      "where S2(·∥·) denotes the sandwiched 2-Rényi relative entropy and b = 1/(2 ln(2)) ≈ 0.72."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statement quoted; proved in Appendix G.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The text layer prints qb(L+1) flat; it is q to the power b(L+1)."
+    },
+    {
+     "id_suggestion": "thanasilp-theorem3-state-concentration",
+     "value": "The authors state that the noisy data-encoded quantum state concentrates towards the maximally mixed state, with a bound exponential in the number of layers L plus one.",
+     "anchor": "Theorem 3, Section II.C.4, p.13; Appendix G, p.58",
+     "quotes": [
+      "Additionally, the noisy data-encoded quantum state ρ˜(x) concentrates towards the maximally mixed state as",
+      "is exponential in the number of layers L for both the fidelity and projected quantum kernels."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The bound of Eq. (34) could not be quoted from the text layer.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-theorem3-deterministic-bound",
+     "value": "The authors state that the noise-induced concentration bounds are deterministic due to the noise acting independently of the input data.",
+     "anchor": "Theorem 3 discussion, Section II.C.4, p.13",
+     "quotes": [
+      "the noise-induced concentration bounds here are deterministic due to the noise acting independently of the input data."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author statement beside Theorem 3.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-theorem3-poly-layers-exponential",
+     "value": "The authors state that, when the number of layers L scales polynomially with the number of qubits n, F (q, L) decays exponentially in the number of qubits, and that the exponential decay persists for all q < 1 with different noise values giving different decay rates.",
+     "anchor": "Theorem 3 discussion, Section II.C.4, p.13",
+     "quotes": [
+      "number of layers L scales polynomially with the number of qubits n, F (q, L) decays exponentially in the number of qubits.",
+      "persists for all q < 1 and different values of noise characteristics only lead to different exponential decay rates."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author reading of Theorem 3.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-fig8-noise-numerics",
+     "value": "The authors report that for the MNIST dataset with Ns = 40 and n = 8 they observe exponential concentration with L, stronger for higher noise levels, in agreement with Theorem 3.",
+     "anchor": "Figure 8, Section II.C.4, p.13",
+     "quotes": [
+      "We observe exponential concentration with L, with the concentration stronger for higher noise levels q, in agreement with Theorem 3.",
+      "We use the MNIST dataset with Ns = 40 and n = 8."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one simulation.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-fig8-noise-sim-limit",
+     "value": "The authors state that in their numerical simulations noise only acts before and after single-qubit gates and entangling gates are assumed noiseless, so in real experiments they expect the noise to dominate at a faster pace.",
+     "anchor": "Section II.C.4, p.13",
+     "quotes": [
+      "We note that in our numerical simulations, noise only acts before and after single-qubit gates and we assume noiseless implementations of entangling gates.",
+      "Therefore, in real experiments, where gate fidelity of entangling gates is generally worse than single-qubit gates, we expect the noise to dominate at a faster pace."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state the limit of their own noise simulations.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-error-mitigation-cannot-resolve",
+     "value": "The authors argue in Appendix H that the exponential concentration cannot be resolved with current common error mitigation techniques (Zero-Noise Extrapolation, Clifford Data Regression, Virtual Distillation, Probabilistic Error Cancellation), a significant barrier to implementing quantum kernel methods on near term hardware.",
+     "anchor": "Section II.C.4, p.13; Appendix H, p.60-61",
+     "quotes": [
+      "the exponential concentration cannot be resolved with current common error mitigation techniques",
+      "noise-induced concentration results poses a significant barrier to the successful implementation of quantum kernel methods on near term hardware."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An argument by adaptation of a cited result, not a new proof.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-supthm1-em-concentrates-cited",
+     "value": "The paper restates a cited result (Theorem 1 and Corollary 1 in Ref. [32]) that, for a circuit of Lσ layers with local depolarizing noise before and after each layer, the expectation value estimated in an error mitigation protocol exponentially concentrates on a state-independent fixed point with increasing circuit depth.",
+     "anchor": "Supplemental Theorem 1, Appendix H, p.61",
+     "quotes": [
+      "Supplemental Theorem 1 (Theorem 1 and Corollary 1 in Ref. [32]).",
+      "Under these conditions, Eσ,A,M,k exponentially concentrates on a state-independent fixed point with increasing circuit depth as"
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A cited result, restated in this paper.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-error-mitigation-small-l-limit",
+     "value": "The authors state that for small L they do not rule out that error mitigation can indeed offer improvements, and that, as found in Ref. [32], even at fixed system size error mitigation can often impair resolvability compared to applying no error mitigation at all.",
+     "anchor": "Appendix H, p.61",
+     "quotes": [
+      "We note that, for small L we do not rule out that error mitigation can indeed offer improvements.",
+      "However, as found in Ref. [32], even when considering fixed system size, error mitigation can often impair resolvability compared to applying no error mitigation at all."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state the limit of their error mitigation argument.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-target-alignment-nonconvex",
+     "value": "The authors state that, unlike the training of the model itself, the loss function for training the embedding with the kernel target alignment is generally non-convex.",
+     "anchor": "Section II.D, p.14",
+     "quotes": [
+      "Crucially, unlike the training of the model itself, the associated loss function for training the embedding is generally non-convex."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author statement without a proof in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-proposition4-target-alignment",
+     "value": "Proposition 4 states that, for an arbitrary parameterized kernel and a binary classification training set with labels plus or minus one, the probability that the kernel target alignment deviates from its mean is approximately bounded by M times the sum of the kernel variances over the training pairs, divided by the squared deviation; if those variances vanish exponentially, the target alignment landscape is exponentially flat and untrainable with a polynomial number of shots.",
+     "anchor": "Proposition 4, Section II.D, p.14; Appendix I, p.63-65",
+     "quotes": [
+      "Proposition 4 (Concentration of kernel target alignment).",
+      "for binary classification with yi = ±1. The probability that the kernel target alignment TA(θ) (defined in Eq. (36)) deviates from its mean value is approximately bounded as",
+      "the parameter landscape of TA(θ) becomes exponentially flat and hence TA(θ) is untrainable with a polynomial number of measurement shots."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The statement is called 'approximately bounded' and its constant M could not be quoted from the text layer.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The proof line (I42) reads 8 + Ns2 9(Ns − 1)2 + 16 4Ns while the stated M in the main text shows Ns cubed in the numerator (8+Ns3); the text layer prints the exponents flat, so this may be a typographical slip. It does not change the qualitative conclusion."
+    },
+    {
+     "id_suggestion": "thanasilp-target-alignment-same-features-as-bp",
+     "value": "The authors state that the features deemed detrimental for trainability in QNNs, such as deep unstructured circuits and global measurements, also lead to barren plateaus for kernel target alignment training.",
+     "anchor": "Section II.D, p.14; Appendix J, p.65",
+     "quotes": [
+      "Namely, features that are deemed detrimental for trainability in QNNs such as deep unstructured circuits [20, 25] and global measurements [21] also lead to BPs here.",
+      "While the kernel concentration in the previous sections happens due to the input data, here the training flat landscape is due to the variational part of the parameterized data embedding."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author reading of Supplemental Theorems 2 to 4 and Proposition 7.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-fig9-target-alignment-numerics",
+     "value": "The authors report that, with a single layer of parameterized single-qubit rotations around the y-axis followed by a single layer of HEE, 500 random initializations of θ and the hypercube dataset with Ns = 10, the variance of TA(θ) exponentially concentrates as n grows, because the parametrized block acts globally on all qubits.",
+     "anchor": "Figure 9, Section II.D, p.14",
+     "quotes": [
+      "for 500 random initialization of the parameters",
+      "As expected, since the parametrized block acts globally on all qubits, TA(θ) exponentially concentrates when one averages over the trainable parameters θ.",
+      "Here we use the hypercube dataset with Ns = 10."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one simulation.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-supthm2-parameterized-expressivity",
+     "value": "Supplemental Theorem 2 gives a concentration bound over the variational parameters θ for the parametrized fidelity and projected quantum kernels, in terms of the expressivity of the ensemble of parametrized unitaries for a given input x.",
+     "anchor": "Supplemental Theorem 2, Appendix J 1, p.65-66",
+     "quotes": [
+      "Supplemental Theorem 2. Consider the parametrized fidelity quantum kernel and the parametrized projected quantum kernel defined in Eq. (4) associated with the parametrized data embedding U (x, θ)."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The bound of the theorem could not be quoted from the text layer.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-supthm3-parameterized-entanglement",
+     "value": "The authors state that the entanglement generated through the parametrized data embedding can have a negative impact on the projected quantum kernels, and that Supplemental Theorem 3 generalizes Theorem 2 to the parametrized projected quantum kernel.",
+     "anchor": "Supplemental Theorem 3, Appendix J 2, p.66",
+     "quotes": [
+      "We show that the entanglement generated via the parametrized data embedding can have a negative impact on the projected quantum kernels.",
+      "Particularly, the following theorem generalizes Theorem 2 for the parametrized projected quantum kernel.",
+      "Supplemental Theorem 3. Consider the parametrized projected"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The full statement could not be quoted from the text layer.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-supprop7-parameterized-global",
+     "value": "Supplemental Proposition 7 states that, for the parametrized fidelity kernel with embedding U(x, θ) = Ud(x)Up(θ), the variance over θ of the kernel is bounded by four times the larger of the variances of the two real expectation values aR and aI; the authors state that if aR and aI exhibit barren plateaus then the kernel will also.",
+     "anchor": "Supplemental Proposition 7, Appendix J 3, p.67",
+     "quotes": [
+      "Varθ[κθF Q(x, x′)] ⩽ 4max(Varθ[aR], Varθ[aI ]) ,",
+      "It follows from Supplemental Proposition 7 that if aR and aI exhibit barren plateaus (with respect to their implicit θ dependence), then κθF Q(x, x′) will also exhibit a barren plateau."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The statement and the proof state different constants, so the proved form is uncertain.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The proof ends with a bound of 16max(Varθ[aR], Varθ[aI ]) (line J16) while the statement (J7) gives 4max(...). The constant differs by a factor of four; the qualitative conclusion is unchanged."
+    },
+    {
+     "id_suggestion": "thanasilp-supthm4-parameterized-noise",
+     "value": "Supplemental Theorem 4 states that, for the L-layered parametrized data embedding with layerwise Pauli noise of characteristic noise parameter q ⩽ 1, the same bounds as in the noise-induced concentration theorem of the main text hold for the noisy parametrized fidelity and projected kernels.",
+     "anchor": "Supplemental Theorem 4, Appendix J 4, p.68",
+     "quotes": [
+      "Supplemental Theorem 4. Consider the L-layered parametrized data embedding defined in Eq. (J17) with input state",
+      "ρ0 and the layer-wise Pauli noise model defined Eq. (28) with characteristic noise parameter q ⩽ 1."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statement and conditions quoted; proof is that of the noise theorem with the state replaced.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The main-text noise theorem requires q < 1 and Supplemental Theorem 4 allows q ⩽ 1."
+    },
+    {
+     "id_suggestion": "thanasilp-supthm14-hypothesis-testing-lemmas",
+     "value": "Supplemental Lemma 1 bounds the probability of correctly deciding between two distributions from a single sample by one half plus a term in the one-norm between them; Supplemental Lemma 2 states that the one-norm between the N-fold product distributions is at most N times the one-norm between the distributions.",
+     "anchor": "Supplemental Lemma 1, Appendix B 1, p.20-21; Supplemental Lemma 2, Appendix B 2, p.21",
+     "quotes": [
+      "Supplemental Lemma 1. Consider two probability distributions P and Q over some finite set of outcomes I.",
+      "The probability of correctly deciding the true hypothesis is upper bounded as",
+      "Supplemental Lemma 2. The 1-norm between discrete product distributions P⊗N and Q⊗N can be upper bounded as",
+      "∥P⊗N − Q⊗N ∥1 ⩽ N ∥P − Q∥1 ."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statements quoted; proofs given in Appendix B.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "method",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-supprop1-binary-hypothesis-bound",
+     "value": "Supplemental Proposition 1 states that, for N samples drawn from one of two binary distributions that differ by a perturbation ε, the probability of correctly deciding which one is upper bounded by one half plus a term proportional to N times the absolute value of ε; the 1-norm between the two distributions equals 2|ε|.",
+     "anchor": "Supplemental Proposition 1, Appendix B 2, p.22",
+     "quotes": [
+      "Supplemental Proposition 1. Consider two binary probability distributions P0 = (p0, 1 − p0) and Pε = (pε, 1 − pε) where pϵ = p0 + ε.",
+      "and explicit evaluation shows that ∥P0 − Pϵ∥1 = 2|ε|."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statement and conditions quoted; proved in Appendix B 2.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "method",
+     "reader_inference": "The proof of this proposition gives N times the 1-norm divided by 4 and so N|ε|/2; later proofs write N|ε|/4 (Eq. C72) and N s /4 for a SWAP kernel value s (Eq. C35). The constants differ but the exponential scaling is unaffected."
+    },
+    {
+     "id_suggestion": "thanasilp-def2-def3-indistinguishability",
+     "value": "Definition 2: two distributions P and Q are statistically indistinguishable with N samples if no binary hypothesis test can be passed with probability at least 0.51; the authors state the threshold 0.51 is arbitrarily chosen to be close to random guessing. Definition 3 calls Φ(MP) and Φ(MQ) statistically indistinguishable outputs when P and Q are indistinguishable under N samples.",
+     "anchor": "Definition 2, Appendix C 1 b, p.28; Definition 3, p.30",
+     "quotes": [
+      "Two probability distributions P and Q are statistically indistinguishable with N samples if a binary hypothesis test cannot be passed with probability at least 0.51.",
+      "Note that the threshold 0.51 in the definition is arbitrary chosen to be close to that of random guessing.",
+      "Definition 3 (Statistical indistinguishability (of outputs)).",
+      "Consider a map Φ : RN → RM (with M being the dimension of the output) and two distributions P and Q which are statistically indistinguishable under N samples according to Definition 2.",
+      "We say that Φ(MP ) and Φ(MQ) are statistically indistinguishable outputs."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper's own definitions, Appendix C 1 b.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "method",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-suplemma3-swap-indistinguishable",
+     "value": "Supplemental Lemma 3 states that, if the fidelity kernel exponentially concentrates to an exponentially small value, then with exponentially high probability over input pairs the SWAP-test outcome distribution for the kernel value and the uniform distribution P0 are statistically indistinguishable for large problem sizes with a polynomial number of samples.",
+     "anchor": "Supplemental Lemma 3, Appendix C 1 b, p.28-29",
+     "quotes": [
+      "Supplemental Lemma 3. Suppose that the fidelity quantum kernel",
+      "with exponentially high probability over input data pairs (x, x′), the distributions P0 and PκFQ(x,x′) are statistically indistinguishable for large problem sizes with a polynomial number of samples N (as per Definition 2)."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statement and conditions quoted; proved on p.29.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-fig13-loschmidt-zero-ratio",
+     "value": "The authors report that, for Loschmidt Echo estimation with Ns = 25 and a tensor-product Ry embedding, achieving a fixed ratio of non-zero values (e.g. about 0.75) requires exponentially many measurement shots, and that at 30 and 40 qubits all of the estimates are zero even with 2 × 106 shots per kernel value (two times ten to the sixth).",
+     "anchor": "Figure 13, Appendix C 1 c, p.32",
+     "quotes": [
+      "Here the training data size is Ns = 25.",
+      "in order to achieve a fixed ratio of non-zero values (e.g. ∼ 0.75), exponentially many measurement shots are required",
+      "Particularly, at 30 and 40 qubits, all of the estimates are zero even with 2 × 106 shots per kernel value."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one simulation.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-fig13-swap-success-ratio",
+     "value": "The authors report that for kernel values estimated with SWAP tests, with a binomial hypothesis test at p-value below 0.01, the number of measurement shots needs to scale at least exponentially with the number of qubits to maintain a constant success ratio.",
+     "anchor": "Figure 13, Appendix C 1 c, p.32",
+     "quotes": [
+      "We plot the ratio of the estimates that pass the binomial test (with p-value below 0.01) as a function of qubits and measurement shots.",
+      "to maintain a constant success ratio the number of measurement shots needs to scale at least exponentially with the number of qubits."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one simulation.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-suplemma45-projected-indistinguishable",
+     "value": "Supplemental Lemma 5 states that, if the 2-norm distance between the reduced data encoding states exponentially vanishes, then with probability exponentially close to 1 the tomography-strategy outcome distribution is statistically indistinguishable from the uniform distribution P0 = {1/2, 1/2}, and the local-SWAP-strategy distribution is statistically indistinguishable from the fixed distribution {3/4, 1/4}; Supplemental Lemma 4 states that the projected kernel then exponentially concentrates.",
+     "anchor": "Supplemental Lemma 4, Appendix C 2 a, p.34; Supplemental Lemma 5, p.34",
+     "quotes": [
+      "Supplemental Lemma 4. Given that the Eq. (C53) is satisfied, it follows that the projected quantum kernel exponentially concentrates",
+      "Supplemental Lemma 5. Assume the 2-norm distance between the reduced data encoding states exponentially vanishes as in Eq. (C53).",
+      "is statistically indistinguishable (as per Definition 2) from the data independent uniform distribution P0 = {1/2, 1/2} in Eq. (C32)",
+      "is statistically indistinguishable from a data-independent fixed distribution P˜0 = {3/4, 1/4}",
+      "(with the probability exponentially close to 1)"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statements quoted with their conditions; proved on p.38-42.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-supprop3-supcor3-projected-gram",
+     "value": "Supplemental Corollary 3 states that, for kernel ridge regression with the projected kernel estimated by the SWAP test or by tomography under the assumption of Supplemental Lemma 5, with probability exponentially close to 1 the estimated Gram matrix, the optimal parameters and the model prediction on an unseen input are statistically indistinguishable from input-data-independent random quantities.",
+     "anchor": "Supplemental Proposition 3, p.35; Supplemental Corollary 3, p.36",
+     "quotes": [
+      "Supplemental Corollary 3. Consider a kernel ridge regression task with the projected quantum kernel, a squared loss function",
+      "Given that the kernel value is estimated using either the SWAP test or tomography strategies and under the same assumption as in Supplemental Lemma 5",
+      "with probability exponentially close to 1",
+      "The model prediction on an unseen input data x is statistically indistinguishable from the input data independent random variable"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statement and conditions quoted; proved on p.42-45.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-fig14-projected-shots-exponential",
+     "value": "The authors report that for the projected kernel with Ns = 25 and a maximally expressive embedding, to obtain a fixed success ratio an exponential number of measurement shots are required to have a significant increase in the ratio, for both the local SWAP and the tomography strategies.",
+     "anchor": "Figure 14, Appendix C 2 b, p.36-37",
+     "quotes": [
+      "Here, we consider a training dataset of size Ns = 25 and the data embedding is chosen such that it maps a classical input to a maximally expressive state",
+      "In either case, we can see that to obtain a fixed success ratio an exponential number of measurement shots are required to have a significant increase in the ratio."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one simulation.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-fig15-projected-generalization",
+     "value": "The authors report, for a 12-qubit simulation with Ns = 200 and each kernel value estimated with N = 1000, that with exact kernel values the model generalizes better with increasing data, whereas with SWAP or tomography estimated kernel values generalization does not get better with increasing training data, and the training errors are perfect in all cases.",
+     "anchor": "Figure 15, Appendix C 2 b, p.37-38",
+     "quotes": [
+      "More practical matters of trainability and generalizability are numerically studied in Fig. 15 for a 12-qubit simulation.",
+      "Here, we consider a training dataset of size Ns = 200 where each individual input data is mapped to a maximally expressive state leading to exponential concentration.",
+      "generalization does not get better with increasing training data.",
+      "Lastly, we observe perfect training errors in all cases.",
+      "estimated with N = 1000 by either SWAP or tomography strategies"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one simulation.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-supprop4-cor4-state-indistinguishability",
+     "value": "Supplemental Proposition 4 states that, with m copies of one of two states processed coherently, the probability of a correct decision is upper bounded by one half plus a term proportional to m times the one-norm distance; Supplemental Corollary 4 states that two states exponentially close in the one-norm are indistinguishable even if a polynomial number of copies can be processed coherently.",
+     "anchor": "Supplemental Proposition 4, Appendix C 3, p.45; Supplemental Corollary 4, p.46",
+     "quotes": [
+      "Supplemental Proposition 4.",
+      "Given that m copies of either ρ or σ are provided to us and we are allowed to coherently process all of them at the same time, the probability of making right decision which state is given to us is upper bounded by",
+      "Supplemental Corollary 4.",
+      "The quantum states ρ and σ are indistinguishable even if a polynomial number of copies can be processed coherently."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statement and conditions quoted; proofs given in Appendix C 3.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-multicopy-error-mitigation-no-help",
+     "value": "The authors state that, in the presence of noise, error mitigation techniques using multiple copies of the states cannot be used to avoid the data-independence of the solution that results from exponential concentration.",
+     "anchor": "Appendix C 3, p.46",
+     "quotes": [
+      "Crucially, this implies that in the presence of noise any error mitigation techniques using multiple copies of the states to reduce the effect of noise cannot be used to avoid the data-independence of the solution which results from exponential concentration."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author inference from Supplemental Corollary 4.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-supprop5-shots-exponential",
+     "value": "Supplemental Proposition 5 states that, if X(α) is exponentially concentrated to a fixed point (deterministically or probabilistically) and the observable has bounded operator norm, the number of shots needed to resolve X(α) from another value scales exponentially in the number of qubits; Supplemental Corollary 5 states that resolving each off-diagonal element of the Gram matrix from the fixed matrix K0 needs a number of shots that scales exponentially in n and quadratically in Ns.",
+     "anchor": "Supplemental Proposition 5, Appendix C 4, p.46; Supplemental Corollary 5, p.47",
+     "quotes": [
+      "Supplemental Proposition 5. Assume that X(α) can be estimated as an expectation value of some observable O.",
+      "In addition, if X(α) is exponentially concentrated to a fixed point µ according to Definition 1 (either deterministically or probabilistically), the number of shots scales as",
+      "under the assumption ∥O∥∞ ∈ O(1).",
+      "Supplemental Corollary 5. Assume that the fidelity quantum",
+      "Then, the number of measurement shots N required to resolve each off-diagonal matrix element of the"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The asymptotic expressions could not be quoted from the text layer, which splits them across lines.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The text layer prints the scaling as N in Ω(b2n / ε2) and Ω(Ns2 b2n / ε2), flat; these read as b to the power 2n and Ns squared."
+    },
+    {
+     "id_suggestion": "thanasilp-classical-shadows-limit",
+     "value": "The authors state that one may be able to reduce the quadratic scaling in Ns of the shot count using classical shadow protocols, but that the exponential scaling in the number of qubits cannot be removed since it already occurs when measuring one element of the Gram matrix.",
+     "anchor": "Appendix C 4, p.48",
+     "quotes": [
+      "one may be able to reduce the quadratic scaling in Ns in the measurement shot scaling in Supplemental Corollary 5 using classical shadow protocols",
+      "However, the exponential scaling in the number of qubits n cannot be removed as this already happens at the level of measuring one element of the Gram matrix."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state the limit of what classical shadows can reduce.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-no-concentration-necessary-condition",
+     "value": "The authors state that the absence of exponential concentration is a necessary condition to enable the potential of quantum kernels.",
+     "anchor": "Appendix C 4, p.48",
+     "quotes": [
+      "Thus, the absence of exponential concentration is a necessary condition to enable the potential of quantum kernels."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author conclusion.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-supplemma78-pauli-coefficients",
+     "value": "Supplemental Lemma 7 states that the p-norm of the Pauli-coefficient operator of a state is invariant under unitary transformation of the state; Supplemental Lemma 8 states that under the local Pauli noise channel the 2-norm of the new Pauli-coefficient operator is at most q times the 2-norm before the noise.",
+     "anchor": "Supplemental Lemma 7, Appendix G, p.56; Supplemental Lemma 8, p.56",
+     "quotes": [
+      "Supplemental Lemma 7 (Pauli coefficients under unitary transformations). Consider the Pauli decomposition of a state ρ that takes the form in Eq. (G1). ∥a · σ∥p is invariant under the unitary transformation ρ → U ρU †.",
+      "Supplemental Lemma 8 (Pauli coefficients under noise channels).",
+      "∥a′ · σ∥2 ⩽ q∥a · σ∥2 , where a′ are the new Pauli coefficients after the action of noise."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statements quoted; proofs given in Appendix G.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-supplemma9-renyi-contraction-cited",
+     "value": "Supplemental Lemma 9, adapted from Supplemental Lemma 6 of Ref. [28], bounds the sandwiched Rényi relative entropy of order two of a state after the local Pauli noise channel, relative to the maximally mixed state, by q to the power b times that of the input state; the proof applies a cited contraction result of Ref. [95].",
+     "anchor": "Supplemental Lemma 9, Appendix G, p.56-57",
+     "quotes": [
+      "Supplemental Lemma 9 (Supplemental Lemma 6 from Ref. [28], adapted). Consider a quantum state ρ under the action of the local Pauli noise channel N = N1 ⊗ ... ⊗ Nn where each Nj acts on qubit j according to Eq. (29).",
+      "This result is a direct consequence of Corollary 5.6 of Ref. [95]."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A cited result adapted from other work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "In Theorem 3 the paper states b = 1/(2 ln(2)), about 0.72."
+    },
+    {
+     "id_suggestion": "thanasilp-suplemma11-variance-of-product",
+     "value": "Supplemental Lemma 11 states that, for two correlated random variables X and Y, Var[XY ] ⩽ 2Var[X]|Y 2|max + 2(E[X])2Var[Y ], where |Y 2|max is the maximum possible value of Y squared.",
+     "anchor": "Supplemental Lemma 11, Appendix I, p.62",
+     "quotes": [
+      "Supplemental Lemma 11 (Variance of product). Given two correlated random variables X and Y , we have",
+      "Var[XY ] ⩽ 2Var[X]|Y 2|max + 2(E[X])2Var[Y ] ,"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "Statement quoted; proof follows on p.62.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "method",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-suplemma12-variance-inverse-sqrt",
+     "value": "Supplemental Lemma 12 gives an upper bound on the variance of the reciprocal of the square root of X for a positive bounded random variable X whose minimum value is strictly non-zero, in terms of Var[X], |X|min and |X|max.",
+     "anchor": "Supplemental Lemma 12, Appendix I, p.62",
+     "quotes": [
+      "Supplemental Lemma 12. Given a positive bounded random variable X, whose minimum value |X|min is strictly non-zero, and whose maximum value is |X|max. Then, the following inequality holds"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The inequality itself could not be quoted from the text layer.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "method",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-related-work-first-observed",
+     "value": "The authors state that the observation that the fidelity quantum kernel could lead to poor generalization was first made in Ref. [6], which gave a rigorous generalization bound and numerical evidence up to 30 qubits, and that similar numerical evidence was provided more recently in Ref. [88].",
+     "anchor": "Appendix A 1, p.19; Section I, p.2",
+     "quotes": [
+      "The observation that using fidelity quantum kernel could lead to poor generalization was first made in Ref. [6].",
+      "This work also provided numerical evidence of this observation for up to 30 qubits.",
+      "Similar numerical evidence was provided more recently in Ref. [88]."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A result the paper attributes to other work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-related-work-rescaling-no-advantage",
+     "value": "The authors state that re-scaling the input data with a hyperparameter can avoid expressivity-induced concentration, but that Ref. [88] showed with numerical simulations of up to 20 qubits that this approach is unlikely to provide any quantum advantage over classical models.",
+     "anchor": "Appendix A 3, p.20",
+     "quotes": [
+      "it was shown later in Ref. [88] with numerical simulations of up to 20 qubits that this approach is unlikely to provide any quantum advantage over classical models."
+     ],
+     "kind": "cited",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A result the paper attributes to other work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-related-work-fisher-kernel-linear-depth",
+     "value": "The authors state that, for the quantum Fisher kernel proposed in Ref. [89], extending the layers to linear depth still leads to a highly expressive embedding and exponential concentration.",
+     "anchor": "Appendix A 3, p.20",
+     "quotes": [
+      "Ref. [89] proposed a new type of quantum kernel known as the quantum Fisher kernel.",
+      "We note that extending the layers to linear depth still leads to a highly expressive embedding and exponential concentration."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author claim without a derivation in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-related-work-shot-noise-advantage-kept",
+     "value": "The authors state that Ref. [8] proved a quantum advantage for a quantum support vector machine with a fidelity kernel on a task engineered from the discrete log problem, that the advantage remains in the presence of shot noise, and that Ref. [16] analytically showed robustness to shot noise in the absence of exponential concentration under a polynomially large class separation.",
+     "anchor": "Appendix A 4, p.20",
+     "quotes": [
+      "Ref. [8] proved a quantum advantage for a quantum support vector machine using a fidelity quantum kernel for solving a particular classification task where the dataset is engineered based on the discrete log problem.",
+      "Importantly, the advantage remains in the presence of shot noise.",
+      "In Ref. [16], the effect of shot noise in quantum support vector machines was studied for an arbitrary classification task.",
+      "It was analytically shown that in the absence of exponential concentration and under the assumption that a separation between two classes is polynomially large the performance of a kernel model is robust against shot noise."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A result the paper attributes to other work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-guidance-problem-inspired-embeddings",
+     "value": "The authors state that their work on embedding-induced concentration suggests problem-inspired embeddings should be used over problem-agnostic embeddings, which are typically highly expressive and entangling, and that their results on noise-induced concentration serve as a warning against using deep encoding schemes in the near term.",
+     "anchor": "Section I, p.2",
+     "quotes": [
+      "Our work on embedding-induced concentration suggests that problem-inspired embeddings should be used over problem-agnostic embeddings (which are typically highly expressive and entangling).",
+      "our results on noise-induced kernel concentration serve as a warning against using deep encoding schemes in the nearterm."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author recommendation.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-kernels-similar-barrier-to-bp",
+     "value": "The authors argue that quantum kernel methods experience a barrier similar to barren plateaus, and state that the efficient evaluation of quantum kernels cannot always be taken for granted.",
+     "anchor": "Section I, p.1-2",
+     "quotes": [
+      "Here we argue that quantum kernel methods experience a similar barrier to barren plateaus.",
+      "This indicates that the efficient evaluation of quantum kernels cannot always be taken for granted."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author argument by analogy.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-abstract-numerics-and-training-embedding",
+     "value": "The authors state that, for classical data, training a parametrized data embedding with a kernel alignment method is also susceptible to exponential concentration, and that their results are verified through numerical simulations for several QML tasks.",
+     "anchor": "Abstract, p.1",
+     "quotes": [
+      "Lastly, we show that when dealing with classical data, training a parametrized data embedding with a kernel alignment method is also susceptible to exponential concentration.",
+      "Our results are verified through numerical simulations for several QML tasks."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The abstract's summary of Proposition 4 and the numerics.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "thanasilp-data-code-on-request",
+     "value": "The authors state that the data generated and analyzed in the study, and the code used, are available from the corresponding author upon reasonable request, and not in a public repository.",
+     "anchor": "Sections IV and V, p.15",
+     "quotes": [
+      "Data generated and analyzed during the current study are available from the corresponding author upon reasonable request.",
+      "Code used for the current study is available from the corresponding author upon reasonable request."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The paper's own statement of data and code availability.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "method",
+     "reader_inference": ""
+    }
+   ]
+  }
+ ],
+ "read_sha256": "06d3bdddf68f42d923806deb43c7ab1a142f9fe74893b63c5357e7ddfe9d75f7"
+}

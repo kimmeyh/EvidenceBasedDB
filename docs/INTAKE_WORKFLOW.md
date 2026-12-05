@@ -14,11 +14,11 @@ The counts in the dated sections below are snapshots as of their own dates.
 <!-- doc_counts: begin (written by scripts/doc_counts.py; do not edit by hand) -->
 Counts from the store as of 2026-12-04, printed by `scripts/doc_counts.py` (never typed):
 
-- Assertions: 43,404 (HIGH 13,412, MODERATE 130, LOW 29,859, VERY-LOW 1, UNGRADED 2).
-- HIGH by the basis it started from: the paper's own setup 4,161; the paper's own definition 2,911; the paper's own stated limit 2,445; the paper's own proved result 1,756; the paper's own scope 1,600; a result proved in the paper 367; other 172.
-- LOW by the basis it started from: an empirical result from one study 9,159; the authors' own claim 8,555; a claim the source cites from other work 6,160; a theoretical result 4,565; vendor primary documentation of its own product 862; a statement about the field 389; the authors' own claim or a claim they cite 129; other 40.
-- Papers and other sources: 2,375 (read 1,854, seen 521).
-- Ledger groups: 971; with a read file 247; with a review file 234.
+- Assertions: 46,738 (HIGH 14,178, MODERATE 130, LOW 32,427, VERY-LOW 1, UNGRADED 2).
+- HIGH by the basis it started from: the paper's own setup 4,503; the paper's own definition 3,072; the paper's own stated limit 2,553; the paper's own proved result 1,803; the paper's own scope 1,708; a result proved in the paper 367; other 172.
+- LOW by the basis it started from: an empirical result from one study 9,736; the authors' own claim 9,438; a claim the source cites from other work 6,997; a theoretical result 4,767; vendor primary documentation of its own product 919; a statement about the field 404; the authors' own claim or a claim they cite 126; other 40.
+- Papers and other sources: 2,375 (read 1,855, seen 520).
+- Ledger groups: 971; with a read file 265; with a review file 247.
 <!-- doc_counts: end -->
 
 ## 1. The one rule
@@ -5300,6 +5300,57 @@ runs.
 - **Prompts**: `manifests/sprint20_f114_reads/READER_PROMPT.md` and
   `REVIEW_PROMPT.md`, Sprint 19's with the web-page image rule
   (`tests/test_reader_prompts.py`, proven red on Sprint 19's prompt).
+- **The reads**: all 61 read and checked, 0 problems
+  (`sprint13_g_check.py --sprint15 --free-ids`). Two bundle gaps were
+  found during the reads: the MPN_QFC figure was fetched after its
+  bundle was written, and the first bundles left out the images and
+  `eqcdirect.py`; each reader was given the missing files directly.
+- **g289-r1 (Zhang 2025, 287 pages)** was read in 20 chunks. Its joined
+  file (about 600 KB, 660 assertions, 79 figures) is too large for one
+  Write, so a fixer subagent corrected every chunk with Write and a
+  scratch script joined them by concatenation only (it changes no
+  assertion and refuses a duplicate id). Its review was split into 4
+  page ranges, one reviewer each.
+- **The reviews**: one Sonnet 5.5 reviewer a group, in background
+  subagents, under `REVIEW_PROMPT.md`. Five reviewers read only the
+  passages around their items (g212-r1, g289-r1 parts 2 and 4, g237-r2's
+  Boxes 11 to 14, g173-r1's p.14) or skipped a table (g239-r1's Table 1)
+  or part of a bundle (g857). Each was sent back to read in full. One
+  full re-read changed a grade (`mohseni-fh-workflow-360-qpe-iterations`,
+  HIGH to LOW), and the launch message now says a partial read is sent
+  back. Reviewers that met a garbled line or a figure were sent to the
+  rendered page; g250-r1's O(n log n) is O(n log^2(sqrt(n))) on the
+  image.
+- **Second reads** (g848-r1, g851-r1, g854-r1, g860-r1) are finalized
+  with `--store` on a copy of the store taken before any F114 apply,
+  because `applied()` sees the first read's full-read note on the shared
+  stored rows.
+- **Sign-off**: `result_type_fix` on 45 items in 20 groups whose reader typed a
+  stated limit or a setup statement as "measured"; `value_replace` where
+  the text layer lost a symbol (g917's Theorem 1 square roots and
+  Proposition 3's initial state; g908's 2^32 printed as 232), each then
+  graded as its reviewer named; `claim_type_fix` for a problem definition
+  and a page-scope statement typed as vendor claims (g224-r1, g848-r1);
+  one extra quote (g272-r2).
+- **Certainty changes for the team lead**: 17 items in 13 groups (q10 to
+  q13), and the open-problems rule (q9). Paper errors the reviewers found
+  (for example g165-r1's precision-recall curves captioned as ROC curves,
+  g248-r1's Theorem 8, g255-r1's Theorem 1 bound above 1) are recorded
+  in the reviews' `why` text, not as assertions.
+- **Two applies, not one** (changed from the plan's one apply). The 48
+  reviewed groups were applied on 2026-12-04, before the team lead's
+  answers, because the gate's apply tests stay red while a finalized
+  review is not applied, and no answer changes those 48. Trial on a copy
+  first, then live after a verified backup
+  (`evidence-20261204T211653584665-...db`); 3,371 quotes checked, 48
+  sources read; a second apply wrote nothing. The 13 groups with
+  certainty changes are applied after the answers, the same way.
+- **The gate found three applier defects before the apply**, each fixed
+  with a test proven red: the second reads' reviews clashed with their
+  parents' ("graded HIGH by two groups", and one assertion built twice);
+  a re-run of 7 one-time appliers of Sprints 9 to 13 would have put
+  older quotes back on rows F157 requoted (`REQUOTE_MARK`); and the
+  reviews named Sprint 15's reader tag (`S20_TAG`).
 
 ## 87. F157, one batch: 470 "held in part" HIGH items requoted from their papers (Sprint 20 Task D)
 
@@ -5353,6 +5404,30 @@ outside git, in `D:\Data\Harold\EvidenceBasedDB\work\f157\`.
   reader runs `verify` (`reader_problems`, a test proven red): the same
   check for every item, never naming a control. `check` stays the
   coordinator's.
+- **The result** (`report`, all 19 runs checked, 0 problems): 470 items;
+  459 quotes too short, 6 value says more than the source, 4 quotes hold
+  it, 1 cannot tell. The 459 were applied after a verified backup
+  (`evidence-20261204T194421664978-sprint20-sprint-20-f157-requotes.db`);
+  a second apply wrote nothing. The 6 go to the team lead with their cut
+  values (q7).
+- **The "held" key, final count: wrong on 12 of 38 "held" controls**
+  (r003, r005, r006, r007, r009, r010, r012, r014, r015, r017, r018,
+  r019; r015 borderline, a missing qualifier only). 11 are "quotes too
+  short" and 1 (r010) says more than its paper. From r012 on the readers
+  answered blind (`verify`), and they still found the gap: 6 of 16
+  "held" controls after, 6 of 22 before. So the finding does not come
+  from the readers seeing the key. F146's audit calls about 1 in 3 of
+  its "held" items wrongly when the quotes are fragments; the 12
+  requotes go to the team lead (q8).
+- **Two text-layer cautions, signed off item by item**: in r016,
+  `rle-theorem-2-measurement-bases` quotes a bound whose base is
+  scrambled in the text layer (the verbatim check cannot see the base),
+  and `radio-scope-limit-extended-structure` quotes a run copied from
+  two interleaved columns.
+- **Readers' tool slips**: the r015 and r018 readers first wrote with the
+  Edit tool and then rewrote the whole file with Write; the r012 reader
+  ran `sed -i` on a scratch script and the hook blocked it. No result
+  file was changed by either slip.
 
 ## 88. F154: a meaning-based pair screen, measured (Sprint 20 Task E)
 

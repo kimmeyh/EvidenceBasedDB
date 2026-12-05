@@ -1,0 +1,86 @@
+{
+ "group": "g166-r1",
+ "reviewed_on": "2026-12-04",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "qaib-scope-ibm-only": [
+   "scope",
+   "Section 1, p.4: the authors say they focus solely on IBM's ecosystem and name Rigetti and IonQ as other cloud machines they leave out. Read in context."
+  ],
+  "qaib-ibmqx4-connectivity": [
+   "setup",
+   "Section 1.2.1, pp.12-13 and Fig. 3: the authors state ibmqx4 has 5 qubits and 6 connections, and that a fully connected 5-qubit system would allow 20 CNOT pairs. It is the hardware the paper used. The count of 6 matches Fig. 3."
+  ],
+  "qaib-bv-3bit-not-run-on-hardware": [
+   "stated limit",
+   "Section 3.3, p.23: the authors state they did not run the 3-bit scores on the physical machines because the estimated critical path times exceeded the coherence times. This is a limit on what the hardware test covers. The reader kept result_type measured; the true type is scope or stated limit."
+  ],
+  "qaib-hhl-postselect-ancilla-one": [
+   "setup",
+   "Section 4.4, p.27 (page image checked): 'We post selected the states with |1> in the ancilla qubit', for the 2x2 HHL run with the three b cases. A statement of the paper's own protocol."
+  ],
+  "qaib-shor-full-circuit-too-large": [
+   "stated limit",
+   "Section 5.3, p.32: the authors state the Fig. 17 circuit needs 12 qubits and 196 gates, too large for ibmqx4, so they used a 5-qubit, 11-gate compiled version taken from [127] (Fig. 18). It states what the hardware run does not cover and what it used instead. The reader kept result_type setup; the true type is stated limit."
+  ],
+  "qaib-matrix-verification-not-implementable": [
+   "stated limit",
+   "Section 7.2, p.40: the authors state the qubit count and circuit depth are too large for the algorithm to be implemented on the IBM machines. Read in context after Algorithm 6."
+  ],
+  "qaib-mst-full-algorithm-not-implemented": [
+   "stated limit",
+   "Section 10.2, p.50: the authors did not implement the full algorithm because of space constraints; at least 6 qubits are needed to compare two 3-bit numbers; they hard-coded the oracle for each of eight functions instead (Fig. 30). Read in context."
+  ],
+  "qaib-maxflow-ford-fulkerson-example-flow-5": [
+   "setup",
+   "Section 11.1, pp.51-52, Figs. 31 and 32 (page 51 image checked): the authors work an example on a 4-vertex directed network, and the flow into t is 2 + 3 = 5 (v-t 2/2, w-t 3/3), which matches the stated maximum flow. It is the paper's own worked example, not an experimental result."
+  ],
+  "qaib-layered-graph-not-implementable": [
+   "stated limit",
+   "Section 11.2, p.53: the authors state the circuit size for a full layered graph partition makes it impractical on the IBM machine. Read in context."
+  ],
+  "qaib-maxcut-example-cut-of-five": [
+   "setup",
+   "Section 12.1, p.53 and Fig. 33 (page 54 image checked): a 5-node, 6-edge graph (edges 1-2, 1-3, 2-3, 2-4, 3-5, 4-5) with a maximum cut of 5, as the table of all cut values shows. The paper's own illustrative example."
+  ],
+  "qaib-qaoa-toy-problems-scope": [
+   "stated limit",
+   "Section 12.4, p.62: the authors call the studied instances toy problems and list issues when moving to relevant problems. One issue is that the studied graphs 'would likely not fit' the planar hardware connectivity; the value drops that hedge, which is a small overstatement. The reader kept result_type measured; the true type is stated limit."
+  ],
+  "qaib-qpca-five-qubit-constraint": [
+   "stated limit",
+   "Section 13.2, p.64: given only 5 qubits, preparing many copies of rho is not possible, so the authors use a simpler two-feature purity algorithm (Ref. [71]). It states what the hardware run does not cover. The reader kept result_type setup; the true type is stated limit."
+  ],
+  "qaib-qpca-example-15-houses-two-features": [
+   "setup",
+   "Section 13.1, p.63, Eq. (75): the raw data are bedrooms and square footage for 15 houses from zillow.com, used as the example run later in Section 13.3 (Eqs. 76, 84)."
+  ],
+  "qaib-vqes-not-run-on-hardware": [
+   "stated limit",
+   "Section 16.1, pp.70-71 and Section 16.2, p.73: the authors say they do not use ibmqx4 because the algorithm needs many optimization rounds and queuing times are long, and that the communication bottleneck prevented a hardware implementation. The results are from the Qiskit simulator. It states what the experiment does not cover. The reader kept result_type setup; the true type is stated limit."
+  ],
+  "qaib-ghz-partition-function-one-step-only": [
+   "stated limit",
+   "Section 17.4, p.77: the authors implemented only one step, the 2-qubit QFT, and skipped the quantum ICCC check because the small example meets ICCC by classical calculation. It states what the hardware work does not cover. The reader kept result_type setup; the true type is stated limit."
+  ]
+ },
+ "theory_low": {
+  "qaib-qaoa-optimal-expectation-nondecreasing-in-rounds": "Section 12.2, p.56: a short prose argument (a p-round QAOA with zero angles in the last round equals a (p-1)-round QAOA), not stated as a numbered theorem. The quotes drop its core step and its conditions, which sit in math glyphs. Not a stated and proved result by the rule.",
+  "qaib-two-qubit-state-prep-one-cnot": "Section 18.3, p.81: the count of three 1-qubit gates and 1 CNOT is a construction stated in a sentence and in Fig. 54, not as a numbered theorem. It rests on the general Schmidt circuit of Section 18.2 (pp.79-81), which uses the textbook SVD. The statement is not given its own statement and proof, so it is not graded a proved result."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "result_type_fix": {
+  "qaib-bv-3bit-not-run-on-hardware": "claim",
+  "qaib-shor-full-circuit-too-large": "claim",
+  "qaib-matrix-verification-not-implementable": "claim",
+  "qaib-mst-full-algorithm-not-implemented": "claim",
+  "qaib-layered-graph-not-implementable": "claim",
+  "qaib-qaoa-toy-problems-scope": "claim",
+  "qaib-qpca-five-qubit-constraint": "claim",
+  "qaib-vqes-not-run-on-hardware": "claim",
+  "qaib-ghz-partition-function-one-step-only": "claim"
+ }
+}

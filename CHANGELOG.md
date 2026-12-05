@@ -15,6 +15,28 @@ this project keeps having to replace with a step.
 
 ### 2026-11-30 to 2026-12-04 (Sprint 20, in progress)
 
+- **feat**: Sprint 20 Task A (F114): the 61 reads (60 papers and F163) checked with 0 problems, and their reviews.
+  `manifests/sprint13_g_reads/` gains the group files and `manifests/sprint13_g_reviews/` the finalized reviews (48
+  groups; 13 wait on certainty changes for the team lead, q10 to q13). Sign-off: 45 result-type fixes, 4 values whose
+  symbols the text layer lost, 3 claim-type fixes, 1 extra quote. Partial reviews were sent back to read in full.
+  Task D (F157) results recorded: 459 requoted and applied, 6 values that say more (q7), 12 of 38 "held" controls
+  wrong (q8). Not yet applied: the F114 groups, after the team lead's answers. INTAKE_WORKFLOW.md sections 86 and 87;
+  SPRINT_20_DECISIONS.md q7 to q13
+- **fix**: `full_read_apply.py` refused every apply once the second reads' reviews existed: g848-r1 to g860-r1 grade
+  stored rows their parents graded ("graded HIGH by two groups"), and g860 and g860-r1 both built
+  `qci-fraud-qboost-vs-xgboost-table`. A second read (`part_groups.second_read_parents`) now replaces its parent's
+  review entries and assertions on the ids its read names, and only there (test proven red both ways). Dry run: 41,960
+  assertions from 938 records, 0 refused
+- **fix**: `store.ingest.sync_assertion` kept only a full read's or a Manual Validation's row from an older script, so
+  re-running 7 one-time appliers of Sprints 9 to 13 would have put their older quotes back on rows F157 requoted
+  (their second-apply tests went red). A sync dated before a row's latest requote note (`REQUOTE_MARK`, F152 and
+  F157) is now refused (test proven red); those tests skip requoted rows as they skip full-read ones. Counts block
+  refreshed
+- **fix**: `f117_review.later_prompt` had no Sprint 20 entry, so the 48 reviews were finalized naming Sprint 15's
+  reader tag (the Sprint 19 q10 defect again). `S20_TAG` and `S20_READER` added from
+  `manifests/sprint20_reading_selection.json`; all 48 finalized again. Caught by
+  `test_no_reviewed_group_after_sprint17_names_sprint15s_tag`, red at the gate
+
 - **fix**: Sprint 20 Task D (F157): the readers' own check named the hidden controls. `check` prints "control X:
   answered ..." and readers ran it, so the r010 reader changed a control's class after seeing that line. New
   `verify` subcommand (`reader_problems`): the same check for every item, never naming a control; the prompt now

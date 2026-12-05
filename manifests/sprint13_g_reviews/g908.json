@@ -1,0 +1,100 @@
+{
+ "group": "g908",
+ "reviewed_on": "2026-12-04",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "tacchino-binary-vectors-scope": [
+   "scope",
+   "p.2: the paper restricts i and w to {-1, 1} as in McCulloch-Pitts neurons. The quote is the paper's own scope."
+  ],
+  "tacchino-pm1-encoding-definition": [
+   "definition",
+   "p.2, Eq. 2 and the paragraph after it: the paper defines the states |psi_i> and |psi_w> and says +-1 factors encode m-dimensional vectors in a uniform superposition of the computational basis."
+  ],
+  "tacchino-inner-product-in-last-coefficient": [
+   "proved result",
+   "p.3, Eq. 6: derived in the paper from Eq. 4 (Uw|psi_w> = |m-1>) and the definitions in Eq. 2, giving w.i = m <psi_w|psi_i> = m c_(m-1). The conditions (the Uw definition) are in the text."
+  ],
+  "tacchino-parallel-antiparallel-activate": [
+   "proved result",
+   "p.3: follows in one step from Eq. 6 (c_(m-1) = w.i / m) and the activation probability |c_(m-1)|^2 after Eq. 7. Parallel and anti-parallel give |c|=1, orthogonal gives c=0. The paper calls it a direct consequence of the quadratic probability. Fig. 3d shows the same."
+  ],
+  "tacchino-global-sign-symmetry": [
+   "proved result",
+   "p.3: immediate from Eq. 2. Negating i or w gives -|psi>, and the activation probability |c|^2 does not change. The property belongs to the paper's own encoding and the paper's equations give it."
+  ],
+  "tacchino-bruteforce-worst-case-blocks": [
+   "proved result",
+   "p.4: short counting argument. By the global sign symmetry a sign pattern and its negative are equivalent, so at most m/2 = 2^(N-1) minus signs are needed. Each needs one sign flip block (Eqs. 8 to 10), and the blocks commute. The step is elementary and the paper gives the reason."
+  ],
+  "tacchino-bruteforce-exponential-depth": [
+   "stated limit",
+   "p.4, after Eq. 13: the paper states that its own brute-force strategy is exponentially expensive in circuit depth and needs an exponential number of N-controlled gates. This follows from the 2^(N-1) block count. The paper states it as a limit of that strategy."
+  ],
+  "tacchino-hsgs-iterates-p-to-n": [
+   "definition",
+   "p.4: the paper names and describes the HSGS step by step: the single-qubit Z step, then for p = 2..N the CpZ on the components with exactly p qubits in |1>. 'When p = N all the signs are the desired ones' follows from the stated reason that CpZ leaves lower manifolds unchanged. The paper defines the subroutine for its own use, with the steps taken from [20]."
+  ],
+  "tacchino-hardware-limited-to-n2": [
+   "stated limit",
+   "p.5, start of Numerical results: the authors state they limited the real-device run to N = 2 because of IBM qubit connectivity. It is a limit the paper states on its own experiment. Its true result type is 'setup' or 'scope', not 'measured'."
+  ],
+  "tacchino-tenerife-5-qubit-device": [
+   "setup",
+   "p.6: 'the same algorithm is run on the IBM Q 5 Tenerife quantum processor' [29]. p.7: 'a 5-qubits IBM quantum computer based on superconducting technology'. Both are the paper's own hardware setup."
+  ],
+  "tacchino-all-pairs-tested-n2": [
+   "setup",
+   "p.6: the paper states that the 2-qubit space has 16 possible i and w values and that all combinations of input and weight were tested on the IBM computer (Fig. 3e-f show the 16 x 16 grids). This is the paper's own experimental design."
+  ],
+  "tacchino-2x2-pattern-labels": [
+   "definition",
+   "p.6: the labelling of 2 x 2 patterns by n0n1n2n3 read as a decimal number (Fig. 3a). The quoted list of horizontal, vertical and checkerboard labels follows from it: 3=0011, 12=1100, 5=0101, 10=1010, 6=0110, 9=1001."
+  ],
+  "tacchino-cpz-built-with-hadamards": [
+   "setup",
+   "p.6, end of the Numerical results paragraph on Fig. 3: the paper states how the CpZ gates were built in all three cases (Hadamards on the target before and after the CpNOT). The two quotes join across the page text into one sentence. It is the paper's own gate construction."
+  ],
+  "tacchino-cnot-native-ibm": [
+   "setup",
+   "p.6: the paper states that a CpNOT with p = 1 is a CNOT, which the IBM hardware it used implements natively. This is part of the paper's own gate setup, stated by the authors about the device they ran on. It is not an IBM claim about a product."
+  ],
+  "tacchino-n4-simulated-not-hardware": [
+   "setup",
+   "Coordinator sign-off (2026-12-04): the value is corrected by value_replace as the reviewer named, so the reviewer's own HIGH holds. Reviewer: The setup is right, but the value says '232 possible combinations'. The text layer lost a superscript: the paper means 2^32 (16-bit i and 16-bit w give 2^16 x 2^16). The value as written is a wrong number. The simulator statement itself (N = 4 with the Qiskit circuit simulator, p.6) is a settled setup. Fix the value to 2^32, then this is HIGH on setup."
+  ],
+  "tacchino-generic-states-exponential-gates": [
+   "stated limit",
+   "p.7, Conclusions: the authors state that generic states or unitaries need exponentially many gates and that this could hinder the advantage of QML. They add that it is a general problem of most QML algorithms. It is a caveat the paper states about its own claimed exponential advantage."
+  ],
+  "tacchino-multicontrolled-decomposition-issue": [
+   "stated limit",
+   "p.7, Conclusions: the authors state that, as N grows, decomposing multiply controlled gates into one- and two-qubit gates can cause severe issues. It is a limit of their own method, stated by the paper."
+  ],
+  "tacchino-binary-only-analysis": [
+   "scope",
+   "p.7, Conclusions: the authors state they restricted the whole analysis to binary inputs and weights, mainly for clarity and simplicity. It is the paper's own scope."
+  ],
+  "qml-qperceptron-exponential-cost-limit": [
+   "stated limit",
+   "p.5: 'it still involves an exponential cost in terms of circuit depth or clock cycles ... in the worst case'. p.7: the authors state the exponential cost is a general problem of most QML algorithms and say a version with approximated encoding 'might' be designed. Both quotes support the stored value. One wording note: the stored 'Scalability would need approximate encoding' is a mild inference from p.7 ('might be possible'), and the second quote is on p.7 only, not p.5. The core limit is settled."
+  ]
+ },
+ "theory_low": {
+  "tacchino-ui-any-unitary-first-column": "textbook, stated not proved (F129). p.2 states 'in principle, any m x m unitary matrix having i in the first column can be used' with no proof. The paper defines Ui only through Eq. 3 and then gives its own construction.",
+  "tacchino-uw-any-unitary-last-row": "textbook, stated not proved (F129). p.2 states 'any m x m unitary matrix having w^T in the last row satisfies this condition' with no proof. The defining condition is Eq. 4; this sentence is a linear algebra remark.",
+  "tacchino-encoded-states-are-hypergraph": "p.4: the identification with hypergraph states rests on the cited work [20] (Rossi et al., Quantum hypergraph states) and [26]. The paper states it ('after realizing that') and does not prove it. A cited result.",
+  "tacchino-uw-cancels-ui-transformations": "p.5: an informal remark ('essentially to cancel some of the transformations'). The paper gives no proof. It is the authors' interpretation of the circuit and it leads to a compile-stage suggestion, not a theorem.",
+  "tacchino-compile-optimization-open": "p.5: the value holds two claims. 'Further optimization lying beyond the scope of the present work' is a scope statement. 'Input and weight vectors can in practical applications remain unknown or hidden until runtime' is the authors' claim about practice, not settled by the paper. Graded by the weaker."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "value_replace": {
+  "tacchino-n4-simulated-not-hardware": "The authors state that they applied the algorithm to the N = 4 case with the circuit simulator feature of Qiskit, and that there are a total of two to the power thirty-two possible combinations of i and w vectors (printed 232 in the text layer, which lost the superscript), far too many to explore the whole combinatorial space."
+ },
+ "result_type_fix": {
+  "tacchino-hardware-limited-to-n2": "setup"
+ }
+}

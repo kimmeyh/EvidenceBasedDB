@@ -25,7 +25,12 @@ def second_reads(rankings=RANKINGS) -> set[str]:
     """The part briefs that read again a paper its group already read and applied (Sprint 20 Task A: the QCi pages,
     INTAKE_WORKFLOW.md section 86). Each is marked `second_read_of` in its ranking. Its parent's read came first and
     stays as it was applied, so `parts_of` never takes such a part's record out of the parent."""
-    return {x["brief"] for path in rankings
+    return set(second_read_parents(rankings))
+
+
+def second_read_parents(rankings=RANKINGS) -> dict[str, str]:
+    """second-read brief -> the group whose read it reads again (its `second_read_of`)."""
+    return {x["brief"]: x["second_read_of"] for path in rankings
             for x in json.loads(Path(path).read_text(encoding="utf-8"))["selected"] if x.get("second_read_of")}
 
 

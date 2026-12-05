@@ -1,0 +1,1044 @@
+{
+ "papers": [
+  {
+   "record_id": "skolik-2021-layerwise-learning-quantum-neural-networks",
+   "file": "D:\\Data\\Harold\\EvidenceBasedDB\\Papers\\2020-06_Skolik_Layerwise-learning-for-quantum-neural-networks.pdf",
+   "title_in_file": "Layerwise learning for quantum neural networks",
+   "version_note": "File is arXiv:2006.14904v1 (26 Jun 2020), the preprint; the record id carries 2021 (the published version's year).",
+   "pages": 11,
+   "read_extent": "full",
+   "not_read": "",
+   "sections_read": [
+    "Abstract",
+    "I. Introduction",
+    "II. Barren plateaus in training landscapes",
+    "III. Layerwise learning",
+    "IV. Results",
+    "IV.A Setup",
+    "IV.B Sampling requirements",
+    "IV.C Comparison to CDL strategies",
+    "IV.D Numerical results",
+    "V. Conclusion and outlook",
+    "Acknowledgements",
+    "References",
+    "Appendix (Figures 5 and 6)"
+   ],
+   "figure_count": 6,
+   "figures": [
+    {
+     "figure": "Figure 1",
+     "page": 3,
+     "kind": "line plot",
+     "shows": "Variance of gradients (y, log scale, about 0.00001 to about 0.1) against number of layers (x, about 1 to about 200, categorical ticks 1 to 5, 10, 15, 20, 50, 100, 200); one series per qubit count, 2 to 18 qubits in steps of 2. The 2-qubit series stays at about 0.1; the series for more qubits fall as layers grow and settle lower, the 18-qubit series at about 0.00003 by about 100 to 200 layers.",
+     "confirmed_by": "Concentration of variance of gradients of the expectation value of the readout qubit.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 2",
+     "page": 5,
+     "kind": "circuit diagram",
+     "shows": "Circuit layout of the first layer of an LL circuit on 5 qubits, all starting in |0>: a data block D, then one single-qubit rotation per qubit (U with parameters theta_1,1 to theta_1,5), then CZ gates connecting pairs of qubits all-to-all, a continuation mark, and a measurement on the last qubit.",
+     "confirmed_by": "D represents the data input which is only present once at the beginning of the circuit.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 3",
+     "page": 7,
+     "kind": "line plot",
+     "shows": "Average test error (y, about 0.28 to about 0.53) against runtime in minutes at a 10 kHz sampling rate (x, 0 to about 570). Six series: LL with eta 0.01 (71/100 runs) and eta 0.005 (72/100) fall from about 0.5 to about 0.30 by about 150 to 200 minutes and end at about 220 minutes; CDL eta 0.001 (56/100) stays near about 0.5 then falls to about 0.40; CDL eta 0.005 (64/100) ends about 0.38; CDL eta 0.01 (58/100) ends about 0.40; CDL eta 0.05 (55/100) dips to about 0.40 early and rises to about 0.43.",
+     "confirmed_by": "Average test error as a function of runtimes for runs that have a",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 4",
+     "page": 8,
+     "kind": "line plot",
+     "shows": "Two panels against accuracy (x, 0.50 to about 0.75). (a) Expected number of repetitions (y, log scale, about 1.4 to 100): LL series stay near about 1.4 until accuracy about 0.67, then rise, reaching about 100 at about 0.73; CDL series rise earlier and more steeply, CDL eta 0.001 reaching about 100 at about 0.69, CDL eta 0.05 ending at about 45 near accuracy about 0.67. (b) Success probability (y, 0 to about 0.8): LL series sit at about 0.71 up to accuracy about 0.65 and then fall to about 0 by about 0.73; CDL series start between about 0.55 and about 0.65 at accuracy 0.50 and fall roughly linearly toward about 0 (CDL eta 0.005 highest of the CDL series), all below the LL series; error bars shown.",
+     "confirmed_by": "Success probability of LL stays constant up to an accuracy of 0.65 and starts decaying from there",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 5",
+     "page": 11,
+     "kind": "line plot",
+     "shows": "Cross entropy (y, about 0.4 to about 3.5) against experiment repetitions (x, 0 to about 14 times 10^5) with exact gradients (m infinite, b = 100, eta = 0.01). Five series: LL with 10, 20 and 30 epochs per layer and CDL with zero initialization start near about 1.3 and fall to about 0.5 to 0.6; CDL with random initialization starts at about 3.4 and falls to the same band by about 4 times 10^5.",
+     "confirmed_by": "all methods seem to perform similarly",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 6",
+     "page": 11,
+     "kind": "line plot",
+     "shows": "Test error (y, 0 to about 0.6) against experiment repetitions (x, 0 to about 27 times 10^5) for the runs of Figure 5. All series start at about 0.5, dip to about 0.02 to 0.1 near about 8 to 10 times 10^5, then settle between about 0.08 and about 0.15; the randomly initialized CDL series swings up to about 0.49 and about 0.33 before settling at about 0.12.",
+     "confirmed_by": "all tuned training strategies seem to perform similarly",
+     "no_text_confirms": false
+    }
+   ],
+   "what_it_is": "A 2020 preprint that proposes layerwise learning, which grows a parametrized quantum circuit layer by layer and trains only subsets of parameters per step, and compares it with full-depth training on MNIST six versus nine under shot noise in simulation.",
+   "bears_on_context": "qml",
+   "why_not": "",
+   "existing": [
+    {
+     "id": "skolik-advantage-only-with-realistic-sampling",
+     "verdict": "narrowed",
+     "note": "The paper limits the 'about half' figure: it is the number of experiment repetitions until convergence, and it is stated for the comparison of the configurations with highest success probability (the runtime comparison in Section IV.D is also about half). The claim that LL outperforms on average holds under shot noise with 10 measurements per expectation value in simulation on one random circuit instance with 8 qubits.",
+     "value": "The authors state that the performance of LL and CDL is similar in noiseless simulation with exact analytical gradients, and that LL outperforms CDL training on average when experimentally realistic measurement strategies are considered. They state that LL reduces the number of overall experiment repetitions until convergence to roughly half of those needed by CDL, when comparing the configurations with highest success probability.",
+     "anchor": "Section V, p.8",
+     "quotes": [
+      "of LL and CDL strategies is similar when considering noiseless simulation and exact analytical gradients",
+      "LL strategies outperform CDL training on average when experimentally realistic measurement strategies are considered",
+      "reducing the number of overall experiment repetitions until convergence to roughly half of the repetitions needed by CDL",
+      "with highest success probability"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study, simulation on one circuit instance.",
+     "result_type": "measured",
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id": "skolik-ll-expected-benefit-local-cost-functions",
+     "verdict": "confirmed",
+     "note": "",
+     "value": "",
+     "anchor": "Section III, p.5",
+     "quotes": [
+      "we expect that LL will mostly yield an advantage in combination with local cost functions"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' own expectation, not tested in the paper.",
+     "result_type": "claim",
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id": "skolik-ll-higher-success-probability",
+     "verdict": "confirmed",
+     "note": "The 'both cases' are LL with learning rates 0.01 and 0.005. Batch size 20 and 10 measurements are stated in Section IV.D. Figure 4b agrees.",
+     "value": "",
+     "anchor": "Section IV.D, p.8; Figure 4b, p.8",
+     "quotes": [
+      "All CDL conﬁgurations have a probability lower than 0.3 to reach an accuracy above 0.65, while LL reaches this accuracy with a probability of over 0.7 in both cases."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study.",
+     "result_type": "measured",
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id": "skolik-ll-lower-generalization-error-8pct",
+     "verdict": "narrowed",
+     "note": "The 8% and 40% figures appear only in the abstract (and the introduction states the 40% as an increase in the probability of successfully training a PQC); Section IV.D does not report an 8% figure, so the stored anchor 'Sec. IV.D' does not hold it. The abstract does not name MNIST or shot noise in the same sentence; the shot-noise setting and the six-versus-nine task come from the introduction and Section IV.",
+     "value": "The authors state in the abstract that layerwise learning attains an 8% lower generalization error on average in comparison to standard learning schemes for training quantum circuits of the same size, and that the percentage of runs that reach lower test errors is up to 40% larger compared to training the full circuit. The introduction states that layerwise learning increases the probability of successfully training a PQC with restricted precision induced by shot noise by up to 40% for classifying images of handwritten digits.",
+     "anchor": "Abstract, p.1; Section I, p.2",
+     "quotes": [
+      "layerwise learning attains an 8% lower generalization error on average in comparison to standard learning schemes for training quantum circuits of the same size",
+      "the percentage of runs that reach lower test errors is up to 40% larger compared to training the full circuit",
+      "increases the probability of successfully training a PQC with restricted precision induced by shot noise by up to 40% for classifying images of handwritten digits"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study, reported in the abstract and introduction without a derivation in the body.",
+     "result_type": "measured",
+     "context": "qml",
+     "reader_inference": "The body gives success probabilities and runtimes (Figures 3 and 4) but no calculation that yields the 8% figure."
+    }
+   ],
+   "assertions": [
+    {
+     "id_suggestion": "skolik-ll-phase-one-start",
+     "value": "The authors state that phase one of layerwise learning starts by optimizing a circuit of a small number s of start layers, e.g. s = 2, with all parameters initialized as zero.",
+     "anchor": "Section III, p.4",
+     "quotes": [
+      "The training starts by optimizing a circuit that consists of a small number s of start layers, e.g. s = 2, where all parameters are initialized as zero."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper's definition of its algorithm, Section III.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-ll-new-layers-zero-angles",
+     "value": "The authors state that all angles of a newly added layer are set to zero, which provides additional degrees of freedom for the optimization routine without perturbing the current solution.",
+     "anchor": "Section III, p.4",
+     "quotes": [
+      "are set to zero when they are added, which provides additional degrees of freedom for the optimization routine without perturbing the current solution"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper's definition of its algorithm, Section III.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-ll-p-q-hyperparameters",
+     "value": "The authors define the hyperparameter p as how many layers are added in each step; for example with p = 2 and q = 4, two layers are added in each step and layers more than four back from the current layer are frozen.",
+     "anchor": "Section III, p.4",
+     "quotes": [
+      "The hyperparameter p determines how many layers are added in each step",
+      "E.g. with p = 2 and q = 4, we add two layers in each step, and layers more than four back from the current layer are frozen."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper's definition of its algorithm, Section III.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-ll-phase-one-stop",
+     "value": "The authors state that the layer-adding process of phase one is repeated either until additional layers do not yield an improvement in objective function value, or until a desired depth is reached.",
+     "anchor": "Section III, p.4",
+     "quotes": [
+      "This process is repeated either until additional layers do not yield an improvement in objective function value, or until a desired depth is reached."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper's definition of its algorithm, Section III.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-ll-phase-two",
+     "value": "The authors state that in phase two they take the pre-trained circuit from phase one and train larger contiguous partitions of layers at a time, until the algorithm converges.",
+     "anchor": "Section III, p.4",
+     "quotes": [
+      "Phase two: In the second phase of the algorithm, we take the pre-trained circuit acquired in phase one, and train larger contiguous partitions of layers at a time.",
+      "until the algorithm converges"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper's definition of its algorithm, Section III.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-ll-gain-claim-mechanism",
+     "value": "The authors state that with more magnitude in fewer components at each iteration, they receive meaningful training signal with fewer quantum circuit repetitions.",
+     "anchor": "Section I, p.2",
+     "quotes": [
+      "Simply put, with more magnitude in fewer components at each iteration, we receive meaningful training signal with fewer quantum circuit repetitions."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' intuitive argument; not tested in isolation in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-abstract-mechanism-claim",
+     "value": "The authors state in the abstract that, when considering sampling noise, layerwise learning can help avoid the problem of barren plateaus of the error surface, due to the low depth of circuits, the low number of parameters trained in one step, and the larger magnitude of gradients compared to training the full circuit.",
+     "anchor": "Abstract, p.1",
+     "quotes": [
+      "this strategy can help avoid the problem of barren plateaus of the error surface due to the low depth of circuits, low number of parameters trained in one step, and larger magnitude of gradients compared to training the full circuit"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' claim; the paper measures training outcomes, not the gradient magnitudes of LL circuits.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The paper's figures show success probability and runtime, and the gradient-variance figure (Figure 1) is for random circuits, so the mechanism is inferred."
+    },
+    {
+     "id_suggestion": "skolik-barren-plateau-2-design-cited",
+     "value": "The authors state, citing prior work, that if one piece of a PQC forms an approximate 2-design, the whole circuit will be susceptible to exponentially vanishing gradients.",
+     "anchor": "Section II, p.3",
+     "quotes": [
+      "of the PQC forms an approximate 2-design, the whole circuit will be susceptible to exponentially vanishing gradients."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A result the paper attributes to other work (reference 30); the paper does not prove it.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-2-design-depth-cited",
+     "value": "The authors state, citing prior work, that it is thought the depth required to reach a 2-design scales roughly as a tilde-O of n to the power 1 over d, where d is the dimension of the connectivity of the device and n the number of qubits, converging to a logarithmic required depth in the all-to-all connectivity limit.",
+     "anchor": "Section II, p.3",
+     "quotes": [
+      "It is thought that the depth required to reach a 2-design scales roughly as",
+      "O˜(n1/d) converging to a logarithmic required depth in the all-to-all connectivity limit [48]",
+      "where d is the dimension of the connectivity of the device and n is the number of qubits"
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A result attributed to other work (reference 48), stated as 'thought'.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-incoherent-sampling-snr-claim",
+     "value": "The authors state that quantum methods with incoherent sampling, such as those used in NISQ algorithms, converge similarly to classical Monte Carlo sampling, so small gradient magnitudes can result in an exponential signal-to-noise problem when training quantum circuits.",
+     "anchor": "Section I, p.2",
+     "quotes": [
+      "In contrast, quantum methods with incoherent sampling, such as that utilized in NISQ algorithms, converge similarly to classical Monte Carlo sampling.",
+      "This means that small gradient magnitudes can result in an exponential signalto-noise problem when training quantum circuits."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An argument the paper builds on a cited readout-cost result (reference 39), not proved in the paper.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-global-cost-barren-cited",
+     "value": "The authors state that both cited works show that for global cost functions the variance of gradients decays more rapidly, and that barren plateaus will present themselves even in shallow circuits.",
+     "anchor": "Section III, p.5",
+     "quotes": [
+      "Both works show that for global cost functions, the variance of gradients decays more rapidly, and that barren plateaus will present themselves even in shallow circuits."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A result attributed to other work (references 30 and 33).",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-fig1-gradient-variance-sim",
+     "value": "The authors report that for random parametrized quantum circuits with all-to-all connectivity in each layer, the variance of gradients decays exponentially as a function of the number of qubits and layers as the circuits approach convergence to a 2-design, calculated over 1000 random circuit instances for each combination of qubit count and layer count.",
+     "anchor": "Section II, Figure 1, p.3",
+     "quotes": [
+      "layer exponentially decays as a function of the number of qubits and layers, as the circuits approach convergence to a 2-design",
+      "The variance of gradients was calculated over 1000 random circuit instances for each combination of number of qubits and number of layers"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical simulation result from one study.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-fig1-read-values",
+     "value": "Read from Figure 1: the variance of gradients is about 0.1 for all qubit counts at about one layer; the series for about two qubits stays at about 0.1 out to about 200 layers, while the series for about 18 qubits falls to about 0.00003 at about 100 to 200 layers, and series for more qubits settle at lower variance.",
+     "anchor": "Figure 1, p.3",
+     "quotes": [
+      "Concentration of variance of gradients of the expectation value of the readout qubit.",
+      "gradient values necessary for training vanish with increasing number of qubits and layers"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A value read by eye from a plot is never suggested high.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-circuit-8-qubits-21-layers",
+     "value": "The authors state that the experiments use a circuit with 8 qubits, 1 initial layer and 20 added layers, which makes 21 layers in total.",
+     "anchor": "Section IV.D, p.6",
+     "quotes": [
+      "we use a circuit with 8 qubits, 1 initial layer and 20 added layers, which makes 21 layers in total."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own experimental setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-fully-connected-not-realistic",
+     "value": "The authors state that fully-connected layers are not realistic on NISQ hardware, and that they chose this configuration because it leads circuits to converge to a 2-design with the smallest number of qubits and layers, which reduces the computational cost of their simulations.",
+     "anchor": "Section IV.A, p.5",
+     "quotes": [
+      "While fully-connected layers are not realistic on NISQ hardware",
+      "because it leads circuits to converge to a 2-design with the smallest number of qubits and layers [30]"
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state the limit of their own simulated setup, Section IV.A.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-task-mnist-six-nine",
+     "value": "The authors state that the circuit performs binary classification on the MNIST data set of handwritten digits, learning to distinguish between the numbers six and nine.",
+     "anchor": "Section IV.A, p.5",
+     "quotes": [
+      "on the MNIST data set of handwritten digits, where the circuit learns to distinguish between the numbers six and nine"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own experimental setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-data-encoding-pca",
+     "value": "The authors state that they use qubit encoding in combination with principal component analysis, and that they have to heavily downsample the MNIST images.",
+     "anchor": "Section IV.A, p.5-6",
+     "quotes": [
+      "we use qubit encoding in combination with principal component analysis",
+      "this work, we have to heavily downsample the MNIST"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own experimental setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-loss-and-readout",
+     "value": "The authors state that they use the binary cross-entropy as the training objective, and that a prediction of at most 0.5 is interpreted as class 0 (sixes) and a prediction above 0.5 as class 1 (nines).",
+     "anchor": "Section IV.A, p.5; Section IV.D, p.7",
+     "quotes": [
+      "We use the binary cross-entropy as the training ob-",
+      "where a prediction ≤ 0.5 is interpreted as class 0 (sixes) and > 0.5 as class 1 (nines)"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own experimental setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-parameter-shift-r-half",
+     "value": "The authors state that gradients are computed with the parameter shift rule, with s = π/4r and r = 0.5.",
+     "anchor": "Section IV.A, p.5",
+     "quotes": [
+      "we use the parameter shift rule [49]",
+      "s = π/4r, and r = 0.5."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own experimental setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-adam-optimizer",
+     "value": "The authors state that they use the Adam optimizer with varying learning rates and leave the rest of the Adam hyperparameters at their typical publication values.",
+     "anchor": "Section IV.A, p.5",
+     "quotes": [
+      "We use the Adam optimizer [50] with varying learning rates to calculate parameter updates and leave the rest of the Adam hyperparameters at their typical publication values."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own experimental setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-cdl-baseline-zero-init",
+     "value": "The authors state that they compare LL with a simple approach to avoid initialization on a barren plateau, which is to set all circuit parameters to zero followed by a CDL training strategy.",
+     "anchor": "Section IV.C, p.6",
+     "quotes": [
+      "We compare LL to a simple approach to avoid initialization on a barren plateau, which is to set all circuit parameters in a circuit to zero followed by a CDL training strategy."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own experimental setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-ll-hyperparameters-chosen",
+     "value": "The authors state that after a hyperparameter search over p, q and el they set the LL hyperparameters to p = q = 2 and el = 10, with one initial layer that is always active during training, so three layers are trained at once in phase one and 10 and 11 layers are trained as one contiguous partition in phase two, respectively.",
+     "anchor": "Section IV.D, p.7",
+     "quotes": [
+      "we set the LL hyperparameters to p = q = 2 and el = 10, with one initial layer that is always active during training.",
+      "This means that three layers are trained at once in phase one of the algorithm, and 10 and 11 layers are trained as one contiguous partition in phase two, respectively."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own experimental setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-batch-measurements-fixed",
+     "value": "The authors state that the batch size was fixed to b = 20 and the number of measurements to m = 10, after a search over b in {20, 50, 100} for which both LL and CDL could perform successful runs that do not diverge during training, and that all results are based on 100 runs of the same hyperparameter configurations.",
+     "anchor": "Section IV.D, p.7",
+     "quotes": [
+      "the batch size to b = 20 and the number of measurements to m = 10",
+      "after conducting a search over b ∈ {20, 50, 100} for which both LL and CDL could perform successful runs that don’t diverge during training",
+      "All of the results are based on 100 runs of the same hyperparameter"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own experimental setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-sample-sizes-train-test",
+     "value": "The authors state that they use 50 samples of each class to calculate the cross entropy during training, and another 50 samples per class to calculate the test error.",
+     "anchor": "Section IV.D, p.7",
+     "quotes": [
+      "We use 50 samples of each class to calculate the cross entropy during training, and another 50 samples per class to calculate the test error."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own experimental setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-shot-noise-only-investigated",
+     "value": "The authors state that hardware noise and shot noise are the two expected sources of randomization during training on NISQ devices, and that they investigate the robustness of both methods to shot noise.",
+     "anchor": "Section IV.D, p.7",
+     "quotes": [
+      "In NISQ devices, this type of randomization is expected to come from two sources: (i) hardware noise, (ii) shot noise, or measurement uncertainty.",
+      "Here, we investigate the robustness of both methods to shot noise."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "scope",
+     "certainty_reason": "The authors' statement of the scope of their experiments, Section IV.D.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The paper does not report a run with simulated hardware noise."
+    },
+    {
+     "id_suggestion": "skolik-sampling-rate-assumption",
+     "value": "The authors state that they compute runtime by assuming a sampling rate of 10kHz, based on current superconducting qubit experiments done with a sampling rate of 5kHz.",
+     "anchor": "Section IV.C, p.6",
+     "quotes": [
+      "we also compute an average runtime by assuming a sampling rate of 10kHz",
+      "which were done with a sampling rate of 5kHz"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper's statement of its own experimental setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-measurement-count-definition",
+     "value": "The paper defines the cumulative number of individual measurements taken from the quantum device during training by ri = ri−1 + 2npmb, where np is the number of parameters (taken times two to account for the parameter shift rule), m the number of measurements per expectation value estimation, and b the batch size.",
+     "anchor": "Section IV.C, p.6",
+     "quotes": [
+      "ri = ri−1 + 2npmb",
+      "where np is the number of parameters (taken times two to account for the parameter shift rule shown in section IV A), m the number of measurements taken from the quantum device for each expectation value estimation, and b the batch size."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper's definition of its cost measure, Equation 10.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-ll-lower-error-lower-runtime",
+     "value": "The authors report that at an assumed sampling rate of 10kHz, LL reaches a lower error on the test set on average and requires a lower runtime, and that the best LL configuration takes approximately half as much time to converge as the CDL configuration with the highest success probability.",
+     "anchor": "Section IV.D, p.7; Figure 3, p.7",
+     "quotes": [
+      "We compute the runtime by computing the number of samples taken as shown in section IV C and assume a sampling rate of 10kHz.",
+      "Here, LL reaches a lower error on the test set on average, and also requires a lower runtime to get there.",
+      "(blue line) takes approximately half as much time to converge."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study, in simulation.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-fig3-read-values",
+     "value": "Read from Figure 3: the two LL curves fall to a test error of about 0.30 and end at about 220 minutes, while the CDL curves end between about 0.38 and about 0.43 at about 570 minutes.",
+     "anchor": "Figure 3, p.7",
+     "quotes": [
+      "Average test error as a function of runtimes for runs that have a",
+      "Numbers in labels indicate how many out of 100 runs were included in the average"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A value read by eye from a plot is never suggested high.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-cdl-error-rise-not-overfitting",
+     "value": "The authors state that the slow rise in test error of CDL with η = 0.05 and η = 0.01 at later training steps is the percentage of circuits that have randomized or diverged, and not overfitting.",
+     "anchor": "Section IV.D, p.7",
+     "quotes": [
+      "Note also that the test error of CDL with η = 0.05 and η = 0.01 slowly increases at later training steps, which might look like over",
+      "what is slowly increasing is rather the percentage of circuits that have randomized or diverged at later training steps"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' interpretation of averaged curves; individual runs are not shown.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-ll-under-two-restarts",
+     "value": "The authors report that LL has a number of expected repetitions that stays almost constant as the desired accuracy increases, and that on average one needs less than two restarts to get a successful training run when using LL.",
+     "anchor": "Section IV.D, p.7; Figure 4a, p.8",
+     "quotes": [
+      "have a number of expected repetitions that stays almost constant as we increase the desired accuracy",
+      "On average, one needs less than two restarts to get a successful training run when using LL."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-cdl-3-to-7-restarts",
+     "value": "The authors report that the best CDL configurations, with η = 0.001 and η = 0.005, reach similarly low test errors as LL but need between 3 and 7 restarts to succeed in doing so.",
+     "anchor": "Section IV.D, p.7-8",
+     "quotes": [
+      "η = 0.001 and η = 0.005, which reach similarly low test errors as LL, but need between 3 and 7 restarts to succeed in doing so"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-highest-accuracy-0-73",
+     "value": "The authors report that an accuracy of 0.5 corresponds to random guessing, and that an accuracy of around 0.73 is the highest accuracy any of the performed runs reached.",
+     "anchor": "Section IV.D, p.7",
+     "quotes": [
+      "An accuracy of 0.5 corresponds to random guessing, while an accuracy of around 0.73 is the highest accuracy any of the performed runs reached."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study; the best accuracy reached is itself a measured result.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "Accuracy is 1 minus the test error, so a peak accuracy of about 0.73 means a lowest average test error of about 0.27 in these runs."
+    },
+    {
+     "id_suggestion": "skolik-ll-success-constant-then-decays",
+     "value": "The authors report that the success probability of LL stays constant up to an accuracy of 0.65 and starts decaying from there, as fewer runs reach higher accuracies on average.",
+     "anchor": "Figure 4b caption, p.8",
+     "quotes": [
+      "Success probability of LL stays constant up to an accuracy of 0.65 and starts decaying from there, as fewer runs reach higher accuracies on average."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-cdl-lower-success-linear-decay",
+     "value": "The authors report that all CDL configurations have a lower success probability than the LL configurations overall, which decays almost linearly as a higher average accuracy is demanded.",
+     "anchor": "Figure 4b caption, p.8",
+     "quotes": [
+      "have a lower success probability than the LL",
+      "which decays almost linearly as we demand a higher average accuracy"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-cdl-best-success-highest-runtime",
+     "value": "The authors state that the CDL configurations with highest success probability are also the ones with the highest runtime.",
+     "anchor": "Figure 4 caption, p.8",
+     "quotes": [
+      "Notably, the CDL",
+      "are also the ones with the highest runtime"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-fig4-read-values",
+     "value": "Read from Figure 4: in panel (a) the LL expected repetitions stay near about 1.4 up to accuracy about 0.67 and reach about 100 at accuracy about 0.73, while the CDL curve with the smallest learning rate reaches about 100 at accuracy about 0.69; in panel (b) the LL success probability is about 0.71 up to accuracy about 0.65, and the CDL curves start between about 0.55 and about 0.65 at accuracy about 0.5 and fall toward about 0.",
+     "anchor": "Figure 4, p.8",
+     "quotes": [
+      "LL decreases expected run time and increases probability of success on random restarts.",
+      "Success probability of LL stays constant up to an accuracy of 0.65 and starts decaying from there"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A value read by eye from a plot is never suggested high.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-some-runs-fail-to-learn",
+     "value": "The authors state that, due to the small number of measurements and the low batch size, some of the runs for both methods fail to learn at all.",
+     "anchor": "Section IV.D, p.8",
+     "quotes": [
+      "Due to the small number of measurements and the low batch size, some of the runs performed for both methods fail to learn at all"
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study; a negative measured result, not a stated limit.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-exact-gradient-similar-performance",
+     "value": "The authors report that with exact gradients (m = ∞, b = 100 and η = 0.01), LL and CDL with zero or random initialization perform similarly.",
+     "anchor": "Appendix, p.10; Figure 5 caption, p.11",
+     "quotes": [
+      "In this regime, both approaches show similar performance.",
+      "m = ∞, b = 100 and η = 0.01",
+      "all methods seem to perform similarly"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical simulation result from one study, in the unphysical infinite-measurement setting.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-exact-gradient-values",
+     "value": "The authors report that in terms of cross entropy both LL and CDL converge to a value of roughly 0.51, and that the test error of all approaches except the randomly initialized CDL reaches almost 0 but does not converge there and settles around an error of roughly 0.1.",
+     "anchor": "Appendix, p.11",
+     "quotes": [
+      "In terms of cross entropy, both LL and CDL converge to a value of roughly 0.51.",
+      "The corresponding test error of all approaches, except for the randomly initialized CDL, reaches almost 0 but doesn’t converge there and settles around an error of roughly 0.1 eventually"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical simulation result from one study.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-fig5-6-read-values",
+     "value": "Read from Figure 5: with exact gradients the cross entropy of CDL with random initialization starts at about 3.4 while the other four series start at about 1.3, and all five fall to between about 0.5 and about 0.6 by about 1,400,000 experiment repetitions. Read from Figure 6: the test error of all series starts at about 0.5 and settles between about 0.08 and about 0.15.",
+     "anchor": "Figures 5 and 6, p.11",
+     "quotes": [
+      "all methods seem to perform similarly",
+      "all tuned training strategies seem to perform similarly"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A value read by eye from a plot is never suggested high.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-convergence-rate-params-cited",
+     "value": "The authors state, citing prior work, that the convergence rate of a PQC increases proportionally to the number of parameters in a model.",
+     "anchor": "Appendix, p.11",
+     "quotes": [
+      "The convergence rate of a PQC increases proportionally to the number of parameters in a model [42]"
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A result attributed to other work (reference 42).",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-noiseless-trade-off-claim",
+     "value": "The authors state that LL has fewer parameters and needs more epochs to converge, whereas CDL needs more calls to the quantum device for one update step but needs fewer epochs to converge.",
+     "anchor": "Appendix, p.11",
+     "quotes": [
+      "LL has less parameters and needs more epochs to converge due to this, whereas CDL needs more calls to the quantum device for one update step, but in turn needs less epochs to converge."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' explanation, not separately measured in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-conclusion-dampen-barren-plateaus",
+     "value": "The authors conclude that the effects of barren plateaus in QNN training landscapes can be dampened by avoiding Haar random initialization and randomization during training through layerwise learning.",
+     "anchor": "Section V, p.8",
+     "quotes": [
+      "of barren plateaus in QNN training landscapes can be dampened by avoiding Haar random initialization and randomization during training through layerwise learning"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' conclusion from one simulated study.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-conclusion-lower-objective-few-measurements",
+     "value": "The authors state that LL can reach lower objective function values with a small number of measurements for estimating each expectation value, and that this makes LL a more suitable approach for implementation on NISQ devices.",
+     "anchor": "Section V, p.8",
+     "quotes": [
+      "We show that LL can reach lower objective function values with this small number of measurements",
+      "This makes LL a more suitable approach for implementation on NISQ devices"
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors' conclusion; the suitability for devices is not tested on hardware in the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": "The paper runs no hardware experiment."
+    },
+    {
+     "id_suggestion": "skolik-limit-basic-training-scheme",
+     "value": "The authors state that this work has only explored the most basic training scheme of adding a new layer after a fixed number of epochs.",
+     "anchor": "Section V, p.9",
+     "quotes": [
+      "This work has also only explored the most basic training scheme of adding a new layer after a"
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state the limit of their own measured results, Section V.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "skolik-open-direction-group-coordinates",
+     "value": "The authors state, as a direction left to future work, that one could consider training strategies which group sets of coordinates rather than circuit layers.",
+     "anchor": "Section V, p.9",
+     "quotes": [
+      "Moreover, one could consider training strategies which group sets of coordinates rather than circuit layers."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "scope",
+     "certainty_reason": "The authors' statement of what the paper leaves open, Section V.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qml",
+     "reader_inference": ""
+    }
+   ]
+  }
+ ],
+ "read_sha256": "f6421f4f6bdbc7844d44cd2a22589d3eada688862a36c94edea8d3e66dabbe1b"
+}

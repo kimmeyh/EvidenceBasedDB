@@ -185,14 +185,36 @@ RESULT_TYPES = {"measured": "measured result", "claim": "authors' claim", "cited
                 "field": "field statement", "setup": "authors' claim"}
 
 
-def _load_reviews() -> dict[str, tuple[str, str]]:
-    """Fill the tables from every review file; an id named by two groups is refused."""
+def _read_ids(g: str, reads_dir: Path) -> set[str]:
+    """Every id a group's read names: its new assertions and the stored ones it judged."""
+    ps = json.loads((reads_dir / f"group_{g}.json").read_text(encoding="utf-8"))["papers"]
+    return ({a["id_suggestion"] for p in ps for a in p.get("assertions", [])}
+            | {x["id"] for p in ps for x in p.get("existing", [])})
+
+
+def _load_reviews(reviews_dir: Path | None = None, reads_dir: Path | None = None,
+                  second: dict[str, str] | None = None) -> dict[str, tuple[str, str]]:
+    """Fill the tables from every review file; an id named by two groups is refused, except that a second read
+    (`part_groups.second_read_parents`, Sprint 20) takes the place of its parent's review on every id the second read
+    names: the parent's entries for those ids are removed before the second read's are entered. Sprint 20's gate: the
+    second reads g848-r1 to g860-r1 grade stored rows their parents graded, and every apply was refused."""
+    reviews_dir = REVIEWS_DIR if reviews_dir is None else reviews_dir
+    reads_dir = READS_DIR if reads_dir is None else reads_dir
+    second = part_groups.second_read_parents() if second is None else second
     high: dict[str, tuple[str, str]] = {}
-    for path in sorted(REVIEWS_DIR.glob("g*.json")):
+    owner: dict[tuple[str, str], str] = {}  # (table, id) -> the group that entered it
+    tables = {**_TABLES, "graded_high": high}
+    # A parent before its second read, whatever their names sort as ("g851-r1" sorts before "g851").
+    for path in sorted(reviews_dir.glob("g*.json"), key=lambda p: (p.stem in second, p.stem)):
         review = json.loads(path.read_text(encoding="utf-8"))
         g = review["group"]
         if path.stem != g:
             raise ValueError(f"{path.name} holds group {g}")
+        if g in second:
+            ids = _read_ids(g, reads_dir)
+            for key, table in tables.items():
+                for aid in [a for a in table if a in ids and owner.get((key, a)) == second[g]]:
+                    del table[aid], owner[(key, aid)]
         REVIEWED_ON[g] = review["reviewed_on"]
         if "tag" in review:
             GROUP_TAG[g] = review["tag"]
@@ -211,10 +233,12 @@ def _load_reviews() -> dict[str, tuple[str, str]]:
                 if aid in table:
                     raise ValueError(f"{aid}: named in {key} by two groups")
                 table[aid] = [tuple(edit) for edit in v] if key == "quote_edits" else v
+                owner[(key, aid)] = g
         for aid, (basis, why) in review["graded_high"].items():
             if aid in high:
                 raise ValueError(f"{aid}: graded HIGH by two groups")
             high[aid] = (basis, why)
+            owner[("graded_high", aid)] = g
     moved = edits_under_moved_ids()
     if moved:
         raise ValueError(f"{moved}: an edit under an id that ID_FIX moves; name the edit under the stored id")
@@ -394,6 +418,13 @@ def record(g: str, rid: str, aid: str, a: dict, why: str, sid: str | None = None
             "by the coordinator"))
 
 
+def superseded(second: dict[str, str] | None = None) -> set[tuple[str, str]]:
+    """(parent group, id) for every id a reviewed second read names: the second read writes it, never the parent
+    (Sprint 20: g860 and g860-r1 both judged qci-fraud-qboost-vs-xgboost-table, and the dry run built it twice)."""
+    second = part_groups.second_read_parents() if second is None else second
+    return {(second[g], aid) for g in groups() if g in second for aid in _read_ids(g, READS_DIR)}
+
+
 def assertions(problems: list[str] | None = None) -> list[tuple[str, AssertionRecord, str, dict]]:
     """(group, record, paper id, paper) for every new claim entered and every stored one changed. With `problems`,
     a record that is refused is named there and left out, so every refusal is found in one run (Sprint 14
@@ -411,17 +442,18 @@ def assertions(problems: list[str] | None = None) -> list[tuple[str, AssertionRe
                 raise
             problems.append(str(e))
 
+    taken = superseded()
     for g, p in load_groups():
         rid = p["record_id"]
         for e in p.get("existing", []):
             aid = e["id"]
-            if aid in KEEP_STORED or aid in NOT_IN_PAPER:
+            if aid in KEEP_STORED or aid in NOT_IN_PAPER or (g, aid) in taken:
                 continue
             if e["verdict"] in CHANGED or (e["verdict"] == "confirmed" and aid in REQUOTE):
                 add(g, rid, p, aid, e, f"{e['verdict']} at a full read")
         for a in p.get("assertions", []):
             aid = a["id_suggestion"]
-            if aid not in DROP:  # an assertion the sign-off added says so in its history (F142 part 2)
+            if aid not in DROP and (g, aid) not in taken:  # an added assertion says so in its history (F142 part 2)
                 how = (f"added at the coordinator's sign-off ({a[additions.MARK]})" if additions.MARK in a
                        else "extracted at a full read")  # the decision and who made it (review of 2580ce2)
                 add(g, rid, p, aid, a, how, ID_FIX.get(aid, aid))
