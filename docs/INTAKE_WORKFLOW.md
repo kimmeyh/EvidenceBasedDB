@@ -5463,6 +5463,50 @@ outside git, in `D:\Data\Harold\EvidenceBasedDB\work\f157\`.
   negation in `ch4-unconstrained-quadratic-cases`; QC-QUBO against
   QP-QUBO in `fig3-quantum-solver-is-simulated-annealing`). They go to the
   team lead (q14).
+- **The decided rows, 2026-12-08** (q7, q8 and q14 = a):
+  `sprint20_f157_requotes.py decided`, every check before any write, a
+  trial on a copy, then live after a verified backup
+  (`evidence-20261208T193842728199-...db`); 32 written, 1 already as
+  wanted; a second apply wrote nothing. 33 rows in all:
+  - q7: the 6 values that said more than their papers take their cut
+    values, with the passages that hold them.
+  - q8: the 12 controls F146's audit wrongly called "held": 11 requoted,
+    `cerezo25-no-data-generated` cut to "The authors state that no data
+    was generated."
+  - q14: the 17 read again (run s001, one Sonnet 5.5 reader, no hidden
+    controls; the coordinator checked all 17): 14 requoted; 1 cut,
+    `fig3-quantum-solver-is-simulated-annealing`, to the paper's own
+    "QC-QUBO" sentence (the reader's cut added "probably meaning
+    QP-QUBO", a guess the paper does not make, and the coordinator took
+    it out); 2 found held by their stored quotes and not written
+    (`angle-dense-local-attack-orthogonalises`, where the paper says
+    Theorem 1 does not hold for angle and dense encoding, and
+    `chen2023-software-simulation`, an absence no quote can hold).
+  - Two text-layer cautions for the team lead. In
+    `ch4-unconstrained-quadratic-cases` the text layer lost a "not in"
+    sign, so a stored quote reads "q in R(P) ... no solution" where the
+    printed book has q not in R(P). In `cao26-appendix-b-assumptions`
+    the text layer drops the Greek letters, so "a positive constant"
+    rests on the 1/(2 mu) form of Eq. (B3), not on words.
+  - One cut needed the coordinator's quotes:
+    `f114-calibrated-plugin-misses-known-ceiling`, a Phase 2 document,
+    whose stored quotes were checked in Sprints 12 and 13 with the
+    markdown bold taken out, which the raw text no longer matches. Its
+    quotes are now its cut basis alone, copied from the raw text; the
+    file is unchanged since its pinned commit (`git diff 9cbe5ba HEAD`
+    empty).
+  - The guard on older appliers holds: the F114 applier's dry run after
+    the write keeps 576 rows "by a later decision" (559 before) and
+    writes nothing.
+  - **Their re-check** (F146's audit prompt, run c004, 33 rows with 3
+    controls, all 3 right): 30 held, 3 held in part. Each of the 3
+    rests on a symbol the text layer drops, so no quote can hold it:
+    the lost "not in" of `ch4-unconstrained-quadratic-cases`, the lost
+    square root of `ortiz-2design-visible-observables-near-maximally-mixed`
+    (the s001 reader saw it in the page image), and the condition of
+    `gqa-local-decoupling-condition`, written in symbols. Quotes cannot
+    fix these; they are F157's text-layer cases, for a reader with the
+    page image.
 - **Readers' tool slips**: the r015 and r018 readers first wrote with the
   Edit tool and then rewrote the whole file with Write; the r012 reader
   ran `sed -i` on a scratch script and the hook blocked it. No result

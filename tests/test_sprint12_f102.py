@@ -14,6 +14,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from store.ingest import REQUOTE_MARK  # noqa: E402
 from store.quotes import QUOTE  # noqa: E402
 
 pytestmark = pytest.mark.live_store
@@ -61,6 +62,9 @@ def test_the_store_holds_what_the_script_writes(live_conn):
         assert tier is not None and tuple(tier) == ("read",), key
     for key, a in f102.ASSERTIONS:
         a = later.get(a.id, a)
+        history = (live_conn.execute("SELECT updated_reason FROM records WHERE id = ?", (a.id,)).fetchone() or ("",))[0]
+        if REQUOTE_MARK in history:
+            continue  # cut or requoted by a later decision (F157, Sprint 20 q7); sync_assertion keeps this script off it
         row = live_conn.execute("SELECT r.value, r.evidence_tag, f.citation_context, r.certainty, "
                                 "r.certainty_reasons FROM records r JOIN assertion_fields f ON f.record_id = r.id "
                                 "WHERE r.id = ?", (a.id,)).fetchone()

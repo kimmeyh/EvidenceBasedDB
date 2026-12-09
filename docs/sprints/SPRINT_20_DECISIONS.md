@@ -731,6 +731,7 @@ The rules:
 - Applied as recommended (2026-12-08, under "do as recommended"): cards
   F165 (b) and F166 (c, depends on F165) are written in
   `docs/ALL_SPRINTS_MASTER_PLAN.md`. One letter overrides it.
+- **Answer** (team lead, 2026-12-08): "a"
 
 ## q16. Whether to add rules to the "protect-main-and-develop" GitHub ruleset
 - Asked: 2026-12-08 (the team lead's question: "I added a github ruleset to
@@ -778,6 +779,8 @@ The rules:
   - **c.** Keep it as it is.
     - Pro: no change.
     - Con: a direct push to `develop` or `main` is still allowed.
+- **Answer** (team lead, 2026-12-08): "I have made the changes I would like
+  to keep. Nothing else needs to be done."
 
 ## q17. The repository is public, but CLAUDE.md and ADR-0005 say it is private
 - Asked: 2026-12-08 (found while reading the ruleset for q16)
@@ -811,3 +814,7 @@ The rules:
     - Pro: the docs are right again with no amendment.
     - Con: rulesets on a private repository may need a paid plan
       (not checked).
+- **Answer** (team lead, 2026-12-08): "a"
+- Changed since asked (2026-12-08): the Evidence said no PDF is in git,
+  "guarded by tests". No test guards it: `.gitignore` excludes `*.pdf`
+  and `*.db`, and `git ls-files` lists none. ADR-0005 A14 says so.

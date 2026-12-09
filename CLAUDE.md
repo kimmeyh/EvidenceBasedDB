@@ -41,9 +41,11 @@ cannot write to each other".
   the commit, the file and the run. See `docs/INTAKE_WORKFLOW.md`, "Phase 2
   results".
 
-**It is private.** That has a consequence recorded in ADR-0005: while it is
-private, no citation from the public consumer repository may depend on this one
-resolving. Citations there carry their claim and provenance inline.
+**It is public** (since 2026-09-15; the documents said private until ADR-0005
+A14, 2026-12-08, Sprint 20 q17 = a). The inline-citation rule of ADR-0005
+stands: no citation from a consumer repository may depend on this one
+resolving. Citations there carry their claim and provenance inline. Records
+only, never the PDFs (ADR-0005 section 3), and the store stays outside git.
 
 ## What this repository is NOT
 

@@ -116,3 +116,6 @@ def test_a_decided_cut_writes_the_narrower_value_and_its_basis_and_refuses_a_val
         f157.decided_one(conn, {**item, "value": "older"}, cut, {})
     with pytest.raises(ValueError, match="neither requoted nor cut"):
         f157.decided_one(conn, item, {"class": "quotes hold it", "why": "w"}, {})
+    # a re-run finds the cut already written and takes it (the 2026-12-08 trial's second apply refused it)
+    conn.execute("UPDATE records SET value = ? WHERE id = 'a1'", (cut["cut_value"],))
+    assert f157.decided_one(conn, item, cut, {})[0].value == cut["cut_value"]

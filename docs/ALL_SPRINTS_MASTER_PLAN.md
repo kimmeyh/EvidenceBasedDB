@@ -626,6 +626,13 @@ and in git. Remaining items below.
   papers, 2 books (F138) and F90's 7. The top 8 are QCi web pages read in
   part; 4 of them are Sprint 19's partial reads, whose missing parts are
   figures held as remote images.
+- **Snapshot as of 2026-12-08** (Sprint 20 Task A, after both applies):
+  `python scripts/reading_list.py` lists 1,190 papers not read in full
+  (1,250 less Sprint 20's 60). 882 were read in part, 26 were read in an
+  earlier sprint but their groups never applied, 21 have no citation
+  count, and 3 have no local copy. The top paper is g853, a QCi page that
+  Sprint 19 read in part (its missing parts are figures held as remote
+  images).
 - **Changed 2026-11-05 (team lead, Sprint 16 scope selection)**: "combine
   F95 and F98 into F114 and default to 30 total papers per sprint (but
   only 20 for this sprint in order to test out the new reading updates)
@@ -860,6 +867,15 @@ and in git. Remaining items below.
 - Acceptance per batch: every requoted item "held" in the re-run audit;
   a second apply writes nothing; the count left recorded with its date.
 - Depends on: nothing.
+- **Batch 1, Sprint 20 (snapshot as of 2026-12-08,
+  `docs/INTAKE_WORKFLOW.md` section 87)**: 470 drawn; 459 requoted, 6
+  cut (q7), 4 held, 1 could not be told; 12 of the 38 "held" controls
+  were not held and are fixed too (q8); the re-check held 442 of 459, and
+  the 17 left were read again (q14: 14 requoted, 1 cut, 2 found held).
+  Their re-check held 30 of 33; the 3 left rest on symbols the text
+  layer drops (a lost "not in", a lost square root, a condition in
+  symbols), which a quote cannot hold. About 4,200 of the 4,672 remain
+  for later batches.
 
 **F159. A paper's "Checked against source" agrees with its reads (~90m) Priority 40** (NEW 2026-11-30, Sprint 19 retrospective i4, taken as recommended under the team lead's "do as recommended")
 - Phase: Store (paper fields)
@@ -1086,6 +1102,32 @@ and in git. Remaining items below.
   right; any upgrade only after the ADR-0004 amendment F154's card names,
   written through `sync_decided_assertion` with a verified backup.
 - Depends on: F165.
+
+**F167. Measure and fix why F146's audit calls a part-held value "held" (~120m) Priority 30** (NEW 2026-12-08, Sprint 20 Task D, the coordinator's follow-up named in the sprint's work; the priority is Claude's proposal, for the team lead to set at refinement)
+- Phase: Reading (quote audit)
+- Platform: `manifests/sprint18_f146/AUDIT_PROMPT.md`,
+  `scripts/f146_checks.py`, the F157 source pass
+  (`scripts/sprint20_f157_requotes.py`); Sonnet 5.5 subagents.
+- Value: the audit is the check that tells which HIGH values their
+  quotes hold. A "held" it gives wrongly hides a value from every later
+  requote batch.
+- Evidence (snapshot as of 2026-12-08, `docs/INTAKE_WORKFLOW.md` section
+  87, SPRINT_20_DECISIONS q8): F157's readers, with each paper open, found
+  12 of the 38 "held" controls not held (about 1 in 3; the coordinator
+  agreed on each). In the other direction, F146's prompt called 17 of 459
+  requotes "held in part"; read again with the paper open, 2 of them were
+  held.
+- How: draw about 100 items the audit called "held"; read each against
+  its paper as F157 does; measure the wrong "held" rate with its 95%
+  interval; read the wrong ones for a shared cause (for example a value
+  with several parts where the quotes hold only some); change the audit
+  prompt (for example, name the quote that holds each part of the value)
+  and measure again on the same items.
+- Acceptance: the wrong "held" rate before and after, each with its
+  interval; the prompt change tested by `tests/test_reader_prompts.py`'s
+  pattern; the count of stored "held" items the rate puts in doubt,
+  recorded with its date.
+- Depends on: nothing.
 
 ## Design documents governing this repository
 

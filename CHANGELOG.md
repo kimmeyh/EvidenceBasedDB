@@ -15,6 +15,14 @@ this project keeps having to replace with a step.
 
 ### 2026-11-30 to 2026-12-08 (Sprint 20, in progress)
 
+- **feat**: Sprint 20 Task D (F157): the team lead's q7, q8 and q14 = a applied after a verified backup: 33 rows (25
+  requoted, 8 values cut to what their papers hold), 2 more found held and not written; a second apply writes
+  nothing. `decided` takes a cut already written on a re-run (the trial's second apply refused it; test extended).
+  q15 to q17 answered; ADR-0005 A14 and CLAUDE.md: the repository is public (since 2026-09-15), the inline-citation
+  rule stays. INTAKE_WORKFLOW.md section 87. Re-check of the 33 (run c004): 30 held, 3 rest on symbols the text
+  layer drops. F167 carded (the audit's wrong "held"). `test_sprint12_f102` skips a row a later requote or cut owns,
+  as the Sprint 9 to 13 tests do. SPRINT_20_VALIDATION.json: 9 steps, all passing
+
 - **feat**: Sprint 20 Task A (F114): the 13 groups the team lead decided (q10 to q13, 2026-12-08) finalized and
   applied after a verified backup: 10 HIGH to MODERATE, 2 values split (HIGH scope half, new LOW half), 4 kept
   MODERATE, 1 MODERATE to HIGH. `f117_review` and `full_read_apply` read a new sign-off table, `vendor_description`

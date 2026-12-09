@@ -291,6 +291,30 @@ Q8 = ("cha-multiqubit-single-parameter-scaling", "limit-data-and-code-availabili
       "step-to-solution-definition", "qnn-nonlinearity-obstacle", "ghosh-compute-resources",
       "cerezo25-no-data-generated")
 Q14_RUN = "s001"
+HOLD = "quotes hold it"
+# The coordinator's cut value where the reader's adds words of its own: s001's cut for fig3 added "(as the paper
+# writes it, probably meaning QP-QUBO)", a guess the paper does not make; the cut is the paper's own sentence.
+COORDINATOR_CUT = {"fig3-quantum-solver-is-simulated-annealing": (
+    "The authors state that for QC-QUBO and QCP-QUBO in the algorithm performance comparison they use the CONFLICT "
+    "formulation and the simulated annealing solver.")}
+# id -> anchor: a cut whose quotes are its cut basis alone. f114-calibrated-plugin-misses-known-ceiling's stored
+# quotes were checked with the markdown bold taken out ("markdown bold dropped", Sprints 12 and 13), so the raw text
+# no longer holds them; its cut basis is copied from the raw text (the Phase 2 file is unchanged since its pinned
+# commit 9cbe5ba, `git diff 9cbe5ba HEAD` empty, 2026-12-08) and holds the whole cut value.
+CUT_QUOTES_ONLY = {"f114-calibrated-plugin-misses-known-ceiling": "BLUF, What ran, Results and Reading"}
+# id -> {a reader's cut-basis passage: the coordinator's passages in its place}: r008's reader joined a bold heading
+# and the next sentence across the "**" between them, which the raw text does not hold as one passage.
+CUT_BASIS_FIX = {"f114-calibrated-plugin-misses-known-ceiling": {
+    "The variant is worse on the two arms F108's plug-in passed. Two changes happened at once: the regularization "
+    "and the smaller fitting set (75% of train). This run cannot separate them": [
+        "The variant is worse on the two arms F108's plug-in passed.",
+        "changes happened at once: the regularization and the smaller fitting set (75% of train). This run cannot "
+        "separate them"]}}
+
+
+def cut_basis(aid: str, basis: list[str]) -> list[str]:
+    fix = CUT_BASIS_FIX.get(aid, {})
+    return [q for b in basis for q in fix.get(b, [b])]
 RECHECK = WORK / "recheck"
 # The REQUOTE_MARK words ("quotes added that hold the value") keep an older applier from writing over these rows.
 DECIDED_NOTE = (f"{DECIDED_ON} (Sprint 20 Task D, F157, the team lead's q7, q8 and q14 = a): the value cut to what the "
@@ -341,7 +365,8 @@ def decided_one(conn, item: dict, r: dict, texts: dict[str, str]):
     more" item's value cut to its cut_value, with its cut_basis added as quotes. The value as the reader saw it must
     still be the stored one."""
     a = q23.stored_assertion(conn, item["id"])
-    if a.value != item["value"]:
+    cut = (COORDINATOR_CUT.get(item["id"], r.get("cut_value") or "").strip() if r.get("class") == MORE else "")
+    if a.value != item["value"] and not (cut and a.value == cut):  # the cut, once written, is what a re-run finds
         raise ValueError(f"{item['id']}: its value changed in the store since the reader saw it")
     if not item["file"]:
         raise ValueError(f"{item['id']}: no local copy to check the quotes against")
@@ -350,8 +375,13 @@ def decided_one(conn, item: dict, r: dict, texts: dict[str, str]):
         a.citation_context = q23.with_added(a.citation_context, q23_cited(r["source_quotes"], r["anchor"]))
         fields = {"citation_context"}
     elif r.get("class") == MORE and str(r.get("cut_value") or "").strip() and r.get("cut_basis"):
-        a.value = r["cut_value"].strip()
-        a.citation_context = q23.with_added(a.citation_context, q23_cited(r["cut_basis"], anchor_of(a.provenance)))
+        a.value = COORDINATOR_CUT.get(item["id"], r["cut_value"]).strip()
+        if item["id"] in CUT_QUOTES_ONLY:
+            a.citation_context = "; ".join(q23_cited(cut_basis(item["id"], r["cut_basis"]),
+                                                     CUT_QUOTES_ONLY[item["id"]]))
+        else:
+            a.citation_context = q23.with_added(a.citation_context, q23_cited(cut_basis(item["id"], r["cut_basis"]),
+                                                                              anchor_of(a.provenance)))
         fields = {"value", "citation_context"}
     else:
         raise ValueError(f"{item['id']}: decided, but its result is neither requoted nor cut: {r.get('class')!r}")
@@ -383,10 +413,15 @@ def decided(args: list[str]) -> int:
     missing = [k for k in want if k not in got]
     if missing:
         raise SystemExit(f"REFUSED: no reader's result for {missing}")
+    # An item s001's reader found already held is not written; it is named, for the team lead (F146's audit prompt
+    # called it "held in part", the reader with the paper open found its quotes hold it).
+    held = [k for k in want if got[k][1].get("class") == HOLD and k not in (*Q7, *Q8)]
+    if held:
+        print(f"{len(held)} read again and found held by their stored quotes, not written: {', '.join(held)}")
     _, DB_PATH, _ = script_paths(__file__)
     texts: dict[str, str] = {}
     with connect(DB_PATH) as conn:
-        plan = [decided_one(conn, *got[k], texts) for k in want]
+        plan = [decided_one(conn, *got[k], texts) for k in want if k not in held]
     cuts = [a.id for a, _, f in plan if "value" in f]
     print(f"{len(plan)} decided: {len(plan) - len(cuts)} requoted, {len(cuts)} cut ({', '.join(cuts)}); every quote "
           "verbatim in its paper, every figure quoted")

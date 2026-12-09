@@ -1351,3 +1351,26 @@ the field), so the view labels it "when first read" instead.
 the coordinator's. `tests/test_source_checks.py` compares the computed
 date with a separate SQL maximum for every paper with a coordinator
 read, and was proven red by injection.
+
+**2026-12-08 (A14): the repository is public, and the inline-citation
+rule stays.** Team lead, 2026-12-08, Sprint 20 q17 = a.
+
+*(a) What forced it.* Section 1 says this repository is "private for
+now", and that while it is private, section 5's inline-citation rule is
+a hard constraint. GitHub reports `kimmeyh/EvidenceBasedDB` as public,
+and the repository's events show it was made public on 2026-09-15
+(read 2026-12-08, while reviewing the team lead's branch ruleset). The
+documents said private for almost three months after that.
+
+*(b) What changed.* The repository is recorded as public. Section 5's
+inline-citation rule is unchanged: a citation in a consumer repository
+still carries its claim and provenance inline. It stands on its own
+reasons now, not on privacy: a pointer into this repository can still
+move or break, and the store, which holds the assertions, is outside
+git and is not published. Section 3 is unchanged and matters more in a
+public repository: records only, never the PDFs.
+
+*(c) What is not changed.* Nothing in git changed. No paper or store
+file is committed: `.gitignore` excludes `*.pdf` and `*.db`, and `git
+ls-files` lists none (checked 2026-12-08). CLAUDE.md's line is
+corrected in the same commit.
