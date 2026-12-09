@@ -46,7 +46,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from store import script_paths  # noqa: E402
+from store import resolvers, script_paths  # noqa: E402
 from store.assertion_ids import near_miss  # noqa: E402
 
 _, DB_PATH, _ = script_paths(__file__)
@@ -275,6 +275,12 @@ def _opt(args: list[str], name: str, default, kind=int):
     return kind(args[args.index(name) + 1]) if name in args else default
 
 
+def sendable(high: dict[str, dict]) -> dict[str, dict]:
+    """The HIGH items the audit hands out: those with quotes, less the values a resolver computes (F156, Sprint 20
+    Task C), which are checked by recomputing them, never by their quotes."""
+    return {r: a for r, a in high.items() if a["quotes"].strip() and r not in resolvers.COMPUTED}
+
+
 def audit(args: list[str], today: str | None = None) -> int:
     today = today or date.today().isoformat()
     # 200, not 300: a run of 300 came to about 227 KB, near the subagent's 256 KB limit on one Read (review of Task C)
@@ -283,7 +289,11 @@ def audit(args: list[str], today: str | None = None) -> int:
         A = assertions(conn)
     high = {r: a for r, a in A.items() if a["certainty"] == "high"}
     unquoted = sorted(r for r, a in high.items() if not a["quotes"].strip())
-    checkable = {r: a for r, a in high.items() if a["quotes"].strip()}
+    computed = sorted(r for r in high if r in resolvers.COMPUTED)
+    checkable = sendable(high)
+    if computed:
+        print(f"computed by a resolver (listed, never sent; tests/test_cyc_resolvers.py recomputes them): "
+              f"{', '.join(computed)}")
     texts = {r: sha(a["value"], a["quotes"]) for r, a in checkable.items()}
     state = load_state()
     keys = todo(state, "audit", texts)

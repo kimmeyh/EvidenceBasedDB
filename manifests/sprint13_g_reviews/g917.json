@@ -1,0 +1,188 @@
+{
+ "group": "g917",
+ "reviewed_on": "2026-12-04",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "thanasilp-two-kernels-studied": [
+   "definition",
+   "Section II.A, p.3: Eq. (3) and Eq. (4) define the fidelity and projected kernels, the projected one from reduced single-qubit states. The dimension remark is the authors' own description of that construction (p.10)."
+  ],
+  "thanasilp-scope-supervised-classical": [
+   "scope",
+   "Section II.A, p.2: the authors state what their results cover and that they focus on supervised learning on classical data."
+  ],
+  "thanasilp-def1-exponential-concentration": [
+   "definition",
+   "Definition 1, Section II.B, p.4 (restated in Appendix C 1, p.24): the paper's own definition of deterministic and probabilistic exponential concentration."
+  ],
+  "thanasilp-supprop2-loschmidt-identity-gram": [
+   "proved result",
+   "Supplemental Proposition 2, Appendix C 1 a, p.25: stated with its conditions (exponential concentration to an exponentially small value, polynomial shots, polynomial Ns) and proved on p.25-26 with Chebyshev, Bayes, Bernoulli's inequality and a product over Ns(Ns-1)/2 pairs."
+  ],
+  "thanasilp-prop2-swap-random-gram": [
+   "proved result",
+   "Proposition 2, p.5, conditions quoted. It is the first part of Supplemental Corollary 2 (p.30-31), proved by Supplemental Lemma 3 (p.28-29, via Supplemental Proposition 1) and a union bound over the kernel entries."
+  ],
+  "thanasilp-supcor1-loschmidt-krr-fixed-point": [
+   "proved result",
+   "Supplemental Corollary 1, p.26, conditions quoted. Proof on p.27: K = identity from Supplemental Proposition 2 gives a0 = y/(1-lambda); the unseen-input prediction is 0 by a product bound over Ns kernel values. A typo 'delta in O(poly(n))' in the proof does not change the argument."
+  ],
+  "thanasilp-supcor2-swap-krr-indistinguishable": [
+   "proved result",
+   "Supplemental Corollary 2, p.30-31, conditions quoted. Proof on p.31: Supplemental Lemma 3 plus a union bound over Ns(Ns-1)/2 and Ns more kernel values; parameters and predictions are post-processing of the Gram matrix."
+  ],
+  "thanasilp-fig3-setup": [
+   "setup",
+   "Figure 3 caption and text, p.7: 40 qubit simulation, engineered dataset, Ns = 150, N = 1000, 20 test points, 10 repeats, lambda = 0. The paper's own experimental setup."
+  ],
+  "thanasilp-theorem1-expressivity": [
+   "proved result",
+   "Coordinator sign-off (2026-12-04): the value is corrected by value_replace as the reviewer named, so the reviewer's own HIGH holds. Reviewer: Theorem 1 is stated and proved in Appendix D (p.48-50, Chebyshev plus Haar integrals), so the proved result basis would hold. But the value drops a square root: the paper's Eq. (21) is Gn = betaHaar + eps(eps + 2*sqrt(betaHaar)) (seen on the rendered p.8 and in D14). The value reads '2 betaHaar'. That is a smaller, wrong bound, so the value overstates. Fix the value to 2 sqrt(betaHaar) and it grades HIGH, proved result."
+  ],
+  "thanasilp-theorem1-no-embedding-form-assumed": [
+   "scope",
+   "Section II.C.1, p.8: the authors state the proof makes no assumption on the form of U(x). The proof in Appendix D (p.48-50) uses only the ensemble measure eps and Haar integrals, so the scope statement matches the proof (it does assume a pure rho0 for betaHaar)."
+  ],
+  "thanasilp-theorem1-applies-quantum-data": [
+   "scope",
+   "Section II.C.1, p.9: the authors state what Theorem 1 covers (quantum data) and give the argument: a set of pure quantum states has an underlying unitary ensemble, labelled classically, so Theorem 1 applies. The passage speaks of pure quantum states. A statement of scope as the paper gives it."
+  ],
+  "thanasilp-theorem1-different-distributions": [
+   "proved result",
+   "Coordinator sign-off (2026-12-04): the value is corrected by value_replace as the reviewer named, so the reviewer's own HIGH holds. Reviewer: Appendix D 1, p.51: the extension is stated and proved (D39-D46), so the proved result basis would hold. But the value drops a square root. The paper's fidelity bound is betaHaar + eps*eps' + sqrt(betaHaar)(eps + eps') (rendered p.51, D44-D45). The value gives betaHaar(eps + eps') with no root, a smaller and wrong bound. Fix the value and it grades HIGH, proved result."
+  ],
+  "thanasilp-fig6-setup": [
+   "setup",
+   "Section II.C.1, p.9-10 and the Figure 6 caption, p.10: MNIST, Ns = 40, L-layer HEE of data-dependent x-rotations followed by entangling gates (Fig. 4), binary task of digits 0 and 1. The paper's own experimental setup."
+  ],
+  "thanasilp-theorem2-entanglement": [
+   "proved result",
+   "Theorem 2, Section II.C.2, p.10, restated and proved in Appendix E, p.52 (Pinsker inequality E3, norm monotonicity and triangle inequality E4-E7, then 1 - e^-t <= t, E8-E10). The sum of squared sums of square roots of relative entropies matches E7 and E10. The conditions (projected kernel, a given pair of states) are carried by the quotes."
+  ],
+  "thanasilp-theorem2-area-law-limit": [
+   "stated limit",
+   "Section II.C.2, p.10: the authors state that for area-law scaling the story is more complex and that Theorem 2, being an upper bound, allows but does not guarantee non-concentration. A caveat on what their own theorem shows."
+  ],
+  "thanasilp-corollary2-volume-law": [
+   "proved result",
+   "Corollary 2, p.11. The volume-law condition, S(rho_k||1/2) in O(1/2^(n-1)) per qubit, is defined on p.10. Substituting it into Theorem 2 (proved p.52) gives Gamma_s in O(n/2^(n-1)), hence 1 - kappa in O(n 2^-n) with gamma constant. The paper writes no separate proof. The step is an immediate substitution into a proved theorem, so I grade it HIGH; the team lead may prefer LOW on the missing written proof."
+  ],
+  "thanasilp-proposition3-global-measurement": [
+   "proved result",
+   "Coordinator sign-off (2026-12-04): the value is corrected by value_replace as the reviewer named, so the reviewer's own HIGH holds. Reviewer: Proposition 3 is stated on p.11 and proved in Appendix F, p.53 (the per-qubit integral 3/8 is E[cos^4(x - x')]; I checked it). But the value says 'a product initial state'. The proposition requires rho0 = |0><0| on every qubit. For a general product state it fails: a Y-eigenstate is unchanged by y-rotations and the kernel stays 1. The value overstates the condition. Fix it to |0>^(x)n and it grades HIGH, proved result."
+  ],
+  "thanasilp-global-measurement-limit-and-message": [
+   "stated limit",
+   "Section II.C.3, p.12: the authors state that global measurements do not always concentrate the kernel and that the MNIST task does not satisfy the assumptions of Proposition 3. A caveat on the scope of their own proposition."
+  ],
+  "thanasilp-supprop6-general-local-unitaries": [
+   "proved result",
+   "Supplemental Proposition 6, Appendix F 1, p.54-55: stated (F11-F12, G = 1/3 + eps(eps + sqrt(4/3)), rendered p.54) and proved (F13-F22: product factorization, Haar integral Tr[V^2] = 1/3, Holder, Chebyshev). The limit eps = 0 gives 1/3^n as the value says. The statement says only 'product state'; the proof needs pure local states, and the value copies the paper's wording."
+  ],
+  "thanasilp-fig7-setup": [
+   "setup",
+   "Section II.C.3, p.11-12 and the Figure 7 caption, p.12: Ns = 40, components independent and uniform on [-pi, pi]; embedding is one layer of one-qubit rotations (Rx, Ry, Hadamard then Rz) or an L-layer HEE. The paper's own setup."
+  ],
+  "thanasilp-noise-model-setup": [
+   "setup",
+   "Section II.C.4, p.12: Pauli noise channel before and after every layer (Eq. 28), unital channels with N_j(sigma) = q_sigma sigma, and q = max |q_sigma| (Eq. 30). The paper's own noise model."
+  ],
+  "thanasilp-theorem3-fidelity-noise": [
+   "proved result",
+   "Theorem 3 part 1, p.12, proved in Appendix G, p.58-59 (G30-G33: Holder, then Supplemental Lemmas 7 and 8, both proved in the paper on p.56). Conditions carried by the quotes (layered embedding, layerwise Pauli noise, q < 1). The proof counts 2L+1 noise channels where the composition has 2L+2; since q < 1 the stated bound q^(2L+1) still holds."
+  ],
+  "thanasilp-theorem3-state-concentration": [
+   "proved result",
+   "Eq. (34) of Theorem 3, restated as Eq. (G22), p.58, proved in G23-G25 on p.58 by L+1 uses of Supplemental Lemmas 7 and 8, both proved in the paper (p.56). The conditions (layerwise Pauli noise, q < 1) are those of Theorem 3. The bound q^(L+1) is exponential in L + 1 as the value says."
+  ],
+  "thanasilp-fig8-noise-sim-limit": [
+   "stated limit",
+   "Section II.C.4, p.13: the authors state that their noise simulations place noise only around single-qubit gates with noiseless entangling gates, which is a stated limit of the simulation. The sentence that real noise should dominate faster is the authors' expectation of the direction of that limit. Result type 'measured' is the reader's; a stated limit keeps its type."
+  ],
+  "thanasilp-supthm14-hypothesis-testing-lemmas": [
+   "proved result",
+   "Supplemental Lemma 1 (Appendix B 1, p.20-21, bound 1/2 + ||P - Q||_1 / 4) is proved in full on p.21 (optimal region argument B2-B8). Supplemental Lemma 2 (B9) is proved on p.22 by telescoping and the triangle inequality, using that the 1-norm factorizes. I read pages 20 to 22, outside my page range, to check the proofs."
+  ],
+  "thanasilp-supprop1-binary-hypothesis-bound": [
+   "proved result",
+   "Supplemental Proposition 1, Appendix B 2, p.22: proved from Supplemental Lemma 1 (proved p.21) and Lemma 2 (proved p.22) with the explicit 1-norm 2|eps|. The bound 1/2 + N|eps|/2 follows correctly."
+  ],
+  "thanasilp-def2-def3-indistinguishability": [
+   "definition",
+   "Definition 2 (p.28) and Definition 3 (p.30): the paper's own definitions, with the 0.51 threshold stated as arbitrary."
+  ],
+  "thanasilp-suplemma3-swap-indistinguishable": [
+   "proved result",
+   "Supplemental Lemma 3, p.28-29: statement with conditions, proved on p.29 from Supplemental Proposition 1 (bound 1/2 + N s/4) and Chebyshev (delta_c = beta^(1/4)). Matches the value."
+  ],
+  "thanasilp-suplemma45-projected-indistinguishable": [
+   "proved result",
+   "Supplemental Lemmas 4 and 5, p.34, with the assumption Eq. (C53). Lemma 4 is proved p.38-39 by a variance bound and Chebyshev. Lemma 5 is proved p.39-42 for tomography (P0 = {1/2,1/2}) and local SWAP (concentration to 1/2, giving {3/4,1/4}). Constants differ slightly from Proposition 1 (N eps/4), which does not affect the asymptotic claim."
+  ],
+  "thanasilp-supprop3-supcor3-projected-gram": [
+   "proved result",
+   "Supplemental Corollary 3, p.36, conditions quoted. Proof on p.44-45: Supplemental Proposition 3 (proved p.42-44 by a union bound over n*m terms) plus a union bound over the Ns(Ns-1)/2 and Ns kernel values."
+  ],
+  "thanasilp-supprop4-cor4-state-indistinguishability": [
+   "proved result",
+   "Supplemental Proposition 4, p.45-46: proved from the Helstrom formula (Lemma 6, a textbook tool) and a telescoping triangle-inequality bound giving m times the 1-norm. Corollary 4, p.46: proved by plugging in an exponentially small distance and polynomial m."
+  ],
+  "thanasilp-supplemma78-pauli-coefficients": [
+   "proved result",
+   "Appendix G, p.56: Supplemental Lemma 7 (unitary invariance of the Schatten norm of a.sigma) is proved from linearity and unitary invariance. Supplemental Lemma 8 (||a'.sigma||_2 <= q ||a.sigma||_2) is proved in G4-G8 using that Paulis are orthogonal and every non-identity string has at least one non-identity factor. Both use no cited result."
+  ],
+  "thanasilp-suplemma11-variance-of-product": [
+   "proved result",
+   "Supplemental Lemma 11, Appendix I, p.62: stated with its conditions (two correlated random variables) and proved in I11-I15 from Var[A + B] <= 2Var A + 2Var B (I7-I10) and Y^2 <= |Y^2|max. I checked the chain; it is correct."
+  ],
+  "thanasilp-suplemma12-variance-inverse-sqrt": [
+   "proved result",
+   "Supplemental Lemma 12, Appendix I, p.62-63: stated for a positive bounded X with nonzero minimum, and proved in I17-I27 by a first-order Taylor expansion of 1/sqrt(X) with Taylor's remainder (textbook tool) and Lemma 10. I re-derived the constants 1/(2|X|min^3) and 9(|X|max - |X|min)^2/(32|X|min^5); they are right. The value names the dependence without the formula, and says nothing wrong."
+  ],
+  "thanasilp-data-code-on-request": [
+   "stated limit",
+   "Sections IV and V, p.15: the paper's own verbatim statement that data and code are available only on reasonable request. A statement about the paper's own availability, not a result."
+  ],
+  "kernel-scope-not-a-condemnation": [
+   "scope",
+   "Section II.A, p.2: 'Our results apply generally to any method that involves quantum kernels' and Section III, p.15: the authors say their results should not be read as condemning quantum kernel methods. Both are the authors' own statements of what their results cover and mean."
+  ]
+ },
+ "theory_low": {
+  "thanasilp-mean-small-implies-concentration": "textbook, stated not proved (F129): p.4 says a mean exponentially small 'directly implies' an exponentially small variance for a quantity in [0,1]. No derivation is given.",
+  "thanasilp-corollary1-any-measurement-strategy": "p.6: the sentence says 'regardless of the measurement strategy', but Corollary 1 and its full versions (Supplemental Corollaries 1 and 2) cover only the Loschmidt Echo test and the SWAP test. The value generalizes beyond the proved cases. It is the authors' summary.",
+  "thanasilp-estimated-gram-convex-still": "p.6: an author statement with no proof. The paper never shows that a shot-estimated Gram matrix stays positive semi-definite. A SWAP-test estimate is not guaranteed to be.",
+  "thanasilp-small-training-error-hardcoded": "p.6: an author statement. Only the Loschmidt Echo case follows from Supplemental Corollary 1 (a0 = y/(1-lambda)). The general claim for the trained model rests on Fig. 3 numerics, a measured result.",
+  "thanasilp-generalizes-terribly-unseen": "p.6: an author conclusion drawn from Corollary 1. 'Performs trivially in general' and 'generalizes terribly' are informal interpretation, not a proved statement with conditions.",
+  "thanasilp-barrier-is-shots-not-data": "p.6-7 and p.15: the authors' interpretation, supported by the Fig. 3 numerics (a measured result). The paper proves no statement that more training data cannot help.",
+  "thanasilp-projected-kernel-trained-model-independent": "p.7: an informal summary ('in effect independent'). The formal result is Supplemental Corollary 3, graded in its own item. This sentence drops that result's conditions and exact form.",
+  "thanasilp-theorem1-2design-limit": "An author reading of Theorem 1 (p.8). The claim that exponentially many shots are needed is an inference stated beside the theorem, not a numbered result of Theorem 1; the shot count rests on Supplemental Proposition 5 and the mean being exponentially small, which holds for the fidelity kernel but not for the projected kernel (its mean is near 1).",
+  "thanasilp-theorem1-haar-mean": "textbook, stated not proved (F129): mu = 1/2^n for Haar-random pairs is the standard Haar average of a fidelity. The paper states it on p.8 and does not derive it for the general case (only the product-embedding case in F9-F10).",
+  "thanasilp-haar-evolution-projected-fails": "Section II.C.2, p.11: an example the authors state without proof. It rests on Haar-random evolution giving volume-law states (cited from other work, refs [73, 74]) and on 'cannot be done efficiently', which Corollary 2 only supports indirectly. Not a proved result.",
+  "thanasilp-theorem3-projected-noise": "The projected-kernel bound (Eq. 33) is proved in Appendix G (p.59-60) but the proof uses Supplemental Lemma 9, which is 'a direct consequence of Corollary 5.6 of Ref. [95]' (Hirche, Rouze, Franca) and is Lemma 6 of Ref. [28] adapted. A specific other paper's result is a proof step, so this is not the proved result basis.",
+  "thanasilp-theorem3-deterministic-bound": "An author remark beside Theorem 3 (p.13). The bounds hold for every x, x' in the theorem, but the explanation 'due to the noise acting independently of the input data' is the authors' interpretation and is not proved.",
+  "thanasilp-theorem3-poly-layers-exponential": "An author reading of Theorem 3 (p.13). 'L scales polynomially' is loose: decay exponential in n needs L at least linear in n; for L = sqrt(n) the bound q^(2L+1) is not exponential in n. The claim is not proved in the paper.",
+  "thanasilp-error-mitigation-small-l-limit": "Appendix H, p.61: the first sentence (small L not ruled out) is a stated caveat, but the value also carries the claim that error mitigation can impair resolvability 'as found in Ref. [32]'. That is a cited result (Supplemental Theorem 1 is Theorem 1 and Corollary 1 of Ref. [32], quoted not proved here). Graded by the weaker claim.",
+  "thanasilp-proposition4-target-alignment": "Proposition 4 is called 'approximately bounded' in the statement (p.14), and the main-text constant M has N_s^3 while the proof ends (I42, p.65) with N_s^2. The stated M is looser, so the bound still follows, but statement and proof disagree. The value also carries 'untrainable with a polynomial number of shots', which is the authors' interpretation and is not proved. Graded by the weaker claim.",
+  "thanasilp-target-alignment-same-features-as-bp": "Section II.D, p.14 and Appendix J, p.65: an author reading that combines Supplemental Theorems 2 to 4 and Proposition 7. Those results are one-line proofs or have a statement that does not match its proof, so the claim 'also lead to barren plateaus' is not settled by the paper.",
+  "thanasilp-supthm2-parameterized-expressivity": "Appendix J 1, p.65-66: the proof is one line, 'same steps as Appendix D 1 with the integration over x, x' replaced with theta'. That does not carry over: Theorem 1 uses independent x and x' (D39 factorizes into two integrals), but here the same theta enters both U(x, theta) and U(x', theta), so the integral does not factor. The paper does not show the replacement is valid.",
+  "thanasilp-supthm3-parameterized-entanglement": "Appendix J 2, p.66. The theorem itself (1 - kappa <= (2 ln 2) gamma Gamma_s at fixed theta) follows from the proof of Theorem 2, which holds pointwise. But the value also carries 'the entanglement generated via the parametrized embedding can have a negative impact', an authors' interpretation. Graded by the weaker claim.",
+  "thanasilp-supprop7-parameterized-global": "Appendix J 3, p.67: the statement gives the factor 4 (J7), but the proof ends with 16 max(Var aR, Var aI) (J12-J16: 8 + 8 from Lemmas 10 and 11). The stated bound is not what the proof shows. The barren-plateau implication is an authors' reading.",
+  "thanasilp-supthm4-parameterized-noise": "Appendix J 4, p.68: the proof is one line, 'same as Theorem 3 with rho(x) replaced by rho(x, theta)'. The value covers the projected bound too, and Theorem 3's projected bound uses Supplemental Lemma 9, a consequence of Corollary 5.6 of Ref. [95] (Hirche, Rouze, Franca). A cited result is a proof step, so not the proved result basis. The fidelity part alone would be HIGH.",
+  "thanasilp-multicopy-error-mitigation-no-help": "p.46: the authors' inference from Corollary 4. The corollary covers indistinguishability of states, not the error mitigation methods. The paper treats them separately in Appendix H.",
+  "thanasilp-supprop5-shots-exponential": "Supplemental Proposition 5 and Corollary 5, p.46-47: the proof gives a Hoeffding count that is sufficient, then states Omega(b^(2n)) as if it were necessary. No matching lower bound is proved. The claim that eps-tilde <= 1 is needed is not proved. Corollary 5 also assumes constant fluctuations. The value says shots needed scale exponentially, which overstates the proof.",
+  "thanasilp-classical-shadows-limit": "Appendix C 4, p.48: the authors' remark about other protocols, not a limit on their own results. It rests on Supplemental Proposition 5, whose lower-bound argument is not proved. 'May be able to reduce' is speculation. The two claims in the value do not settle the same way, so the weaker grade applies.",
+  "thanasilp-abstract-numerics-and-training-embedding": "Abstract, p.1: the authors' summary of Proposition 4 and of the numerics. Proposition 4's proof lies outside pages 19 to 47. The numerics statement is a measured result. Neither is proved by the abstract.",
+  "kernel-four-sources": "The narrowed value matches the paper: Theorem 2 and Corollary 2 are for the projected kernel only (p.10-11, fidelity kernels not affected); Proposition 3 is proved for a tensor-product single-qubit y-rotation embedding (p.11-12). It is a summary across several theorems, and 'identifies four sources' is the authors' framing. Each theorem is graded in its own item.",
+  "kernel-noisy-deep-embedding-barrier": "The narrowed value is right by the passage: Section III, p.15 says the study of noise 'suggests' polynomial-depth embeddings suffer exponential concentration, and p.12-13 gives the layerwise Pauli model and the single-qubit-gate-only noise in the simulations. The stored 'show' overstates 'suggests'. It is the authors' interpretation of Theorem 3 (whose projected part rests on a cited lemma) and a near-term outlook, so LOW."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "value_replace": {
+  "thanasilp-theorem1-expressivity": "Theorem 1 states that, for the fidelity and projected quantum kernels with input data x and x′ drawn from the same distribution giving an ensemble of unitaries Ux, the probability that the kernel deviates from its mean by at least a threshold is bounded by Gn(εUx) divided by the threshold squared, where εUx is the data-dependent expressivity measure; Gn(εUx) = βHaar + εUx(εUx + 2 times the square root of βHaar) for the fidelity kernel and Gn(εUx) = 4γn(β˜Haar + εUx) for the projected kernel (the square root is lost in the text layer and read from the rendered page).",
+  "thanasilp-theorem1-different-distributions": "The paper extends Theorem 1 to inputs x and x′ drawn from different distributions: for the fidelity kernel Gn(εUx, εUx′) = βHaar + εUx εUx′ + (the square root of βHaar)(εUx + εUx′), and for the projected kernel Gn(εUx, εUx′) = 2γn(2β˜Haar + εUx + εUx′) (the square root is lost in the text layer and read from the rendered page).",
+  "thanasilp-proposition3-global-measurement": "Proposition 3 states that, for the fidelity kernel with a tensor-product embedding of single-qubit rotations about the y-axis, independent components of x uniformly sampled in a range, and the product initial state with every qubit in its zero state, the kernel exponentially concentrates around one over two to the power n."
+ }
+}

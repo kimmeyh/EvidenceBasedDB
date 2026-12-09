@@ -1049,3 +1049,48 @@ question is unaffected: neither claim spans the Dirac systems.
 *A10 decision, 2026-10-19 (Sprint 10 Manual Validation).* The team lead
 approved A10 and its correction as written (Q1 = 1). Nothing changed: the
 nine records stay under `platform:dirac-1`.
+
+**2026-12-04 (A11): a computed fact may be stored, with how it was
+computed; it is computed again on evidence, not on every read.** Team lead,
+2026-12-04, Sprint 20 Phase 3.7 (at q5, where F156's two Cyc values are
+recorded): "If this repository 'Determinate facts are COMPUTED' - we
+computed them, then they can be stored and not re-computed every time
+unless we determine it needs to be re-computed based on some evidence."
+This amendment reports no counts.
+
+*(a) What changed.* The Context's "What does NOT change" says
+"determinate facts stay computed rather than stored", and CLAUDE.md said
+"COMPUTED, never stored ... the database holds a resolver, not a copy".
+From this date a determinate fact is still computed by a resolver, never
+typed or restated by hand. The result may be stored and used without
+computing it again.
+
+*(b) What a stored computed value carries.* Four things: (1) the
+resolver that computed it, a function or a command; (2) the source it
+read, a file path, a query or a URL; (3) the source's state when
+computed, a SHA-256, a commit or a date; (4) the date computed. A value
+without the four is a copy, and stays the defect the rule exists against.
+
+*(c) When it is computed again.* On evidence that it may have changed:
+the source's fingerprint differs from the recorded one; a check or a read
+finds a mismatch; or a re-check date the value carries has passed
+(ADR-0005 A7's 12-month schedule is one). A check that compares
+fingerprints costs little, and runs where the old rule computed the value
+on every read.
+
+*(d) What does not change.* The resolvers that compute on every view
+today (A6's two caps, A9's "corroborated" flag, ADR-0005 A10's `cites`,
+ADR-0005 A7's schedule) keep doing so. This amendment allows a stored
+result; it does not require one. ADR-0005 A4's probe rule already kept a
+probe's last result as a dated measurement with its provider; that is now
+the general rule, recorded in ADR-0005 A12.
+
+*(e) Why drift stays guarded.* The consumer repository's drift came from
+copies with no source: one value restated in five documents, three of
+which drifted, and none said where it came from. A stored value that
+names its resolver and its source's fingerprint can be checked against
+its source at any time, and a test can find it stale.
+
+*Revisit when* a stored computed value is found stale while its source's
+fingerprint is unchanged: the fingerprint then does not cover all of the
+source.

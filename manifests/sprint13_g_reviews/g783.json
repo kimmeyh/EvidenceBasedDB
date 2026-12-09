@@ -1,0 +1,107 @@
+{
+ "group": "g783",
+ "reviewed_on": "2026-12-08",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "killoran-cvqnn-layer-structure": [
+   "definition",
+   "Sec. III A, Eq. (16) and Fig. 1, p.5: the layer L := Phi o D o U2 o S o U1 is defined, with U_i as general N-port interferometers of beamsplitter and rotation gates, and the gate variables stated as the free parameters. The value matches."
+  ],
+  "killoran-cvqnn-universality-definition": [
+   "definition",
+   "Sec. II B, p.4: 'Universality of the CV model is defined as the ability to approximate arbitrary transformations U_H = exp(-itH)' with H a polynomial in (x, p) of arbitrary but fixed degree, and a gate set is universal if it builds any U_H by a polynomial-depth circuit. The paper defines the term and the value matches."
+  ],
+  "killoran-cvqnn-orthogonal-interferometer": [
+   "proved result",
+   "Sec. III B, Eq. (20), p.6, derived in full in Appendix A, p.17-18 (Eqs. A1 to A10). Conditions are stated: U real and orthogonal, phaseless beamsplitters, block-diagonal K1 (D = 0). The only outside input is the textbook form of the x eigenstate (Eq. A1, from a textbook [99]), a standard tool. The derivation ends at U|x> = |Cx> with C = U^T."
+  ],
+  "killoran-cvqnn-affine-embedding-result": [
+   "proved result",
+   "Sec. III B, Eqs. (20) to (25), p.6: the affine step is built from the SVD W = O2 Sigma O1 (full rank assumed, quoted), Eq. (20) (proved in Appendix A), the squeezing action on x eigenstates (Eq. 21, a textbook relation cited to [87]) and the displacement action (Eq. 23, called well-known). Those two are textbook tools and do not make it LOW. The value carries the full-rank and position-eigenstate conditions. Minor typographic mismatch (W = O2 Sigma O1 versus O1 Sigma O2) does not change the result."
+  ],
+  "killoran-cvqnn-embedding-idealization-limit": [
+   "stated limit",
+   "Sec. III B, p.7: 'in a practical CV device, we would need to approximate the states |x> via finitely squeezed states.' Sec. II B, p.4 states the x eigenstates are not normalizable. The paper states this limit on its own construction."
+  ],
+  "killoran-cvqnn-convolutional-toeplitz": [
+   "proved result",
+   "Appendix B, Eqs. (B1) to (B11), p.17-18, with the statement in Sec. III D, p.8. Conditions are carried: H quadratic (no displacement part), translation invariance [T, H_uv] = 0, periodic boundary conditions. The derivation is complete: M_H = exp(Omega H) gives [M_H, T+T] = 0, hence [M_uv, T] = 0 and [M_uv]_ij = [M_uv]_{i+1,j+1}. M = exp(Omega H) is a textbook relation (cited to [49]), a standard tool."
+  ],
+  "killoran-cvqnn-two-dimensional-convolution-not-covered": [
+   "stated limit",
+   "Appendix B, p.17: 'We will not consider this extension here, but the basic ideas are the same.' The paper states what its derivation does not cover. The link of 2D convolutions to doubly block circulant matrices is cited to [16], but the value reports it as the authors' remark and the graded part is the exclusion."
+  ],
+  "killoran-cvqnn-experiments-simulated-only": [
+   "setup",
+   "Sec. IV, p.9: 'The networks are numerically simulated using the Strawberry Fields software platform' and training uses automatic differentiation in its TensorFlow simulator. The paper states its own setup. No experiment uses hardware."
+  ],
+  "killoran-cvqnn-default-adam-kerr": [
+   "setup",
+   "Sec. IV, p.9: 'Unless otherwise stated, we employ the Adam optimizer ... and we choose the Kerr gate K(kappa) = exp(i kappa n^2) as the non-Gaussian gate.' The paper's own setup."
+  ],
+  "killoran-cvqnn-curve-fitting-setup": [
+   "setup",
+   "Fig. 5 caption, p.10: six layers, 2000 steps, Hilbert-space cutoff dimension 10, noise standard deviation 0.1, functions sin(pi x), x^3 and sinc(pi x). All stated by the paper."
+  ],
+  "killoran-cvqnn-photon-loss-model": [
+   "setup",
+   "Sec. IV A, Quantum device imperfections, p.10: a lossy bosonic channel with loss parameter eta acting at the end of each layer; 'six layers and loss coefficient eta = 10% experiences a total loss of 46.9%'. The figure is consistent with 1 - 0.9^6 = 0.469. The paper's own simulated noise model."
+  ],
+  "killoran-cvqnn-trace-penalty-definition": [
+   "definition",
+   "Sec. IV A, Penalties and regularization, p.11, Eqs. (37) and (38): the penalty P is defined, added to the loss as C = L + gamma P with gamma > 0 a user-defined hyperparameter, and the truncation reason is stated. The value matches."
+  ],
+  "killoran-cvqnn-fig8-hyperparameters": [
+   "setup",
+   "Fig. 8 caption, p.12: initial learning rate 0.1 with inverse decay 0.25, penalty strength gamma = 10, regularization strength 0.5, batch size 50, cutoff 10. All stated."
+  ],
+  "killoran-cvqnn-fraud-features-and-data": [
+   "setup",
+   "Sec. IV B, Data preparation, p.12: a publicly available database of labelled historical credit card transactions [97]; 28 features derived through a principal component analysis, providing an anonymization. The paper's own data description."
+  ],
+  "killoran-cvqnn-fraud-train-test-split": [
+   "setup",
+   "Sec. IV B, Data preparation, p.12: fraudulent transactions split in two, each half combined with genuine ones; training genuine transactions undersampled to a 3:1 ratio over fraudulent; test set completed with all remaining genuine transactions. The value matches."
+  ],
+  "killoran-cvqnn-fraud-classical-section": [
+   "setup",
+   "Sec. IV B, Hybrid network architecture, p.12: fully connected feedforward layers, input layer takes the first 10 features, two hidden layers of the same size, output layer of size 14, ELU nonlinearity. The value matches."
+  ],
+  "killoran-cvqnn-fraud-quantum-section": [
+   "setup",
+   "Sec. IV B, Hybrid network architecture, p.12: two modes in vacuum, input layer without the first interferometer with 14 free parameters set by the classical output, four hidden layers, photon-number measurement with output fixed in the Fock basis by post-selecting single-photon outputs (first mode genuine, second mode fraudulent). The value matches."
+  ],
+  "killoran-cvqnn-fraud-training-setup": [
+   "setup",
+   "Sec. IV B, Training, p.12: SGD with batch size 24, cutoff 10 in each mode, approximately 5 x 10^4 batches (printed '5 x 104' in the text layer), cost not post-selected on single photons (Eq. 39), post-selected probabilities used for classification once trained. The value matches."
+  ],
+  "killoran-cvqnn-fraud-proof-of-principle-limit": [
+   "stated limit",
+   "Sec. IV B, Model performance, p.13: 'The results here illustrate a proof-of-principle hybrid classical-quantum neural network'; the paper adds that a classical network is simple to build to outperform it, that this network is restricted in width and depth by classical simulation, and that exploring performance on a physical quantum computer remains interesting. A limit the authors state on their own experiment. The result_type 'measured' stays as it is."
+  ],
+  "killoran-cvqnn-tetris-setup": [
+   "setup",
+   "Sec. IV C, p.14-15: 4 x 4 images of the seven standard tetromino configurations, 25 layers, cutoff of 11 photons, gamma = 100 (Eq. 45), input displacement alpha = 1.4. All stated by the paper."
+  ],
+  "killoran-cvqnn-autoencoder-setup": [
+   "setup",
+   "Sec. IV D, p.15-16: classical encoder with a three-dimensional input layer, six hidden layers of dimension five, two-dimensional output, ELU; a decoder with 25 layers with controllable parameters; gamma = 100 (Eq. 47); displacements constrained to a circle of radius |alpha| = 1.5. The value matches."
+  ],
+  "killoran-cvqnn-embeds-classical-network": [
+   "proved result",
+   "kept HIGH at the team lead's decision: the paper's own construction, derived in Section III B, Eqs. (18) to (29), pp.6-7, with its conditions in the value (team lead, Sprint 20 q13 = a, 2026-12-08)"
+  ]
+ },
+ "theory_low": {
+  "killoran-cvqnn-gaussian-gates-affine-universal": "Sec. III A, p.5: stated in one sentence with no proof. It rests on the Euler / Bloch-Messiah decomposition of Sec. II B, Eq. (9), which the paper cites to Refs. [48, 49]. A result taken from cited work, not proved here.",
+  "killoran-cvqnn-squeezing-scaling": "Sec. III B, p.6: the text defines c_i = e^{-r_i} in Eq. (21), then says r_i = log(c_i). That has the wrong sign (it should be r_i = -log(c_i)). The sentence after it ('positive r_i, c_i <= 1') agrees with the definition, not with the stated relation. The relation as printed is inconsistent with the paper's own definition.",
+  "killoran-cvqnn-polynomial-activation": "Sec. III B, p.6: the restriction to a fixed-degree polynomial is a choice made 'for simplicity'. The claim that arbitrary degree approximates any function with a convergent Taylor series is a one-sentence assertion with no argument or error bound. A claim, not a proved result.",
+  "killoran-cvqnn-ancilla-activation-mechanism": "Sec. III B, Eqs. (27) to (29), p.6-7: the mechanism is shown, but the value and its quotes drop the conditions it holds under (idealized non-normalizable position eigenstates, phi a polynomial or Taylor series). The text also defines V_phi := exp(+i phi(x) x p) and then applies exp(-i phi p) in Eq. (28), a sign inconsistency. Not settled as stated.",
+  "killoran-cvqnn-universal-capability-construction": "Sec. III C, p.7: the argument works only if the layer's gate set (Gaussian gates plus one non-Gaussian gate) is universal for CV computation. The paper takes that from Lloyd and Braunstein [67] (Sec. II B, p.4) and does not prove it. The proof therefore uses a specific cited result as a step. The replace-each-gate-by-a-layer construction itself is the paper's own.",
+  "killoran-cvqnn-cv-iqp-modification": "Sec. III C, p.7: a construction described in prose with no theorem. The hardness consequence (collapse of the polynomial hierarchy) is cited to Refs. [88] and [89], the latter under a stated conjecture. Not proved in this paper."
+ },
+ "keep_stored": {},
+ "requote": {}
+}

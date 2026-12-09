@@ -1,0 +1,80 @@
+{
+ "group": "g265-r2",
+ "reviewed_on": "2026-12-04",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "cutqc-negative-reconstructed-probability-possible": [
+   "stated limit",
+   "Section 3.2.3, p.4: the paper says that with too few subcircuit shots the subcircuit probabilities can be far from convergence and 'it is possible to get a negative reconstructed probability output'. A caveat the paper states about its own method. The paper adds that it did not observe negative results at up to 8,192 shots."
+  ],
+  "cutqc-mip-assumes-fully-connected-input": [
+   "setup",
+   "Section 4.1, p.5: the paper states the framework assumes a fully connected input circuit, and that a circuit that is not fully connected 'can be readily separated into fully connected subcircuits without cuts'. Both parts are in the passage."
+  ],
+  "cutqc-mip-two-qubit-gates-only": [
+   "scope",
+   "Section 4.1.1, p.5: 'we consider only circuits with gates involving at most two qubits', with footnote 1 and the sentence that gates on more than two qubits can be decomposed into the native gate set before execution."
+  ],
+  "cutqc-mip-objective-fp-multiplications": [
+   "definition",
+   "Section 4.1.4, p.6: the paper defines its objective as the number of floating-point multiplications in the build step (Eq. 14, the reconstruction time estimator). The 'in order to minimize classical postprocessing overhead' purpose is stated in the same passage."
+  ],
+  "cutqc-dd-definition-merged-bins": [
+   "definition",
+   "Section 4.3, p.7: the paper defines its DD query as a distribution that merges states into one bin and keeps the sum of their probabilities. Algorithm 1 follows."
+  ],
+  "cutqc-fd-tested-up-to-35-qubits": [
+   "scope",
+   "Section 5.1, p.7: the paper states the FD query was tested for circuits up to 35 qubits. Figure 6 axes end near 35. A statement of the extent of its own tests."
+  ],
+  "cutqc-postprocessing-cluster-up-to-16-nodes": [
+   "setup",
+   "Section 5.1, p.7: cluster of up to 16 nodes, each with an Intel Xeon E5-2670 v3 at 2.30 GHz and 256 GB DDR4, stated as the paper's own hardware."
+  ],
+  "cutqc-quantum-runtime-assumed-negligible": [
+   "stated limit",
+   "Section 5.1, p.7: the paper states it assumes quantum computer runtime is negligible in the comparisons, with the nanosecond gate-time reason. This is an assumption that bounds what its runtime comparisons include. It could equally be graded as setup."
+  ],
+  "cutqc-mip-search-limits-and-runtime-ignored": [
+   "scope",
+   "Section 5.1, p.7: 'our experiments limit the MIP cut searcher to ... at most 5 subcircuits with 10 cuts'. The value states only this limit. Section 6.1 confirms that some benchmarks stop early because of it."
+  ],
+  "cutqc-runtime-scaled-from-10-minute-run": [
+   "setup",
+   "Section 5.2, p.7: the paper states its protocol: at least 10 minutes of Kronecker products per node, then scaling by the total number of products; under 10 minutes it reports end-to-end wall time. The value states only the protocol, which is the paper's own setup. The result_type should be setup, not measured."
+  ],
+  "cutqc-supremacy-circuit-depth-10": [
+   "setup",
+   "Section 5.3, p.8: 'The circuit depth was 10 in our experiments' for the Supremacy benchmark."
+  ],
+  "cutqc-grover-oracle-limit-59-qubits": [
+   "scope",
+   "Section 5.3, p.8: the paper states that its Qiskit Grover oracle construction does not scale beyond 59-qubit circuits, which bounds the Grover benchmarks it can run (Figure 6 and Figure 10 Grover series end there). Read as a limit on its own benchmark, not a general claim about Qiskit."
+  ],
+  "cutqc-fig9-limited-to-24-qubits-10-recursions": [
+   "stated limit",
+   "Section 6.2, p.10 (text before Figure 10): 'Figure 9 evaluates up to 24 qubits and 10 recursions because the computation of chi-square takes a long time for even medium-sized quantum circuits'. The paper states the limit on its own experiment. The result_type should be setup. The quote is cut at 'computation of' but the passage completes the value."
+  ],
+  "cutqc-overall-fidelity-limited-by-nisq-noise": [
+   "stated limit",
+   "Section 6.4, p.11: 'The overall fidelity of CutQC is limited by NISQ noise, but this will improve as NISQ devices improve.' The value omits the expected improvement, which is the authors' expectation and is not part of the value. A limit the paper states on its own method."
+  ],
+  "cutqc-artifact-speedup-may-be-smaller": [
+   "stated limit",
+   "Artifact Appendix A.8, p.12 (also A.1): the multi-node parallel version is not provided; the artifact runs on one node with parallel threads, so its speedup may be smaller than reported in the paper. A caveat on reproducing the paper's measured speedup."
+  ],
+  "cutqc-100-qubit-runtime-only": [
+   "setup",
+   "Section 5.1, p.7 (the stored anchor says Sec. 6, p.9; the passage is in 5.1 on PDF page 7): the paper states it tested DD query up to 100 qubits and used uniform distributions as subcircuit outputs because no backend can produce accurate executions at that scale, to study runtime. Section 6.2 repeats it. The value says the test studies runtime only. The passage settles this. The basis is the paper's own setup and scope. The stored quote anchors should be corrected to Section 5.1, p.7."
+  ]
+ },
+ "theory_low": {},
+ "keep_stored": {},
+ "requote": {},
+ "result_type_fix": {
+  "cutqc-runtime-scaled-from-10-minute-run": "setup",
+  "cutqc-fig9-limited-to-24-qubits-10-recursions": "setup"
+ }
+}

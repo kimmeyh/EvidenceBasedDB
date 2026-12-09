@@ -1,0 +1,116 @@
+{
+ "group": "g280-r1",
+ "reviewed_on": "2026-12-04",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "willsch-alpha-binary-encoding": [
+   "definition",
+   "Section II.B, p.3, Eq. (10): the paper defines the encoding with a_{Kn+k} in {0,1}, K and B, in the quoted sentence."
+  ],
+  "willsch-alpha-2k-values": [
+   "stated limit",
+   "Section II.B, p.3: 'Given K, each alpha_n can take only 2^K different values according to Eq. (10)'. The text layer prints the exponent flat. The paper itself states this limit of its encoding and then argues why a small K can suffice."
+  ],
+  "willsch-xi-penalty-term": [
+   "definition",
+   "Section II.B, p.3, Eq. (11): the paper introduces xi as the multiplier of the squared penalty term for the constraint of Eq. (5)."
+  ],
+  "willsch-coupler-pruning-embedding": [
+   "setup",
+   "Section II.B, p.4: the paper states its own embedding procedure, with typical n_cpl of 1600 to 2500."
+  ],
+  "willsch-default-annealing-20us": [
+   "stated limit",
+   "Section II.B, p.4: 'We chose to test the default mode of operation of the DW2000Q with an annealing time of 20 us and leave ... advanced features ... to the future'. Both parts are the paper's own setup and scope. Its result_type should be setup, not measured."
+  ],
+  "willsch-twenty-lowest-energy-samples": [
+   "setup",
+   "Section II.B, p.4: twenty lowest-energy samples from 10,000 reads, and 'the cut at i = 20 is arbitrary', both stated by the paper."
+  ],
+  "willsch-hyperparameters-of-qsvm": [
+   "definition",
+   "Section II.B, p.4: the paper lists B, K, xi and gamma as the hyperparameters and defines qSVM(B, K, xi, gamma)."
+  ],
+  "willsch-roc-pr-curve-definitions": [
+   "definition",
+   "Section II.C, p.5: the paper defines the curves and says 'The area under both curves is termed AUROC and AUPRC, respectively'. The passage settles the whole value."
+  ],
+  "willsch-bias-from-training-accuracy": [
+   "setup",
+   "Section II.C, p.5: both quoted sentences are there. The paper states that AUROC and AUPRC do not depend on b and that it chooses b by maximal training accuracy (also Appendix A)."
+  ],
+  "willsch-synthetic-data-setup": [
+   "setup",
+   "Section III.A, p.5, Eq. (15): 40 points, radius 1 (outer, negative) and 0.15 (inner, positive), noise from a normal distribution with mean 0 and standard deviation 0.2."
+  ],
+  "willsch-dna-task-setup": [
+   "setup",
+   "Section III.B, p.6: the paper states the task, the protein labels and that the data come from the biology experiment studied in [8]."
+  ],
+  "willsch-dna-dataset-sizes": [
+   "setup",
+   "Section III.B, p.6: N = 1655, 1599, 1584 and 40-dimensional vectors in {-1,+1}^40, as stated."
+  ],
+  "willsch-dna-class-imbalance-labels": [
+   "definition",
+   "Section III.B, p.6: the paper defines the number behind the protein label as the percentage of negative classes, with the Max80 example."
+  ],
+  "willsch-train-test-split-90-10": [
+   "setup",
+   "Section III.B, p.6: 90% training and 10% test for each of the nine datasets, as stated, and Figure 2 agrees."
+  ],
+  "willsch-calibration-procedure": [
+   "setup",
+   "Section III.B.1, p.6: 10-fold Monte Carlo cross-validation, training on 2% of D(train), about 30 points, validated on the remaining points of D(train)."
+  ],
+  "willsch-hyperparameter-grid-b-k": [
+   "setup",
+   "Section III.B.1, p.6: B in {2,3,5,10} and K in {2,3}, as stated."
+  ],
+  "willsch-hyperparameter-grid-xi-gamma": [
+   "setup",
+   "Section III.B.1, p.6: xi in {0,1,5} and gamma in {-1, 0.125, 0.25, 0.5, 1, 2, 4, 8}, as stated."
+  ],
+  "willsch-200-values-per-set": [
+   "setup",
+   "Section III.B.1, p.7: ten repetitions times twenty solutions give 200 values per hyperparameter set and dataset (Figure 4 caption agrees)."
+  ],
+  "willsch-two-step-combined-classifier": [
+   "setup",
+   "Section III.B.2, p.8, Eq. (16): the paper states the two-step average, over the twenty best solutions per slice and then over L = 50 slices."
+  ],
+  "willsch-bias-adjust-no-retraining": [
+   "scope",
+   "Section III.B.2, p.9 and Appendix A, p.12: the paper states that replacing b with b* is an offline scan of one parameter and needs no new training of qSVM."
+  ],
+  "willsch-bias-fit-on-training-only": [
+   "stated limit",
+   "Appendix A, p.12: the paper states that only D(train), not D(test), may be used to adjust the bias, because tuning on test performance would invalidate the generalization claim. It is a rule of the paper's own procedure. Its result_type should be setup, not measured."
+  ],
+  "willsch-fig7-1000-decision-functions": [
+   "setup",
+   "Appendix A, p.12: Myc70, one of ten repetitions, an average over 1000 decision functions (20 samples times 50 slices), as stated."
+  ],
+  "willsch-future-work-advanced-features": [
+   "stated limit",
+   "Section IV, p.10: the paper lists reverse annealing, spin-reversal transforms, special annealing schedules, enhanced embeddings and boosting methods like AdaBoost or QBoost as future work. Its result_type should be scope or setup, not measured."
+  ],
+  "willsch-linear-kernel-gamma-minus-one": [
+   "definition",
+   "Section II.A, p.3, Eq. (9): the paper defines the linear kernel by the special value gamma = -1 alongside the Gaussian kernel for gamma > 0."
+  ]
+ },
+ "theory_low": {
+  "willsch-box-constraint-automatic": "Section II.B, p.3: argued in one sentence from the maximum in Eq. (14), not stated as a theorem with a proof. An informal argument is not a proved result. Eq. (14) as printed sums k=1..K, while Table I (B=2,K=3 gives C=7) needs k=0..K-1, so the text-layer formula is unreliable too.",
+  "willsch-bagging-miss-probability": "Section III.B.2, p.9: the paper calls it a 'counting argument' and gives (1-1/N)^N for N about 1500 in one sentence, as an aside about a bagging variant. It is an informal elementary estimate, not a stated and proved result."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "result_type_fix": {
+  "willsch-default-annealing-20us": "setup",
+  "willsch-bias-fit-on-training-only": "setup",
+  "willsch-future-work-advanced-features": "setup"
+ }
+}

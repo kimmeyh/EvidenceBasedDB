@@ -41,7 +41,8 @@ _SPINE = {"id", "class", "value", "provenance", "evidence_tag", "contexts", "cer
 # DERIVED keys: computed by store/export.py from stored facts on every export
 # (ADR-0004 A6 (e)). Known, so the rebuild accepts them; never written back,
 # so a rebuilt store recomputes them and the round trip stays byte-identical.
-DERIVED_KEYS = {"assertion": {"certainty_cap", "certainty_cap_reason", "corroborated_by"}}  # A9: corroborated_by
+DERIVED_KEYS = {"assertion": {"certainty_cap", "certainty_cap_reason", "corroborated_by"},  # A9: corroborated_by
+                "paper": {"last_checked_against_source"}}  # ADR-0005 A13 (F159): computed from paper_reads
 PROBE_KEYS = ("publication_status", "version_of", "access_status", "affiliations")
 KNOWN_KEYS = {
     "assertion": _SPINE | {"units", "rounding", "citation_context", "documents", "supports", "contradicts",
@@ -55,7 +56,8 @@ KNOWN_KEYS = {
               "tier", "citation", "access", "disposition", "evidence", "mined_by",
               "checked_against_source", "applicability", "yields",
               # ADR-0005 A4 (Sprint 6 Task E)
-              "metadata_provider", "coi", "found_via", "read_extent", "source_links", *PROBE_KEYS},
+              "metadata_provider", "coi", "found_via", "read_extent", "source_links", *PROBE_KEYS}
+             | DERIVED_KEYS["paper"],
 }
 _HAND_FROM = re.compile(re.escape(HAND_MARKER) + r"\s+([^)]*)\)")
 

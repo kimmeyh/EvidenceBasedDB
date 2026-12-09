@@ -1,0 +1,119 @@
+{
+ "group": "g251-r5",
+ "reviewed_on": "2026-12-08",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "schuld-aim-minimum-circuit": [
+   "scope",
+   "Introduction, p.1: the authors state their own aim and approach in these words."
+  ],
+  "schuld-classifier-definition": [
+   "definition",
+   "Main text p.2, eq. (1) and the kernel kappa: the paper defines the classifier as the sign of the sum of y_m times kappa(x~, x_m), with kappa = 1 - |x - x'|^2/(4M). The value matches."
+  ],
+  "schuld-amplitude-encoding-idea": [
+   "definition",
+   "Main text p.2: the paper says 'We will refer to this approach as amplitude encoding' and defines it (features into the 2^n amplitudes). The quote carries the first half and the passage the naming; the value says no more than the passage."
+  ],
+  "schuld-hadamard-interferes-copies": [
+   "definition",
+   "Main text p.2: the paper defines the first operation after state preparation, a Hadamard on the ancilla that interferes the copies of the new input and the training inputs, and writes the resulting state."
+  ],
+  "schuld-two-step-preprocessing": [
+   "setup",
+   "Main text p.3 and Figure 2 caption: the paper states its two preprocessing steps, standardise to zero mean and unit variance, then normalise to unit length."
+  ],
+  "schuld-ibmqe-hardware-limits": [
+   "setup",
+   "Main text p.3: the paper states the device it ran on (five non-error-corrected qubits, limited connectivity, 80 gates from 12 single-qubit gates plus CNOT). The 80 is the paper's own statement of the platform."
+  ],
+  "schuld-five-qubit-demo": [
+   "scope",
+   "Introduction, p.1: the paper states that its demonstration is a simplified Iris task run on the 5-qubit IBM Quantum Experience. It states the scope, not a result."
+  ],
+  "schuld-experiment-scope-two-features": [
+   "stated limit",
+   "Main text p.3: 'Due to these limitations, we will only use the first two features of two samples from the Iris dataset'. The authors state what their experiment covers. The type should be setup, not measured."
+  ],
+  "schuld-experiment-vectors": [
+   "setup",
+   "Main text p.3: the training vectors, labels, Iris sample numbers and the two new input vectors are stated exactly as in the value."
+  ],
+  "schuld-four-qubits-needed": [
+   "setup",
+   "Main text p.3: 'Implementing this particular classification problem requires four qubits' and the passage lists the four roles (index, ancilla, class, data) as in the value."
+  ],
+  "schuld-state-prep-by-hand": [
+   "scope",
+   "Main text p.3: the paper says state preparation here is designed by hand with controlled rotation gates (Figure 6). It states how its small example was built."
+  ],
+  "schuld-gates-decomposed-hardware": [
+   "setup",
+   "Main text p.3: the paper states that the controlled rotations and the Toffoli are not in IBM's gate set and are decomposed with SWAP. It is the setup of its circuit mapping. The type should be setup, not measured."
+  ],
+  "schuld-cnot-connectivity-swap": [
+   "setup",
+   "Main text p.3: the paper states that state preparation needs at least one CNOT between unconnected qubits and that a SWAP (step E) solves it. It is its circuit setup. The type should be setup, not measured."
+  ],
+  "schuld-ibmqe-8192-runs": [
+   "setup",
+   "Main text p.3: circuits were first simulated error-free and then run on the hardware for the maximum 8192 runs. Protocol statement; Table III also counts 8192 runs."
+  ],
+  "schuld-class1-experiment-impossible": [
+   "stated limit",
+   "Main text p.4: the authors state that class-1 inputs cannot be classified on the hardware because of class-qubit decoherence, so only class -1 inputs are presented. It states what the experiment does not cover. The type should be a stated limit, not measured."
+  ],
+  "schuld-sim-setup-80-20-1000": [
+   "setup",
+   "Main text p.4: random 80/20 split of the Iris dataset, test error over 1000 repetitions (Table II). Simulation protocol, not a result."
+  ],
+  "schuld-appx-b-80-operations": [
+   "setup",
+   "Appendix B, p.7: the authors state the platform limit (80 operations per qubit, 79 gates and one measurement) that their experiment ran under, from the calibration data they cite [3, 4]. It describes the device, not a result of the paper."
+  ],
+  "schuld-appx-b-q2-data-qubit": [
+   "setup",
+   "Appendix B, p.8: the paper states that Q2 (Figure 5) is the only qubit that can be connected to all others by CNOT and is chosen as the data qubit."
+  ],
+  "schuld-appx-b-three-toffoli": [
+   "setup",
+   "Appendix B, p.8: the state preparation in Figure 6 uses three Toffoli gates in Steps B and C, and Toffolis are not directly supported by the hardware. Circuit setup."
+  ],
+  "schuld-appx-b-toffoli-decomposition": [
+   "setup",
+   "Appendix B, p.8 and Figure 8 caption, p.9: the paper states the decomposition it chose and its reason (CNOT connectivity, T-depth four); the caption gives ten single-qubit gates and six CNOTs."
+  ],
+  "schuld-fig7-swap-decomposition": [
+   "setup",
+   "Figure 7 caption, p.9: states the SWAP as four Hadamard and three CNOT gates. Circuit setup."
+  ],
+  "schuld-speedup-caveat": [
+   "stated limit",
+   "Introduction, p.1: 'by using only a single-qubit gate this \"speedup\" is not necessarily based on quantum resources'. The authors state the caveat on their own claim."
+  ]
+ },
+ "theory_low": {
+  "schuld-kernel-bounded-nonnegative": "textbook, stated not proved (F129): Figure 1 caption, p.2, states the bound for unit length vectors and gives no derivation. It follows from |x - x'| <= 2 with M = 1, but the paper does not show it.",
+  "schuld-fig1-kernel-shape": "A value read from Figure 1, never HIGH on the figure alone. The reading matches the labelled curve kappa(x) = 1 - 0.25x^2 (peak 1.0 at 0, 0.0 at -2 and 2), so it is not a misreading.",
+  "schuld-postselection-distance-dependence": "Main text p.2: a statement that postselection is 'more likely to succeed' when the collective distance is small. It is an expectation with no proof or bound. The formula p_acc = (1/4M) sum |x~ + x_m|^2 is given, but the claimed dependence is not proved.",
+  "schuld-appx-a-repeats-eps-minus2": "Appendix A, p.7: an informal confidence-interval argument (Wald, maximum error z/(2 sqrt(R))), not a stated and proved theorem. The paper also says O(eps^-1) in the main text (p.3) and O(eps^-2) here for Wald, so the stated scaling depends on the interval chosen.",
+  "schuld-appx-a-wilson-eps-minus1": "Appendix A, p.7: an informal argument. The paper gives the Wilson bound and asserts an O(eps^-1) runtime without a derivation. The bound as printed (eps <= z sqrt(1/R + z^2/4R^2) over a factor) is not worked through. The Wald failure for small R is cited to Brown et al. [1].",
+  "schuld-appx-a-z-258": "textbook, stated not proved (F129): Appendix A, p.7 gives the standard normal quantile value for 99% with no derivation."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "schuld-circuit-design": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 20 (q10), 2026-12-08: the stored HIGH lowered one level, not to the review's LOW (\"regrade all of them MODERATE\")"
+  ]
+ },
+ "result_type_fix": {
+  "schuld-experiment-scope-two-features": "claim",
+  "schuld-class1-experiment-impossible": "claim",
+  "schuld-gates-decomposed-hardware": "setup",
+  "schuld-cnot-connectivity-swap": "setup"
+ }
+}

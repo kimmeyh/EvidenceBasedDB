@@ -15,6 +15,8 @@ function here only reads files under that repository, never writes.
 """
 from __future__ import annotations
 
+import gzip
+import hashlib
 import re
 import unicodedata
 from pathlib import Path
@@ -275,3 +277,114 @@ def synthesis_input_problems(conn) -> list[str]:
         "  WHERE a.to_assertion_id = f.record_id AND a.relation = 'supports') AS n "
         "FROM assertion_fields f WHERE f.derivation = 'synthesized' ORDER BY f.record_id")
     return [f"{r[0]}: {r[1]} supporting input(s), at least 2 required" for r in rows if r[1] < 2]
+
+
+# F156 (Sprint 20 Task C, q5 = a; ADR-0004 A11 and ADR-0005 A12, 2026-12-04): two values read from code, computed by
+# a resolver and stored with how they were computed. Each is computed again only on evidence: its source's SHA-256
+# differs from the one recorded here. Neither can pass the quote check (it reads one document's text, and a count is
+# never in a quote), so `scripts/f146_checks.py` lists these ids as computed and never sends them to the audit.
+# READ-ONLY: both sources sit outside this repository, under `D:\Data\Harold\EvidenceBasedDB\GitHubRepos\`.
+CYC_HEURISTICS_JAVA = Path(r"D:\Data\Harold\EvidenceBasedDB\GitHubRepos\larkc-cyc-engine-source\cycl\inference"
+                           r"\harness\inference_strategic_heuristics.java")
+OPENCYC_OWL = Path(r"D:\Data\Harold\EvidenceBasedDB\GitHubRepos\opencyc-owl\opencyc-latest.owl.gz")
+HL_PREDICATE = "Mx4rvjlw8pwpEbGdrcN5Y29ycA"  # OpenCyc's id for the collection HLPredicate
+
+_DECLARE = re.compile(r"declare_strategic_heuristic\(\$kw\d+\$\w+, \$(list\d+)\);")
+_NAMED_INTEGERS = {"ZERO_INTEGER": 0, "ONE_INTEGER": 1, "TWO_INTEGER": 2}
+
+
+def strategic_heuristic_factors(path: Path = CYC_HEURISTICS_JAVA) -> dict[str, int]:
+    """pretty name -> scaling factor, for each `declare_strategic_heuristic` call in the Java file, read from the
+    `$list` constant the call names."""
+    text = Path(path).read_text(encoding="utf-8", errors="replace")
+    out: dict[str, int] = {}
+    for name in _DECLARE.findall(text):
+        m = re.search(r"public static final SubLList \$" + name + r" = (.*);\s*$", text, re.MULTILINE)
+        if m is None:
+            raise ValueError(f"{path}: ${name} is declared as a heuristic but never defined")
+        body = m.group(1)
+        sf = re.search(r'makeKeyword\("SCALING-FACTOR"\), (?:makeInteger\((\d+)\)|(\w+_INTEGER))', body)
+        pretty = re.search(r'makeKeyword\("PRETTY-NAME"\), makeString\("([^"]*)"\)', body)
+        if sf is None or pretty is None:
+            raise ValueError(f"{path}: ${name} has no scaling factor or pretty name")
+        out[pretty.group(1)] = int(sf.group(1)) if sf.group(1) else _NAMED_INTEGERS[sf.group(2)]
+    return out
+
+
+def hl_predicate_count(path: Path = OPENCYC_OWL) -> int:
+    """The instances of HLPredicate in the OpenCyc OWL export: its `rdf:type` lines, streamed from the archive."""
+    mark = f'<rdf:type rdf:resource="{HL_PREDICATE}"/>'
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        return sum(1 for line in f if mark in line)
+
+
+def _factor_names(name: str) -> str:
+    return " ".join(name.lower().replace("# of", "number of").split())
+
+
+def heuristics_stated(value: str) -> dict[str, int]:
+    """The stored value's "Name N" pairs ("Occam's Razor 250, Magic Wand 1,000"), names normalized as above."""
+    listed = value.split(":", 1)[1]
+    return {_factor_names(m.group(1)): int(m.group(2).replace(",", ""))
+            for m in re.finditer(r"\s*([^,\d][^,]*?) (\d[\d,]*)(?:,|\s*$)", listed)}
+
+
+def count_stated(value: str) -> int:
+    m = re.search(r"names (\d+) predicates", value)
+    if m is None:
+        raise ValueError(f"no count in {value!r}")
+    return int(m.group(1))
+
+
+# Each entry holds the four things the amended rule asks: the resolver, its source, the source's SHA-256 when
+# computed and the date computed, with the value it returned.
+COMPUTED = {
+    "cyc-2009-thirteen-weighted-strategic-heuristics": {
+        "resolver": "store.resolvers.strategic_heuristic_factors", "source": str(CYC_HEURISTICS_JAVA),
+        "sha256": "b2770b56ad515a1607e834598e1c8b52d6c666c8e8e49d92236c7594b13aa241", "computed_on": "2026-12-04",
+        "value": {"Shallow And Cheap": 1, "Completeness": 1, "Occam's Razor": 250, "Magic Wand": 1000,
+                  "Backtracking Considered Harmful": 10000, "backchainRequired": 10000,
+                  "highlyRelevantAssertion": 10000, "highlyRelevantTerm": 10000, "Historical Utility": 20000,
+                  "Rule Connectedness": 20000, "# of Literals": 10000, "# of Rule Literals": 10000,
+                  "# of Skolems": 300000}},
+    "cyc-22-predicates-have-special-hl-support": {
+        "resolver": "store.resolvers.hl_predicate_count", "source": str(OPENCYC_OWL),
+        "sha256": "ba39278d79134649050ce994c86b6c1ffb28df6f4f8999abf8f601f739d11c1d", "computed_on": "2026-12-04",
+        "value": 22},
+}
+_RESOLVE = {"cyc-2009-thirteen-weighted-strategic-heuristics": strategic_heuristic_factors,
+            "cyc-22-predicates-have-special-hl-support": hl_predicate_count}
+
+
+def holds(assertion_id: str, stored_value: str, value) -> bool:
+    """Does the stored assertion's value state the computed value?"""
+    if assertion_id == "cyc-2009-thirteen-weighted-strategic-heuristics":
+        return heuristics_stated(stored_value) == {_factor_names(k): v for k, v in value.items()}
+    if assertion_id == "cyc-22-predicates-have-special-hl-support":
+        return count_stated(stored_value) == value
+    raise KeyError(assertion_id)
+
+
+def file_sha256(path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def check_computed(assertion_id: str, stored_value: str, source=None) -> tuple[str, str]:
+    """("unchanged" | "matches" | "differs", detail). The source's SHA-256 is compared first; only when it differs
+    from the recorded one is the value computed again, then compared with the stored value."""
+    entry = COMPUTED[assertion_id]
+    source = Path(source or entry["source"])
+    sha = file_sha256(source)
+    if sha == entry["sha256"]:
+        value = entry["value"]
+        if not holds(assertion_id, stored_value, value):
+            return "differs", f"the stored value no longer states the value computed on {entry['computed_on']}"
+        return "unchanged", f"{source.name} unchanged since {entry['computed_on']} (SHA-256 {sha[:12]})"
+    value = _RESOLVE[assertion_id](source)
+    if holds(assertion_id, stored_value, value):
+        return "matches", f"{source.name} changed (SHA-256 {sha[:12]}); computed again, the stored value holds"
+    return "differs", f"{source.name} changed (SHA-256 {sha[:12]}); computed again: {value!r}"

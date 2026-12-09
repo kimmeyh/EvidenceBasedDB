@@ -150,6 +150,27 @@ def write_only_problems(text: str) -> list[str]:
     return [w for w in WRITE_ONLY if w not in flat]
 
 
+def test_every_reader_prompt_from_sprint_20_on_reads_a_web_page_with_its_images():
+    """Team lead, 2026-12-04 (Sprint 20 q3): "please also update future reading of web pages to include capturing and
+    reading (as best possible) the images". INTAKE_WORKFLOW.md section 85. Every reader prompt from Sprint 20 on
+    names the rule, the bundle, and viewing each image with the Read tool. Proven red 2026-12-04: with Sprint 19's
+    prompt counted as from Sprint 20 on (INJECTED, the 20 changed to 19), the test went red naming Sprint 19's prompt
+    and the three missing phrases; the last assertion shows the check names them."""
+    found = [p for p in agent_prompts_from(20) if p.name == "READER_PROMPT.md"]
+    assert found, "no reader prompt from Sprint 20 on: manifests/sprint20_f114_reads/READER_PROMPT.md is gone"
+    assert {p: web_page_problems(instructions(p)) for p in found if web_page_problems(instructions(p))} == {}
+    old = web_page_problems(instructions(ROOT / "manifests" / "sprint19_f114_reads" / "READER_PROMPT.md"))
+    assert old == list(WEB_PAGE), old
+
+
+WEB_PAGE = ("a web page is read with its images", "references\\bundles\\", "view every image yourself")
+
+
+def web_page_problems(text: str) -> list[str]:
+    flat = " ".join(text.lower().split())
+    return [w for w in WEB_PAGE if w not in flat]
+
+
 def test_every_agent_prompt_from_sprint_19_on_writes_results_only_with_the_write_tool():
     """Every reader, reviewer, audit and map prompt from Sprint 19 on says: "Write every result file with the Write
     tool only: never from a script or a shell command, and never with the Edit tool." Sprint 18's prompts ran before

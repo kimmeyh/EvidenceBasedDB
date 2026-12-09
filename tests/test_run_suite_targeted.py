@@ -264,3 +264,19 @@ def test_a_full_run_is_not_repeated_on_a_tree_and_store_that_already_passed_it()
     assert not rs.full_run_already_passed({**last, "args": ["tests/test_x.py"]}, "t1", "s1"), "a targeted run"
     assert not rs.full_run_already_passed({**last, "verdict": "FAILED"}, "t1", "s1")
     assert not rs.full_run_already_passed(None, "t1", "s1")
+
+
+def test_the_suite_line_names_the_last_ci_result_on_the_branch():
+    """Sprint 20 retrospective i2: CI failed on every push from 94b38ea to 5f074b6 and nothing local read it.
+    Proven red 2026-12-08: with `ci_note` reporting the first run, not the newest completed one (INJECTED), a run in
+    progress hid the failure before it."""
+    rs = _runner()
+    assert rs.ci_note(None).startswith("CI unknown"), "no gh or no network: reported, never a gate failure"
+    assert rs.ci_note([]) == "CI: no completed run on this branch"
+    ok = {"status": "completed", "conclusion": "success", "headSha": "9181b63aaaa"}
+    bad = {"status": "completed", "conclusion": "failure", "headSha": "5f074b6bbbb"}
+    running = {"status": "in_progress", "conclusion": "", "headSha": "1234567cccc"}
+    assert rs.ci_note([ok, bad]) == "CI success on 9181b63"
+    assert rs.ci_note([bad, ok]).startswith("CI FAILURE on 5f074b6"), "the newest completed run is the one named"
+    assert rs.ci_note([running, bad]).startswith("CI FAILURE on 5f074b6"), "a run in progress hides nothing"
+    assert rs.ci_note([running, bad]).endswith("(a newer run is in progress)")

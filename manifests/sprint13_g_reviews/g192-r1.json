@@ -1,0 +1,71 @@
+{
+ "group": "g192-r1",
+ "reviewed_on": "2026-12-04",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "liu-qad-scope-semi-supervised": [
+   "scope",
+   "Section II A, p.2: the paper says it focuses on the semi-supervised scenario, after describing normal data that is easy to gather and anomalous data that is too scarce."
+  ],
+  "liu-qad-scope-point-anomalies": [
+   "stated limit",
+   "Section II A, p.2: point anomalies are the focus; contextual and collective anomalies in the quantum domain are deferred to future work. The paper states what it does not cover."
+  ],
+  "liu-qad-task-definition": [
+   "definition",
+   "Section I, p.1: the paper defines its quantum anomaly detection task as a training set of M unknown d-dimensional states and outlier detection on new data."
+  ],
+  "liu-qad-no-qram-needed": [
+   "scope",
+   "Section I, p.1: the paper states its schemes need no QRAM because the input is quantum states from quantum devices. It states its own input model."
+  ],
+  "liu-qad-pure-svm-kernel-psd": [
+   "proved result",
+   "Section III B, p.4 gives the feature-map reason, and says see Appendix D for a derivation that also applies to mixed states. Appendix D, p.9 proves it for the superfidelity, which reduces to the fidelity for pure states (explicit feature map, D2 to D4). Not a numbered theorem, but stated with a complete proof in the paper."
+  ],
+  "liu-qad-hhl-condition-number": [
+   "scope",
+   "Section III B 2 a, p.5: the paper lists the condition number at most O(log M) as its third criterion, and says the smallest eigenvalue is P_T because K is assumed low-rank, so 1/P_T must be O(log M). This is a stated assumption of its own algorithm, not a result."
+  ],
+  "liu-qad-hhl-fourth-criterion": [
+   "scope",
+   "Section III B 2 a, p.5: the paper states its fourth criterion, at most O(log M) repetitions for the anomaly quantifier. A stated condition of its own method."
+  ],
+  "liu-qad-mixed-svm-no-uc": [
+   "scope",
+   "Section IV B, p.7: the paper states that the swap-test plus classical inversion route no longer needs access to U_C. It states the assumptions of its own route."
+  ],
+  "liu-qad-superfidelity-kernel-valid": [
+   "proved result",
+   "Section IV B, p.7 states it and Appendix D, p.9 proves it: D1 defines the superfidelity, D2 to D4 give a feature map phi(rho) whose inner product equals K_ij, so K is positive semidefinite. The proof is complete and in the paper, though the result is not numbered."
+  ],
+  "liu-qad-open-mixed-copies": [
+   "stated limit",
+   "Section IV, p.6: the paper says it is unclear how to generate the kernel density matrix copies for mixed states with minimal assumptions, and that a simple experimental procedure for the proximity measure is left to future work. A limit on its own work."
+  ],
+  "liu-qad-open-other-algorithms": [
+   "stated limit",
+   "Section V, p.7: the paper says many other machine-learning anomaly detection algorithms remain unexplored in the quantum realm. States what it leaves out."
+  ]
+ },
+ "theory_low": {
+  "liu-qad-mixed-log-d-only": "Section I, p.1: an authors' claim about mixed states. It rests on a resource count in Section IV, with no theorem and no run.",
+  "liu-qad-pure-kpca-swap-test-measurements": "Section III A, p.4: an informal Bernoulli sampling argument (N up to O(1/eps^2)) with a chosen tolerated error. Not a stated and proved theorem.",
+  "liu-qad-pure-kpca-modified-swap-needed": "Section III A, p.4: an argument in the text that the standard swap test misses phases. Not a numbered result with a proof; the authors' reasoning.",
+  "liu-qad-pure-kpca-poly-cost": "Section III A, p.4: a resource count built on the earlier informal measurement estimate. The authors' claim, no proof and no run.",
+  "liu-qad-pure-svm-classical-inversion-cost": "Section III B 1, p.4: a resource count (swap tests plus classical inversion, O(M^3)). The authors' count, no proof or run; the U_C remark is a stated assumption mixed in with it.",
+  "liu-qad-kernel-exponentiation-low-rank": "Section III B 2 a, p.5: the O(t^2/eps) copies figure comes from the variant of quantum PCA of reference [29], taken by citation. Depends on a cited result and on the low-rank assumption.",
+  "liu-qad-measurement-count-log-md": "Section III B 2 c, p.6: an informal Bernoulli estimate, with a tolerated error chosen as O(1/log(Md)). The authors' count, not a proved theorem.",
+  "liu-qad-mixed-kpca-log-d": "Section IV, p.6: the authors say they show O(log d) resources. The detailed count in IV A is O(poly(M log d)) overall, so the claim is scoped to the d dependence. The authors' claim, no proof or run.",
+  "liu-qad-mixed-kpca-total-cost": "Section IV A, p.7: an informal count (number of inner-product terms times the cost of each). The authors' claim, no proof or run.",
+  "liu-qad-appendix-a-centroid-success-prob": "Appendix A, p.8: P_chi of order one follows from an expectation that training samples are similar (<psi_i|psi_j> about constant). A heuristic about the data, not a proved result.",
+  "liu-qad-state-prep-log-m": "Section III A, p.4 (the passage sits after the one-class SVM heading in the text layer, but it belongs to the kernel PCA route): an authors' resource claim that points to Appendices B and C. Those appendices count gates informally and rely on U_C and on a success probability of order one by analogy. Not a proved theorem.",
+  "liu-qad-fig1-circuits": "A value read from a figure is never HIGH on the figure alone. Figure 1, p.6 is a circuit diagram. The reader's description matches the caption and the text (Section III B 2 c) that defines |phi_1> and |phi_2>; I did not render the page image, because the item is low whatever the image shows.",
+  "liu-qad-conclusion-log-dimension": "Section V, p.7: a summary of the authors' own claims. It rests on informal resource counts and on assumptions (U_C, low rank, phase estimation, matrix inversion conditions). No proof as a theorem and no run.",
+  "quantum-anomaly-detection-log-resources": "The narrowed value matches the passages: Abstract p.1 makes the logarithmic claim; Section III A 1, p.4 gives O(poly(M log d)); Section III B 1, p.4 says a logarithmic dependence on M needs U_C ('potentially'). The log M route in III A 2 and III B 2 also uses U_C and extra conditions. The claim is the authors' resource argument with no theorem and no run, so low."
+ },
+ "keep_stored": {},
+ "requote": {}
+}

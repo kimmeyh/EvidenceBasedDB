@@ -80,6 +80,12 @@ S19_TAG = "Sprint 19 Task D, F114 (local read)"
 S19_READER = "Claude Sonnet 5.5 (F114 local reader, manifests/sprint19_f114_reads/READER_PROMPT.md)"
 S19_GROUPS = tuple(s["brief"] for s in json.loads(
     (ROOT / "manifests" / "sprint19_reading_ranking.json").read_text(encoding="utf-8"))["selected"])
+# Sprint 20 Task A (INTAKE section 86): the same fall-through again; its 48 first reviews named Sprint 15's tag until
+# `test_no_reviewed_group_after_sprint17_names_sprint15s_tag` failed at the gate (2026-12-04).
+S20_TAG = "Sprint 20 Task A, F114 (local read)"
+S20_READER = "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)"
+S20_GROUPS = tuple(s["brief"] for s in json.loads(
+    (ROOT / "manifests" / "sprint20_reading_selection.json").read_text(encoding="utf-8"))["selected"])
 UNRECORDED = "Claude (F114 cloud session; the model is not in the result's commits, the launcher's default was Sonnet)"
 CHANGED = {"corrected", "narrowed", "widened", "contradicted"}
 
@@ -89,6 +95,15 @@ def stored_certainty(ids: list[str]) -> dict[str, str]:
     try:
         return {i: (row[0] if row else "") for i in ids
                 for row in [conn.execute("SELECT certainty FROM records WHERE id = ?", (i,)).fetchone()]}
+    finally:
+        conn.close()
+
+
+def stored_claim_type(ids: list[str]) -> dict[str, str]:
+    conn = sqlite3.connect(f"{DB_PATH.as_uri()}?mode=ro", uri=True)
+    try:
+        return {i: (row[0] if row else "") for i in ids for row in [conn.execute(
+            "SELECT claim_type FROM assertion_fields WHERE record_id = ?", (i,)).fetchone()]}
     finally:
         conn.close()
 
@@ -107,7 +122,8 @@ def stored_text(ids: list[str]) -> dict[str, tuple[str, str]]:
 
 def later_prompt(g: str) -> tuple[str, str]:
     """(tag, reader) for a read under a Sprint 15 or later local prompt (it carries figure_count), by group."""
-    return ((S19_TAG, S19_READER) if g in S19_GROUPS else (S18_TAG, S18_READER) if g in S18_GROUPS
+    return ((S20_TAG, S20_READER) if g in S20_GROUPS else (S19_TAG, S19_READER) if g in S19_GROUPS
+            else (S18_TAG, S18_READER) if g in S18_GROUPS
             else (S17_TAG, S17_READER) if g in S17_GROUPS
             else (S16_TAG, S16_READER) if g in S16_GROUPS else (S15_TAG, S15_READER))
 
@@ -304,6 +320,7 @@ def finalize(g: str, reviewed_on: str, stored: dict[str, str] | None = None) -> 
     review = {"group": g, "reviewed_on": reviewed_on, "tag": TAG, "reader": READER, "coordinator_note": "",
               "graded_high": {}, "theory_low": {}, "keep_stored": {}, "requote": {}}
     escalate = {}
+    described = signoff(g).get("vendor_description", {})
     for item in its:
         d = decisions[item["id"]]
         if item["kind"] == "changed":
@@ -315,6 +332,11 @@ def finalize(g: str, reviewed_on: str, stored: dict[str, str] | None = None) -> 
             if d.get("decision") != "accept":
                 raise ValueError(f"{item['id']}: a changed verdict is accept or keep")
         grade, basis, why = _grade(item, d)
+        if item["id"] in described:  # store.grading's one MODERATE for a vendor's claim (Sprint 20 q12 = b)
+            if item.get("claim_type") != "vendor-self-claim" or grade != "low":
+                raise ValueError(f"{item['id']}: vendor_description is for a vendor's own claim decided LOW, the "
+                                 f"rule's MODERATE in its place; this one is {item.get('claim_type')}, {grade}")
+            grade = "moderate"
         # Any stored certainty the applier would overwrite, MODERATE included (review of 46d088d: only HIGH and LOW
         # were checked); a stored NULL has no grade to override and is not escalated.
         was = (item.get("stored") or "").lower()
@@ -409,9 +431,10 @@ def finalize(g: str, reviewed_on: str, stored: dict[str, str] | None = None) -> 
 SIGNOFF_TABLES = {"value_replace", "extra_quotes", "quote_edits", "anchor_fix", "context_fix", "requote", "drop",
                   "result_type_fix", "theory_low", "reenter",  # reenter: record id -> why (review of b185729)
                   "claim_type_fix",  # claim_type_fix: id -> the coordinator's claim type (Sprint 19 q13)
-                  "add"}  # add: new id -> {record_id, why, assertion}, merged by `papers` (F142 part 2)
+                  "add",  # add: new id -> {record_id, why, assertion}, merged by `papers` (F142 part 2)
+                  "vendor_description"}  # id -> why: a vendor's product description, MODERATE (Sprint 20 q12 = b)
 EDIT_TABLES = ("value_replace", "extra_quotes", "quote_edits", "anchor_fix", "context_fix", "result_type_fix",
-               "claim_type_fix")
+               "claim_type_fix", "vendor_description")
 # What anchor_moves applies to a regraded row: its stored quotes' corrections, and the types its grade is read from.
 REGRADED_EDITS = ("quote_edits", "extra_quotes", "claim_type_fix", "result_type_fix")
 
@@ -435,9 +458,16 @@ def _check_written(g: str, review: dict, ps: list[dict], own_requotes: set[str],
     # quote_edits and extra_quotes to its stored quotes, and grades it under claim_type_fix and result_type_fix
     # (Sprint 19 q12, q13).
     regraded = {i for i in review.get("settled", {}) if i in old and old[i]["verdict"] not in CHANGED}
+    # A confirmed stored row the applier does not write may still be graded under a claim_type_fix, when the fix is the
+    # claim type the store already holds: it corrects the reader's label, and the row is written as it stands (Sprint
+    # 20, g848-r1: the reader called a stored "absence" a vendor's claim, which would refuse its HIGH).
+    unwritten_fix = [i for i in review.get("claim_type_fix", {}) if i in old and i not in written and i not in regraded]
+    as_stored = stored_claim_type(unwritten_fix) if unwritten_fix else {}
+    matches = {i for i in unwritten_fix if as_stored.get(i) == review["claim_type_fix"][i]}
     for table in EDIT_TABLES:
         problems += [f"{table} {i}: an id the applier does not write" for i in review.get(table, {})
-                     if i not in written and not (table in REGRADED_EDITS and i in regraded)]
+                     if i not in written and not (table in REGRADED_EDITS and i in regraded)
+                     and not (table == "claim_type_fix" and i in matches)]
     signed = [i for i in review["requote"] if i not in own_requotes and i in old]
     if signed and stored is None:
         stored = stored_certainty(signed)

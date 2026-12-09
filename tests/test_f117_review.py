@@ -412,6 +412,45 @@ def test_a_reentry_names_a_paper_of_the_group(review):
         review.finalize("g050", "2026-10-30", review.STORED)
 
 
+def test_a_vendor_product_description_takes_the_rules_moderate_from_the_sign_off(review):
+    """Sprint 20 q12 = b (team lead, 2026-12-08): two QCi package descriptions a reviewer had ruled LOW stay at their
+    stored MODERATE, store.grading's one MODERATE for a vendor's claim. A settled MODERATE on a vendor's claim is
+    refused, so the sign-off's vendor_description gives it, for a vendor's claim decided LOW only. Proven red
+    2026-12-08: with the `grade = "moderate"` line removed (INJECTED), the change of the stored MODERATE was escalated."""
+    _retype(review, "narrow", claim_type="vendor-self-claim")
+    stored = {**review.STORED, "narrow": "moderate"}
+    _decide(review, {**GOOD, "narrow": {"decision": "accept", "grade": "low", "why": "the vendor's own words"}})
+    with pytest.raises(ValueError, match="certainty changes wait for the team lead"):
+        review.finalize("g050", "2026-12-08", stored)
+    so = review.REVIEW / "signoff"
+    so.mkdir()
+    (so / "g050.json").write_text(json.dumps({"vendor_description": {"narrow": "q12 = b"}}), encoding="utf-8")
+    out = review.finalize("g050", "2026-12-08", stored)
+    assert out["vendor_description"] == {"narrow": "q12 = b"} and "narrow" not in out["graded_high"]
+    _retype(review, "narrow", claim_type="positive")
+    with pytest.raises(ValueError, match="vendor_description is for a vendor's own claim"):
+        review.finalize("g050", "2026-12-08", stored)
+
+
+def test_a_claim_type_fix_on_an_unwritten_row_must_be_the_stored_one(review, monkeypatch):
+    """Sprint 20, g848-r1: the reader called a stored "absence" a vendor's claim, so its confirmed HIGH was refused,
+    and the claim_type_fix that corrects the label was refused as an edit on a row the applier does not write. It is
+    taken when it names the claim type the store holds, and refused otherwise. Proven red 2026-12-08: with the
+    `matches` exception removed (INJECTED), the fix that matches the store was refused."""
+    _retype(review, "st-hi", claim_type="vendor-self-claim")
+    _decide(review, GOOD)
+    with pytest.raises(ValueError, match="a vendor's own claim is LOW"):
+        review.finalize("g050", "2026-12-08", review.STORED)
+    so = review.REVIEW / "signoff"
+    so.mkdir()
+    (so / "g050.json").write_text(json.dumps({"claim_type_fix": {"st-hi": "absence"}}), encoding="utf-8")
+    monkeypatch.setattr(review, "stored_claim_type", lambda ids: {i: "absence" for i in ids})
+    assert review.finalize("g050", "2026-12-08", review.STORED)["graded_high"]["st-hi"][0] == "setup"
+    monkeypatch.setattr(review, "stored_claim_type", lambda ids: {i: "positive" for i in ids})
+    with pytest.raises(ValueError, match="claim_type_fix st-hi: an id the applier does not write"):
+        review.finalize("g050", "2026-12-08", review.STORED)
+
+
 def _retype(review, aid: str, **fields) -> None:
     path = review.READS_DIR / "group_g050.json"
     group = json.loads(path.read_text(encoding="utf-8"))

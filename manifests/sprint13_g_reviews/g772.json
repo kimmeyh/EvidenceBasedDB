@@ -1,0 +1,86 @@
+{
+ "group": "g772",
+ "reviewed_on": "2026-12-04",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "tn-bond-dimension-definition": [
+   "definition",
+   "Figure 1 caption, p.1, and Section IV.A, p.7, define D = 2^V as the bond dimension for V qubits joining two nodes. The paper's own definition."
+  ],
+  "tn-discriminative-prediction-rule": [
+   "setup",
+   "Section II.A, p.3: the paper states how its proposed model gives a label (most probable output state, estimated by repeated circuit runs). Its own method description, not a result."
+  ],
+  "tn-generative-algorithm-setup": [
+   "setup",
+   "Section II.B, p.3: the paper describes its own generative algorithm as nearly the reverse of the discriminative one, sampled by preparing a state and measuring in the computational basis."
+  ],
+  "tn-loss-function-definition": [
+   "definition",
+   "Section III.A, p.5, Eqs. 2 to 4: the paper defines its loss and explains the penalty on the gap below lambda and the majority-vote aim. The value matches the passage."
+  ],
+  "tn-spsa-optimizer-setup": [
+   "setup",
+   "Section III.B, p.5: the paper states it minimizes the loss with an SPSA variant, with a finite-difference gradient along a random direction and a momentum term, and lists the algorithm steps."
+  ],
+  "tn-experiment-setup-mnist-8x8": [
+   "setup",
+   "Section III.C, p.5: the paper states it trained on 8 x 8 MNIST images for two-class tasks (45 digit pairs) with SPSA. Its own experimental setup."
+  ],
+  "tn-experiment-model-size": [
+   "setup",
+   "Figure 7 caption, p.5: the experimental model had 64 inputs and 6 layers. Section III, p.4: the model has bond dimension D = 2. Both are the paper's own setup."
+  ],
+  "tn-experiment-parameter-count": [
+   "setup",
+   "Section III.C, p.6: U = exp(iH) with Hermitian H, and exactly 1008 free parameters for the 8 x 8 task. The paper's own parameterization."
+  ],
+  "tn-hyperparameters-tuned-on-validation": [
+   "setup",
+   "Section III.C, p.6: the paper states the hyper-parameters were hand-tuned with SigOpt over a small number of experiments, aiming at rapid and consistent performance on a validation set. The value matches."
+  ],
+  "tn-hyperparameter-sensitivity-caveat": [
+   "stated limit",
+   "Section III.C, p.6: the authors caveat their own pairwise accuracies, saying other hyper-parameters could change which pairs classify best. A caveat on the scope of their results, not a finding. Result type should stay measured."
+  ],
+  "tn-hardware-requires-single-qubit-measurement": [
+   "scope",
+   "Section IV, p.6: the paper states the condition under which its qubit-efficient schemes apply (measurement of individual qubits without disturbing the others). A statement of the scope of its own proposal."
+  ],
+  "tn-noise-model-setup": [
+   "setup",
+   "Section IV.C, pp.8-9: the paper states its error model (amplitude damping and dephasing on the left and right children at each node) and that Kraus operators give the reduced density matrix directly, so no noise sampling is used."
+  ],
+  "tn-noise-needed-different-hyperparameters": [
+   "stated limit",
+   "Figure 13 caption, p.8: the authors state that different hyper-parameters were needed to train under noise. A condition they state on their own noisy results. Result type should stay measured."
+  ],
+  "tn-simulation-traces-discarded-qubits": [
+   "scope",
+   "Section II.A, p.3: the paper states that its experiments are classical simulations that trace over discarded qubits. This is the scope of its own experiments."
+  ],
+  "tn-gate-compilation-open-question": [
+   "stated limit",
+   "Section II, p.2: the paper says its multi-qubit unitaries must in practice be built from few-qubit gates and calls the best way an open practical question. A limit the authors state on their own proposal."
+  ],
+  "tn-noise-resilience-open": [
+   "stated limit",
+   "Section V, p.10 of this 12-page PDF (the stored anchor says p.13): the authors say that their noise experiments were simple and that more demonstrations and a theoretical explanation are needed. The value matches the quote."
+  ]
+ },
+ "theory_low": {
+  "tn-qubit-count-needs-n-without-reset": "Section IV.A, p.7: one sentence stated without argument or proof. Not a theorem and not proved in the paper.",
+  "tn-tree-qubit-count-formula": "Section IV.A, p.7: Q(N,V) = V lg(2N/V) comes from an informal counting argument on Fig. 10(a) plus one data point Q(2V,V) = 2V. The paper does not state it as a theorem and does not prove it.",
+  "tn-generative-tree-qubit-count": "Section IV.A, p.7: the equal qubit count for the generative case rests on the remark that the unitary pattern is the reverse of the discriminative one. The Q = 8 figure for V = 2, N = 16 is read from Fig. 10 and follows the informal formula. Not proved.",
+  "tn-qubits-log-bond-log-n": "Section IV.A, p.7: an asymptotic consequence of the informal Q(N,V) argument, written with a tilde. Not proved in the paper.",
+  "tn-mps-v-plus-one-qubits": "Section IV.B, p.8: argued by the circuit walk-through of Fig. 11. No theorem or proof. The claim also needs measure-and-reset hardware."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "result_type_fix": {
+  "tn-hyperparameter-sensitivity-caveat": "claim",
+  "tn-noise-needed-different-hyperparameters": "claim"
+ }
+}

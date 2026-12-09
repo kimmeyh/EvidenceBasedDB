@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 
 from store.common_names import with_common_names  # noqa: E402
 from store.grading import BASES  # noqa: E402
-from store.ingest import FULL_READ_MARK, decided_day  # noqa: E402
+from store.ingest import FULL_READ_MARK, REQUOTE_MARK, decided_day  # noqa: E402
 from store.quotes import (QUOTE, plain, source_text, stray_quote_marks, unquoted_figures,  # noqa: E402
                           unsupported_by_basis)
 
@@ -217,8 +217,8 @@ def test_each_read_is_qualified_and_the_store_matches_the_script(live_conn, task
     for _, a, _, _ in s12.assertions(task):
         history = (live_conn.execute("SELECT updated_reason FROM records WHERE id = ?", (a.id,)).fetchone()
                    or ("",))[0]
-        if FULL_READ_MARK in history:
-            continue  # re-read in full by Sprint 13 Task G (F113), whose own tests check it; sync_assertion keeps this script off it
+        if FULL_READ_MARK in history or REQUOTE_MARK in history:
+            continue  # re-read in full (F113) or requoted (F152, F157), each checked by its own tests; sync_assertion keeps this script off it
         if decided_day(history) > max(s12.TODAY, s12.F107_DAY):  # the latest day this script syncs on (review)
             continue  # decided later by the team lead (qng-study-scope-toy-model, Sprint 15 MV Q6); sync_assertion keeps this script off it
         row = live_conn.execute(

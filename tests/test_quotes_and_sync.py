@@ -177,6 +177,25 @@ def test_a_sync_dated_before_a_team_lead_decision_is_refused(synthetic_store):
         conn.close()
 
 
+def test_a_sync_dated_before_a_requote_is_refused(synthetic_store):
+    """Sprint 20 gate: F157 requoted 459 rows on 2026-12-04, and the second-apply tests of 7 one-time appliers of
+    Sprints 9 to 13 (f78, f80, f89, sprint11, sprint12, sprint13 reading) would each have put their older quotes back
+    ("update ... [citation_context]"), because only a full read's or a Manual Validation's row was protected. A sync
+    dated before the row's latest requote note (REQUOTE_MARK) is now refused; one on or after it goes through. Proven
+    to fail by injection, 2026-12-04: with the requote_day check disabled, the older sync here returned
+    ["citation_context"]."""
+    conn = connect(synthetic_store)
+    try:
+        conn.execute("UPDATE records SET updated = '2026-12-04', updated_reason = updated_reason || ? "
+                     "WHERE id = 'claim-one'", (f" | 2026-12-04 (Sprint 20 Task D, F157): {ingest.REQUOTE_MARK}, x",))
+        older = replace(_stored(conn), citation_context='"an older quote" (p.1)')
+        assert sync_assertion(conn, older, "2026-10-23 (old): x", "2026-10-23") == []
+        assert sync_assertion(conn, older, "2026-12-05 (later): x", "2026-12-05") == ["citation_context"]
+        assert ingest.requote_day("2026-10-01 (x): entered") == ""
+    finally:
+        conn.close()
+
+
 def test_a_decision_named_in_a_note_body_is_found():
     """Fresh-eyes review, 2026-11-05: Sprint 8 and 9 wrote their grade decisions in the note's body, under a task
     header. Proven to fail by injection, 2026-11-05: with the body branch removed, decided_day returned ""."""

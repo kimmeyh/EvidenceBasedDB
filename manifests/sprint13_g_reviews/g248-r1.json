@@ -1,0 +1,104 @@
+{
+ "group": "g248-r1",
+ "reviewed_on": "2026-12-08",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "schatzki-def-label-symmetry": [
+   "definition",
+   "Definition 1, Section Preliminaries, p.3: the paper defines label symmetry as G-invariance of f for a compact group G and unitary representation R, with Eq. (6) f(R(g) rho R(g)^dagger) = f(rho) for all g. The value matches."
+  ],
+  "schatzki-def-equivariant-observable": [
+   "definition",
+   "Definition 2, p.3: an observable O is G-equivariant iff [O, R(g)] = 0 for all g in G. The value matches the definition."
+  ],
+  "schatzki-lemma1-invariance": [
+   "proved result",
+   "Lemma 1, p.3, is stated with its condition (G-equivariant QNN and measurement) and proved in full in Supplementary Methods 2, p.22: equivariance of the QNN, cyclicity of the trace, equivariance of O. The proof needs no cited result."
+  ],
+  "schatzki-lemma2-dimension-tetrahedral": [
+   "proved result",
+   "Lemma 2 is stated on p.5 and proved in Supplementary Methods 3, p.22. Each block U_lambda has d_lambda^2 free real parameters (Eq. 13), and the sum over lambda of d_lambda^2 is the Tetrahedral number Te_{n+1} = C(n+3,3), which is Theta(n^3). I checked the sum for n = 2 (9 + 1 = 10 = C(5,3)). The proof is short and does not show the summation identity, but it needs no cited result. The 4^n to polynomial statement is the paper's own reading of Lemma 2 (p.5)."
+  ],
+  "schatzki-def-dynamical-lie-algebra": [
+   "definition",
+   "Definition 5, Methods, p.13: the DLA g is the span of the Lie closure of the generator set G. The value matches."
+  ],
+  "schatzki-theorem2-delta-expressions": [
+   "proved result",
+   "Theorem 2, Results p.6, is proved in Supplementary Methods 5, pp.27 to 28. Lemma 4 gives the eigenvalues in terms of Hamming weight, and the proof takes the spin decomposition so that the weights range from m to n-m in each irrep. Case 1 is a sum of squares that I checked by hand: it equals d(d^2-1)/3 = 2 C(d+1,3). Case 3 follows from the trace of (-1)^w. Case 2 (Eqs. 56 to 58) states the sums without showing the algebra. I checked the closed forms at n = 2, m = 0 (both give 8/3). The spin facts are textbook (refs [3-6] include Sakurai and Woit). The conditions (Sn-equivariant A, chi in X, Y, Z) are in the quotes. The text-layer garbling does not change the statement in the paper."
+  ],
+  "schatzki-dataset-may-untrain-though-states-train": [
+   "stated limit",
+   "Supplementary Methods 7, Example 1, pp.29 to 30: the authors state that sigma may not be trainable even when each rho_i is. In the worked example, the n+1 orthonormal symmetric-subspace states each have Delta = 1 - 1/(n+1) in Theta(1). If all labels are equal, sigma is proportional to the projector on the symmetric subspace, so Delta(sigma) = 0. This is the authors' own stated limit on the guarantee with a worked computation. The quote carries the contrasting case (c_1 = -1); the zero case is in the same passage. The printed 4n/(n+1)^3 for the contrast case may be a typo but is not used."
+  ],
+  "schatzki-proposition1-sigma-bound": [
+   "proved result",
+   "Proposition 1, Supplementary Methods 7, p.30, is stated with its conditions (an ensemble of states and sigma as the weighted sum) and proved in full in Eqs. (67) to (70) by the triangle inequality for the Hilbert-Schmidt norm, using Delta(A) = squared HS distance to the normalized identity. The proof needs no cited result. The value matches Eq. (66)."
+  ],
+  "schatzki-theorem1-depth-assumption-scope": [
+   "scope",
+   "Theorem 1, Supplementary Methods 4, p.22 (also Results p.6): the authors state in the theorem that its conclusions hold assuming a depth L such that the QNN forms independent 2-designs on each isotypic block. This is the paper's own stated assumption and the scope of its theorem. The item grades only that statement, not the theorem's proof."
+  ],
+  "schatzki-numerics-task-setup": [
+   "setup",
+   "Numerical results, p.8: n-node Erdos-Renyi random graphs with edge probability 40%, binned into connected and disconnected, embedded as graph states. The value matches the paper's own description of its task."
+  ],
+  "schatzki-numerics-generalization-setup": [
+   "setup",
+   "Numerics on generalization error, p.10: overparametrized Sn-equivariant QNN with L = Te_{n+1}, test sets of size 2 x Te_{n+1}, 90th percentile of errors over random parameters (delta = 90%). The value matches the paper's setup."
+  ],
+  "schatzki-limit-all-layers-equivariant": [
+   "stated limit",
+   "Discussion, p.11: Definition 3 requires every layer to be equivariant, 'evidently not general', and the paper does not consider consecutive non-equivariant layers that compose to an equivariant unitary. A limit on its own scope, as the authors state it."
+  ],
+  "schatzki-limit-restricted-information-access": [
+   "stated limit",
+   "Discussion, p.11: the block diagonal structure restricts the input information the model can access, which could leave the model unable to solve the learning task. A limit the authors state about their own architecture."
+  ],
+  "schatzki-supp-numerics-setup": [
+   "setup",
+   "Supplementary Methods 10, p.34: all gradient results use a minimum of 50 random initial states with 50 random parameter sets per state, at least 2500 gradient values. The paper's own setup statement. The main text gives 50 states and 20 parameter sets for Fig. 5(a); the value is limited to the supplement and is right for it."
+  ],
+  "schatzki-supp-eqnn-vs-standard-setup": [
+   "setup",
+   "Supplementary Figure 5 caption, p.39: both models have 120 free parameters, 14 connected and 14 disconnected training graphs, 6 and 6 test graphs, best of 15 random initial settings, n = 7. The value matches the paper's own setup statement."
+  ],
+  "sn-equivariant-qnn-noise-and-datasets-caveats": [
+   "stated limit",
+   "Discussion, p.10: results derived in the absence of noise, and noise 'would change our analysis, and most likely weaken our trainability guarantees'. Trainable States, p.8 (Supplementary Methods 7, p.29 says the same): 'there always exist datasets for which an otherwise trainable model can be rendered untrainable'. Both are limits the authors state about their own results. The third quote is on p.8, not p.10, as the reader noted."
+  ]
+ },
+ "theory_low": {
+  "schatzki-irrep-blocks-poly-multiplicity-exp": "Textbook, stated not proved (F129): Eq. (12), p.4, is the standard two-row irrep dimension (hook length formula) and the paper does not derive the asymptotics. The value also repeats the paper's m_lambda in Omega(4^n/n^2) for m = n/2 (checked on the page image, p.4). That contradicts the paper's own sum of m_lambda d_lambda = 2^n on the same page. Eq. (12) at m = n/2 gives C(n,n/2)/(n/2+1), which is about 2^n/n^1.5. So the stated rate is wrong. The main text also uses d_lambda and m_lambda the opposite way round to Methods Eq. (28).",
+  "schatzki-theorem1-zero-mean-gradient": "Theorem 1 is stated with its condition (independent 2-designs on each isotypic block) and the zero-mean part is computed in Supplementary Methods 4, pp.24 to 25 (trace of a commutator is zero). The proof replaces the parameter average by Haar integrals over the product of the unitary groups U(d_lambda) (Eqs. 24 and 25). That step rests on Lemma 3, subspace controllability, which the paper cites from Albertini and D'Alessandro [92] and Kazi et al. [139] without proof. It also cites the convergence of the circuit distribution to 2-designs from Refs [43] and [140] (Methods, p.14). So the proof uses specific other papers' results as steps.",
+  "schatzki-theorem1-variance-per-irrep": "The statement that the variance has one term per irrep follows from Eq. (41), Supplementary Methods 4, p.26, with the sum over lambda. It rests on the same cited steps as the zero-mean part: Lemma 3 from Refs [92] and [139], and 2-design convergence from Refs [43] and [140]. The closed form is garbled in the text layer. Not settled by the paper alone.",
+  "schatzki-delta-omega-n": "Eq. (18), p.6, overstates Theorem 2. Theorem 2 gives Delta in Omega(d_lambda), which is Omega(n) only for irreps with d_lambda in Theta(n). For even n and lambda = (n/2, n/2), d_lambda = 1 and Delta is 0 for the one-body and two-body sums. The paper notes this itself in Supplementary Methods 5, p.28. The authors' argument is stated loosely and is not proved for all lambda.",
+  "schatzki-corollary1-no-barren-plateau": "Corollary 1, p.6, is only argued: it combines Theorem 1 (which rests on cited Lemma 3 and 2-design results) with the loose Omega(n) claim of Eq. (18), which fails for irreps with d_lambda = 1. No proof of the corollary is given. The 'argue that Sn-equivariant QNNs do not induce barren plateaus' is the authors' interpretation, and it holds only given a dataset condition.",
+  "schatzki-table1-analytical-trainability": "Table I, p.8, mixes analytical and numerical entries. The analytical rows rest on Supplementary Methods 7, pp.29 to 31, and carry conditions the value drops. Fixed Hamming-weight encoding needs a fixed weight k and either non-negative entries or a symmetric data distribution in expectation. Global Haar random is shown only in expectation. The link from the symmetric-subspace component to Delta is argued as 'intuition'. The value reads as an unconditional guarantee.",
+  "schatzki-fixed-hamming-weight-trainable": "Supplementary Methods 7 A.1, pp.30 to 31, is partly an argument: it 'builds on the intuition' that a polynomially vanishing symmetric-subspace weight gives Delta in Omega(1/poly), and does not prove that link. The bound is for a fixed k and non-negative entries ('clearly'). The paper's use of max(k!,(n-k)!) in place of k!(n-k)! in the projector is loose. The value says the encoding 'carries a trainability guarantee', which overstates this.",
+  "schatzki-global-haar-untrainable": "Supplementary Methods 7 A.2, pp.31 to 32, computes E[Delta] = m_lambda (d_lambda^2 - 1)/(d(d+1)), which is exponentially vanishing in expectation (I checked Eqs. 81 to 87). The value adds 'hence a barren plateau'. That step needs Theorem 1, which rests on cited Lemma 3 and 2-design results, and the paper shows only an expectation. Graded by the weaker claim. The Haar integral identities come from Weingarten calculus (Ref [2]).",
+  "schatzki-no-narrow-gorge": "Supplementary Methods 9, pp.33 to 34. The no-barren-plateau assumption (Eq. 96) takes from Ref [17] (Arrasmith et al.) the fact that absence of barren plateaus bounds the loss variance below. The narrow-gorge definition is also from Ref [17]. The Chebyshev step is also flawed: Chebyshev bounds the probability of a deviation of at least delta (event A) from above by the variance. The paper applies it to the event of closeness (A-perp) and concludes with a lower bound on the variance, which does not give Pr[A] near 1. The conclusion is not proved as written.",
+  "schatzki-theorem4-generalization-bound": "Theorem 4, Results p.7. The proof (Methods, p.15) says 'we assume knowledge of Theorem 6 in [61]' (Caro et al.) and changes the covering number in its chaining argument (Eqs. 64 and 65 there). It rests on a specific other paper's theorem. The bound formula is also garbled in the text layer.",
+  "schatzki-theorem4-polynomial-sample-complexity": "A consequence of the Theorem 4 bound (p.7), which rests on Theorem 6 of Ref [61]. Stated as an O(n^3) sample count for fixed delta and epsilon without a separate derivation.",
+  "schatzki-theorem5-covering-number": "Theorem 5, Methods p.15. The proof bounds each block's covering number 'following Lemma 6 in [61] and Section 4.2 in [151]' (Eq. 32) and takes the product over blocks. The block step uses a specific other paper's lemma. The bound expression is garbled in the text layer.",
+  "schatzki-theorem7-vc-dimension": "Theorem 7, Supplementary Methods 8, p.32, is proved through Theorem 8 (p.33). That proof treats T_G[N_theta(rho)], which depends on theta, as fixed data in a linear classifier. It does not show that the weight operator lies in a fixed-dimension space. For the Sn case with R1 = R2 and a unitary QNN, the bound sum of d_lambda^2 = Te_{n+1} is plausible, since U^dagger O U lies in the commutant. The paper's argument does not establish it. The sum of squared multiplicities is stated without derivation.",
+  "schatzki-theorem8-vc-commutant": "Theorem 8, Supplementary Methods 8, p.33. The proof says the classifier is 'a linear classifier in comm(R2)', but the data point T_G[N_theta(rho)] changes with theta, so the class is not a fixed linear class. As stated (comm(R2)) the theorem fails in general. Take a measure-and-prepare channel to a two-level output with trivial R2. Then comm(R2) is 4-dimensional, yet the classifiers Tr[E_theta rho] >= c with E_theta in comm(R1) have a much larger VC dimension. The bound should involve the input representation's commutant. The standard VC fact is cited to lecture notes [16].",
+  "schatzki-theorem3-proof-via-dla": "Methods, p.14. The 'immediate' proof of Theorem 3 uses Lemma 3 (cited from Refs [92] and [139], not proved here) and the overparametrization criterion of Ref [32] (Larocca et al.): one parameter per accessible direction, 'under standard assumptions'. It also uses Lemma 2 (Theta(n^3)). So it rests on a specific other paper's result. The value reports truthfully what the authors state, but the paper does not settle Theorem 3 alone.",
+  "sn-equivariant-qnn-guarantees": "The abstract (p.1) is the authors' summary claim. It drops the conditions the body carries: the 2-design depth assumption (Theorem 1), the dataset condition (Corollary 1, which is also argued loosely), and the cited steps behind overparametrization (Theorem 3 rests on Ref [32] and Lemma 3 from Refs [92] and [139]) and generalization (Theorem 4 rests on Theorem 6 of Ref [61]). The verification part is a simulation of one graph task. The abstract alone does not settle 'proving that they do not suffer from barren plateaus, quickly reach overparametrization, and generalize well'. A change from stored HIGH for the team lead to decide.",
+  "sn-equivariant-qnn-poly-overparam": "The widened value matches Theorem 3 on p.7 (not p.6): generators in G, O(n^3) parameters, and the sentence that only a polynomial number is required. Graded low: the proof (Methods, p.14) is 'immediate' only given Lemma 3 (cited from Refs [92] and [139]) and the overparametrization criterion of Ref [32], with Lemma 2. A proof that uses a specific other paper's result as a step is not a proved result under this prompt's rules."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "sn-equivariant-qnn-guarantees": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 20 (q10), 2026-12-08: the stored HIGH lowered one level, not to the review's LOW (\"regrade all of them MODERATE\")"
+  ],
+  "sn-equivariant-qnn-poly-overparam": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 20 (q10), 2026-12-08: the stored HIGH lowered one level, not to the review's LOW (\"regrade all of them MODERATE\")"
+  ]
+ }
+}
