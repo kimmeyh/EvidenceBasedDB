@@ -33,11 +33,12 @@ def _script():
 def rewritten_by_a_full_read(conn, aid: str) -> bool:
     """The row's last change is a full read's rewrite (Sprint 13 Task G, F113, or F114): the full read owns it now,
     not the script that entered it. A "NOT in the paper" note marks a row without rewriting it; a format-only note
-    (Sprint 14 retrospective Q7) is not a change of its words, and is skipped."""
-    from store.ingest import FULL_READ_MARK, last_change
+    (Sprint 14 retrospective Q7) is not a change of its words, and is skipped. A coordinator requote (REQUOTE_MARK,
+    Sprint 19 F152 and Sprint 20 F157) owns the row's quotes too: `sync_assertion` keeps an older script off it."""
+    from store.ingest import FULL_READ_MARK, REQUOTE_MARK, last_change
     row = conn.execute("SELECT updated_reason FROM records WHERE id = ?", (aid,)).fetchone()
     last = last_change(row[0]) if row else ""
-    return FULL_READ_MARK in last and "NOT in the paper" not in last
+    return (FULL_READ_MARK in last and "NOT in the paper" not in last) or REQUOTE_MARK in last
 
 
 def _source_text(f80, paper: dict, a: dict | None = None) -> str:

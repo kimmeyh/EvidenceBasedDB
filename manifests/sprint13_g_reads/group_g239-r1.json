@@ -1,0 +1,484 @@
+{"papers": [{
+ "record_id": "rath-2023-quantum-data-encoding-comparative-analysis",
+ "file": "D:\\Data\\Harold\\EvidenceBasedDB\\QMLPapers\\2023\\Rath-Date_2023_Quantum-Data-Encoding-A-Comparative-Analysis-of-Classical-to-Quantum-Mapping__2311.10375.pdf",
+ "title_in_file": "Quantum Data Encoding: A Comparative Analysis of Classical-to-Quantum Mapping Techniques and Their Impact on Machine Learning Accuracy",
+ "version_note": "arXiv:2311.10375v1 [quant-ph] 17 Nov 2023; the file is the paper its record names. One copy of the paper in the text layer.",
+ "pages": 18,
+ "read_extent": "full",
+ "not_read": "",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Literature Review",
+  "3 Quantum Computing",
+  "4 Quantum Data",
+  "4.1 Quantum Data Encoding Schemes",
+  "4.1.1 Basis Encoding (or Computational Basis Encoding)",
+  "4.1.2 Superposition Encoding",
+  "4.1.3 Angle Encoding",
+  "4.1.4 Amplitude Encoding",
+  "5 Experimental Results (setup, Figure 2, metric definitions, Table 1 on pp.9 to 14, closing discussion and limitations on pp.15 to 16)",
+  "6 Conclusion",
+  "References",
+  "Data Availability Statement",
+  "Author Information"
+ ],
+ "figure_count": 3,
+ "figures": [
+  {
+   "figure": "Figure 1", "page": 4, "kind": "circuit diagram",
+   "shows": "A two-qubit circuit drawn from the |0> state on each wire: a Hadamard gate (H) on each qubit, then a controlled-NOT between the two qubits (a control dot on the top wire, a target on the bottom wire), then a second H on the top qubit, then a measurement meter on each wire. Three labels mark the stages: Superposition, Entanglement and Measurement. No numbers are marked.",
+   "confirmed_by": "",
+   "no_text_confirms": true
+  },
+  {
+   "figure": "Figure 2", "page": 8, "kind": "line plot",
+   "shows": "Explained variance ratio (y, about 0 to 1.0) against number of components (x, about 0 to 42), titled Explained Variance Ratio vs. Number of Components. The first point is at about 1.0; every later point lies at about 0.0. The caption gives Elbow Point Index 23, an explained variance ratio of 8.126234391114803e-33 at the elbow, and a cumulative explained variance of 1.0000000000000002.",
+   "confirmed_by": "By plotting the number of components against the explained variance ratio, we identified an elbow point at 23.",
+   "no_text_confirms": false
+  },
+  {
+   "figure": "Table 1", "page": 9, "kind": "table",
+   "shows": "Classifier (Logistic Regression, KNN, SVM Linear, Poly, RBF, Sigmoid, Decision Tree, Random Forest, LightGBM, AdaBoost, CatBoost, Extra Trees, Gradient Boosting, XGBoost) by PCA setting (three settings per classifier) by data encoding type (Classical, Quantum Basis, Quantum Angle, Quantum Amplitude); columns Accuracy, Precision, Sensitivity, Recall, F1 Score, ROC AUC, Cohen's Kappa, Running Time (no unit given). It runs from p.9 to p.14, 168 rows. Viewed as images on pp.9 and 14; the text layer holds the same numbers. In every row group the three quantum encodings report the same values in every metric except Running Time.",
+   "confirmed_by": "The table 1 below shows the performance of classical data and quantum data embedding with",
+   "no_text_confirms": false
+  }
+ ],
+ "what_it_is": "A small empirical study that runs basis, angle and amplitude encodings of a telecom customer-churn data set in PennyLane and compares 14 classical classifiers on the encoded data against PCA-reduced classical data, with a Table 1 of eight metrics.",
+ "bears_on_context": "qml", "why_not": "",
+ "existing": [
+  {
+   "id": "rath-basis-encoding-competitive", "verdict": "narrowed",
+   "note": "The authors do write this in the text of the experiments section (p.15). Table 1 (pp.9 to 14) does not support it as a statement about results: the Accuracy column gives the Quantum Basis Encoding row below the Classical row in 38 of the 42 classifier and PCA-setting groups (counted by the reader from the text layer); the four groups where the quantum accuracy is higher are the three Decision Tree groups and the SVM Sigmoid group at the first PCA setting. The value is narrowed to say it is the authors' text claim and to name the Logistic Regression rows that go against it.",
+   "value": "The authors report in the text of their experiments section that Quantum Basis Encoding consistently demonstrated competitive or superior results compared to classical encoding methods across various models; Table 1 itself gives, for Logistic Regression, an Accuracy of 72.9947, 75.9358 and 79.0106 for the classical rows against 68.0481, 66.8449 and 66.8449 for the quantum basis rows.",
+   "anchor": "Section 5, Conclusion of experiments, p.15; Table 1, p.9",
+   "quotes": [
+    "Across various models, Quantum Basis Encoding consistently demonstrated competitive or superior results compared to classical encoding methods",
+    "72.9947 68.0481 68.0481 68.0481 75.9358 66.8449 66.8449 66.8449 79.0106 66.8449 66.8449 66.8449"
+   ],
+   "kind": "shown", "claim_type": "positive", "fidelity": "scoped",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An empirical result from one study; the text claim and Table 1 do not agree.",
+   "result_type": "measured", "context": "qml",
+   "reader_inference": "The text claim and the table disagree. The quantum rows repeat one accuracy value across all three encodings, which suggests the classifiers were not given distinct inputs per encoding or collapsed to one prediction; the paper does not say."
+  },
+  {
+   "id": "rath-dataset-setup", "verdict": "confirmed",
+   "note": "Confirmed. The stored quote 'passes a total of 7,043 distinct customers' starts mid-word: the PDF line-breaks 'encom-passes'.",
+   "value": "", "anchor": "", "quotes": [],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "setup", "certainty_reason": "The paper's own setup (Section 5, p.7).",
+   "result_type": "setup", "context": "qml",
+   "reader_inference": ""
+  },
+  {
+   "id": "rath-limitations", "verdict": "confirmed",
+   "note": "Confirmed. The sentence runs over a page break: the words 'absence of an exhaustive exploration of all possible' end p.15 and 'machine learning algorithms and quantum encoding techniques' starts p.16. The paragraph also states further limits (noise and error rates, a PCA and classification-metric focus, an assumption of reliable and scalable hardware, a field that evolves quickly); each is entered as a new assertion.",
+   "value": "", "anchor": "", "quotes": [],
+   "kind": "shown", "claim_type": "absence", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "stated limit", "certainty_reason": "The paper's own stated limit (Section 5, pp.15 to 16).",
+   "result_type": "measured", "context": "qml",
+   "reader_inference": ""
+  },
+  {
+   "id": "rath-runtime-overhead", "verdict": "narrowed",
+   "note": "The text says more than the value: it adds that the larger increase for SVM was seen 'particularly when utilizing quantum-encoded data with non-linear kernels'. Table 1 is mixed: for several models the quantum rows have a lower Running Time than the classical row (XGBoost, CatBoost), so the text claim is not a uniform overhead.",
+   "value": "The authors report that the quantum encoding process introduced an additional computational overhead, that the increase in running time was generally modest for Logistic Regression and K-Nearest Neighbors, and that Support Vector Machines experienced a more noticeable increase in processing time, particularly when utilizing quantum-encoded data with non-linear kernels.",
+   "anchor": "Section 5, Conclusion of experiments, p.15",
+   "quotes": [
+    "While the quantum encoding process introduced an additional computational overhead, the overall impact on running time varied across algorithms.",
+    "the increase in running time was generally modest",
+    "more computationally intensive models like Support Vector Machines (SVM) experienced a more noticeable increase in processing time, particularly when utilizing quantum-encoded data with non-linear kernels."
+   ],
+   "kind": "shown", "claim_type": "positive", "fidelity": "scoped",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An empirical result from one study, stated in the text; Table 1 running times for some models go the other way.",
+   "result_type": "measured", "context": "qml",
+   "reader_inference": "The Running Time column has no unit and the paper does not say what the time covers (encoding, fit or both)."
+  }
+ ],
+ "assertions": [
+  {
+   "id_suggestion": "rath-setup-pennylane-churn",
+   "value": "The authors state that they experimented with machine learning algorithms using the PennyLane open source software library on a customer churn classification problem in the telecommunications domain.",
+   "anchor": "Section 5, p.7",
+   "quotes": ["using PennyLane open source software library to tackle a customer churn classification problem within the telecommunications domain"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "setup", "certainty_reason": "The paper's own statement of its setup (Section 5, p.7).",
+   "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": ""
+  },
+  {
+   "id_suggestion": "rath-setup-twenty-features",
+   "value": "The authors state that the data set comprises 20 features, including a binary target column indicating churn.",
+   "anchor": "Section 5, p.7",
+   "quotes": ["The dataset comprises 20 features, including a binary target column indicating churn"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "setup", "certainty_reason": "The paper's own statement of its data set (Section 5, p.7).",
+   "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": ""
+  },
+  {
+   "id_suggestion": "rath-totalcharges-excluded",
+   "value": "The authors state that a correlation coefficient of 0.83 between Tenure and TotalCharges led them to exclude TotalCharges from the analysis.",
+   "anchor": "Section 5, p.7",
+   "quotes": ["A notable correlation coefficient of 0.83 between Tenure and TotalCharges led to the exclusion of TotalCharges from our analysis."],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "setup", "certainty_reason": "The paper's own statement of a preprocessing step (Section 5, p.7).",
+   "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": ""
+  },
+  {
+   "id_suggestion": "rath-phoneservice-vif-removed",
+   "value": "The authors state that multicollinearity variance inflation factor (VIF) scores above 12 for the PhoneService feature led them to eliminate it from further processing.",
+   "anchor": "Section 5, p.7",
+   "quotes": ["Concerning the PhoneService feature, multicollinearity variance inflation factor (VIF) scores above 12 prompted us to eliminate it from further processing."],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "setup", "certainty_reason": "The paper's own statement of a preprocessing step (Section 5, p.7).",
+   "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": ""
+  },
+  {
+   "id_suggestion": "rath-monthlycharges-vif-dropped",
+   "value": "The authors state that after they re-evaluated the VIF, MonthlyCharges, with a score close to 6, was also dropped.",
+   "anchor": "Section 5, p.7",
+   "quotes": ["After reevaluating the VIF, MonthlyCharges, with a score close to 6, was also dropped."],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "setup", "certainty_reason": "The paper's own statement of a preprocessing step (Section 5, p.7).",
+   "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": ""
+  },
+  {
+   "id_suggestion": "rath-one-hot-42-columns",
+   "value": "The authors state that, out of 16 features, all except tenure underwent one-hot encoding, resulting in a total of 42 columns.",
+   "anchor": "Section 5, p.7",
+   "quotes": ["Out of the 16 features", "underwent one-hot encoding, resulting in a total of 42 columns"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "setup", "certainty_reason": "The paper's own statement of a preprocessing step (Section 5, p.7).",
+   "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": "42 columns matches the 42 components on the x axis of Figure 2."
+  },
+  {
+   "id_suggestion": "rath-churn-class-counts",
+   "value": "The authors state that the churn label is significantly imbalanced, with 1,869 instances in the minority class and 5,174 instances in the majority class.",
+   "anchor": "Section 5, p.7",
+   "quotes": ["with 1,869 instances belonging to the minority", "and 5,174 instances belonging to the majority"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "setup", "certainty_reason": "The paper's own statement of its data (Section 5, p.7).",
+   "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": "3,738 records is twice 1,869, so the undersampled set is balanced 50 to 50; the paper does not say this. A model that always predicts one class would score about 50 percent accuracy on it, which is the 50.6684 seen in Table 1 for KNN."
+  },
+  {
+   "id_suggestion": "rath-same-dataset-all-experiments",
+   "value": "The authors state that their approach centers on maintaining data consistency, by using the same data set across all experiments.",
+   "anchor": "Section 1, p.2",
+   "quotes": ["Of particular significance is our approach, which centers on maintaining data consistency.", "By utilizing the same dataset across all experiments"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "scope", "certainty_reason": "The paper's own statement of its scope (Section 1, p.2).",
+   "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": ""
+  },
+  {
+   "id_suggestion": "rath-split-eighty-twenty",
+   "value": "The authors state that Table 1 shows the performance of classical data and quantum data embedding with an 80:20 train-test split ratio.",
+   "anchor": "Section 5, p.8",
+   "quotes": ["The table 1 below shows the performance of classical data and quantum data embedding with", "an 80:20 train-test split ratio"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "setup", "certainty_reason": "The paper's own statement of its setup (Section 5, p.8).",
+   "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": "The paper reports one split and one run per row: no repeats, no seeds and no confidence intervals."
+  },
+  {
+   "id_suggestion": "rath-pca-elbow-text",
+   "value": "The authors state that, by plotting the number of components against the explained variance ratio, they identified an elbow point at 23.",
+   "anchor": "Section 5, p.8",
+   "quotes": ["By plotting the number of components against the explained variance ratio, we identified an elbow point at 23."],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "setup", "certainty_reason": "The paper's own statement of how it chose the PCA size (Section 5, p.8).",
+   "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": "Figure 2 shows the ratio near zero from the second component on, so an elbow at 23 does not match the plot."
+  },
+  {
+   "id_suggestion": "rath-figure2-caption-values",
+   "value": "The Figure 2 caption reports an Elbow Point Index of 23, an explained variance ratio of 8.126234391114803e-33 at the elbow point, and a cumulative explained variance of 1.0000000000000002 at the elbow point.",
+   "anchor": "Figure 2, p.8",
+   "quotes": ["Elbow Point Index: 23", "8.126234391114803e-33 Cumulative Explained Variance at Elbow", "Point: 1.0000000000000002"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An empirical result from one study, printed in a figure caption.",
+   "result_type": "measured", "from_figure": false, "context": "qml", "reader_inference": "A ratio of about 1e-33 at component 23 and a cumulative value of 1.0 mean the components after the first carry almost no variance; an elbow at 23 is not where the curve bends."
+  },
+  {
+   "id_suggestion": "rath-figure2-variance-curve",
+   "value": "Read from Figure 2: the explained variance ratio is about 1.0 at the first component and about 0.0 at every later component, out to about 42 components.",
+   "anchor": "Figure 2, p.8",
+   "quotes": ["Figure 2 Explained Variance ration with Elbow point", "By plotting the number of components against the explained variance ratio"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "scoped",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "A value read from a figure.",
+   "result_type": "measured", "from_figure": true, "context": "qml", "reader_inference": "One component holds almost all the variance. Under that curve, PCA settings of 2, 15 and 23 components keep almost the same information."
+  },
+  {
+   "id_suggestion": "rath-basis-encoding-definition",
+   "value": "The paper defines basis encoding as a method in which classical bits are directly mapped to quantum bits (qubits) using the computational basis states.",
+   "anchor": "Section 4.1.1, p.5",
+   "quotes": ["classical bits are directly mapped to quantum bits (qubits) using the computational basis states"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "definition", "certainty_reason": "The paper's own definition (Section 4.1.1, p.5).",
+   "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": "The same paragraph says the information is stored in the amplitudes of these states, and Section 4.1.4 says basis encoding stores information in the probability distribution of measurement outcomes; the paper's descriptions of basis encoding are not consistent with each other."
+  },
+  {
+   "id_suggestion": "rath-angle-encoding-definition",
+   "value": "The paper defines angle encoding as encoding classical information in the relative phase between different quantum states.",
+   "anchor": "Section 4.1.3, p.5",
+   "quotes": ["Classical information is encoded in the relative phase between different quantum states."],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "definition", "certainty_reason": "The paper's own definition (Section 4.1.3, p.5).",
+   "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": "The paper's worked example uses Rx rotations, which set a rotation angle rather than a relative phase."
+  },
+  {
+   "id_suggestion": "rath-amplitude-encoding-definition",
+   "value": "The paper defines amplitude encoding as a scheme in which classical information is encoded in the amplitudes of a quantum state.",
+   "anchor": "Section 4.1.4, p.7",
+   "quotes": ["classical Information is encoded in the amplitudes of quantum state"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "definition", "certainty_reason": "The paper's own definition (Section 4.1.4, p.7).",
+   "result_type": "setup", "from_figure": false, "context": "qml", "reader_inference": ""
+  },
+  {
+   "id_suggestion": "rath-amplitude-two-qubits-example",
+   "value": "The paper states that two qubits are required to amplitude-encode the real values X=[1.2,2.7,1.1,0.5].",
+   "anchor": "Section 4.1.4, p.7",
+   "quotes": ["To encode real values X=[1.2,2.7,1.1,0.5], two qubits are required."],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "A worked example the paper states without proof.",
+   "result_type": "theoretical", "from_figure": false, "context": "qml", "reader_inference": "Four amplitudes need log2(4) = 2 qubits, so the example is right. The normalizer 10.19 in the paper is the sum of the squared values (1.44, 7.29, 1.21, 0.25), which is the correct norm."
+  },
+  {
+   "id_suggestion": "rath-lr-quantum-rows-identical",
+   "value": "Table 1 reports, for Logistic Regression at the first PCA setting, an Accuracy of 72.9947 for the classical row and 68.0481 for each of the quantum basis, angle and amplitude rows, and at the second PCA setting 75.9358 for the classical row and 66.8449 for each of the three quantum rows.",
+   "anchor": "Table 1, p.9",
+   "quotes": ["72.9947 68.0481 68.0481 68.0481 75.9358 66.8449 66.8449 66.8449"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An empirical result from one study.",
+   "result_type": "measured", "from_figure": false, "context": "qml",
+   "reader_inference": "The reader checked all 42 classifier and PCA-setting groups in Table 1: in each, the basis, angle and amplitude rows have the same Accuracy, and only three values occur for them (68.0481, 66.8449 and 50.6684). The highest Accuracy in any quantum row is 68.0481, which is below the classical row in 38 of the 42 groups. The paper does not explain why three different encodings give identical results."
+  },
+  {
+   "id_suggestion": "rath-lr-best-classical-accuracy",
+   "value": "Table 1 reports, for Logistic Regression at the third PCA setting, an Accuracy of 79.0106 for the classical row against 66.8449 for each of the three quantum rows.",
+   "anchor": "Table 1, p.9",
+   "quotes": ["79.0106 66.8449 66.8449 66.8449"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An empirical result from one study.",
+   "result_type": "measured", "from_figure": false, "context": "qml",
+   "reader_inference": "A 12.2 point gap in favor of the classical encoding on the same model, which is against the paper's own text in the experiments section."
+  },
+  {
+   "id_suggestion": "rath-knn-quantum-collapse",
+   "value": "Table 1 reports, for K-Nearest Neighbors in two of its three PCA settings, an Accuracy of 50.6684 for each quantum row against 72.3262 and 73.7968 for the classical rows, with a Sensitivity of 1.0000, an ROC AUC of 0.5000 and a Cohen's Kappa of 0.0000 for the quantum rows.",
+   "anchor": "Table 1, p.9",
+   "quotes": [
+    "72.3262 50.6684 50.6684 50.6684 69.9198 66.8449 66.8449 66.8449 73.7968 50.6684 50.6684 50.6684",
+    "0.7493 1.0000 1.0000 1.0000 0.7784 0.7441 0.7441 0.7441 0.7916 1.0000 1.0000 1.0000",
+    "0.5000 0.0000 0.0520 0.5000 0.0000 0.0859 0.5000 0.0000 0.0859"
+   ],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An empirical result from one study.",
+   "result_type": "measured", "from_figure": false, "context": "qml",
+   "reader_inference": "Sensitivity 1.0000, ROC AUC 0.5000 and Kappa 0.0000 together mean the classifier predicted the positive class for every test record: no better than chance. The paper does not remark on this."
+  },
+  {
+   "id_suggestion": "rath-dt-quantum-higher-accuracy",
+   "value": "Table 1 reports, for Decision Tree, an Accuracy of 66.7112, 64.8396 and 66.7112 for the classical rows against 68.0481, 66.8449 and 66.8449 for each of the quantum rows at its three PCA settings.",
+   "anchor": "Table 1, p.11",
+   "quotes": ["66.7112 68.0481 68.0481 68.0481 64.8396 66.8449 66.8449 66.8449 66.7112 66.8449 66.8449 66.8449"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An empirical result from one study.",
+   "result_type": "measured", "from_figure": false, "context": "qml",
+   "reader_inference": "Decision Tree is one of four groups of 42 where the quantum Accuracy is above the classical one; the other is SVM Sigmoid at the first PCA setting. The gains are 1.3 points or less, and the quantum value is the same one that Logistic Regression gets, so it looks like a majority-class result rather than an encoding effect."
+  },
+  {
+   "id_suggestion": "rath-svm-sigmoid-quantum-higher",
+   "value": "Table 1 reports, for SVM Sigmoid at its first PCA setting, an Accuracy of 67.3797 for the classical row against 68.0481 for each of the three quantum rows.",
+   "anchor": "Table 1, p.11",
+   "quotes": ["67.3797 68.0481 68.0481 68.0481 71.3904 66.8449"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An empirical result from one study.",
+   "result_type": "measured", "from_figure": false, "context": "qml",
+   "reader_inference": "The gap is 0.7 points, from one split."
+  },
+  {
+   "id_suggestion": "rath-rf-quantum-lower-accuracy",
+   "value": "Table 1 reports, for Random Forest, an Accuracy of 74.1979 for the classical row against 66.8449 for each of the three quantum rows at one PCA setting, and 75.4011 against 66.8449 at the next.",
+   "anchor": "Table 1, p.12",
+   "quotes": ["74.1979 66.8449 66.8449 66.8449 75.4011 66.8449 66.8449 66.8449"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An empirical result from one study.",
+   "result_type": "measured", "from_figure": false, "context": "qml",
+   "reader_inference": "The text in the experiments section says Random Forest showed noteworthy improvements in accuracy with quantum embedding; Table 1 shows lower quantum accuracy in all three of its PCA settings."
+  },
+  {
+   "id_suggestion": "rath-rf-quantum-lower-f1",
+   "value": "Table 1 reports, for Random Forest, an F1 Score of 0.7516 for the classical row against 0.6946 for each of the three quantum rows at one PCA setting, and 0.7514 against 0.6946 at the next.",
+   "anchor": "Table 1, p.12",
+   "quotes": ["0.7516 0.6946 0.6946 0.6946 0.7514 0.6946 0.6946 0.6946"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An empirical result from one study.",
+   "result_type": "measured", "from_figure": false, "context": "qml",
+   "reader_inference": "Against the text claim of improvements in F1 score for Random Forest, LightGBM, AdaBoost and CatBoost."
+  },
+  {
+   "id_suggestion": "rath-xgboost-runtime-quantum-lower",
+   "value": "Table 1 reports, for XGBoost at one PCA setting, a Running Time of 8.6842 for the classical row against 0.0433 for the quantum basis row and 0.0255 for each of the angle and amplitude rows, and at the next setting 5.7666 against 0.1155 and 0.0253.",
+   "anchor": "Table 1, p.14",
+   "quotes": ["8.6842 0.0433 0.0255 0.0255 5.7666 0.1155 0.0253 0.0253"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An empirical result from one study.",
+   "result_type": "measured", "from_figure": false, "context": "qml",
+   "reader_inference": "The quantum rows run faster than the classical row, which goes against the text's statement that quantum encoding added overhead. The column has no unit, and if the quantum rows are one collapsed prediction the model may be doing less work."
+  },
+  {
+   "id_suggestion": "rath-svm-rbf-runtime-basis-higher",
+   "value": "Table 1 reports, for SVM RBF at its first PCA setting, a Running Time of 0.3022 for the classical row, 1.2611 for the quantum basis row and 0.5284 for the quantum angle row.",
+   "anchor": "Table 1, p.10",
+   "quotes": ["0.7537 0.5077 0.3022 0.6796 0.3598 1.2611 0.6796 0.3598 0.5284"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An empirical result from one study.",
+   "result_type": "measured", "from_figure": false, "context": "qml",
+   "reader_inference": "This is one of the rows that matches the text's statement that SVM models with non-linear kernels run slower on quantum-encoded data."
+  },
+  {
+   "id_suggestion": "rath-lr-runtime-near-equal",
+   "value": "Table 1 reports, for Logistic Regression at its first PCA setting, a Running Time of 0.0052 for the classical row, 0.0059 for the quantum basis row and 0.0052 for each of the angle and amplitude rows.",
+   "anchor": "Table 1, p.9",
+   "quotes": ["0.7296 0.4595 0.0052 0.6796 0.3598 0.0059 0.6796 0.3598 0.0052 0.6796 0.3598 0.0052"],
+   "kind": "shown", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An empirical result from one study.",
+   "result_type": "measured", "from_figure": false, "context": "qml",
+   "reader_inference": ""
+  },
+  {
+   "id_suggestion": "rath-abstract-improved-accuracy-claim",
+   "value": "The authors state in the abstract that quantum data embedding contributes to improved classification accuracy and F1 scores, particularly notable in models that inherently benefit from enhanced feature representation.",
+   "anchor": "Abstract, p.1",
+   "quotes": ["Our findings reveal that quantum data embedding contributes to improved classification accuracy and F1 scores, particularly notable in models that inherently benefit from enhanced feature representation."],
+   "kind": "claimed", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An author's claim; Table 1 gives lower quantum Accuracy in most groups.",
+   "result_type": "claim", "from_figure": false, "context": "qml",
+   "reader_inference": "Table 1 does not show a general improvement: the quantum Accuracy is lower than the classical one in 38 of 42 groups, and for Random Forest the F1 Score is lower for the quantum rows (p.12). The F1 Score is higher for the quantum rows in some Decision Tree and SVM Sigmoid groups."
+  },
+  {
+   "id_suggestion": "rath-abstract-ensemble-balance-claim",
+   "value": "The authors state in the abstract that ensemble methods demonstrated a favorable balance between performance gains and computational overhead.",
+   "anchor": "Abstract, p.1",
+   "quotes": ["Notably, ensemble methods demonstrated a favorable balance between performance gains and computational overhead."],
+   "kind": "claimed", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An author's claim.",
+   "result_type": "claim", "from_figure": false, "context": "qml",
+   "reader_inference": "Table 1 shows no Accuracy gain for the ensemble methods."
+  },
+  {
+   "id_suggestion": "rath-lr-knn-dt-enhanced-claim",
+   "value": "The authors state that Logistic Regression, K-Nearest Neighbors (KNN) and Decision Tree models exhibited enhanced accuracy and precision when quantum-encoded data was utilized.",
+   "anchor": "Section 5, Conclusion of experiments, p.15",
+   "quotes": ["Logistic Regression, K-Nearest Neighbors (KNN), and Decision Tree models exhibited enhanced accuracy and precision when quantum-encoded data was utilized."],
+   "kind": "claimed", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An author's claim.",
+   "result_type": "claim", "from_figure": false, "context": "qml",
+   "reader_inference": "Table 1 contradicts it for Logistic Regression and KNN (quantum Accuracy below classical in every group, KNN as low as 50.6684) and supports it only for Decision Tree, by 1.3 points or less."
+  },
+  {
+   "id_suggestion": "rath-svm-linear-kernel-claim",
+   "value": "The authors state that the Support Vector Machine models with a linear kernel benefited significantly from quantum encoding.",
+   "anchor": "Section 5, Conclusion of experiments, p.15",
+   "quotes": ["with the linear kernel benefiting significantly from quantum encoding"],
+   "kind": "claimed", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An author's claim.",
+   "result_type": "claim", "from_figure": false, "context": "qml",
+   "reader_inference": "Table 1 (p.10) gives SVM Linear quantum Accuracy of 66.8449 against 75.0000 and 77.5401 classical in two PCA settings, and p.9 gives 68.0481 against 73.1283 in the first. The table does not show a benefit."
+  },
+  {
+   "id_suggestion": "rath-svm-poly-rbf-varying-claim",
+   "value": "The authors state that polynomial and radial basis function (RBF) kernels exhibited varying degrees of improvement with quantum encoding.",
+   "anchor": "Section 5, Conclusion of experiments, p.15",
+   "quotes": ["while polynomial and radial basis function (RBF) kernels exhibited varying degrees of improvement"],
+   "kind": "claimed", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An author's claim.",
+   "result_type": "claim", "from_figure": false, "context": "qml",
+   "reader_inference": "Table 1 shows the quantum Accuracy below the classical one in every Poly and RBF group."
+  },
+  {
+   "id_suggestion": "rath-ensemble-improvements-claim",
+   "value": "The authors state that Random Forest, LightGBM, AdaBoost and CatBoost models displayed noteworthy improvements in accuracy and F1 score when incorporating quantum data embedding.",
+   "anchor": "Section 5, Conclusion of experiments, p.15",
+   "quotes": ["Random Forest, LightGBM, AdaBoost, and CatBoost models displayed noteworthy improvements in accuracy and F1 score when incorporating quantum data embedding."],
+   "kind": "claimed", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An author's claim.",
+   "result_type": "claim", "from_figure": false, "context": "qml",
+   "reader_inference": "Table 1 gives lower quantum Accuracy for all four models in every PCA setting, and lower F1 for Random Forest."
+  },
+  {
+   "id_suggestion": "rath-ensemble-tradeoff-claim",
+   "value": "The authors state that ensemble methods like Random Forest, LightGBM, AdaBoost and CatBoost exhibited a more balanced trade-off between enhanced model performance and increased computational time.",
+   "anchor": "Section 5, Conclusion of experiments, p.15",
+   "quotes": ["Interestingly, ensemble methods like Random Forest, LightGBM, AdaBoost, and CatBoost exhibited a more balanced trade-off between enhanced model performance and increased computational time."],
+   "kind": "claimed", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An author's claim.",
+   "result_type": "claim", "from_figure": false, "context": "qml",
+   "reader_inference": ""
+  },
+  {
+   "id_suggestion": "rath-basis-encoding-promise-claim",
+   "value": "The authors state that the experiment underscores the promise of Quantum Basis Encoding as a versatile and effective approach for improving classification tasks within classical machine learning paradigms.",
+   "anchor": "Section 5, Conclusion of experiments, p.15",
+   "quotes": ["the experiment underscores the promise of Quantum Basis Encoding as a versatile and effective approach for improving classification tasks"],
+   "kind": "claimed", "claim_type": "positive", "fidelity": "scoped",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An author's claim.",
+   "result_type": "claim", "from_figure": false, "context": "qml",
+   "reader_inference": "Table 1 gives the same results for basis, angle and amplitude encodings, so it does not single out basis encoding."
+  },
+  {
+   "id_suggestion": "rath-conclusion-foundation",
+   "value": "The authors state in the conclusion that the research serves as a foundation for understanding the nuanced relationship between quantum data encoding and machine learning performance.",
+   "anchor": "Section 6 Conclusion, p.16",
+   "quotes": ["This research serves as a foundation for understanding the nuanced relationship between quantum data encoding and machine learning performance."],
+   "kind": "claimed", "claim_type": "positive", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An author's claim.",
+   "result_type": "claim", "from_figure": false, "context": "qml",
+   "reader_inference": "The conclusion gives no numbers."
+  },
+  {
+   "id_suggestion": "rath-future-work-overhead-scalability",
+   "value": "The authors state that future work could focus on optimizing the quantum encoding process to minimize computational overhead and on making quantum-enhanced classical machine learning algorithms more scalable and practical for real-world applications.",
+   "anchor": "Section 5, Conclusion of experiments, p.15",
+   "quotes": ["Future work in this domain could focus on optimizing the quantum encoding process to minimize computational overhead and exploring strategies to make quantum-enhanced classical machine learning algorithms more scalable and practical for real-world applications."],
+   "kind": "claimed", "claim_type": "absence", "fidelity": "exact",
+   "certainty_suggestion": "low", "high_basis": "", "certainty_reason": "An author's statement of future work.",
+   "result_type": "claim", "from_figure": false, "context": "qml", "reader_inference": ""
+  },
+  {
+   "id_suggestion": "rath-limit-noise-error-rates",
+   "value": "The authors state that the evaluation of quantum algorithms may be influenced by noise and error rates inherent in current quantum processors, potentially affecting the accuracy of comparisons with classical methods.",
+   "anchor": "Section 5, limitations paragraph, p.16",
+   "quotes": ["Lastly, the evaluation of quantum algorithms may be influenced by noise and error rates inherent in current quantum processors, potentially affecting the accuracy of comparisons with classical methods."],
+   "kind": "shown", "claim_type": "absence", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "stated limit", "certainty_reason": "The paper's own stated limit on its results (Section 5, p.16).",
+   "result_type": "measured", "from_figure": false, "context": "qml",
+   "reader_inference": "The paper says the encodings were run in a simulator, so noise was not part of the measured results."
+  },
+  {
+   "id_suggestion": "rath-limit-metrics-and-pca-focus",
+   "value": "The authors state that the study's focus on classification metrics and PCA dimensions might overlook other aspects of quantum computing relevance.",
+   "anchor": "Section 5, limitations paragraph, p.16",
+   "quotes": ["focus on classification metrics and PCA dimensions might overlook other aspects of quantum computing relevance"],
+   "kind": "shown", "claim_type": "absence", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "stated limit", "certainty_reason": "The paper's own stated limit on its results (Section 5, p.16).",
+   "result_type": "measured", "from_figure": false, "context": "qml", "reader_inference": ""
+  },
+  {
+   "id_suggestion": "rath-limit-assumes-reliable-hardware",
+   "value": "The authors state that the study assumes the availability of reliable and scalable quantum hardware, which is currently an active area of research and development.",
+   "anchor": "Section 5, limitations paragraph, p.16",
+   "quotes": ["The study also assumes the availability of reliable and scalable quantum hardware, which is currently an active area of research and development."],
+   "kind": "shown", "claim_type": "absence", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "stated limit", "certainty_reason": "The paper's own stated limit on its results (Section 5, p.16).",
+   "result_type": "measured", "from_figure": false, "context": "qml", "reader_inference": ""
+  },
+  {
+   "id_suggestion": "rath-limit-field-evolving",
+   "value": "The authors state that the rapidly evolving field of quantum computing may render certain aspects of the analysis outdated.",
+   "anchor": "Section 5, limitations paragraph, p.16",
+   "quotes": ["the rapidly evolving field of quantum computing may render certain aspects of the analysis outdated"],
+   "kind": "shown", "claim_type": "absence", "fidelity": "exact",
+   "certainty_suggestion": "high", "high_basis": "stated limit", "certainty_reason": "The paper's own stated limit on its results (Section 5, p.16).",
+   "result_type": "measured", "from_figure": false, "context": "qml", "reader_inference": ""
+  }
+ ]
+}]}

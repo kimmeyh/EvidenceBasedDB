@@ -1,0 +1,102 @@
+{
+ "group": "g255-r1",
+ "reviewed_on": "2026-12-04",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "qaoa-labs-def-goal": [
+   "definition",
+   "Problem statement, p.3: the paper defines the LABS goal as minimizing the sidelobe energy (Eq. 2), or equivalently maximizing the merit factor (Eq. 3). Read in context with the equations."
+  ],
+  "qaoa-labs-setup-no-param-overhead": [
+   "setup",
+   "Scaling of Quantum TTS, p.4: the paper states that its results come from exact noiseless simulation, and that the runtime scaling evaluates QAOA once with fixed parameters. This is its own protocol."
+  ],
+  "qaoa-labs-setup-fixed-params-per-p": [
+   "setup",
+   "Problem statement, p.4: the paper states it treats beta and gamma as hyperparameters and uses one fixed set per depth p for every N. This is its own setup."
+  ],
+  "qaoa-labs-setup-fixed-param-sizes": [
+   "setup",
+   "S3 D, PDF p.21: optimized parameters from 20 <= N <= 27 for the expected merit factor and 24 <= N <= 31 for popt. The Methods (p.8, Eq. 7-8) also gives 24 <= Nj <= 31 with M = 8, which agrees."
+  ],
+  "qaoa-labs-setup-simulator-hardware": [
+   "setup",
+   "Methods, High-performance simulation, p.10: 256 Polaris nodes with four A100 GPUs each. Introduction, p.2: up to 1,024 GPUs per simulation. 256 x 4 = 1,024, so the two passages agree."
+  ],
+  "qaoa-labs-fig2-n40-limit": [
+   "scope",
+   "Figure 2 caption, p.3: N = 40 is omitted from the fit-quality study of panel A because it was simulated only up to p = 22. This states what the paper's own figure covers."
+  ],
+  "qaoa-labs-fit-range-limit-n40": [
+   "stated limit",
+   "Discussion, p.7: 'our numerical evidence is only obtained by fitting instances with N <= 40'. This is a caveat the authors state on their own scaling result. The reader kept result_type measured, which is right. The three reasons for optimism are the authors' arguments; the value reports only that they are stated."
+  ],
+  "qaoa-labs-further-fault-tolerance-overheads": [
+   "stated limit",
+   "Discussion, p.7: 'further improvements in quantum error correction and hardware are necessary ... the overheads of fault-tolerance (43) must be substantially reduced to realize the quantum speedup.' The quote is a fragment, but the full sentence supports the value. It is a caveat the authors state on their own speedup claim. The result_type should be stated limit rather than setup."
+  ],
+  "qaoa-labs-no-new-algorithm": [
+   "scope",
+   "Introduction, p.2: 'we do not propose any new quantum algorithms in this work' and QAOA is used with 'no specific modifications to adapt it to the LABS problem'. This is the paper's own scope statement."
+  ],
+  "qaoa-labs-classical-quadratic-speedup-caveat": [
+   "stated limit",
+   "Introduction, p.2: after 'we do not claim that QAOA is the best theoretically possible algorithm', the authors say it may be possible to quadratically accelerate Memetic Tabu. This is a caveat they state on their own comparison. It is a possibility they raise, not a result, and the value says only that the authors state it. Basis is stated limit rather than scope."
+  ],
+  "qaoa-labs-exact-vs-approx-caveat": [
+   "scope",
+   "S2, p.16: the authors state that they use QAOA as an exact solver with time to solution as the metric, and that the log-depth local-algorithm no-advantage results (Refs 67-69) do not apply to this setting. This states the scope of their own setting."
+  ],
+  "qaoa-labs-gurobi-settings": [
+   "setup",
+   "S3 J, PDF p.26: Gurobi parameters Cuts=0 and Heuristics=0, with defaults for the other Gurobi and CPLEX parameters. This is the paper's own benchmarking setup."
+  ],
+  "qaoa-labs-memetic-tabu-single-thread": [
+   "setup",
+   "S3 J, p.27: the Memetic Tabu solver is run in single-threaded mode for all experiments, to avoid overestimating cost function evaluations from race conditions between exploration and termination checks. The value matches. This is the paper's own setup."
+  ],
+  "qaoa-labs-fit-method": [
+   "setup",
+   "Methods, Scaling of classical solvers, p.9: all scaling coefficients come from a least-squares linear regression on log TTS, with confidence intervals from the Student's t-distribution at 95%. This is the paper's own fitting method."
+  ],
+  "qaoa-labs-hw-easy-classically-at-n18": [
+   "stated limit",
+   "Experiments on trapped-ion system, p.6: the authors note that at this scale LABS is easy for classical heuristics (optimal merit factors in < 1 second), and that hard instances would likely need error correction, with about 7.5e5 two-qubit gates at N = 67 and p = 12. This is a caveat on what their hardware runs show. The 'likely require' part is their estimate, and it is stated as a caveat on the work. Type measured is kept."
+  ],
+  "qaoa-labs-hw-checks-count": [
+   "setup",
+   "Figure 4 caption, p.6: the number of mid-circuit parity checks is two for N = 10 and 11 and three for all other N. This is the paper's own experimental setup."
+  ],
+  "qaoa-labs-hw-shots": [
+   "setup",
+   "Figure S18 caption, PDF p.32: 2000 shots for N = 8 and 9 and 5000 for other N. This is the paper's own experimental setup."
+  ],
+  "qaoa-labs-ed-early-stop-not-implemented": [
+   "stated limit",
+   "S4 D, p.32: 'we do not implement the early stopping in our hardware experiments. The time savings provided below are estimates.' This is a limit the authors state on their own time-saving result (Eqs. S21-S22, Fig. S19). The result_type should be stated limit rather than measured."
+  ],
+  "qaoa-labs-ed-noisy-checks-tradeoff": [
+   "stated limit",
+   "S4 C, PDF p.31: 'in practice the checks are noisy, introducing a trade-off between the increase in the errors detected and the errors introduced by the checks themselves.' It is a caveat the authors state on their noiseless-check analysis. The result_type should be stated limit rather than setup."
+  ],
+  "qaoa-labs-no-claim-best": [
+   "stated limit",
+   "Introduction, p.3: 'we do not claim that QAOA is the best theoretically possible algorithm for the LABS problem.' The stored value matches the quote. It is a limit the authors state on their own claim."
+  ]
+ },
+ "theory_low": {
+  "qaoa-labs-theorem1-statement": "Theorem 1 is stated on p.8 and again in S3 I. The proof (S3 I, pp.25-26) is not self-contained. It uses Lemma 1 (EQSearch, cited from Brassard et al., Ref. 44), and its Eq. S6 bound follows 'from arguments made in Ref. (32)' (van Apeldoorn et al., Lemma 48 and its inequality). So it rests on specific cited results. The statement also has oddities: the overlap condition is printed as |<x*|psi>| >= 1/sqrt(popt), which exceeds 1 for popt < 1, and the main-text Lemma 1 says 'probability at least delta' where S3 I says 1 - delta. I read the p.8 page image; the value matches the printed statement.",
+  "qaoa-labs-theorem1-expected-iterations": "S3 I, pp.25-26: the bound on the expected number of iterations is O(1/sqrt(popt)) by Eq. S6, whose second-to-last inequality 'follows from arguments made in Ref. (32)', and the proof also uses EQSearch from Ref. (44). The 1/2 success step uses Markov and a union bound, which are textbook. The cited Ref. (32) argument makes the item low.",
+  "qaoa-labs-theorem1-confidence-amplification": "S3 I, p.26: this is the last step of Theorem 1's proof. It depends on the earlier steps, which use Lemma 1 (Ref. 44) and arguments from Ref. (32). It is a proof step of a theorem that is not self-contained, so it does not stand alone as a proved result.",
+  "qaoa-labs-ed-detects-odd-weight-paulis": "S4 C, pp.30-31: the paper says the proof for an arbitrary single-qubit error is 'a special case of Ref. (28) (Theorem 1)', so it leans on a cited theorem. Eqs. S10-S20 derive only the single-qubit Pauli case with a perfect ancilla. The sentence 'no odd-weight Pauli commutes with both checks' is stated without proof and is false for weight above 1. For example, X on one qubit, Y on another and Z on a third is weight 3, and it commutes with both z^N and x^N (two anticommutations with each). The value repeats the over-broad claim."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "result_type_fix": {
+  "qaoa-labs-further-fault-tolerance-overheads": "claim",
+  "qaoa-labs-ed-early-stop-not-implemented": "claim",
+  "qaoa-labs-ed-noisy-checks-tradeoff": "claim"
+ }
+}

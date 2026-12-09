@@ -17,7 +17,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "manifests" / "sprint13_g_ledger.json"
 # Every ranking that selected single papers out of ledger groups; a later sprint's ranking is added here.
-RANKINGS = (ROOT / "manifests" / "sprint19_reading_ranking.json",)
+RANKINGS = (ROOT / "manifests" / "sprint19_reading_ranking.json",
+            ROOT / "manifests" / "sprint20_reading_selection.json")
+
+
+def second_reads(rankings=RANKINGS) -> set[str]:
+    """The part briefs that read again a paper its group already read and applied (Sprint 20 Task A: the QCi pages,
+    INTAKE_WORKFLOW.md section 86). Each is marked `second_read_of` in its ranking. Its parent's read came first and
+    stays as it was applied, so `parts_of` never takes such a part's record out of the parent."""
+    return set(second_read_parents(rankings))
+
+
+def second_read_parents(rankings=RANKINGS) -> dict[str, str]:
+    """second-read brief -> the group whose read it reads again (its `second_read_of`)."""
+    return {x["brief"]: x["second_read_of"] for path in rankings
+            for x in json.loads(Path(path).read_text(encoding="utf-8"))["selected"] if x.get("second_read_of")}
 
 
 def parts(rankings=RANKINGS, ledger: Path = LEDGER) -> dict[str, tuple[str, list[str]]]:
@@ -42,7 +56,10 @@ def parts(rankings=RANKINGS, ledger: Path = LEDGER) -> dict[str, tuple[str, list
     return out
 
 
-def parts_of(g: str, table: dict[str, tuple[str, list[str]]] | None = None) -> set[str]:
-    """The records a ledger group's parts have already read: a later whole read of `g` leaves them out."""
+def parts_of(g: str, table: dict[str, tuple[str, list[str]]] | None = None,
+             second: set[str] | None = None) -> set[str]:
+    """The records a ledger group's parts have already read: a later whole read of `g` leaves them out. A second
+    read (`second_reads`) came after its parent's read, so it takes nothing out of the parent."""
     table = parts() if table is None else table
-    return {r for parent, rids in table.values() if parent == g for r in rids}
+    second = second_reads() if second is None else second
+    return {r for brief, (parent, rids) in table.items() if parent == g and brief not in second for r in rids}

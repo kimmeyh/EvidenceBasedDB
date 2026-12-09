@@ -1,0 +1,58 @@
+{
+ "steps": [
+  {
+   "step": 1,
+   "title": "q10: a stored HIGH is MODERATE, with the decision in its reason",
+   "command": ["python", "scripts/view.py", "assertion", "tang-input-assumption"],
+   "expect": ["Certainty:  moderate", "NOT upgraded. Set MODERATE, the team lead's decision at Sprint 20 (q10), 2026-12-08: the stored HIGH lowered one level", "under strong input assumptions"]
+  },
+  {
+   "step": 2,
+   "title": "q11: the scope half stays HIGH",
+   "command": ["python", "scripts/view.py", "assertion", "gqml-label-invariance-setting"],
+   "expect": ["Value:      The authors state that they focus on the supervised QML problem of classifying labeled quantum data.", "Certainty:  high", "Sprint 20 q11 = a, 2026-12-08"]
+  },
+  {
+   "step": 3,
+   "title": "q11: the claim half is a new LOW assertion",
+   "command": ["python", "scripts/view.py", "assertion", "gqml-tools-broader-applicability-claim"],
+   "expect": ["Certainty:  low", "Started LOW: the authors' own claim, not tested in the paper", "can broadly be used in more general QML scenarios"]
+  },
+  {
+   "step": 4,
+   "title": "q12: a vendor's product description stays MODERATE, with its corrected value",
+   "command": ["python", "scripts/view.py", "assertion", "eqc-direct-package-v2-0-2"],
+   "expect": ["Certainty:  moderate", "Not upgraded: a description of the product, not a result", "eqc_direct.client and eqc_direct.utils"]
+  },
+  {
+   "step": 5,
+   "title": "q13: the Killoran construction is HIGH",
+   "command": ["python", "scripts/view.py", "assertion", "killoran-cvqnn-embeds-classical-network"],
+   "expect": ["Certainty:  high", "Sprint 20 q13 = a, 2026-12-08", "The construction assumes a full-rank"]
+  },
+  {
+   "step": 6,
+   "title": "q7: a value cut to what its paper holds",
+   "command": ["python", "scripts/view.py", "assertion", "gr-sequential-learning-50"],
+   "expect": ["Certainty:  high", "so usually fewer than 50 unique compounds"]
+  },
+  {
+   "step": 7,
+   "title": "F156: a Cyc value shows how it was computed",
+   "command": ["python", "scripts/view.py", "assertion", "cyc-22-predicates-have-special-hl-support"],
+   "expect": ["Computed:   from", "store.resolvers.hl_predicate_count", "source SHA-256"]
+  },
+  {
+   "step": 8,
+   "title": "F159: a paper's check date is computed from its reads",
+   "command": ["python", "scripts/view.py", "paper", "ragone-2024-lie-algebraic-theory-barren-plateaus"],
+   "expect": ["Checked against source: 2026-12-08, Claude", "(computed from the reads)", "Checked when first read: 2026-10-18"]
+  },
+  {
+   "step": 9,
+   "title": "The PR description lists the tasks, their issues and the decisions",
+   "command": ["gh", "pr", "view", "199", "--json", "body", "-q", ".body"],
+   "expect": ["Closes #200", "Closes #201", "Closes #202", "Closes #203", "Closes #204", "q1 to q17, all answered", "A14 (the repository is public, q17 = a)"]
+  }
+ ]
+}

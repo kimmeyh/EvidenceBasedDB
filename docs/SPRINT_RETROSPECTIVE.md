@@ -84,6 +84,14 @@ No blank line follows the title: its first field is the next line
 text, `q15. <title>`, not as the file's `## q15.` heading, which renders
 with a blank line under it.
 
+**A fact in an Evidence, Pro or Con line is checked before it is
+written** (Sprint 20 retrospective i3, 2026-12-08): a fact about this
+repository or the store is shown by a command or a read in the same
+turn. Sprint 20's q17 said tests keep PDFs out of git (none do;
+`.gitignore` does), and q12's Con said no rule kept a vendor's product
+description MODERATE (`VENDOR_DESCRIPTIONS` does); both were found after
+the answer.
+
 Exactly one option is marked "(Recommendation)". A yes/no decision is
 `a. Yes` and `b. No`, never a question titled yes/no over its options.
 The team lead answers "i1. a i2. c q1. b" or "all as recommended", so

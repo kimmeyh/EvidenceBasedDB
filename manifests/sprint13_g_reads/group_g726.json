@@ -1,0 +1,1480 @@
+{
+ "papers": [
+  {
+   "record_id": "egger-2021-warm-starting-quantum-optimization",
+   "file": "D:\\Data\\Harold\\EvidenceBasedDB\\Papers\\2020-09_Egger_Warm-starting-quantum-optimization.pdf",
+   "title_in_file": "Warm-starting quantum optimization (arXiv:2009.10095v4, as accepted in Quantum 2021-06-15)",
+   "version_note": "",
+   "pages": 20,
+   "read_extent": "full",
+   "not_read": "",
+   "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Warm-start Quantum Optimization",
+    "2.1 Preliminaries",
+    "2.2 Continuous warm-start QAOA",
+    "2.3 Rounded warm-start QAOA",
+    "2.4 Further variants of warm-starting quantum optimization",
+    "2.5 Discussion of warm-starting quantum optimization",
+    "3 Simulations with Continuous-Valued Warm-start",
+    "4 Simulations with Rounded Warm-Start",
+    "5 Discussion and Conclusion",
+    "Acknowledgements",
+    "A The Unique Games Conjecture",
+    "B Goemans-Williamson Algorithm",
+    "C Extensions towards QUBO",
+    "D A Stochastic-Analysis Viewpoint",
+    "E Recursive QAOA",
+    "F Depth-one RQAOA",
+    "G MAXCUT reduction",
+    "H Portfolio data",
+    "I WS-QAOA for MAXCUT with the warm-start mixer",
+    "References (pp.15-20, skimmed for content)"
+   ],
+   "figure_count": 16,
+   "figures": [
+    {
+     "figure": "Figure 1",
+     "page": 3,
+     "kind": "other",
+     "shows": "A Bloch sphere (axes X, Y, |0> at the top, |1> at the bottom) with the initial state R_Y(theta_i)|0> as a red point, the dashed blue line from |0> to |1> as the interval [0,1], a red line marking the relaxed solution c*_i, and an orange path showing the state evolution for c*_i = 0, epsilon = 0.25 and beta = pi/2 under the rotations R_Y(-theta_i) R_Z(-2 beta) R_Y(2 theta_i); the path ends at |1>.",
+     "confirmed_by": "see the geometric representation in Fig. 1.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 2",
+     "page": 3,
+     "kind": "circuit diagram",
+     "shows": "WS-QAOA circuit on N qubits: R_Y(theta_i) rotations prepare the initial state, then p repeated layers of the problem unitary exp(-i gamma_k H_C) followed by the mixer R_Y(-theta_i) R_Z(-2 beta_k) R_Y(theta_i) on each qubit, then measurement of every qubit.",
+     "confirmed_by": "Therefore, WS-QAOA applies at layer k a mixing gate which is given by the time-evolved mixing Hamiltonian",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 3",
+     "page": 5,
+     "kind": "block diagram",
+     "shows": "Flow chart of WS-RQAOA for MAXCUT: a GW pre-solver generates cuts c_1..c_M; each initializes a WS-QAOA(c_l, epsilon); an aggregator averages the sampled probabilities; the combined correlation matrix is computed and z_i is replaced by sign(M_ij) z_j to give a smaller graph; the loop repeats until the graph has fewer than n_stop nodes, then it ends with the list of replacements.",
+     "confirmed_by": "RQAOA), illustrated in Fig. 3 and demonstrated in",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Table 1",
+     "page": 4,
+     "kind": "table",
+     "shows": "Design choices for warm-starting a quantum optimization algorithm for QUBO. Columns: What to round (QP relaxation, SOCP relaxations, SDP relaxation, entropy-penalized SDP, sparse moment SDP, moment SDP), When to round (classical pre-processing, quantum circuit), How to round (0.5-approximation, random hyperplane, two iterative methods, measurement in a QC). Row WS-QAOA is ticked at QP relaxation, quantum circuit and measurement in a QC. Row WS-RQAOA is ticked at SDP relaxation, classical pre-processing and random hyperplane.",
+     "confirmed_by": "as suggested in the previous discussion and summarized in Tab. 1.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 4",
+     "page": 6,
+     "kind": "line plot",
+     "shows": "For one portfolio instance with n = 6 assets and q = 2, against QAOA depth p = 1 to 5 (x): (a) probability of sampling the optimal state |d*> (y, 0 to 1) and (b) energy of the optimized state (y, about -4.5 to -3.0); three series (equal superposition, warm-start with normal mixer, warm-start), median of ten runs with 25% and 75% quantile bands, gray dashed line at E0. Warm-start probability stays high (about 0.65 to 0.8) while equal superposition stays near about 0.03; warm-start energy is near E0 from about p = 2 and standard QAOA reaches it at about p = 3 to 4.",
+     "confirmed_by": "ulated depths 1 ≤ p ≤ 5, see Fig. 4(a).",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 5",
+     "page": 7,
+     "kind": "other",
+     "shows": "250 random portfolio instances (q = 2) at depth one. (a) Histogram (log counts, 10^0 to 10^2) of E_QAOA/E0 (x, 0.70 to 1.00) for warm start (orange, spread across about 0.72 to 1.00 with most counts toward about 1.00) and cold start (blue, one tall bar near about 0.75). (b) Scatter of Delta_warm/Delta_cold (y, 0 to 1) against the overlap d*T c*/B (x, about 0.6 to 1.0); most points lie below about 0.6 and many at 0 for overlap near 1.",
+     "confirmed_by": "to the discrete and relaxed problems is closer to 1, see Fig. 5(b).",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 6",
+     "page": 7,
+     "kind": "heat map",
+     "shows": "Trotterized annealing energy normalized to [min(H_C), max(H_C)] as a function of total anneal time T (x, about 10 to 40) and number of steps N (y, about 10 to 80) for the warm-start mixer (a) and the equal superposition mixer (b), plus (c) time-resolved normalized energy (log axes) at T = 40, N = 60 for both mixers; the warm-start curve lies below the equal-superposition curve.",
+     "confirmed_by": "as can be seen by comparing (a) and (b) in Fig. 6.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 7",
+     "page": 8,
+     "kind": "line plot",
+     "shows": "Normalized energy E/E_mc (y, 0 to 1) against regularization parameter epsilon (x, 0 to 0.5) for ten 30-node fully connected graphs each solved five times; median line with 25% to 75% band, small dots per WS-QAOA, dotted line at the median at epsilon = 0.25. The median starts at about 0.9, falls to about 0.45 near epsilon about 0.15, rises to a peak of about 0.93 near epsilon about 0.25, falls to about 0.65 near epsilon about 0.36, then drops abruptly to about 0.05 and stays near 0 up to epsilon = 0.5. Two zoom insets around epsilon = 0 to 0.1 and 0.2 to 0.3.",
+     "confirmed_by": "At ε = 0 the median energy, normalized to the energy of the maximum cut, is 0.907 and corresponds to the energy of the GW cuts used to warm-start QAOA, see Fig. 7.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 8",
+     "page": 9,
+     "kind": "bar chart",
+     "shows": "Four histogram panels (a) to (d) of cut size (x, 84 to 100 percent of the maximum cut found by CPLEX; y, counts 0 to 32) for the best of ten GW cuts (blue), standard RQAOA (orange), WS-RQAOA (red) and the recursive classical GW solver (black); (a), (b) random graphs with 20 and 30 nodes, (c), (d) fully connected graphs with 20 and 30 nodes. Gray side panels give the number of maximum cuts found (0 to 100). Dashed line at the hardness factor 11/13. In (d) the WS-RQAOA (red) bar at the 100 percent bin is the tallest, reaching about 32 counts.",
+     "confirmed_by": "forms standard RQAOA, see Fig. 8, and that the number of maximum cuts found decreases with graph size.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 9",
+     "page": 9,
+     "kind": "other",
+     "shows": "(a) The six-node fully connected graph with edge weights (for example 4, 3, -7, -8, 6, 9, -5, 1) and node colors marking the maximum cut of value 27. (b) and (c) heat maps of the energy landscape E(beta_1, gamma_1) for depth-one and depth-three WS-QAOA (beta_1 in -pi to pi, gamma_1 in -2 pi to 2 pi), energy scales about -14.4 to 4.8 and -16.8 to 2.4. (d) Bar chart of the ten highest-probability cuts in the optimized depth-three state (probability axis 0 to 60 percent; the highest bar at the cut of size 27) with a zoom inset.",
+     "confirmed_by": "we observe that the optimal trial state of deeper variational forms is no-longer the initial GW cut, see Fig. 9(b-d).",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 10",
+     "page": 9,
+     "kind": "line plot",
+     "shows": "For the six-node graph, against QAOA depth p = 1 to 6 (x): (a) probability of sampling the maximum cut (y, 0 to 40 percent) and (b) energy of the optimized trial state (y, about -15 to -5), medians of 30 runs with 25% and 75% bands; dashed line at the initial cut 001111 energy, dotted line at the maximum cut energy, green triangle at the depth-one energy for beta_1 = pi/2, gamma_1 = 0. The median probability rises slowly from about 3 percent at p = 1 to about 17 percent at p = 6 and the median energy falls slowly from about -5 to about -7.",
+     "confirmed_by": "The probability to sample the maximum cut for this graph increases with p while the energy of the optimized trial state decreases, see Fig. 10.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 11",
+     "page": 11,
+     "kind": "block diagram",
+     "shows": "Four-node, four-edge unique label cover examples with a two-color alphabet (orange, blue): (a) and (c) the problems L_a and L_c, each edge carrying a bijection drawn as a pair of small colored nodes; (b) a node coloring of L_a satisfying all edges; (d) a coloring of L_c with one unsatisfied edge drawn red.",
+     "confirmed_by": "whether opt(L) ≥ 1 − δ or opt(L) ≤ δ, see examples in Fig. 11.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 12",
+     "page": 12,
+     "kind": "line plot",
+     "shows": "For the 30-node graphs of Fig. 8(b) and (d), against the number of GW cuts N allowed per graph (x, log scale 10^1 to 10^5): average, maximum and minimum cut size as a percent of the maximum cut (left y, 0 to 100) and, as a green dotted-dashed line, the percent of graphs with the maximum cut found (right y, 0 to 100). Average is flat at about 85 in (a) and about 83 in (b); the minimum falls with N; the green line rises to about 100 in (a) and to about 60 in (b).",
+     "confirmed_by": "The average is stable at 85.2% and 83.7% for the random graphs with pE = 1/2 and the fully connected graphs, respectively",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 13",
+     "page": 14,
+     "kind": "circuit diagram",
+     "shows": "Circuit to compute the correlator <Z_i Z_j> in depth-one WS-RQAOA: qubits k, i and j each start in |0> with R_Y(theta) rotations; U1 and controlled-phase gates U_ik and U_jk couple the spectator qubit k, a two-qubit U_ij acts on qubits i and j, then mixers exp(-i beta H_M,i^(ws)) and measurement on i and j. Gates in red do not need to be taken into account.",
+     "confirmed_by": "we only need the density matrix ρi,j of qubits i and j, see the circuit in Fig. 13.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 14",
+     "page": 14,
+     "kind": "line plot",
+     "shows": "Normalized energy E/E_mc (y, 0 to 1) against regularization parameter epsilon (x, 0 to 0.5) for depth-one WS-QAOA with the mixer of Eq. (2) on the graphs of Fig. 7: the median falls from about 0.93 at epsilon = 0 to about 0.45 at epsilon about 0.45 with no recovery near epsilon = 0.25, then drops to about 0 at epsilon = 0.5.",
+     "confirmed_by": "decreases as a function of ε and does not recover at ε = 0.25, see Fig. 14.",
+     "no_text_confirms": false
+    },
+    {
+     "figure": "Figure 15",
+     "page": 15,
+     "kind": "bar chart",
+     "shows": "Four histogram panels (a) to (d) of cut size (x, 84 to 100 percent of the maximum cut; y, counts 0 to 40) for WS-RQAOA with the mixer of Eq. (2) (purple) against WS-RQAOA with the modified mixer (red, same data as Fig. 8), for the same four graph families as Fig. 8, with gray side panels of maximum cut counts and a dashed line at 11/13. The two sets of bars are similar in (a) and (b); in (d) both put most counts in the top bins, with the modified mixer higher at 100 percent.",
+     "confirmed_by": "Both algorithms have a similar performance, see Fig. 15",
+     "no_text_confirms": false
+    }
+   ],
+   "what_it_is": "Egger, Marecek and Woerner show how to warm-start QAOA and recursive QAOA with the solution of a continuous relaxation or a randomized rounding (Goemans-Williamson), and test the method in noise-free simulations on 6-asset portfolio problems and MAXCUT graphs.",
+   "bears_on_context": "qml",
+   "why_not": "",
+   "existing": [
+    {
+     "id": "egger-modified-mixer-loses-convergence-argument",
+     "verdict": "confirmed",
+     "note": "The paper says it analyzes convergence numerically in Sec. 4 (it then does so at depths 1 to 6 on a single six-node graph, Fig. 10). The paper's wording is 'the algorithm', not specifically 'optimum as depth grows' conditional on the optimizer.",
+     "value": "",
+     "anchor": "Section 2.3, p.4",
+     "quotes": [
+      "Since the prepared initial state is no longer an eigenstate of the mixer (otherwise we would not be able to deviate from it) we cannot use the same arguments as in [16] to derive the convergence of the al-",
+      "gorithm to the global optimum with increasing depth p. We will analyze this numerically in Sec. 4."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors state a limit of their own modified-mixer construction; no proof that convergence fails is given, only that the earlier argument does not apply.",
+     "result_type": "theoretical",
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id": "egger-no-improvement-over-gw-under-ugc",
+     "verdict": "narrowed",
+     "note": "The stored value says improvement is possible only if the conjecture is false. The paper's sentence has two other exits: the impossibility holds 'unless a quantum computer can solve NP-Hard problems in polynomial time ... or if P = NP'. For the false-conjecture case the paper says only that 'it may be possible' to improve ratios. The paper cites the conjecture and does not prove it (Appendix A: neither proven nor disproven).",
+     "value": "The authors state that under the Unique Games Conjecture it is strictly impossible to improve upon the guarantees of GW using either quantum or classical algorithms, unless a quantum computer can solve NP-Hard problems in polynomial time or P = NP; if the conjecture were false, the authors say it may be possible to improve approximation ratios using both classical and quantum algorithms.",
+     "anchor": "Section 2.5, p.6; Section 5, p.9-10",
+     "quotes": [
+      "Under the Unique Games Conjecture [83, 84], it is strictly impossible to improve upon the guarantees of GW using either quantum or classical algorithms unless a quantum computer can solve NP-Hard problems in polynomial time",
+      "or if P = NP. However, a richer picture emerges if this conjecture were to be false and it may be possible to improve approximation ratios using both classical and quantum algorithms."
+     ],
+     "kind": "cited",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A conditional result the authors attribute to cited work on the Unique Games Conjecture; the conjecture is unproven.",
+     "result_type": "cited",
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id": "egger-warm-start-low-depth-advantage-simulated",
+     "verdict": "confirmed",
+     "note": "Judged against the whole paper: the portfolio problems have n = 6 assets with budget B = 3 (250 random instances at depth one; a single instance for depths 1 to 5 in Fig. 4), the MAXCUT runs are depth-one WS-RQAOA on 20 and 30 node graphs (Fig. 8) plus one six-node graph for p up to 6, and all runs use a noise-free state-vector simulator (no hardware). The advantage is shown against standard QAOA and standard RQAOA; against the GW cut it is the median energy at epsilon = 0.25 (Fig. 7).",
+     "value": "",
+     "anchor": "Sections 3-4, p.6-9; Section 5, p.10",
+     "quotes": [
+      "Our simulations show that warm-starting quantum heuristics provides an advantage at low depth."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from simulations in one study.",
+     "result_type": "measured",
+     "context": "qml",
+     "reader_inference": ""
+    },
+    {
+     "id": "egger-warm-start-qaoa-inherits-gw-guarantee",
+     "verdict": "narrowed",
+     "note": "The stored value says nonzero regularization suffices. In the paper the recovery of the GW cut is shown for a specific setting: epsilon = 0.25 with beta_1 = pi/2 and gamma_1 = 0 at depth one (Eq. 3), using the modified mixer. The statement is a short argument, not a numbered theorem. The 'any depth p' claim is made in the introduction with a citation [58] and is supported in Sec. 4 by the remark that a depth p+1 circuit can reproduce all states of the depth p form.",
+     "value": "The authors state that with the modified mixer and the regularization parameter set to 0.25, the depth-one variational form can reproduce the GW cut by choosing beta_1 = pi/2 and gamma_1 = 0, and conclude that WS-QAOA is at least as good as GW rounding; the introduction says a warm start can preserve the GW approximation ratio at any depth p.",
+     "anchor": "Section 1, p.2; Section 2.3, p.4",
+     "quotes": [
+      "we show that for MAXCUT a warm-start can preserve the GW approximation ratio at any depth p [58]",
+      "the value of the regularization parameter ε can be set to 0.25",
+      "as well as retain it by choosing β1 = π/2 and γ1 = 0.",
+      "Therefore, WS-QAOA is at least as good as GW rounding."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "The authors give a short constructive argument rather than a stated theorem with conditions; the guarantee also depends on the optimizer reaching the stated parameter point.",
+     "result_type": "theoretical",
+     "context": "qml",
+     "reader_inference": "At epsilon = 0.25 the angle theta_i is pi/3, so R_Y(-theta) R_Z(-pi) R_Y(2 theta) takes |0> to |1> only for that value; other nonzero epsilon values do not give the exact GW cut at depth one."
+    }
+   ],
+   "assertions": [
+    {
+     "id_suggestion": "egger-ws-qaoa-definition",
+     "value": "The authors define warm-starting as using the solution of a continuous-valued relaxation (QP or SDP) to initialize quantum-classical hybrid algorithms, and they focus on warm-starting QAOA.",
+     "anchor": "Section 2.2, p.2",
+     "quotes": [
+      "The solutions of either continuous-valued relaxation (QP or SDP) can be used to initialize quantumclassical hybrid algorithms",
+      "In particular, we focus on warmstarting QAOA."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper states its own definition of warm-starting in Section 2.2.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-ws-qaoa-initial-state",
+     "value": "The authors state that in the simplest variant of WS-QAOA the equal superposition initial state is replaced by a product state of R_Y rotations of the zero state that corresponds to the solution c* of the relaxed problem (QP).",
+     "anchor": "Section 2.2, p.2",
+     "quotes": [
+      "In the simplest variant of WS-QAOA, we replace the initial equal superposition state |+ ⊗n with a state",
+      "which corresponds to the solution c∗ of the relaxed Problem (QP)."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper defines the WS-QAOA initial state in Eq. (1).",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-ws-mixer-ground-state",
+     "value": "The authors state that the ground state of the warm-start mixer Hamiltonian is the warm-start initial state, with eigenvalue minus n, and that WS-QAOA applies at each layer the time-evolved mixing Hamiltonian.",
+     "anchor": "Section 2.2, p.3",
+     "quotes": [
+      "The ground state of HˆM(ws) is thus |φ∗ with eigenvalue −n [16].",
+      "Therefore, WS-QAOA applies at layer k a mixing gate which is given by the time-evolved mixing Hamiltonian"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper defines the warm-start mixer (Eq. 2) and states its ground state.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-regularization-parameter-definition",
+     "value": "The authors introduce a regularization parameter epsilon, in the range 0 to 0.5, that restricts the rotation angle of the initial state; at epsilon = 0.5 the initial state is the equal superposition state and the mixer is the X operator, so epsilon gives a continuous mapping between WS-QAOA and standard QAOA.",
+     "anchor": "Section 2.2, p.3",
+     "quotes": [
+      "we introduce a variant of WS-QAOA that utilizes a regularization parameter ε ∈ [0, 0.5]",
+      "The parameter ε provides a continuous mapping between WS-QAOA and standard QAOA since at ε = 0.5 the initial state is the equal superposition state and the mixer Hamiltonian is the X operator."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper defines epsilon and states its limiting case in Section 2.2.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-reachability-issue-integral-relaxation",
+     "value": "The authors state that when a coordinate of the relaxation optimum is integral, the qubit remains in its initial state throughout the QAOA optimization when the cost Hamiltonian contains only ZZ and identity spin operators, which creates a reachability issue when the optimal continuous and discrete solutions do not overlap.",
+     "anchor": "Section 2.2, p.3",
+     "quotes": [
+      "the qubit will remain in its initial state throughout the QAOA optimization",
+      "This creates a reachability issue when the optimal continuous and discrete solutions do not overlap"
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state a limit of the unregularized warm start, which motivates epsilon.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-ws-qaoa-converges-adiabatic",
+     "value": "The authors state that if epsilon is above 0 (or all relaxation coordinates are strictly inside the unit interval), WS-QAOA converges to the optimal solution of QUBO as the depth p approaches infinity, as standard QAOA does, and say this follows from the adiabatic theorem and from starting in a mixer ground state that overlaps all computational basis states including the optimal solution.",
+     "anchor": "Section 2.2, p.3",
+     "quotes": [
+      "or ε > 0, WS-QAOA converges to the optimal solution of (QUBO) as the depth p approaches inﬁnity as does standard QAOA [16].",
+      "This directly follows from the adiabatic theorem and the fact that we start in the ground state of the mixer which overlaps with all computational basis states including the optimal solution."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A short argument from the adiabatic theorem without a stated theorem, its conditions or a proof.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-rounded-ws-qubit-count",
+     "value": "The authors state that using a randomly rounded solution of the relaxation as the initial state is appealing for hardware with limited qubits, because the representation of the rounded solution to QUBO requires only O(n) qubits even when the relaxation (SDP, dimension n(n+1)/2) is larger.",
+     "anchor": "Section 2.3, p.3-4",
+     "quotes": [
+      "such as (SDP) with dimension n(n+1)/2, the representation of the rounded solution to (QUBO)",
+      "requires only O(n) qubits."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author statement without a proof beyond the encoding argument.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-modified-mixer-definition",
+     "value": "The authors modify the mixer for the rounded warm start so that its time evolution is R_Y(minus theta_i) R_Z(minus 2 beta) R_Y(theta_i) instead of R_Y(theta_i) R_Z(minus 2 beta) R_Y(minus theta_i), which is a sign change of the off-diagonal elements of the mixer of Eq. (2).",
+     "anchor": "Section 2.3, p.4",
+     "quotes": [
+      "We therefore modify the mixer such that its time-evolution is RˆY (−θi)RˆZ (−2β)RˆY (θi) instead of RˆY (θi)RˆZ (−2β)RˆY (−θi), i.e., we multiply the"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper defines the modified mixer in Section 2.3.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-ws-rqaoa-procedure",
+     "value": "The authors describe WS-RQAOA: a GW pre-solver generates N good cuts of which the M < N best unique cuts are kept to initialize M WS-QAOA optimizers; their sampled probabilities are averaged to build the correlation matrix, and at each iteration one decision variable is replaced by sign(M_ij) times another variable, until the reduced graph reaches a size n_stop.",
+     "anchor": "Section 2.3, p.4",
+     "quotes": [
+      "For MAXCUT of a graph Gn, we leverage a GW pre-solver GW (Gn, N, M ) to generate N good cuts of which we retain the M < N best unique cuts.",
+      "one decision variable zi from the problem by replacing it with sign(Mij)zj"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "definition",
+     "certainty_reason": "The paper defines the WS-RQAOA algorithm in Section 2.3.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-design-questions-what-when-how",
+     "value": "The authors state that the key algorithm-design questions in warm-starting quantum optimization are what to round, when to round it, and how to round it.",
+     "anchor": "Section 2.4, p.5",
+     "quotes": [
+      "The key algorithm-design questions in warm-starting quantum optimization are: what to round, when to round it, and how to round it."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "scope",
+     "certainty_reason": "The paper states the scope of its design framework in Section 2.4.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-table1-ws-qaoa-and-ws-rqaoa-choices",
+     "value": "Read from Table 1: WS-QAOA is marked with the (QP) relaxation, rounding within the quantum circuit and measurement in a QC, and WS-RQAOA is marked with the (SDP) relaxation, classical pre-processing and random hyperplane rounding.",
+     "anchor": "Table 1, pp.4-5",
+     "quotes": [
+      "An overview of design choices in warm-starting a quantum optimization algorithm for (QUBO).",
+      "either in the classical pre-processing"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A value read from a table printed with check marks.",
+     "result_type": "setup",
+     "from_figure": true,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-uniform-random-rounding-ratio",
+     "value": "The authors cite that on MAXCUT, disregarding the relaxation and assigning each coordinate a value uniformly at random achieves a 0.5 approximation ratio.",
+     "anchor": "Section 2.4, p.5",
+     "quotes": [
+      "assigning a value uniformly at random achieves a",
+      "0.5 approximation ratio [77]"
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A result the paper attributes to cited work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-sdp-hierarchies-limit-ws-rqaoa",
+     "value": "The authors state that higher-order relaxations within the moment and sum-of-squares hierarchies need a classical SDP solver run-time that is super-polynomial in the number of binary variables and the order in the hierarchy, so they limit WS-RQAOA to the basic SDP relaxation.",
+     "anchor": "Section 2.5, p.5",
+     "quotes": [
+      "higher-order relaxations within these hierarchies [72–74] require a run-time of the classical SDP solver which is super-polynomial in the number n of integral decision variables in (QUBO) and the order in the hierarchy",
+      "we limit ourselves to the use of WS-RQAOA with the basic (SDP) relaxation"
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "scope",
+     "certainty_reason": "The authors state the scope they limit themselves to.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-sdp-initial-state-qubit-cost",
+     "value": "The authors state that a naive approach to prepare an initial state from the SDP optimum would use Theta of n squared qubits for the basic relaxation and Omega of n squared qubits for strengthened variants, and that this may require more qubits than would be practical in the near term.",
+     "anchor": "Section 2.5, p.5",
+     "quotes": [
+      "a naïve approach to prepare the initial state would utilize Θ(n2) and Ω(n2) qubits to represent the optimum Y ∗ of the basic (SDP) relaxation and its strengthened variants, respectively",
+      "However, this may require more qubits than would be practical in the nearterm."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state a limit of the matrix-valued warm start.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-sdp-warm-start-matches-classical-guarantee",
+     "value": "The authors state that in the case of an SDP warm start one can obtain approximation guarantees for rounded solutions that match the best guarantees available classically in polynomial time, and refer to Appendix D.",
+     "anchor": "Section 2.5, p.6",
+     "quotes": [
+      "In the case of a (SDP) warm start, one can obtain approximation guarantees for rounded solutions that match the best guarantees available classically in polynomial time, see Appendix D."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author statement that rests on cited work in the appendix, not a result proved for the quantum circuit.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-gw-expected-ratio",
+     "value": "The authors cite that Goemans-Williamson random hyperplane rounding for MAXCUT finds cuts whose expected value is an alpha fraction of the global optimum, with alpha between 0.87856 and 0.87857.",
+     "anchor": "Section 1, p.2",
+     "quotes": [
+      "the celebrated Goemans-Williamson (GW) random hyperplane rounding [53, 54] for MAXCUT",
+      "cuts whose expected value is an α fraction of the global optimum, for 0.87856 < α < 0.87857"
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A result the paper attributes to cited work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-ugc-suggests-gw-best",
+     "value": "The authors state that the Unique Games Conjecture suggests that GW randomized rounding has the best possible polynomial-time performance on MAXCUT.",
+     "anchor": "Section 1, p.2",
+     "quotes": [
+      "The Unique Games Conjecture [55–57], introduced in Appendix A, suggests that GW randomized rounding has the best possible polynomial-time performance on MAXCUT."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A conditional result the paper attributes to cited work on an unproven conjecture.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-qubo-np-hard",
+     "value": "The authors state that, considering that any mixed-integer linear program can be encoded in a QUBO, QUBO is NP-Hard.",
+     "anchor": "Section 2.1, p.2",
+     "quotes": [
+      "Considering that any mixed-integer linear program can be encoded in a QUBO [60], QUBO is NP-Hard."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A result the paper attributes to cited work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-sdp-solvable-laptop-scale",
+     "value": "The authors cite that a classical laptop can solve instances of SDP relaxations of QUBO where the matrix has a number of entries printed as 1013 in the text layer, which reads as ten to the thirteenth power.",
+     "anchor": "Section 2.1, p.2",
+     "quotes": [
+      "A classical laptop can solve instances of (SDP) relaxations of QUBO, where Σ has 1013 entries [51]."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A result the paper attributes to cited work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-maxcut-hardness-factors",
+     "value": "The authors cite that for positive edge weights MAXCUT cannot be approximated within the ratio 16/17 minus any epsilon in polynomial time unless P = NP, and that for real-valued edge weights the hardness factor is 11/13.",
+     "anchor": "Section 4, p.7",
+     "quotes": [
+      "the problem cannot be approximated within the ratio of 16/17",
+      "classically in polynomial time [88], unless P = NP.",
+      "In the case of the real-valued edge-weights ωij, the hardness factor is 11/13"
+     ],
+     "kind": "cited",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A result the paper attributes to cited work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-conjecture-1-ugc-statement",
+     "value": "The paper states Conjecture 1 (Unique Games Conjecture) as: for arbitrarily small constants zeta and delta above 0, there is a constant k = k(zeta, delta) such that it is NP-Hard to determine whether a unique label cover instance with label set size k has optimum at least 1 minus zeta or at most delta.",
+     "anchor": "Conjecture 1, Appendix A, p.10",
+     "quotes": [
+      "For arbitrarily small constants ζ, δ > 0, there exists a constant k = k(ζ, δ) such that it is NP-Hard to determine whether a unique label cover instance with the label set size k, i.e. k = |M |, has optimum at least 1 − ζ or at most δ."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A conjecture the paper attributes to cited work; it is not proved.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-ugc-unproven-status",
+     "value": "The authors state that the Unique Games Conjecture has been neither proven nor disproven.",
+     "anchor": "Appendix A, p.11",
+     "quotes": [
+      "the UGC itself has been neither proven nor disproven"
+     ],
+     "kind": "claimed",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author statement about the state of the literature, not a result of the paper.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-proposition-2-gw-expected-cut",
+     "value": "Proposition 2 (based on Theorem 3.1 of the Goemans-Williamson paper) states that the expected cut size W from random-hyperplane rounding of the MAXCUT SDP relaxation (7) is at least alpha times W*, where W* is the value of the maximum cut; informally, cuts are on average 87.9% of the maximum cut for positive edge weights.",
+     "anchor": "Proposition 2, Appendix B, p.11",
+     "quotes": [
+      "Proposition 2 (Based on Theorem 3.1 in [53]).",
+      "of the cut size W generated by rounding of the MAXCUT SDP relaxation (7) is:",
+      "where W ∗ denotes the value of the maximum cut and the hardness factor is",
+      "Informally speaking, cuts generated in this way are guaranteed to be on average 87.9% of the size of the maximum cut [53], when averaging over the choice of the random hyperplane in the case of the positive edge weights."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A proposition the paper marks as based on cited work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-gw-best-under-ugc-appendix-b",
+     "value": "The authors state that, conditional on the Unique Games Conjecture, the GW guarantee is the best possible guarantee that can be obtained by any classical algorithm in polynomial time.",
+     "anchor": "Appendix B, p.11",
+     "quotes": [
+      "Further, conditional on the Unique Games Conjecture [55–57], this is the best possible guarantee that can be obtained by any classical algorithm in polynomial time."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A conditional result the paper attributes to cited work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-proposition-3-qubo-hardness",
+     "value": "Proposition 3 (based on Lemma 6 of Charikar and Wirth) states that, given a MAXCUT instance of total edge weight w where it is NP-Hard to decide whether the optimal cut is at least k or less than alpha k, for every epsilon above 0 it is NP-Hard to distinguish QUBO instances with optimum at least 2k minus w from instances with optimum at most 2 alpha k minus w.",
+     "anchor": "Proposition 3, Appendix C, p.12",
+     "quotes": [
+      "Proposition 3 (Based on Lemma 6 in [75]).",
+      "Let w stand for the total weight of edges in a MAXCUT instance, where it is NP-Hard to decide whether the optimal cut is larger or equal than k or less than αk, where α is the hardness factor (9) for MAXCUT.",
+      "Then for every > 0 it is NP-Hard to distinguish instances of QUBO with optimum greater or equal to 2k − w from instances of QUBO whose optimum is at most 2αk − w."
+     ],
+     "kind": "cited",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A proposition the paper marks as based on a cited lemma.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-proposition-4-sticky-brownian",
+     "value": "Proposition 4 (based on Abbasi-Zadeh et al.) states that for slowed-down Sticky Brownian Motion with speed function xi(s) = (1 minus s squared) to the power alpha, for alpha above 0, the expected product of the two rounded signs is about 0.878 for all unit vectors u and v; the authors note that this constant is not exactly the Goemans-Williamson constant.",
+     "anchor": "Proposition 4, Appendix D, p.13",
+     "quotes": [
+      "Proposition 4 (Based on [79]).",
+      "∀ s ∈ [−1, 1], ξ(s) = (1 − s2)α,",
+      "∀ u, v ∈ Sd−1, E σuσv ≈ 0.878.",
+      "We note that the constant in (19) is not exactly the constant of the Goemans-Williamson [53] work."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A proposition the paper marks as based on cited work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-proposition-5-krivine-diffusions",
+     "value": "Proposition 5 (based on Eldan and Naor) states that with a speed function built from the standard Gaussian cumulative distribution function, seen as Krivine diffusions, the expected product of the two rounded signs equals two over pi times the arcsine of the inner product of u and v, which gives the Goemans-Williamson constant.",
+     "anchor": "Proposition 5, Appendix D, p.13",
+     "quotes": [
+      "Proposition 5 (Based on [80]).",
+      "Compare this to the statement of Proposition 2, noting that arccos(t)+arcsin(t) = π/2 for −1 ≤ t ≤ 1."
+     ],
+     "kind": "cited",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A proposition the paper marks as based on cited work.",
+     "result_type": "cited",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-portfolio-problem-setup",
+     "value": "The authors create random portfolio instances with n = 6 assets by simulating asset price time series, enforce a budget constraint B = 3 with a quadratic penalty with lambda = 3, and map each instance to an Ising Hamiltonian.",
+     "anchor": "Section 3, p.6",
+     "quotes": [
+      "n = 6 assets by simulating the time-series of the asset prices and computing the covariance matrix and returns",
+      "We enforce a budget constraint B = 3 with a large quadratic penalty term",
+      "where we chose λ = 3 as it is much larger than Σ and µ."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own experimental setup in Section 3.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-portfolio-simulation-setup",
+     "value": "The authors evaluate the circuits with the Qiskit state-vector simulator, so the only source of randomness is the initial guess for beta and gamma, chosen uniformly from plus or minus 2 pi and given to the COBYLA optimizer.",
+     "anchor": "Section 3, p.6",
+     "quotes": [
+      "Since the state-vector simulator in Qiskit [87] evaluates the quantum circuits the only source of randomness is the initial guess for β and γ chosen uniformly from ±2π given to the COBYLA optimizer"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own simulation setup in Section 3.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-fig4-optimal-state-probability",
+     "value": "The authors report that for one instance with n = 6 assets and q = 2, the probability of sampling the optimal binary solution is more than 5 times higher with WS-QAOA than with standard QAOA for the simulated depths 1 to 5.",
+     "anchor": "Section 3, Figure 4(a), p.6",
+     "quotes": [
+      "The probability of sampling the optimal binary solution d∗ is more than 5 times higher",
+      "with WS-QAOA then standard QAOA for the sim-",
+      "ulated depths 1 ≤ p ≤ 5, see Fig. 4(a).",
+      "n = 6 assets and q = 2."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one simulated instance.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-standard-qaoa-enough-parameters-still-fails",
+     "value": "The authors report that at depth 4 and above standard QAOA has enough free parameters to satisfy the budget constraint, shown by low energy, but still fails to produce a trial state that contains the optimal solution with high probability.",
+     "anchor": "Section 3, Figure 4(b), p.6",
+     "quotes": [
+      "At depth p ≥ 4 standard QAOA has enough free parameters to satisfy",
+      "Fig. 4(b), but still fails to produce a trial state which",
+      "contains the optimal solution with high probability."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one simulated instance.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-warm-start-with-standard-mixer-ablation",
+     "value": "The authors report that when the warm-start mixer is replaced by the standard X mixer with the continuous-solution initial state, the energy of the optimized state does not converge to the minimum energy, and the probability of sampling the optimal discrete solution lies between warm-start and standard QAOA but depends heavily on the initial point given to COBYLA.",
+     "anchor": "Section 3, Figure 4, p.6",
+     "quotes": [
+      "Under these conditions the en-",
+      "ergy of the optimized state does not converge to the",
+      "minimum energy, see blue triangles in Fig. 4(b).",
+      "pends heavily on the initial point given to COBYLA"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one simulated instance.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-250-portfolio-instances-depth-one",
+     "value": "The authors report that for 250 random portfolio instances at depth one with q = 2, standard QAOA produces variational states that poorly approximate the ground state, while WS-QAOA produces optimized variational states much closer to the minimum energy of each problem Hamiltonian.",
+     "anchor": "Section 3, Figure 5(a), p.6-7",
+     "quotes": [
+      "start at low depth we solve 250 random portfolio in-",
+      "at depth p = 1.",
+      "duces variational states that poorly approximate the",
+      "states that are much closer to the minimum energy of",
+      "dard QAOA for 250 random portfolio instances with q = 2."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study on random simulated instances.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-overlap-predicts-warm-start-gain",
+     "value": "The authors report that WS-QAOA tends to produce better solutions when the overlap between the optimal solutions of the discrete and relaxed problems is closer to 1.",
+     "anchor": "Section 3, Figure 5(b), p.6-7",
+     "quotes": [
+      "WS-QAOA tends to produce better solutions when",
+      "the overlap d∗T c∗/B between the optimal solutions",
+      "to the discrete and relaxed problems is closer to 1, see Fig. 5(b)."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one study on random simulated instances.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-annealing-warm-start-faster",
+     "value": "The authors report from simulated Trotterized annealing that the warm-start mixer needs less total annealing time and fewer steps than the equal superposition mixer to minimize the energy, and conclude from an annealing point of view that WS-QAOA converges faster than QAOA.",
+     "anchor": "Section 3, Figure 6, p.7",
+     "quotes": [
+      "the equal superposition mixer to minimize the energy,",
+      "as can be seen by comparing (a) and (b) in Fig. 6.",
+      "annealing point of view, that WS-QAOA converges",
+      "faster than QAOA."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from one simulated study.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-maxcut-eps-study-setup",
+     "value": "The authors study the effect of epsilon by minimizing the energy of depth-one WS-QAOAs on ten fully connected graphs with 30 nodes, generating ten GW cuts per graph and studying the five best cuts, with beta and gamma found by a grid search over 25 equally spaced gamma values seeding COBYLA.",
+     "anchor": "Section 4, p.7-8",
+     "quotes": [
+      "minimizing the energy of depth-one WS-QAOAs applied to ten fully connected graphs with 30 nodes",
+      "For each graph we generate ten GW cuts and study the",
+      "ﬁve best cuts with WS-QAOA.",
+      "We perform a grid search in γ1 with 25 equally spaced values from −2π to 2π."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own experimental setup in Section 4.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-fig7-median-energy-at-eps-zero",
+     "value": "The authors report that at epsilon = 0 the median energy, normalized to the energy of the maximum cut, is 0.907 and corresponds to the energy of the GW cuts used to warm-start QAOA.",
+     "anchor": "Section 4, Figure 7, p.8",
+     "quotes": [
+      "At ε = 0 the median energy, normalized to the energy of the maximum cut, is 0.907 and corresponds to the energy of the GW cuts used to warm-start QAOA, see Fig. 7."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from ten simulated graphs.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-fig7-eps-025-beats-gw-cut",
+     "value": "The authors report that around epsilon = 0.15 the median normalized energy starts to increase and that at epsilon = 0.25 it rises beyond the energy of the GW cut to 0.929, and they say this suggests that warm-starting may lead to algorithms that outperform GW randomized rounding.",
+     "anchor": "Section 4, Figure 7, p.8",
+     "quotes": [
+      "However, around ε = 0.15 the median energy starts to increase, and for ε = 0.25 rises beyond the energy of the GW cut to 0.929",
+      "which suggests that warm-starting quantum optimization may lead to algorithms which can outperform the GW randomized rounding."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from ten simulated graphs.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": "The authors word this as a suggestion; the text does not claim a proven advantage over GW."
+    },
+    {
+     "id_suggestion": "egger-fig7-read-curve-shape",
+     "value": "Read from Figure 7: the median normalized energy starts at about 0.9 at the lowest epsilon plotted, falls to about 0.45 near epsilon about 0.15, rises to a peak of about 0.93 near epsilon about 0.25, falls to about 0.65 near epsilon about 0.36, then drops abruptly to about 0.05 and stays near zero up to the largest epsilon plotted.",
+     "anchor": "Figure 7, p.8",
+     "quotes": [
+      "Energy, normalized to the energy of the maximum",
+      "cut, as a function of ε for ten graphs each solved ﬁve times"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A value read only from a figure.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qc",
+     "reader_inference": "The text discusses only the range up to epsilon about 0.25; the sharp drop beyond about 0.36 is visible in the figure but is not discussed in the text."
+    },
+    {
+     "id_suggestion": "egger-eps-025-not-seen-with-eq2-mixer",
+     "value": "The authors report that the increase in median energy at epsilon = 0.25 is not observed when the mixer from Eq. (2) is used, and in Appendix I that the energy decreases as a function of epsilon and does not recover at epsilon = 0.25.",
+     "anchor": "Section 4, p.8; Appendix I, p.14-15",
+     "quotes": [
+      "This increase in ε is not observed when the mixer from Eq. (2) is used, see Appendix I.",
+      "decreases as a function of ε and does not recover at ε = 0.25, see Fig. 14."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from ten simulated graphs.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-ws-rqaoa-benchmark-setup",
+     "value": "The authors run depth-one WS-RQAOA on 100 random graphs per size and type, with n = 20 and n = 30 nodes, where each iteration a GW pre-solver generates N = 10 cuts and the best M = 5 unique cuts warm-start QAOA solvers at depth p = 1 and epsilon = 0.25, and the reduced graph is diagonalized when it reaches n/2 nodes.",
+     "anchor": "Section 4, p.8",
+     "quotes": [
+      "searching for the maximum cut of arbitrary graphs with n = 20, and n = 30 nodes.",
+      "For each graph size and type we randomly generate 100 graphs.",
+      "At each iteration a GW pre-solver generates N = 10 cuts of which we select the best M = 5 unique cuts to warm-start",
+      "QAOA solvers with a depth p = 1 and ε = 0.25, chosen based on the results from Fig. 7.",
+      "When a graph reaches nstop = n/2 nodes we diagonalize the corresponding Hamiltonian"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own experimental setup in Section 4.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-low-n-avoids-giving-max-cut",
+     "value": "The authors state that they chose a low N to avoid systematically giving QAOA the maximum cut, that this holds only for the small graphs used, and that for larger graphs they would choose a much larger N.",
+     "anchor": "Section 4, p.8",
+     "quotes": [
+      "We chose a low N to avoid systematically giving QAOA the maximum cut, see Appendix B.",
+      "This only holds for the small graphs with which we illustrate WS-RQAOA."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state a limit of their experimental design.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-ws-rqaoa-beats-standard-rqaoa",
+     "value": "The authors report that their simulations indicate WS-RQAOA outperforms standard RQAOA at depth one, and that the number of maximum cuts found decreases with graph size.",
+     "anchor": "Section 4, Figure 8, p.8",
+     "quotes": [
+      "Our simulations indicate that WS-RQAOA outper-",
+      "forms standard RQAOA, see Fig. 8, and that the number of maximum cuts found decreases with graph size."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from simulations of 100 graphs per type.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-hardest-graphs-fully-connected-30",
+     "value": "The authors report that fully connected graphs with 30 nodes are the hardest to solve among the graphs they consider.",
+     "anchor": "Section 4, p.8",
+     "quotes": [
+      "Fully connected graphs with 30 nodes are the hardest to solve among the graphs we consider."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from simulations.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-depth-one-form-not-versatile-enough",
+     "value": "The authors state that, since the optimal beta_1 and gamma_1 are systematically found for the graphs in Fig. 8, when warm-start and standard RQAOA fail it is because the depth-one variational form is not versatile enough to capture the correlations in the maximum cut.",
+     "anchor": "Section 4, p.8",
+     "quotes": [
+      "This indicates that when warm-start and standard RQAOA fail, it is because the depth-one variational form is not versatile enough to capture the correlations in the maximum cut."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author interpretation of simulation results.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-classical-recursive-gw-benchmark",
+     "value": "The authors report that at epsilon = 0.25 they often observed the optimal beta_1 = pi/2 and gamma_1 = 0, so they benchmarked WS-RQAOA against a classical recursive procedure using the average correlation matrix of the five best GW cuts, which performs better than standard RQAOA but slightly worse than WS-RQAOA.",
+     "anchor": "Section 4, Figure 8, p.8",
+     "quotes": [
+      "At ε = 0.25 we often observed that β1∗ = π/2 and γ1∗ = 0, see Fig. 9.",
+      "This classical algorithm performs better than standard RQAOA, but slightly worse than WS-RQAOA."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from simulations.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": "The benchmark suggests that much of the depth-one WS-RQAOA gain can come from the classical GW correlation information alone."
+    },
+    {
+     "id_suggestion": "egger-six-node-graph-deeper-form-leaves-gw-cut",
+     "value": "The authors report, for a six-node fully connected graph whose maximum cut has size 27, that the energy landscapes of depth-one and depth-three WS-QAOA initialized with the cut 001111, of size 23, show that the optimal trial state of deeper variational forms is no longer the initial GW cut.",
+     "anchor": "Section 4, Figure 9, p.8-9",
+     "quotes": [
+      "The maximum cut of this graph has size 27.",
+      "WS-QAOA initialized with the cut 001111, of size 23",
+      "we observe that the optimal trial state of deeper variational forms is no-longer the initial GW cut, see Fig. 9(b-d)."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from a single six-node graph.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-six-node-probability-rises-with-depth",
+     "value": "The authors report, from 30 WS-QAOA runs per depth for depths 1 to 6 on the six-node graph, that the probability to sample the maximum cut increases with p while the energy of the optimized trial state decreases.",
+     "anchor": "Section 4, Figure 10, p.8",
+     "quotes": [
+      "30 WS-QAOAs each with a random initial β and γ chosen uniformly from [0, 2π] and ±2π, respectively, for depths p = 1, ..., 6.",
+      "The probability to sample the maximum cut for this graph increases with p while the energy of the optimized trial state decreases, see Fig. 10."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from a single six-node graph.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-fig10-read-probability-and-energy",
+     "value": "Read from Figure 10: the median probability of sampling the maximum cut rises slowly from about 3 percent at the shallowest depth shown to about 17 percent at the deepest, and the median energy of the optimized trial state falls from about -5 at the shallowest depth to about -7 at the deepest, well above the maximum cut energy line.",
+     "anchor": "Figure 10, p.9",
+     "quotes": [
+      "Figure 10: (a) Probability of sampling the maximum cut of",
+      "The shaded areas indicate the 25% and 75% quantiles of 30"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A value read only from a figure.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-cobyla-not-always-optimal-depth-one",
+     "value": "The authors state that even at depth one with random initial guesses COBYLA does not always find the optimal beta_1 = pi/2 and gamma_1 = 0, that the energy landscape is non-convex with many local minima, and that this complexity may explain why the energy of the optimized trial state decreases slowly with p.",
+     "anchor": "Section 4, p.9",
+     "quotes": [
+      "Even at depth-one with random initial guesses for β1 and γ1 COBYLA does not always",
+      "the optimal β1 = π/2 and γ1 = 0, see Fig. 9 and Fig. 10(b).",
+      "of the energy landscape, even for this six-node graph, may therefore explain why the energy of the optimized trial state decreases slowly with p."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state a limit of the optimization on their measured result.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-appendix-b-gw-average-cut-sizes",
+     "value": "The authors report, for the 30-node graphs, that the average GW cut is stable at 85.2% of the maximum cut for random graphs with edge probability 1/2 and at 83.7% for fully connected graphs, slightly below the GW approximation ratio.",
+     "anchor": "Appendix C, Figure 12, p.12",
+     "quotes": [
+      "We illustrate the performance of GW on the random graphs with 30 nodes used in Sec. 4.",
+      "The average is stable at 85.2% and 83.7% for the random graphs with pE = 1/2 and the fully connected graphs, respectively",
+      "These averages are slightly below the GW approximation ratio5."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from 100 simulated graphs per type.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-appendix-c-max-cut-found-with-n",
+     "value": "The authors report that when N is above 100 the maximum cut is found for more than 80 of the 100 random graphs of Fig. 12(a), and that for fully connected graphs 61 maximum cuts are found at N printed as 105 in the text layer, which reads as ten to the fifth power.",
+     "anchor": "Appendix C, Figure 12, p.12",
+     "quotes": [
+      "When N > 100 the maximum cut for more than 80 of the 100 graphs",
+      "For instance, 61 maximum cuts are found at N = 105 for fully connected graphs"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from 100 simulated graphs per type.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-fig12-read-curves",
+     "value": "Read from Figure 12: the average GW cut size is flat at about 85 percent of the maximum cut in panel (a) and about 83 percent in panel (b) for all N from about 10 to about 100000, the minimum falls steadily as N grows, and the fraction of graphs with the maximum cut found rises to about 100 percent in (a) and about 60 percent in (b).",
+     "anchor": "Figure 12, p.12",
+     "quotes": [
+      "These averages, minimums, and maximums are then averaged over the 100 graphs.",
+      "It is harder to ﬁnd the maximum cut on fully connected uniform random graphs"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A value read only from a figure.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-fig4-read-curves",
+     "value": "Read from Figure 4: for one portfolio instance, the median probability of sampling the optimal state with the warm start is about 0.65 to about 0.8 across the depths plotted, against about 0.03 for equal superposition; the median energy with the warm start is near the minimum energy of about -4.5 from about depth three onward, while equal superposition reaches it at about depth three to about depth four.",
+     "anchor": "Figure 4, p.6",
+     "quotes": [
+      "The thick lines show the median of the ten runs while the shaded areas indicate the 25% and 75%",
+      "quantiles. The gray dashed line shows E0."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A value read only from a figure.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-fig5a-read-histogram",
+     "value": "Read from Figure 5(a): the energy of the optimized depth-one trial state, normalized to E0, is concentrated in one tall bin near about 0.75 for standard QAOA, and spread across about 0.72 to about 1.00 with the largest counts toward about 1.00 for WS-QAOA.",
+     "anchor": "Figure 5(a), p.7",
+     "quotes": [
+      "Histogram of the energy of the optimized trial states",
+      "(b) Energy diﬀerence of WS-QAOA with the optimal solution"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "A value read only from a figure.",
+     "result_type": "measured",
+     "from_figure": true,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-appendix-i-eq2-mixer-similar-rqaoa-performance",
+     "value": "The authors report that WS-RQAOA with the mixer of Eq. (2) and with the modified mixer have similar performance, but that as graph size and complexity increase the performance with the Eq. (2) mixer decreases compared to the modified mixer, which they say indicates the importance of retaining the GW cut.",
+     "anchor": "Appendix I, Figure 15, p.15",
+     "quotes": [
+      "Both algorithms have a similar performance, see Fig. 15",
+      "As the size and complexity of the graphs is increased the performance of WS-RQAOA with the mixer from Eq. (2) decreases compared to WS-RQAOA with the"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An empirical result from simulations.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-appendix-f-depth-one-simulation",
+     "value": "The authors state that depth-one RQAOA can be simulated classically, and that to evaluate the correlator Z_i Z_j in depth-one WS-RQAOA they need only the density matrix of qubits i and j.",
+     "anchor": "Appendix F, p.13",
+     "quotes": [
+      "Depth-one RQAOA can eﬃciently be simulated classically [91].",
+      "we only need the density matrix ρi,j of qubits i and j, see the circuit in Fig. 13."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states the method it used to simulate depth-one WS-RQAOA.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-appendix-g-maxcut-reduction",
+     "value": "The authors show that replacing the spin operator Z_i by plus or minus Z_j in a MAXCUT problem results in a new MAXCUT problem with one node less, with the weights updated by adding alpha times the removed node's weight, where alpha is plus or minus one.",
+     "anchor": "Appendix G, p.14",
+     "quotes": [
+      "Here we show that replacing Zˆi by ±Zˆj in a MAXCUT problem results in a new MAXCUT problem with one node less."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "proved result",
+     "certainty_reason": "The paper proves the reduction in Appendix G (Eqs. 24 to 27) with its statement quoted.",
+     "result_type": "theoretical",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-portfolio-data-generation",
+     "value": "The authors generate return vectors and covariance matrices by simulating each asset price as a geometric Brownian motion for N = 250 days, with each mean and standard deviation chosen uniformly at random.",
+     "anchor": "Appendix H, p.14",
+     "quotes": [
+      "The return vectors and covariance matrices used in Sec. 3 are obtained by simulating the price of each asset following a Geometric Brownian motion for N = 250 days.",
+      "uniformly form [−5%, 5%] and"
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "scoped",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own data-generation setup in Appendix H.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-conclusion-guarantees-match-classical",
+     "value": "The authors state that currently these warm-started algorithms can achieve the same guarantees as the classical relaxations on which they are based.",
+     "anchor": "Section 5, p.9",
+     "quotes": [
+      "Currently, these algorithms can achieve the same guarantees as the classical relaxations upon which they are based."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author conclusion.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-conclusion-noisy-hardware-relevance",
+     "value": "The authors state that an advantage at low depth is particularly important for dense optimization problems intended to be solved on noisy quantum hardware that struggles to implement deep quantum circuits.",
+     "anchor": "Section 5, p.10",
+     "quotes": [
+      "This is particularly important for dense optimization problems intended to be solved on noisy quantum hardware that struggles to implement deep quantum circuits."
+     ],
+     "kind": "claimed",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "low",
+     "high_basis": "",
+     "certainty_reason": "An author conclusion without a hardware experiment.",
+     "result_type": "claim",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": "The paper reports no hardware run; all simulations use a noise-free state-vector simulator."
+    },
+    {
+     "id_suggestion": "egger-conclusion-inconsistent-mixer-and-initial-state",
+     "value": "The authors state that they improved QAOA for MAXCUT by using the GW algorithm to warm-start RQAOA, albeit by introducing an inconsistency between the mixer and the initial state.",
+     "anchor": "Section 5, p.10",
+     "quotes": [
+      "We also showed how to improve QAOA for MAXCUT using the GW algorithm to warm-start RQAOA, albeit by introducing an inconsistency between the mixer and the initial state."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state a limit of their own construction.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-limit-higher-depth-single-graph",
+     "value": "The authors state that they applied WS-RQAOA at depths above 1 on a single graph.",
+     "anchor": "Section 5, p.10",
+     "quotes": [
+      "We applied WS-RQAOA at depths p > 1 on a single graph."
+     ],
+     "kind": "shown",
+     "claim_type": "absence",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "stated limit",
+     "certainty_reason": "The authors state the extent of their own higher-depth experiment.",
+     "result_type": "measured",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    },
+    {
+     "id_suggestion": "egger-ws-qaoa-qiskit-implementation",
+     "value": "The authors state that an implementation of WS-QAOA is available in Qiskit, the open-source software development kit for working with quantum computers.",
+     "anchor": "Section 5, p.10",
+     "quotes": [
+      "An implementation of WS-QAOA is available in Qiskit [94], the open-source software development kit for working with quantum computers."
+     ],
+     "kind": "shown",
+     "claim_type": "positive",
+     "fidelity": "exact",
+     "certainty_suggestion": "high",
+     "high_basis": "setup",
+     "certainty_reason": "The paper states its own software setup.",
+     "result_type": "setup",
+     "from_figure": false,
+     "context": "qc",
+     "reader_inference": ""
+    }
+   ]
+  }
+ ],
+ "read_sha256": "52efecd7c666391b637df25dce137c4bdec46e0bb45f5b70f87de8842458b09e"
+}

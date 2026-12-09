@@ -1,0 +1,91 @@
+{
+ "group": "g770",
+ "reviewed_on": "2026-12-04",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "qgan-patch-gan-regime": [
+   "definition",
+   "Main text p.2 (right column, after Fig. 1): the paper defines its quantum patch GAN as the N < log M design with a quantum generator and a classical discriminator. It is the paper's own scheme."
+  ],
+  "qgan-batch-gan-regime": [
+   "definition",
+   "Main text p.4 to p.5 and Fig. 1 caption: the paper defines its quantum batch GAN for N > log M with a quantum generator and a quantum discriminator. It is the paper's own scheme."
+  ],
+  "qgan-theorem4-optimal-discriminator": [
+   "proved result",
+   "SM (D), p.14 to p.15: Theorem 4 is stated with its condition (G fixed) and proved by Eqs. (20) to (22), which rewrite the loss as one integral over x and use Pg. The proof does not rest on a cited theorem; Lemma 1 (Goodfellow) is only named for comparison. The proof text says 'minimum' where D maximizes the loss, and the pointwise maximization is the textbook step. The stated formula is right."
+  ],
+  "qgan-digit-experiment-setup": [
+   "setup",
+   "Main text p.3: the paper states the digit task setup (8 x 8 images, M = 64, T = 4, N = 5, 100 trainable parameters). SM (F) B p.17 gives T x L x N = 4 x 5 x 5 = 100, which agrees."
+  ],
+  "qgan-digit-hyperparameters": [
+   "setup",
+   "SM (F) B, p.17 (Sec. VI.B): T = 4, L = 5, RY gates, discriminator hidden layers 64 and 16, learning rates 0.05 and 0.001, 3000 measurements. All stated by the paper as its own settings."
+  ],
+  "qgan-digit-dataset-too-small-for-metric": [
+   "scope",
+   "Main text p.3: the authors state the digit dataset is not used for a quantitative distance because of its limited size and implicit distribution, and they build the bar dataset for that. This is the paper's own statement of what the digit experiment covers (no score; quality shown by eye in Fig. 2). It is the authors' rationale, not a measured fact about the dataset."
+  ],
+  "qgan-hardware-gate-fidelities": [
+   "setup",
+   "Main text p.3 and SM (F) A p.11 to p.12: average single-qubit gate fidelity about 0.9994 and CZ about 0.985, stated as the device's parameters (from randomized benchmarking per Table S1 caption)."
+  ],
+  "qgan-table-s1-qubit-averages": [
+   "setup",
+   "Table S1, SM (F) A, p.12 of the paper text (page 17 per anchor): I recomputed the averages from the per-qubit values: T1 35.4, T2* 4.2, f00 0.964, f11 0.905, X/2 0.9994, CZ 0.985. They agree with the table. Device parameters the paper reports. Read from the text layer, not a figure."
+  ],
+  "qgan-no-gate-recalibration": [
+   "setup",
+   "SM (F) A: the authors state they calibrated readouts hourly and did not calibrate gate operations over four days of training. Their own experimental procedure. The following sentence ('very robust to noise') is a claim and is not in the value."
+  ],
+  "qgan-bar-dataset-definition": [
+   "definition",
+   "SM (F) C 1: the paper defines a valid gray-scale bar image as x_i0 ~ unif(0.4, 0.6), x_i1 = 1 - x_i0, and x_ij = 0 for j in [m] \\ {0, 1}. The quote in the item lost the '\\ {0,1}' in the text layer, but the passage has it and the value matches the passage. Its own dataset, defined."
+  ],
+  "qgan-bar-experiment-setup": [
+   "setup",
+   "Main text p.3 and SM (F) C 2: Ne = 1000, 2 x 2 images, T = 1, N = 3, Np = 9 for the quantum patch GAN. The paper's own setup."
+  ],
+  "qgan-fd-score-definition": [
+   "setup",
+   "Main text p.3 and Fig. 3 caption p.4: the paper states it uses the Frechet Distance score (citing [30, 31]) as its metric and that lower is better. It is the paper's own evaluation choice. The equivalence with the 2-Wasserstein distance is the authors' statement of a standard fact; it is not a result of the paper."
+  ],
+  "qgan-bar-evaluation-protocol": [
+   "setup",
+   "Fig. 3 caption, p.4: 350 iterations, 1000 generated samples for the FD score after every 50 iterations, each setting repeated five times. SM (F) C 1 repeats the 1000 samples per 50 iterations. The paper's own protocol."
+  ],
+  "qgan-classical-baseline-setup": [
+   "setup",
+   "SM (F) C 2: MLP generators with one hidden layer and a Softmax output, and a classical discriminator with 96 parameters in GAN-MLP, GAN-CNN and quantum patch GAN. Main text p.3 to p.4 agrees. The paper's own baseline setup."
+  ],
+  "qgan-classical-grid-search-protocol": [
+   "setup",
+   "Main text p.4 and SM (F) C 2: grid search for classical GANs (learning rate 1e-4 to 5e-3 in steps of 1e-4), and the authors state they did not search the quantum GAN's hyper-parameters. The paper's own comparison protocol."
+  ],
+  "qgan-classical-best-five-of-ten": [
+   "setup",
+   "SM (F) C 2: each classical parameter combination was trained 10 times and 5 models 'with higher FD scores' were saved. The value restates this as the paper's selection protocol. Note the paper's wording is ambiguous, since a higher FD score is worse. The value reproduces the text and claims no direction."
+  ],
+  "qgan-batch-experiment-setup": [
+   "setup",
+   "Main text p.5 and SM (F) C 2: T = 1, N = 3, |Bk| = 1 (NI = 0), Np = 9 for the generator, 12 parameters for the quantum discriminator. The paper's own experimental setup."
+  ],
+  "qgan-parameter-shift-training": [
+   "setup",
+   "SM (C) C: the paper states it uses the parameter shift rule [35] for the generator and back-propagation for the discriminator, with theta and gamma updated iteratively (Eqs. 18 and 19). The same section also names a zeroth-order method. Its own training method."
+  ],
+  "qgan-trainability-open": [
+   "stated limit",
+   "Discussion, p.5: 'It remains unknown whether the optimization of a minimax loss in Eqn. (1) encounters barren plateaus' and the research direction on trainability on large-scale datasets. The authors state what their work does not settle. The stored value and quotes match the passage."
+  ]
+ },
+ "theory_low": {
+  "qgan-corollary1-convergence": "SM (D), p.15: the proof is one sentence. It says the classical convergence results carry over, so it rests on Lemma 2 and Lemma 3 (Theorems/Propositions of Goodfellow et al. [11], cited not proved). The conditions (enough capacity, optimum at each iteration) are idealized. Proof by citation of a specific paper's results.",
+  "qgan-nonlinearity-by-partial-measurement": "SM (C) A: the paper calls it 'an immediate observation' and gives one clause, not a proof or a theorem. That the numerator and denominator depend on |z> does not by itself show the map is nonlinear. An informal argument."
+ },
+ "keep_stored": {},
+ "requote": {}
+}

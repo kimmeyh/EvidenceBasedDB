@@ -1,0 +1,111 @@
+{
+ "group": "g265-r1",
+ "reviewed_on": "2026-12-08",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "tang-large-slowdown-exponents-stated": [
+   "stated limit",
+   "Section 1.3, p.6: the authors state their own algorithm is a large slowdown against the quantum one in some exponents. This is a caveat about their own result. The 'suspect can be improved' clause is flagged by them as a suspicion, and the value reports it that way."
+  ],
+  "tang-same-data-structure-as-kp": [
+   "setup",
+   "Section 3, p.10 to 11: the authors state their input model, the Proposition 3.2 data structure, and that any structure with those operations will do. This is the paper's own input setup. That Kerenidis and Prakash use the same structure is the authors' remark on how the inputs line up."
+  ],
+  "tang-basic-ops-constant-time": [
+   "setup",
+   "Section 2, p.8: the paper states its own computational model, that basic operations take O(1) time."
+  ],
+  "tang-lemma-4-1-tv-closeness": [
+   "proved result",
+   "Lemma 4.1, Section 4.1, p.11, proved on p.12 by Cauchy-Schwarz and the triangle inequality. The chain 1/2 <|x^-y^|,|x^+y^|> <= ||x^-y^|| <= 2eps/||x|| checks, and the condition ||x-y|| <= eps is in the statement."
+  ],
+  "tang-prop-4-2-inner-product-estimation": [
+   "proved result",
+   "Proposition 4.2, p.12: the statement is complete in the text layer (query access to x and y, sample access to D_x, knowledge of ||x||, additive error eps||x||||y||, probability 1-delta, O(1/eps^2 log 1/delta) queries). The proof computes the mean and variance of Z and uses the textbook median-of-means step, which does not make it LOW."
+  ],
+  "tang-prop-4-3-linear-combination-sampling": [
+   "proved result",
+   "Proposition 4.3, Section 4.1, p.12, proved on p.13 by rejection sampling with M = kC(V,w) and a Cauchy-Schwarz check that r_i <= 1. The conditions (query and sample access to the columns of V and their norms) are in the statement. Rejection sampling is textbook."
+  ],
+  "tang-cancellation-measure-definition": [
+   "definition",
+   "Proposition 4.3, p.12: C(V,w) is defined by formula, and the paper explains that C = 1 for orthogonal columns because there is no cancellation. That follows directly from the formula."
+  ],
+  "tang-lemma-a-1-near-projector": [
+   "proved result",
+   "Lemma A.1, Appendix A, p.28: stated for Hermitian A with ||A^2 - A||_F <= eps and proved there by diagonalization. Each eigenvalue lies within c_i + 4c_i^2 of {0,1}, and a Minkowski step gives eps + 4 eps^2. The proof uses no cited result."
+  ],
+  "tang-binary-preference-assumption": [
+   "definition",
+   "Section 5.1, p.19: the paper defines the preference matrix as binary (T_ij = 1 if user i likes product j, else 0), for ease of exposition. Footnote 8 says the algorithm also handles values in [0,1]."
+  ],
+  "tang-low-rank-preference-assumption": [
+   "setup",
+   "Section 5.1, p.19: the paper states its model assumption that T is close to a rank-k matrix, with ||T - T_k||_F <= rho ||T||_F, and that this makes the problem tractable."
+  ],
+  "tang-typical-user-definition": [
+   "definition",
+   "Section 5.1, p.20: the (gamma, zeta)-typical definition, with |S| >= (1-zeta)m and the row-norm squared within a factor (1+gamma) of ||T||_F^2/m. The value matches it."
+  ],
+  "tang-theorem-5-1-typical-users": [
+   "proved result",
+   "Theorem 5.1, Section 5.1, p.20, proved in Appendix A, p.30 from Lemma 4.1 (proved), Cauchy-Schwarz and a pigeonhole (Markov) count. I read the full statement in the text layer (average-case bound with typical set S, and a subset S' of size at least (1-psi-zeta)m with the strengthened bound). The proof uses no cited result. A typo, A for T in one line, does not change the argument. The text layer garbles the root signs."
+  ],
+  "tang-subsampling-model-uniform": [
+   "setup",
+   "Section 5.2, p.21: the paper states its own sampling model, the Achlioptas and McSherry model, where entries are given uniformly (definition (clubs) with probability p)."
+  ],
+  "tang-constant-subsampling-p-needed": [
+   "scope",
+   "Section 5.3, p.22: the authors state 'we must assume p is constant', a condition of their main Theorem 2 (which lists 'p constant')."
+  ],
+  "tang-appendix-b-strong-assumption": [
+   "stated limit",
+   "Appendix B, p.31: the authors state that the second assumption of their alternative model (requesting entries for a cost) is very strong, and say they use it only sparingly. This is a caveat on their own variant's model."
+  ],
+  "tang-appendix-b-uniformity-unclear": [
+   "stated limit",
+   "Appendix B, p.31: the authors state it is not clear whether uniformity is a reasonable assumption. This is a caveat on their own variant's model, and the value matches it."
+  ],
+  "tang-impractical-exponents": [
+   "stated limit",
+   "Section 1.4, p.7 to 8: 'the model assumptions are somewhat constrictive. It is unclear whether the algorithm still performs well when such assumptions are not satisfied' (p.7), and 'the exponents and constant factors are large' (p.8, the sentence starts at the foot of p.7). All three are limits the authors state about their own algorithm. Anchor note: the stored quote cites p.7 for the exponents sentence, which is on p.8."
+  ]
+ },
+ "theory_low": {
+  "tang-theorem-1-statement": "Theorem 1 (Section 4.3, p.17) is proved from Theorem 4.4, whose Lemma 4.5 and Proposition 4.6 are proved by following FKV04 (its Theorem 1, Lemma 2, Claims 1 to 3) in Appendix A, and the amplification cites Theorem 1 of [DKM06]. A proof that uses a specific other paper's results as steps is LOW. The proof also defers the final TV-error form to 'variants'.",
+  "tang-theorem-2-statement": "Theorem 2 (Section 5.3, p.22) rests on Theorem 5.3 (stated as Theorem 4.3 of [KP17b], cited, not proved here) and on Theorem 1 (itself LOW). The runtime part is a sketch: 'the details are in Kerenidis and Prakash's proof'.",
+  "tang-same-bound-as-kp": "The authors' comparison with a cited result (Section 5.3, p.23). It depends on Theorem 5.3 of [KP17b] and on Theorem 1, which is LOW.",
+  "tang-runtime-same-up-to-poly": "The authors' comparison with Kerenidis and Prakash's runtime (p.23). The supporting argument is a sketch that defers to [KP17b], and it depends on Theorem 1, which is LOW.",
+  "tang-time-complexity-exponents": "The exponents 24, 12, 6 come from Theorem 1's analysis (Section 4.3, p.18), which is LOW (FKV04 steps). The quotes do not hold the whole expression, and the text layer garbles it.",
+  "tang-runtime-independent-of-m-n": "An informal summary of Theorem 1 in Section 1.3 (p.6). Theorem 1 is LOW, and the O(log(mn)) overhead relies on Proposition 3.2, which is stated not proved.",
+  "tang-lemma-3-1-vector-data-structure": "textbook, stated not proved (F129). Section 3, p.10: Lemma 3.1 has no proof. Only the Figure 1 caption sketches a binary search tree. No argument gives the space or time bounds, and the quotes drop the norm symbols.",
+  "tang-prop-3-2-matrix-data-structure": "textbook, stated not proved (F129). Section 3, p.10: a one-sentence construction (a copy of the Lemma 3.1 structure per row), no proof of the bounds. The paper also points to Theorem A.1 of [KP17b] for this structure.",
+  "tang-figure-1-bst": "A description of a figure and its caption (Figure 1, p.10), not a proved result. The reading matches the caption and text-layer labels (root squared norm, interior sums, leaves with squares and signs).",
+  "tang-theorem-4-4-modfkv": "Theorem 4.4 (Section 4.2, p.14) is proved through Lemma 4.5 and Proposition 4.6, which follow FKV04's proof (its Theorem 1, Lemma 2 and Claims 1 to 3) and the Hoffman-Wielandt inequality. It also uses Theorem 4.7. A proof that uses specific results of FKV04 is LOW. The parameter ranges are garbled in the text layer.",
+  "tang-modfkv-differs-from-fkv": "Section 4.2, p.15. The value holds two claims. 'Differs from FKV only in taking sigma as input' describes the paper's own algorithm. 'While still achieving an analogous low-rank approximation bound' is a result that rests on Lemma 4.5, proved only by reference to FKV04. Graded by the weaker.",
+  "tang-modfkv-cost-terms": "textbook, stated not proved (F129). Section 4.2, p.15: the O(q^2) query cost and O(q^3) SVD cost are stated in one sentence without a theorem or argument.",
+  "tang-lemma-4-5-bounds": "Lemma 4.5 (p.15) is proved in Appendix A, p.25 to 26, by showing where the proof differs from FKV04 (Theorem 1, Lemma 2, Lemma 3, Claims 1 and 2 of [FKV04]) and by Hoffman-Wielandt. It depends on cited results, so LOW. The two displayed bounds are mangled in the text layer.",
+  "tang-prop-4-6-near-orthonormal": "Proposition 4.6 (p.15) is proved in Appendix A, p.26 by following Claim 2 of [FKV04] and using Lemma 2 of [FKV04] (||WW^T - SS^T|| <= ||S||_F^2/sqrt(q)) as a step. A proof that uses a specific lemma of another paper is LOW.",
+  "tang-theorem-4-7-translation": "Theorem 4.7 (p.15 to 16) is proved in Appendix A, p.26 to 28, but the value holds two claims. The theorem uses Lemma A.2, of which only the first of four bounds is proved ('others follow similarly'). The value also adds the authors' belief that the theorem 'may find use elsewhere', an opinion. The statement is garbled in the text layer (the inequality signs and exact form are lost). Graded by the weaker.",
+  "tang-lemma-a-2-linear-system": "Lemma A.2, Appendix A, p.29. The paper proves only the first of the four bounds ('for brevity, we only give the details for the first bound; the others follow similarly'). The remaining bounds are argued informally. The statement is garbled in the text layer.",
+  "tang-appendix-follows-fkv-proof": "Proof of Lemma 4.5, Appendix A, p.25: the authors say their proof only discusses where it differs from Theorem 1 of FKV04. That is a statement of method for a proof that depends on a cited result.",
+  "tang-amortize-description-reuse": "Section 4.3, p.18: a variant stated in a bullet after the proof, with one parenthetical reason and no theorem. It depends on Theorem 1, which is LOW.",
+  "tang-appendix-b-few-entries-variant": "Appendix B, p.32: a sketched variant ('a similar analysis will show'), with no stated theorem and no proof. It also relies on FKV04 as written.",
+  "tang-no-exponential-speedup": "Abstract, p.1. The O(poly(k) log(mn)) form is the abstract's summary. The formal Theorem 1 (Section 4.3, p.17) gives an output only eps-close in TV distance, polynomial in more parameters including ||A_i||/||D_i||. Theorem 1's proof relies on FKV04 steps, so it is not a proved-result basis. 'Does not give an exponential speedup' is the authors' consequence drawn from it."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "tang-input-assumption": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 20 (q10), 2026-12-08: the stored HIGH lowered one level, not to the review's LOW (\"regrade all of them MODERATE\")"
+  ],
+  "tang-no-exponential-speedup": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 20 (q10), 2026-12-08: the stored HIGH lowered one level, not to the review's LOW (\"regrade all of them MODERATE\")"
+  ]
+ }
+}

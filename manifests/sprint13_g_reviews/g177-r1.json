@@ -1,0 +1,97 @@
+{
+ "group": "g177-r1",
+ "reviewed_on": "2026-12-04",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "king-sm-two-qpus-qubit-counts": [
+   "setup",
+   "SM I.A, p.14: the paper states both processors, their qubit counts and the 12 mK set point as its own experimental setup."
+  ],
+  "king-quench-protocol-setup": [
+   "setup",
+   "Main text, Quenching a quantum spin glass, p.2: the paper states its own quench protocol, from the paramagnetic phase to deep in the spin-glass phase."
+  ],
+  "king-topologies-studied": [
+   "scope",
+   "Main text p.2: the paper lists the four topologies it studies. SM II.A defines them. Matches the passage."
+  ],
+  "king-2d-ground-truth-up-to-l8": [
+   "scope",
+   "Main text p.3: the paper states it computes ground truths up to L=8 for 2D cylinders. Fig. 2D and SM Fig. S20 to S21 use L up to 8. Consistent."
+  ],
+  "king-binder-collapse-sizes-and-ensembles": [
+   "setup",
+   "Fig. 5 caption, p.6: ensemble range and collapsed sizes are the paper's own setup. SM IX p.53 (300 to 20,400 realizations) and Table II (square L=4 to 18, so N=16 to 324) agree."
+  ],
+  "king-extrapolation-assumes-perfect-parallel": [
+   "stated limit",
+   "Main text p.6: the authors state they generously assume perfect parallelization and ignore practical scaling challenges. This is a caveat on their own extrapolation. result_type should be claim, not measured."
+  ],
+  "king-extrapolation-basis-summit-54-qubit": [
+   "setup",
+   "SM VIII, p.50: the paper states the measured basis (Summit, 54 qubits, 12 GB, 7 x 10^4 s, chi=724, ta=7 ns) of its extrapolation, with the leading scaling forms (S7) and (S8). It is the paper's own setup."
+  ],
+  "king-frontier-compare-v100-flops": [
+   "stated limit",
+   "SM VIII, p.51: the paper states the peak-FLOPS comparison and calls it an oversimplification that ignores practical constraints. A caveat on its own comparison. result_type should be claim, not measured."
+  ],
+  "king-power-300w-v100-conversion": [
+   "setup",
+   "Fig. S29 caption, p.49: the paper states the 300 W V100 conversion and the ta values per topology (7 ns biclique, 20 ns diamond and cubic) as the basis of its own estimate."
+  ],
+  "king-estimates-could-drop-one-order": [
+   "stated limit",
+   "SM III.A.3, p.23: the authors say their time and energy estimates could likely be reduced by one order of magnitude with the proposed speedups. It is a caveat they state on their own estimates. It is a belief, not a measurement; result_type should be claim, not measured."
+  ],
+  "king-code-data-zenodo": [
+   "scope",
+   "Data availability, p.11: the paper states that code and data are in a Zenodo repository. It states what the paper provides."
+  ],
+  "king-parallel-embeddings-87-and-23": [
+   "setup",
+   "SM I.C.3, p.16-17: the paper states up to 200 copies and 87 and 23 parallel embeddings of 6x6 square lattices on ADV1 and ADV2. Its own setup."
+  ],
+  "king-dimer-coupling-strength": [
+   "definition",
+   "SM II.A, p.18: the paper defines the dimerized inputs, with perfect-matching edges coupled at J = -2."
+  ],
+  "king-largest-diamond-defects": [
+   "scope",
+   "SM II.A.4, p.20: the paper states the largest system (12,12,16), the 9 defects out of 576, and that this is the only case with defects. Fig. S6 caption agrees (567 of 576 operable)."
+  ],
+  "king-no-unbiased-kl-estimator-large-problems": [
+   "stated limit",
+   "SM IV, p.37: the authors state they could not formulate an unbiased KL estimator informative on larger problems, so they chose epsilon_c. A limit on their own evaluation method."
+  ],
+  "king-epsilon-c-blind-to-sign-symmetry-breaking": [
+   "stated limit",
+   "SM IV, p.37: the authors state that epsilon_c is not sensitive to sign-symmetry breaking, which classical fidelity would catch. A limit on their own metric."
+  ],
+  "king-nqs-limited-to-square-lattices-no-20ns": [
+   "stated limit",
+   "SM VII, p.48: the authors state their NQS studies were limited to square lattices at limited space and quench times, and square-lattice 20 ns runs were too costly. A limit on their own NQS study. result_type should be claim, not measured."
+  ],
+  "king-mu-definition-binder-collapse": [
+   "definition",
+   "SM IX, p.51-52: the paper defines mu = z + 1/nu with z and nu named (Eq. S10), and states that it collapses the Binder cumulant U (Eq. S9) against ta L^-mu (Eq. S11)."
+  ],
+  "king-mc-sweeps-sa-svmc": [
+   "setup",
+   "SM X, p.55 (page 54 of the supplement count): SA up to 2^15 sweeps and SVMC and SVMC-TF up to 2^17 sweeps are stated as the paper's own run parameters (printed flat as 215 and 217)."
+  ]
+ },
+ "theory_low": {
+  "king-mps-memory-time-scaling": "textbook, stated not proved (F129): the main text p.3 and SM III.A.2 state O(N chi^2) memory and O(N chi^3) time with only an informal reason (SVD and Krylov steps on every bond). No derivation or proof in the paper. The main text drops the factor n_t = ta/dt that SM III.A.2 carries.",
+  "king-3d-peps-contraction-d29-limits-d2": "SM III.B.1, p.26: O(D^29) for neighborhood contractions on the 3D cubic lattice is stated with a citation (Ref. 54) and listed in Table I. No derivation in the paper. A cited or unproved scaling statement.",
+  "king-circuit-model-gate-counts-4x4-and-adv1": "SM III.B.2, p.28: these are estimates under a hypothetical gate-model machine, not derived in the paper. The two examples also seem to use different formulas: 4x4 gives 39,200 gates, which is twice 28 couplers x 700 steps, while the ADV1 count of 80,558,000 is exactly 40279 x 2000 with no factor 2. The paper explains neither. A computed estimate that is not proved.",
+  "king-2d-peps-nnn-cost-d8-limit": "SM III.B.6, p.32: the O(pD^10) cost and the practical limit D about 8 are stated without derivation. The D=8 figure is a practical remark. Table I lists the cost. Not proved in the paper."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "result_type_fix": {
+  "king-extrapolation-assumes-perfect-parallel": "claim",
+  "king-frontier-compare-v100-flops": "claim"
+ }
+}

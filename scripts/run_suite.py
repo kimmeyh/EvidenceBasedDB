@@ -272,6 +272,36 @@ def full_run_already_passed(last: dict | None, tree: str, stamp: str | None) -> 
                 and last.get("tree_after") == tree and stamp is not None and last.get("store_checked") == stamp)
 
 
+def ci_note(runs: list[dict] | None) -> str:
+    """The branch's last completed CI result, for the SUITE line (Sprint 20 retrospective i2). CI failed on every
+    push from 94b38ea to 5f074b6 (2026-12-04 to 2026-12-08) and nothing local read it; the SUITE line is the line
+    every gate is read by. `runs` is `gh run list --json status,conclusion,headSha`, newest first; None when gh
+    or the network is not there, which never fails the gate."""
+    if runs is None:
+        return "CI unknown (gh run list did not answer)"
+    done = [r for r in runs if r.get("status") == "completed"]
+    newer = " (a newer run is in progress)" if runs and runs[0].get("status") != "completed" else ""
+    if not done:
+        return "CI: no completed run on this branch" + newer
+    last = done[0]
+    sha = (last.get("headSha") or "")[:7]
+    if last.get("conclusion") == "success":
+        return f"CI success on {sha}{newer}"
+    return f"CI {str(last.get('conclusion')).upper()} on {sha}: read it with gh run view{newer}"
+
+
+def ci_runs(repo: Path) -> list[dict] | None:
+    """The branch's 5 newest CI runs, or None when they cannot be read."""
+    try:
+        branch = _git(repo, "rev-parse", "--abbrev-ref", "HEAD")
+        out = subprocess.run(["gh", "run", "list", "--branch", branch, "--limit", "5", "--json",
+                              "status,conclusion,headSha"], cwd=repo, capture_output=True, text=True, timeout=30,
+                             check=True).stdout
+        return json.loads(out)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+
+
 def main(argv: list[str]) -> int:
     try:
         last = json.loads((ROOT / VERDICT).read_text(encoding="utf-8"))
@@ -330,7 +360,8 @@ def main(argv: list[str]) -> int:
     (ROOT / VERDICT).write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     scope = "full suite" if not argv else "pytest " + " ".join(argv)
     why = " (files changed during the run; re-run on a still tree)" if result == "INVALID" else ""
-    print(f"SUITE {result}: {summary}, rc={rc}, {scope}, tree {before[:10]}{why}")
+    # The CI note comes before the scope, which can list dozens of files: a line read cut short still shows it.
+    print(f"SUITE {result}: {summary}, rc={rc}; {ci_note(ci_runs(ROOT))}; {scope}, tree {before[:10]}{why}")
     return 0 if result == "PASSED" else 1
 
 

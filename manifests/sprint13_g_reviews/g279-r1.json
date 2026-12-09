@@ -1,0 +1,80 @@
+{
+ "group": "g279-r1",
+ "reviewed_on": "2026-12-08",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "wiebe-perceptron-update-rule": [
+   "setup",
+   "Section II.A, p.1: the paper states the training rule it analyzes, in its own words."
+  ],
+  "wiebe-version-space-definition": [
+   "definition",
+   "Section II.A, p.2: 'Formally, version space is defined as ...' with the set VS given."
+  ],
+  "wiebe-training-is-finding-feasible-point": [
+   "setup",
+   "Section II.A, p.2: the paper frames its problem as search for a feasible point in the version space. This is the paper's own formulation, not a result."
+  ],
+  "wiebe-uniform-sampling-access-model": [
+   "setup",
+   "Section III, p.4: the paper states the access model it requires and says it is slightly weaker than streaming."
+  ],
+  "wiebe-oracle-data-access-assumption": [
+   "setup",
+   "Section III, p.5: the paper states its oracle assumption for data access and misclassification. This is its own computational setup."
+  ],
+  "wiebe-misclassification-oracle-definition": [
+   "definition",
+   "Section III, p.5, after Eq. 8: f_w is defined as a Boolean function that is 1 iff w misclassifies the vector."
+  ],
+  "wiebe-query-cost-equivalence": [
+   "setup",
+   "Section III, p.6: the paper states its cost model for queries to U^c and F_w."
+  ],
+  "wiebe-lemma1-classical-sampling": [
+   "proved result",
+   "Lemma 1, p.6: stated with its conditions. Proved in Appendix A, p.10, with the elementary bound (1-1/N)^k <= exp(-k/N). No specific cited theorem is used."
+  ],
+  "wiebe-version-space-search-strategy": [
+   "setup",
+   "Section IV, p.7: the paper states its algorithm design (search over K Gaussian-sampled hyperplanes)."
+  ],
+  "wiebe-other-quantum-perceptrons-may-exist": [
+   "scope",
+   "Section V, p.9: the authors state that their work gives two ways of viewing the perceptron, and that other quantum variants may exist. A statement of what the paper covers."
+  ]
+ },
+ "theory_low": {
+  "wiebe-grover-success-probability": "textbook, stated not proved (F129). Equation 4, p.3, is Grover's standard result. The paper only says it follows from elementary geometry and Born's rule, and cites [4, 9]. No derivation is given.",
+  "wiebe-unknown-success-probability": "Section II.B, p.4: argued in prose from exponential searching, with methods cited from [4, 5]. Not proved in this paper.",
+  "wiebe-theorem1-quantum-bound": "Theorem 1, p.6: the upper bound uses Novikoff's theorem [6, 16] and Lemma 2, whose proof uses amplitude amplification results from [5]. The lower bound uses the Grover lower bound of [4]. The displayed bounds are also garbled in the quote.",
+  "wiebe-theorem1-classical-bound": "Theorem 1, p.6: the classical bounds rest on Novikoff's theorem [6, 16] and Lemma 1. The classical lower bound is only an informal worst-case argument (p.7). The displayed bounds are not in the quote.",
+  "wiebe-classical-stream-bound": "Section III, p.6: a one-sentence claim about a different classical bound under streaming, with no proof. It is a theoretical remark about the classical comparison, not a limit the paper states about its own results.",
+  "wiebe-lemma2-quantum-search": "Lemma 2, p.6: the proof in Appendix A, pp.10 to 11, relies on specific results from Brassard et al. [5] ('from [5]') for the success probability of at least 1/4 of the exponential search, and on the Grover analysis of [4, 9]. A proof that uses a specific other paper's result as a step is LOW. Cited result: amplitude amplification bound of [5].",
+  "wiebe-theorem1-proof-union-bound": "Proof of Theorem 1, p.6: the argument uses Novikoff's theorem [6, 16] as a step and rests on Lemma 2, which itself uses [5]. Cited result: Novikoff's mistake bound.",
+  "wiebe-lower-bound-grover-reduction": "Proof of Theorem 1, pp.6 to 7: the lower bound is taken from the Omega(sqrt N) Grover lower bound of [4] (Boyer et al.). The reduction is sketched, and the paper cites the lower bound rather than proving it. Cited result: [4].",
+  "wiebe-classical-lower-bound-sampling": "p.7: an informal worst-case argument ('can be the last unique value sampled'), not a rigorous proof. It also depends on the oracle sampling model.",
+  "wiebe-asymptotic-optimality-claim": "Section V, p.9: a summary claim in the conclusion. It rests on the lower bound of [4] and the sketched reduction on p.7.",
+  "wiebe-theorem2-gaussian-sample-probability": "Theorem 2, p.7: the proof in Appendix A, pp.9 to 10, is informal. It treats one margin point, computes the chance a perturbation stays valid, and then uses a small-gamma series. It does not handle all N constraints jointly, and does not establish a Theta(gamma) bound for the whole data set. A bound argued informally is not a proved result.",
+  "wiebe-theorem2-proof-small-gamma": "Appendix A, p.10: the closing step drops higher-order terms 'in the limit of small gamma' and is a small-gamma approximation. The informal argument does not prove Theta(gamma). The series formula is garbled in the quote.",
+  "wiebe-version-space-quantum-steps": "Section IV, p.7: a prose consequence of Theorem 2 (informal proof) and amplitude amplification [5]. Not proved here.",
+  "wiebe-theorem3-version-space-queries": "Theorem 3, p.8: the proof reuses the steps of Lemma 2 (which rest on [5]) and the bound on K from Theorem 2, whose proof is informal. The statement quote is also incomplete (the bound is garbled in the text layer). Cited result: [5] amplitude amplification.",
+  "wiebe-classical-version-space-cost": "Section IV, p.9: the paper says the bound is proven in the appendix, but the appendix has no such proof (it was checked on pp.9 to 11). It rests on the informal Theorem 2.",
+  "qperceptron-margin-scaling": "The narrowed value matches Section IV, p.9: quartic improvement only for constant failure probability, and the conclusion on p.9. The grade is low because it rests on Theorem 3, which depends on Theorem 2 (informal proof) and on Lemma 2 (uses [5]). The speedup is also an authors' interpretation in an oracle query model, with no experiments.",
+  "qperceptron-sublinear-in-data-points": "The narrowed value matches Section III, p.6, which says the comparison assumes classical sampling analogous to the quantum one, and the stream bound differs. The grade is low because the result rests on Theorem 1, whose upper bound uses Novikoff's theorem [6, 16] and Lemma 2 (uses [5]). It is also stated as an authors' claim in the oracle model."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "qperceptron-margin-scaling": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 20 (q10), 2026-12-08: the stored HIGH lowered one level, not to the review's LOW (\"regrade all of them MODERATE\")"
+  ],
+  "qperceptron-sublinear-in-data-points": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 20 (q10), 2026-12-08: the stored HIGH lowered one level, not to the review's LOW (\"regrade all of them MODERATE\")"
+  ]
+ }
+}

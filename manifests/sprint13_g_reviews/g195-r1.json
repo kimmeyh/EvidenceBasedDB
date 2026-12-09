@@ -1,0 +1,153 @@
+{
+ "group": "g195-r1",
+ "reviewed_on": "2026-12-08",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "liu-problem1-assumptions": [
+   "setup",
+   "Problem 1, Section 2, p.4: the paper states these assumptions on F2, F1, F0 and the eigenvalues of F1 as its own problem setup."
+  ],
+  "liu-problem1-oracle-access": [
+   "setup",
+   "Problem 1, Section 2, p.4: oracles OF2, OF1, OF0, the value of the norm of uin and the oracle Ox are stated as the given inputs."
+  ],
+  "liu-F0-leq-F2-assumption-added-in-revision": [
+   "scope",
+   "Section 2, p.4 states the assumption on ||F0|| and ||F2||. The Acknowledgments, p.33, state that this revised version adds it after Dong An found a technical issue with Lemma 2 and Theorem 1. Both are the paper's own statements of its scope and history."
+  ],
+  "liu-rescaling-leaves-R-unchanged": [
+   "proved result",
+   "Section 2, p.4 states the rescaling. Section 4.5, p.21 shows it: (4.125) to (4.127) give F2/gamma, F1, gamma F0 and gamma uin, so both terms of R are unchanged, and the choice (4.128) is checked against (2.3) and (2.4) using Lemma 1. Elementary and complete in the paper."
+  ],
+  "liu-lemma1-norm-decays-below-r-plus": [
+   "proved result",
+   "Lemma 1, Section 4.1.1, p.7, proved on pp.7-8 by comparison with a one-dimensional quadratic ODE with an explicit solution. Statement and condition (R < 1) are in the paper. Caution for the team lead: step (4.2) bounds u-dagger(F1+F1-dagger)u by 2 Re(lambda1)||u||^2 with no justification. That holds for a normal F1 and can fail for a diagonalizable non-normal F1. The paper does not say so. Graded as the paper states and proves it."
+  ],
+  "liu-homogeneous-dissipative-decays-exponentially": [
+   "proved result",
+   "Section 4.1.1, p.8: from the closed form (4.8) to (4.11) the paper obtains an upper bound on ||u(t)|| that decays exponentially when F0 = 0. (4.11) is written with equality but derives from an inequality, so it is an upper bound, which is enough for the paper's use (q grows exponentially). Same normality caution as Lemma 1 applies."
+  ],
+  "liu-inhomogeneous-solution-can-stay-nonzero": [
+   "proved result",
+   "Section 4.1.1, p.8: an explicit uncoupled example with f2 > 0, f1 < 0, f0 > 0, R < 1; each component decreases from x0 to the smaller root x1 > 0, so the norm stays between sqrt(n) x1 and sqrt(n) x0. The claim is existence by example, and the example is worked out."
+  ],
+  "liu-norm-lower-bound-hard-in-general": [
+   "stated limit",
+   "Section 4.1.1, p.8: the authors state that in general it is hard to lower bound ||u(t)||. This is a limit of their analysis."
+  ],
+  "liu-lemma2-carleman-truncation-error": [
+   "proved result",
+   "Lemma 2, Section 4.1.1, p.8, proved on pp.8-10 by a differential inequality for the error. Statement and conditions are quoted. Notes: the proof uses the rescaling (2.3) and (2.4) that Section 2 says is used throughout the analysis; the lemma statement does not repeat it. Same normality caution as Lemma 1 at (4.17). The paper says this revised lemma fixed an earlier flaw."
+  ],
+  "liu-corollary1-homogeneous-error-bound": [
+   "proved result",
+   "Corollary 1, p.10, bound (4.28), proved on pp.10-11 by backward substitution and iterated integrals with elementary bounds (4.38) and (4.39). The j = 1 refinement is a separate item. Same normality caution as Lemma 1: ||exp(Ajj t)|| = exp(j Re(lambda1) t) is used."
+  ],
+  "liu-assumptions-appear-necessary-for-analysis": [
+   "stated limit",
+   "Section 4.1.1, p.12: the authors state that the strong assumptions of Problem 1 appear necessary for their analysis and that Re(lambda1) < 0 and R < 1 are required for arbitrary-time convergence. This states what their analysis does not cover."
+  ],
+  "liu-open-gap-between-R-one-and-root-two": [
+   "stated limit",
+   "Section 4.1.1, p.12 and Section 7, p.31: the authors state that the complexity for 1 <= R < sqrt(2) is open and that their upper and lower bounds leave a gap. The root sign is dropped by the text layer; sqrt(2) matches Theorem 2 and the abstract."
+  ],
+  "liu-lemma3-euler-global-error": [
+   "proved result",
+   "Lemma 3, Section 4.1.2, pp.12-13, proved on pp.13-16 by a local truncation error and ||I + A h|| <= 1 (4.66), with the bound on the second derivative. Conditions are in (4.46) to (4.48). Uses elementary tools only. Same normality caution as Lemma 1: (4.62) and (4.63) take the norm of H1 from its eigenvalues."
+  ],
+  "liu-lemma4-condition-number": [
+   "proved result",
+   "Lemma 4, Section 4.2, p.16, proved on pp.16-17 by bounding ||L|| <= 3 and ||L^-1|| <= m+p+1 with elementary arguments, using (4.66) from the proof of Lemma 3 (same normality caution as Lemma 1). Statement and conditions are quoted."
+  ],
+  "liu-lemma6-measurement-success-probability": [
+   "proved result",
+   "Lemma 6, Section 4.4, p.19, with the full statement and the proof on pp.19-20 read in the paper (the reader's quotes are partial, but the value states only what the full statement says). The proof is self-contained: (4.119) to (4.124) use the Carleman and Euler error bounds, (4.80) and elementary inequalities. It relies on the time step (4.46) and the earlier lemmas' setting."
+  ],
+  "liu-success-probability-after-choosing-m-equals-p": [
+   "proved result",
+   "Section 4.4, p.20: with m = p, (p+1)/(2m+1) is at least 1/2, so Lemma 6 gives Omega(1/(N q^2)). Amplitude amplification is a textbook tool. Follows directly from Lemma 6."
+  ],
+  "liu-algorithm-design-carleman-euler-qlsa": [
+   "setup",
+   "Section 1, p.2: the paper states how its algorithm is built (Carleman linearization, truncation, forward Euler, quantum linear system algorithm)."
+  ],
+  "liu-implicit-description-and-readout-limits": [
+   "stated limit",
+   "Section 1, p.3: the authors state that the approach needs an implicit description allowing efficient state preparation and dynamics, and that readout is restricted to efficiently measurable features."
+  ],
+  "liu-lemma7-state-discrimination-queries": [
+   "proved result",
+   "Lemma 7, Section 5.1, p.24: proved in the paper in a few lines with the fidelity and trace-distance relation and the Helstrom bound, both textbook-standard tools. Statement and conditions are quoted."
+  ],
+  "liu-lemma8-dissipative-quadratic-ode-discriminates-states": [
+   "proved result",
+   "Lemma 8, Section 5.2, pp.24-26: proved by the explicit solution (5.2) of the 2-dimensional ODE (5.1) with R = r, the overlap computation (5.15) and the bound on T in (5.16) and (5.17). Statement and conditions are quoted; the root signs read from the page match the proof."
+  ],
+  "liu-theorem2-statement": [
+   "proved result",
+   "Theorem 2, Section 5, p.24, proved in Section 5.3, pp.26-27 from Lemmas 7 and 8 with the distance bounds (5.18) to (5.21). The lemmas are proved in this paper. The statement is an existence claim for a worst-case instance."
+  ],
+  "liu-theorem2-proof-conclusion-exponential-in-T": [
+   "proved result",
+   "Section 5.3, p.27: the last step of the proof of Theorem 2. Lemma 7 gives time Omega(1/epsilon) and Lemma 8 gives T = O(log(1/epsilon)), so 1/epsilon is at least 2^Omega(T). Both lemmas are proved in the paper."
+  ],
+  "liu-application-requirements": [
+   "scope",
+   "Section 6, p.27: the authors state which systems their algorithm can apply to (linear dissipation, R < 1, and a solution that does not decay exponentially to zero). This states the scope of the paper's results."
+  ],
+  "liu-seir-vaccination-term-added": [
+   "setup",
+   "Section 6, p.28: the paper states how its SEIR example is set up (vaccination term added to the PS component; PR left out because it introduces positive eigenvalues)."
+  ],
+  "liu-seir-parameters-for-R-calculation": [
+   "setup",
+   "Section 6, pp.28-29: the paper states the example's inputs (P about 10^7, Tlat, Tinf, rtra, rvac > 1/Tlat, Lambda = 0). The text layer prints 10^7 as 107; the value says so."
+  ],
+  "liu-burgers-forcing-not-sparse": [
+   "stated limit",
+   "Footnote 6, Section 6, p.29: the authors state that the forcing is not sparse and so does not meet the general conditions of their algorithm. The expectation of efficiency for structured forcing is reported as the authors' expectation, which the value says. The reader's type 'measured' should be 'theoretical' or 'setup'."
+  ],
+  "liu-higher-order-schemes-unclear": [
+   "stated limit",
+   "Section 7, p.32: the authors state that they limit themselves to first-order Euler, that this is crucial for Lemma 3, and that a similar bound for higher-order schemes is unclear."
+  ],
+  "liu-chaos-open-question": [
+   "stated limit",
+   "Section 7, p.32: the authors state that R < 1 might preclude chaos, that they have no proof, and ask about chaotic systems (the next sentence of the passage)."
+  ],
+  "liu-no-end-to-end-readout": [
+   "stated limit",
+   "Section 7, p.32: the authors state that the method produces a state, that full readout is not efficient, that the method does not address this and is a subroutine. The reader's type 'setup' is a limit statement."
+  ],
+  "carleman-ode-efficiency-needs-non-decaying-solution": [
+   "stated limit",
+   "Section 1, pp.2-3 and the abstract: the authors state the limit of their algorithm (efficiency needs a solution that does not decay exponentially, so homogeneous R < 1 is not asymptotically efficient). The decay is shown by (4.11), an upper bound, which is enough because q then grows exponentially. Same normality caution as Lemma 1."
+  ],
+  "quadratic-ode-lower-bound-strong-nonlinearity": [
+   "proved result",
+   "Theorem 2, Section 5, p.24, proved in Section 5.3 (pp.26-27) from Lemmas 7 and 8, which are proved in the paper. The open range 1 <= R < sqrt(2) is the authors' stated limit (Section 4.1.1 p.12 and Section 7 p.31). Root signs are read from the page."
+  ]
+ },
+ "theory_low": {
+  "liu-theorem1-statement": "Theorem 1, p.6, proved in Section 4.5. The proof takes the query cost of the quantum linear system solver from 'Theorem 5 of [18]' (Childs, Kothari, Somma), a specific other paper's theorem, and the state preparation in Lemma 5 uses [48]. A proof that uses another paper's theorem as a step is LOW. The explicit query count (3.14) is also not in the value.",
+  "liu-theorem1-gate-complexity": "Part of Theorem 1, p.6 and p.23. The gate count follows the query count, which rests on Theorem 5 of [18] (the quantum linear system algorithm) and on [48] for state preparation. The paper does not prove the gate-count factor separately.",
+  "liu-theorem1-real-eigenvalues": "Part of Theorem 1, p.6 and p.23 (equations (4.142) to (4.144)). It rests on Theorem 5 of [18] for the quantum linear system cost, a cited result used as a step. The explicit expression is also not in the value.",
+  "liu-corollary1-tighter-bound-j1": "Corollary 1, p.10 and p.11: the tighter j = 1 bound (4.29) uses 'Lemma 5.2 of [30]' (Forets and Pouly) for the iterated integral (4.40), a specific other paper's lemma used as a step. The value also does not give the bound.",
+  "liu-truncation-efficient-when-R-below-one": "Section 4.1.1, p.12: the claim covers both (4.28) and (4.29). (4.29) rests on Lemma 5.2 of [30], a cited result. 'Making the truncation efficient' is also the authors' interpretation.",
+  "liu-re-lambda-zero-error-bound-diverges": "Section 4.1.1, p.12: an informal discussion. With Re(lambda1) = 0, R is undefined and Lemma 1 (which gives ||u|| <= ||uin||) needs R < 1, so the bound (4.43) is derived outside the hypotheses of the proved results. The 'diverges' remark is also loose, since the bound is finite for each N. Not a theorem.",
+  "liu-R-geq-one-truncation-grows-exponentially": "Section 4.1.1, p.12: an informal argument with Bernoulli's inequality (4.44) and (4.45) about when the bound can be applied, not stated as a theorem, and it concerns a bound, not the true error. An argued bound, not a proved result.",
+  "liu-lemma5-state-preparation-cost": "Lemma 5, Section 4.3, p.18, proved on pp.18-19. The proof prepares the intermediate state in time O(m) 'by [48]' (Shende, Bullock, Markov), a specific other paper's result used as a step, and relies on 'standard techniques' for the embedding.",
+  "liu-t-dependence-lower-bound-unknown": "Section 7, p.31: the open question (unknown whether linear or quadratic in T is needed) is a stated limit. The value also carries the near-quadratic T dependence, which rests on Theorem 1 (graded LOW), and the no-fast-forwarding theorem, a cited result [8]. Graded by the weaker claims.",
+  "carleman-quadratic-ode-exponential-improvement-in-T": "The narrowed value is right: Theorem 1 (p.6) needs ||F0|| <= ||F2|| and Section 1 has the factor s. The grade is LOW, a change from the stored HIGH for the team lead: the proof of Theorem 1 takes the solver cost from Theorem 5 of [18] and the comparison with exponential cost in T is the authors' characterization of the cited result [39]."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "carleman-quadratic-ode-exponential-improvement-in-T": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 20 (q10), 2026-12-08: the stored HIGH lowered one level, not to the review's LOW (\"regrade all of them MODERATE\")"
+  ]
+ }
+}

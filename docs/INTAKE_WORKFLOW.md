@@ -12,13 +12,13 @@ typed; `tests/test_doc_counts.py` fails when it no longer matches the store.
 The counts in the dated sections below are snapshots as of their own dates.
 
 <!-- doc_counts: begin (written by scripts/doc_counts.py; do not edit by hand) -->
-Counts from the store as of 2026-11-30, printed by `scripts/doc_counts.py` (never typed):
+Counts from the store as of 2026-12-08, printed by `scripts/doc_counts.py` (never typed):
 
-- Assertions: 43,404 (HIGH 13,412, MODERATE 130, LOW 29,859, VERY-LOW 1, UNGRADED 2).
-- HIGH by the basis it started from: the paper's own setup 4,161; the paper's own definition 2,911; the paper's own stated limit 2,445; the paper's own proved result 1,756; the paper's own scope 1,600; a result proved in the paper 367; other 172.
-- LOW by the basis it started from: an empirical result from one study 9,159; the authors' own claim 8,555; a claim the source cites from other work 6,160; a theoretical result 4,565; vendor primary documentation of its own product 862; a statement about the field 389; the authors' own claim or a claim they cite 129; other 40.
-- Papers and other sources: 2,374 (read 1,854, seen 520).
-- Ledger groups: 970; with a read file 247; with a review file 234.
+- Assertions: 47,440 (HIGH 14,365, MODERATE 139, LOW 32,933, VERY-LOW 1, UNGRADED 2).
+- HIGH by the basis it started from: the paper's own setup 4,570; the paper's own definition 3,106; the paper's own stated limit 2,582; the paper's own proved result 1,852; the paper's own scope 1,725; a result proved in the paper 358; other 172.
+- LOW by the basis it started from: an empirical result from one study 9,830; the authors' own claim 9,562; a claim the source cites from other work 7,061; a theoretical result 4,890; vendor primary documentation of its own product 1,022; a statement about the field 404; the authors' own claim or a claim they cite 124; other 40.
+- Papers and other sources: 2,375 (read 1,855, seen 520).
+- Ledger groups: 971; with a read file 265; with a review file 252.
 <!-- doc_counts: end -->
 
 ## 1. The one rule
@@ -5211,3 +5211,337 @@ result; the inputs and results are kept outside git, in
   (each needs its value cut or its grade lowered). The two disagreeing
   passes are not one rate: pass 1 measures quotes, pass 2 measures the
   claim, and pass 2 is the one that answers F153.
+
+## 85. Rule from 2026-12-04: a web page is read with its images
+
+Team lead, 2026-12-04 (Sprint 20 q3): "please also update future reading
+of web pages to include capturing and reading (as best possible) the
+images".
+
+- **Before the read, the coordinator captures the images.** For each web
+  page on a sprint's selection, every image the saved HTML names (an
+  `<img>` source, a linked figure file) is fetched once from its public
+  address and saved in an `images\` folder beside the HTML, outside the
+  repository. A list beside it names each image's address, file, size,
+  SHA-256 and fetch date. Readers still never download: the capture is the
+  coordinator's step.
+- **The reader reads every captured image** as it reads a PDF's figures
+  (section 64, Sprint 15's figure rule): what it shows, its numbers and axes, and any
+  claim it carries, with the image's file name as the anchor.
+- **"As best possible."** An image that cannot be fetched (gone, behind a
+  login, a bot challenge) or that is decoration (a logo, an icon) is listed
+  with the reason. A page with one or more data images not fetched is a
+  partial read, and the reason names them; a page whose only missing
+  images are decoration is a full read.
+- **Enforced** on the reader prompts from Sprint 20 on by
+  `tests/test_reader_prompts.py` (built in Sprint 20 Task A).
+- Sprint 19's 4 partial QCi pages (section 82) are the case that led to
+  it.
+
+## 86. F114 at 61 papers: 7 QCi items with their images, 53 more, and F163 (Sprint 20 Task A)
+
+Every count is a snapshot as of 2026-12-04. This section is written
+before any of its manifests is applied, and is added to as the release
+runs.
+
+- **One bundle per web page** (section 85). A reader's quotes are checked
+  against one file, so `scripts/sprint20_page_bundles.py` writes one
+  text bundle per page to
+  `D:\Data\Harold\EvidenceBasedDB\References\bundles\<record id>.md`:
+  the page's text, then each linked document's text page by page, then
+  each image's OCR text, each part under a header naming its file and
+  SHA-256. The reader also views each image with the Read tool. A
+  bundle is written once and never rewritten with other text
+  (`tests/test_sprint20_page_bundles.py`, guards proven red). The first
+  build found a bare carriage return in the portfolio case study's text
+  layer, which made a written bundle read back different; line endings
+  are now normalized, and the 7 unused first bundles were rebuilt.
+- **The 8 QCi items at the top of the list (q3 = a).** Section 82 shows
+  that Sprint 19 read 4 of them in part (their figures were remote) and
+  skipped the other 4. q3's text said all 8 were read in part; it was
+  right for 4. Each is read from its bundle:
+  - graph partitioning: the page, the 4 figures embedded in the saved
+    HTML (4 more were byte copies) and 1 fetched figure;
+  - portfolio optimization on Dirac-3 and risk-based UAS trajectory
+    optimization: each page, its case-study PDF and its 4 figures;
+  - fraud detection using Dirac-3: the page, its PDF and its ROC figure;
+  - eqc-direct and qci-client: the saved menu page and every saved
+    sub-page of the package's documentation (12 and 19), which Sprint 19
+    did not find; copies of the same pages under the site's other
+    sections are left out;
+  - eqc-models: the README and the 5 documentation sources in the
+    package archive.
+  - **The space-logistics page is not read again.** Its saved page holds
+    the site's menus and no article. Its one linked document, the SciTech
+    2025 PDF, is a version of `bahengam-2025-quantum-assisted-space-logistics-mission`
+    (arXiv 2501.05046, read in full; 80% of the words match), so its
+    claims are that record's. It is skipped with that reason, and the
+    next paper on the list is taken.
+- **F163, the 61st** (team lead, 2026-12-04): Mancilla's post, entered
+  at `seen` by `manifests/sprint20_f163_mancilla.json`, its access the
+  bundle, the saved page and the URL. Applied 2026-12-04 after a
+  verified backup; a second apply wrote nothing; `--verify` 7/7. It
+  joined the ledger as g971 (`scripts/sprint19_f114_ledger.py --write`),
+  and its ranking entry was added by hand with no count (it has no DOI
+  or arXiv id), not by `reading_list.py rank --write`, which would
+  recount all 1,250 papers (F160's work) and drop the manifest's
+  `skipped` list.
+- **The selection** (`scripts/sprint20_f114_local.py`, saved in
+  `manifests/sprint20_reading_selection.json`): the 7 QCi items, 53 from
+  the list in its order (Killoran 2019 to Zaman 2025; the space-logistics
+  page skipped), then F163 as the 61st. A paper whose group was already
+  read and applied under the group's name is read again under
+  `<g>-rN` and marked `second_read_of` (g848-r1, g851-r1, g854-r1,
+  g860-r1), so `scripts/part_groups.py` treats it as a part and never
+  takes its record out of the first read (a test proven red). Without
+  that mark, a re-apply of g848 would have refused its own Sprint 19
+  reader file. The applier's dry run over every earlier group still
+  enters 38,650 assertions and writes nothing new.
+- **Prompts**: `manifests/sprint20_f114_reads/READER_PROMPT.md` and
+  `REVIEW_PROMPT.md`, Sprint 19's with the web-page image rule
+  (`tests/test_reader_prompts.py`, proven red on Sprint 19's prompt).
+- **The reads**: all 61 read and checked, 0 problems
+  (`sprint13_g_check.py --sprint15 --free-ids`). Two bundle gaps were
+  found during the reads: the MPN_QFC figure was fetched after its
+  bundle was written, and the first bundles left out the images and
+  `eqcdirect.py`; each reader was given the missing files directly.
+- **g289-r1 (Zhang 2025, 287 pages)** was read in 20 chunks. Its joined
+  file (about 600 KB, 660 assertions, 79 figures) is too large for one
+  Write, so a fixer subagent corrected every chunk with Write and a
+  scratch script joined them by concatenation only (it changes no
+  assertion and refuses a duplicate id). Its review was split into 4
+  page ranges, one reviewer each.
+- **The reviews**: one Sonnet 5.5 reviewer a group, in background
+  subagents, under `REVIEW_PROMPT.md`. Five reviewers read only the
+  passages around their items (g212-r1, g289-r1 parts 2 and 4, g237-r2's
+  Boxes 11 to 14, g173-r1's p.14) or skipped a table (g239-r1's Table 1)
+  or part of a bundle (g857). Each was sent back to read in full. One
+  full re-read changed a grade (`mohseni-fh-workflow-360-qpe-iterations`,
+  HIGH to LOW), and the launch message now says a partial read is sent
+  back. Reviewers that met a garbled line or a figure were sent to the
+  rendered page; g250-r1's O(n log n) is O(n log^2(sqrt(n))) on the
+  image.
+- **Second reads** (g848-r1, g851-r1, g854-r1, g860-r1) are finalized
+  with `--store` on a copy of the store taken before any F114 apply,
+  because `applied()` sees the first read's full-read note on the shared
+  stored rows.
+- **Sign-off**: `result_type_fix` on 45 items in 20 groups whose reader typed a
+  stated limit or a setup statement as "measured"; `value_replace` where
+  the text layer lost a symbol (g917's Theorem 1 square roots and
+  Proposition 3's initial state; g908's 2^32 printed as 232), each then
+  graded as its reviewer named; `claim_type_fix` for a problem definition
+  and a page-scope statement typed as vendor claims (g224-r1, g848-r1);
+  one extra quote (g272-r2).
+- **Certainty changes for the team lead**: 17 items in 13 groups (q10 to
+  q13), and the open-problems rule (q9). Paper errors the reviewers found
+  (for example g165-r1's precision-recall curves captioned as ROC curves,
+  g248-r1's Theorem 8, g255-r1's Theorem 1 bound above 1) are recorded
+  in the reviews' `why` text, not as assertions.
+- **Two applies, not one** (changed from the plan's one apply). The 48
+  reviewed groups were applied on 2026-12-04, before the team lead's
+  answers, because the gate's apply tests stay red while a finalized
+  review is not applied, and no answer changes those 48. Trial on a copy
+  first, then live after a verified backup
+  (`evidence-20261204T211653584665-...db`); 3,371 quotes checked, 48
+  sources read; a second apply wrote nothing. The 13 groups with
+  certainty changes are applied after the answers, the same way.
+- **The second apply, 2026-12-08**, after the team lead's answers
+  (`docs/sprints/SPRINT_20_DECISIONS.md` q10 to q13): the 13 groups
+  finalized with the decisions in `escalations\<g>.json`, trial on a copy,
+  then live after a verified backup
+  (`evidence-20261208T185242359128-...db`); 718 quotes checked, 13 sources
+  read; a second apply wrote nothing. The 19 rows decided:
+  - q10, "regrade all of them MODERATE": the 10 stored HIGHs are MODERATE,
+    their values and quotes as stored, the reviewer's reason and the
+    decision in the stored reason.
+  - q11 = a: `gqml-label-invariance-setting` and
+    `dirac1-gp-results-summary` cut to their scope halves, still HIGH; the
+    other halves are 2 new LOW assertions,
+    `gqml-tools-broader-applicability-claim` and
+    `dirac1-gp-networkx-plotting-claim`.
+  - q12 = b: the 4 stay MODERATE. The two QCi package descriptions take
+    store.grading's own MODERATE for a vendor's product description,
+    through a new sign-off table, `vendor_description`; the guard that
+    refuses a team-lead MODERATE on a vendor's claim is unchanged.
+  - q13 = a: `killoran-cvqnn-embeds-classical-network` is HIGH on a
+    proved result, with its corrected value.
+  - Two quote fixes the dry run asked for: an added quote holding Ref.
+    [17] for `ragone-variance-inverse-dla-dimension`, and the scope
+    sentence for `dirac1-gp-results-summary`, whose read entry had none.
+  - g848-r1's reader called the stored "absence" of
+    `dirac1-gp-qubo-not-discussed` a vendor's claim; `f117_review` now
+    takes a claim_type_fix on a row it does not write when the fix is the
+    claim type the store holds.
+- **The gate found three applier defects before the apply**, each fixed
+  with a test proven red: the second reads' reviews clashed with their
+  parents' ("graded HIGH by two groups", and one assertion built twice);
+  a re-run of 7 one-time appliers of Sprints 9 to 13 would have put
+  older quotes back on rows F157 requoted (`REQUOTE_MARK`); and the
+  reviews named Sprint 15's reader tag (`S20_TAG`).
+
+## 87. F157, one batch: 470 "held in part" HIGH items requoted from their papers (Sprint 20 Task D)
+
+Every count is a snapshot as of 2026-12-04. `scripts/sprint20_f157_requotes.py`
+draws, checks, reports and applies; its inputs and results are kept
+outside git, in `D:\Data\Harold\EvidenceBasedDB\work\f157\`.
+
+- **The draw** (`draw --write`, written once): of F146's 4,672 "held in
+  part" items, 104 are left out as F153's sample and its controls, and
+  29 because the store changed them after the audit (no longer HIGH, or
+  their value or quotes differ). From the 4,539 left, 470 are drawn by
+  `f153_triage.sample` with the seed `F157-sprint20-2026-12-04`, spread
+  across the audit's runs in proportion to each run's count. 19 runs of
+  up to 25, each with F153's three hidden controls (two items the audit
+  judged "held", one value from another paper). Every item has a local
+  copy of its paper.
+- **The reads**: one Sonnet 5.5 subagent per run, under
+  `manifests/sprint20_f157_requotes/REQUOTE_PROMPT.md`. Each item is
+  read against its paper and classed as F153's pass 2 classed it.
+- **The check** (`check <run>`): every class and why, the controls, and
+  for each "quotes too short" item, its new quotes added to the stored
+  ones and the whole checked by `require_verbatim` against the paper,
+  value included, as the apply will write it (a test proven red).
+- **The apply**: only "quotes too short" items, `citation_context` only,
+  through `sync_decided_assertion`, after a verified backup. A value
+  that says more than its paper is never changed here: each is listed by
+  `report` for the coordinator's sign-off and the team lead's decision.
+- **The controls could be told apart, r001 to r005** (found 2026-12-04
+  after r005 was handed out). `f153_triage.source_controls` shows each
+  "held" control the `audit_why` of another item, and the readers named
+  that mismatch on every control. From r006 on no item carries
+  `audit_why` (`reader_item`, a test proven red); the inputs r006 to
+  r019 were rewritten once, before any was handed out. The r001 to r005
+  requotes still pass the verbatim check; their controls do not show
+  that the readers judged each item on its merits.
+- **The "held" key is wrong on some controls.** On 3 of the first 12
+  "held" controls (r003, r005, r006) the reader answered "quotes too
+  short", and the coordinator read each and agreed: the stored quotes
+  leave out the value's subject or its condition. The key is corrected
+  in `state.json` with a dated note, and the item's requote is listed
+  for sign-off, not applied with the batch. F146's audit judged these
+  three "held", so its "held" verdict is lenient on fragment quotes.
+  By r010 it was 6 of 20 "held" controls (r003, r005, r006, r007, r009,
+  r010); in r010 the coordinator agreed the value says more than its
+  paper.
+- **The readers' check named the controls, r001 to r011** (found
+  2026-12-04 after r011 was handed out). Readers ran `check`, which
+  prints "control X: answered ..." when a control's class differs from
+  its key; the r010 reader changed a control's class after reading that
+  line, and the coordinator's note on that item says so. From r012 on a
+  reader runs `verify` (`reader_problems`, a test proven red): the same
+  check for every item, never naming a control. `check` stays the
+  coordinator's.
+- **The result** (`report`, all 19 runs checked, 0 problems): 470 items;
+  459 quotes too short, 6 value says more than the source, 4 quotes hold
+  it, 1 cannot tell. The 459 were applied after a verified backup
+  (`evidence-20261204T194421664978-sprint20-sprint-20-f157-requotes.db`);
+  a second apply wrote nothing. The 6 go to the team lead with their cut
+  values (q7).
+- **The "held" key, final count: wrong on 12 of 38 "held" controls**
+  (r003, r005, r006, r007, r009, r010, r012, r014, r015, r017, r018,
+  r019; r015 borderline, a missing qualifier only). 11 are "quotes too
+  short" and 1 (r010) says more than its paper. From r012 on the readers
+  answered blind (`verify`), and they still found the gap: 6 of 16
+  "held" controls after, 6 of 22 before. So the finding does not come
+  from the readers seeing the key. F146's audit calls about 1 in 3 of
+  its "held" items wrongly when the quotes are fragments; the 12
+  requotes go to the team lead (q8).
+- **Two text-layer cautions, signed off item by item**: in r016,
+  `rle-theorem-2-measurement-bases` quotes a bound whose base is
+  scrambled in the text layer (the verbatim check cannot see the base),
+  and `radio-scope-limit-extended-structure` quotes a run copied from
+  two interleaved columns.
+- **The re-check** (F146's audit prompt, as Sprint 19 re-checked F152):
+  the 459 requoted items, from the live store after the apply, in 3
+  Sonnet 5.5 runs of up to 160 with 3 controls each, from F146's own
+  input and check functions, in `work\f157\recheck\` (F146's ledger
+  unchanged). All 3 runs check with 0 problems, and all 9 controls were
+  answered "not held", as known. **442 held, 17 held in part, 0 not
+  held.** The 17 leave out a small detail of the value (for example a
+  premise of a lemma, a "three", 50 boundary points beside the 50
+  interior ones), and in a few the text layer is at fault (a lost
+  negation in `ch4-unconstrained-quadratic-cases`; QC-QUBO against
+  QP-QUBO in `fig3-quantum-solver-is-simulated-annealing`). They go to the
+  team lead (q14).
+- **The decided rows, 2026-12-08** (q7, q8 and q14 = a):
+  `sprint20_f157_requotes.py decided`, every check before any write, a
+  trial on a copy, then live after a verified backup
+  (`evidence-20261208T193842728199-...db`); 32 written, 1 already as
+  wanted; a second apply wrote nothing. 33 rows in all:
+  - q7: the 6 values that said more than their papers take their cut
+    values, with the passages that hold them.
+  - q8: the 12 controls F146's audit wrongly called "held": 11 requoted,
+    `cerezo25-no-data-generated` cut to "The authors state that no data
+    was generated."
+  - q14: the 17 read again (run s001, one Sonnet 5.5 reader, no hidden
+    controls; the coordinator checked all 17): 14 requoted; 1 cut,
+    `fig3-quantum-solver-is-simulated-annealing`, to the paper's own
+    "QC-QUBO" sentence (the reader's cut added "probably meaning
+    QP-QUBO", a guess the paper does not make, and the coordinator took
+    it out); 2 found held by their stored quotes and not written
+    (`angle-dense-local-attack-orthogonalises`, where the paper says
+    Theorem 1 does not hold for angle and dense encoding, and
+    `chen2023-software-simulation`, an absence no quote can hold).
+  - Two text-layer cautions for the team lead. In
+    `ch4-unconstrained-quadratic-cases` the text layer lost a "not in"
+    sign, so a stored quote reads "q in R(P) ... no solution" where the
+    printed book has q not in R(P). In `cao26-appendix-b-assumptions`
+    the text layer drops the Greek letters, so "a positive constant"
+    rests on the 1/(2 mu) form of Eq. (B3), not on words.
+  - One cut needed the coordinator's quotes:
+    `f114-calibrated-plugin-misses-known-ceiling`, a Phase 2 document,
+    whose stored quotes were checked in Sprints 12 and 13 with the
+    markdown bold taken out, which the raw text no longer matches. Its
+    quotes are now its cut basis alone, copied from the raw text; the
+    file is unchanged since its pinned commit (`git diff 9cbe5ba HEAD`
+    empty).
+  - The guard on older appliers holds: the F114 applier's dry run after
+    the write keeps 576 rows "by a later decision" (559 before) and
+    writes nothing.
+  - **Their re-check** (F146's audit prompt, run c004, 33 rows with 3
+    controls, all 3 right): 30 held, 3 held in part. Each of the 3
+    rests on a symbol the text layer drops, so no quote can hold it:
+    the lost "not in" of `ch4-unconstrained-quadratic-cases`, the lost
+    square root of `ortiz-2design-visible-observables-near-maximally-mixed`
+    (the s001 reader saw it in the page image), and the condition of
+    `gqa-local-decoupling-condition`, written in symbols. Quotes cannot
+    fix these; they are F157's text-layer cases, for a reader with the
+    page image.
+- **Readers' tool slips**: the r015 and r018 readers first wrote with the
+  Edit tool and then rewrote the whole file with Write; the r012 reader
+  ran `sed -i` on a scratch script and the hook blocked it. No result
+  file was changed by either slip.
+
+## 88. F154: a meaning-based pair screen, measured (Sprint 20 Task E)
+
+Every count is a snapshot as of 2026-12-04.
+`scripts/sprint20_f154_screen.py` embeds, measures recall and draws
+precision samples. It runs with the venv at
+`D:\Data\Harold\EvidenceBasedDB\work\f154\venv` (fastembed 0.9.1, numpy
+2.5.5, Python 3.12.10); its outputs are kept there, outside git.
+
+- **The vectors**: the value of each of the 43,404 assertions, embedded
+  with `BAAI/bge-small-en-v1.5` on the CPU (no API spend). Stored in
+  `vectors.npy` with `vectors.json`: the model, the resolver, the source,
+  a SHA-256 over every id and value, and the date. `embed` computes them
+  again only when that fingerprint changes, and `recall` refuses stale
+  vectors (ADR-0004 A11).
+- **Recall** on the store's 24 judged relations between extracted
+  assertions of two papers (`f146_checks.known_pairs`): 5 of 24 at each
+  assertion's nearest neighbor from another paper, 12 of 24 in its
+  nearest 50. With only assertions that share a context compared (the
+  Sprint 18 rule), 3 of 24 and 15 of 24. Sprint 18's word-overlap
+  screen found 0.
+- **The cost** is the limit. The nearest neighbors alone give 39,349
+  distinct pairs to judge; Sprint 18's map judged 490. At a cosine of
+  0.9 or more there are 1,694 pairs (116 at 0.95), and they hold only 2
+  of the 24 known relations, both Dirac-3 against Dirac-3S (one vendor
+  under two records). The other known relations sit at cosines of 0.56
+  to 0.76, among more than a million pairs: they link related claims on
+  one topic, not restatements.
+- **Precision**, the coordinator's reading of 30 pairs drawn by a fixed
+  rule (`sample`): at the nearest neighbor 7 of 30 related; at a cosine
+  of 0.9 or more 19 of 30, about 8 of them from independent papers.
+- **No map has run.** Whether one runs, and at what size, is q6 in
+  `docs/sprints/SPRINT_20_DECISIONS.md`. No grade changes before the
+  ADR-0004 amendment the card names.

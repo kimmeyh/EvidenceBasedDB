@@ -43,6 +43,29 @@ def test_a_part_names_its_group_and_record_and_a_whole_group_is_no_part(tmp_path
     assert parts_mod.parts_of("g1", got) == {"a", "b"}
 
 
+def test_a_second_read_is_a_part_and_takes_nothing_out_of_the_group_read_first(tmp_path):
+    """Sprint 20 Task A (INTAKE_WORKFLOW.md section 86): g848 was read and applied whole in Sprint 19; its page is read
+    again as g848-r1. If parts_of took the record out of g848, a re-apply of g848 would refuse its own reader file.
+    Proven red 2026-12-04: with `parts_of` no longer skipping second reads (INJECTED), it returned {"p"} for g848."""
+    rankings, ledger = _files(tmp_path, [{"record_id": "p", "group": "g848", "brief": "g848-r1",
+                                          "second_read_of": "g848"}],
+                              groups={"g848": {"records": [{"record_id": "p"}]}})
+    table = parts_mod.parts(rankings, ledger)
+    assert table == {"g848-r1": ("g848", ["p"])}
+    second = parts_mod.second_reads(rankings)
+    assert second == {"g848-r1"}
+    assert parts_mod.parts_of("g848", table, second) == set()
+
+
+def test_the_sprint_20_selection_marks_each_second_read():
+    """The committed selection: each brief that reads a group already read under its own name is marked, and every
+    QCi page Sprint 19 read in part is one of them."""
+    sel = json.loads((ROOT / "manifests" / "sprint20_reading_selection.json").read_text(encoding="utf-8"))["selected"]
+    marked = {x["brief"]: x["second_read_of"] for x in sel if x.get("second_read_of")}
+    assert marked == {"g848-r1": "g848", "g851-r1": "g851", "g854-r1": "g854", "g860-r1": "g860"}
+    assert len(sel) == 61 and sel[-1]["record_id"] == "mancilla-2026-bar-quantum-credit-models-substack"
+
+
 def test_a_part_whose_record_is_not_its_groups_is_refused(tmp_path):
     """Proven red 2026-11-28: with the ledger-membership check removed (INJECTED), parts() returned the stray part."""
     rankings, ledger = _files(tmp_path, [{"record_id": "z", "group": "g1", "brief": "g1-r1"}])

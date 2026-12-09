@@ -1,0 +1,85 @@
+{
+ "group": "g222-r1",
+ "reviewed_on": "2026-12-04",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "oliviero-def-stabilizer-2-renyi-entropy": [
+   "definition",
+   "Introduction, p.1, Eq. (1): the paper defines M2 with W(psi) = tr(Q psi^4) and S2 = -log2 tr psi^2, d = 2^n. Restated in Methods p.7 and Supplementary Note 1 p.12. The value says only what the passage says."
+  ],
+  "oliviero-protocol-random-local-cliffords-four-copies": [
+   "setup",
+   "Results, The protocol, p.2: the paper states the protocol draws a string of random one-qubit Cliffords and applies it to four copies, and that it extracts correlations between the copies. Methods p.7 (steps I to III) agrees. It is the paper's own protocol, not a result."
+  ],
+  "oliviero-t-doped-clifford-circuit-model": [
+   "setup",
+   "Results, The protocol, p.3: the paper states it adopts the t-doped Clifford circuit model (Clifford block with t injected non-Clifford gates). Its own circuit model."
+  ],
+  "oliviero-prepared-states-gamma-t-range": [
+   "setup",
+   "Results, p.4 and Figure 3: the paper states it prepares |Gamma_t^(n)> for t = 1, ..., 2n-1 and that t = n1 + n2 counts T gates (magic seeds). Its own preparation scheme."
+  ],
+  "oliviero-estimator-unbiased-stabilizer-purity": [
+   "proved result",
+   "Methods, Statistical analysis, p.8, Eqs. (12) and (13): the estimator is stated and the unbiasedness proved in the paper, under the iid assumption stated just before it. The key step (local Clifford average of O4 gives Q) follows from Eqs. (8) to (11), p.8, and I checked that the Pauli twirl of o4 = 1/4 + 3/4 Z^4 gives Q1. No outside theorem is used."
+  ],
+  "oliviero-estimator-iid-assumption": [
+   "setup",
+   "Methods, Statistical analysis, p.8: the paper states the assumption verbatim. It is its own statistical assumption."
+  ],
+  "oliviero-accuracy-guarantee-crude-bounds": [
+   "stated limit",
+   "Methods, Experimental protocol, p.9: the authors state that the O(eps^-2 d^2) guarantee comes from crude bounds, so real resource needs may be lower. It is a caveat about their own bound. The result_type 'measured' is wrong: it should be 'theoretical' (it concerns the analytic bound)."
+  ],
+  "oliviero-optimal-nu-nm-grid-search": [
+   "setup",
+   "Methods, Experimental protocol, p.9: the paper states its numerical procedure (10 x 10 grid, 100 simulations, N_U = 8 to 1024, N_M = 32 to 1024 log-spaced, for the two extreme states). It later uses a linear grid for the other states (p.10); the value covers the preliminary grid only, as worded."
+  ],
+  "oliviero-optimal-nu-nm-thresholds-12-percent": [
+   "setup",
+   "Methods p.9 to p.10: conditions (i) delta < 12% and (ii) |P - 1| < 12%, then pick the pair minimizing N_U N_M. Setup as the paper states it. Note delta is defined in Eq. (19) relative to the average over realizations; Results p.3 words it as relative to the theoretical value. The value follows Methods."
+  ],
+  "oliviero-noise-model-phase-flip-channel": [
+   "setup",
+   "Results Eq. (3), p.6 and Supplementary Note 2 B Eq. (17), p.15: the paper states its ansatz channel (phase flip Z_i on qubit i with probability (1-p)/n, p state-dependent). Its own noise model."
+  ],
+  "oliviero-noise-model-gate-imperfection-phase": [
+   "setup",
+   "Results p.6 and Supplementary Note 2 B Eq. (18), pp.15-16: the paper states its model of gate imperfection as c_i -> c_i P_eps c_i, and that p and epsilon are the two free parameters, estimated from data (Supplementary Note 2). Its own model."
+  ],
+  "oliviero-epsilon-from-zero-state-purity": [
+   "setup",
+   "Supplementary Note 2 B, p.17: the paper states that epsilon is estimated once and for all from data for the input state |0>^n, which needs no state preparation, per its noise model. It is a procedure the paper uses. Caveat: Results p.6 says 'by measuring the purity of the initial state', while Supplementary Note 2 (Eqs. 40 to 46) gets the readout parameter q from the purity and epsilon from the stabilizer purity. The value says only 'from experimental data for the all-zeros input state', which both support."
+  ],
+  "oliviero-experimental-errors-standard-error": [
+   "setup",
+   "Methods, Experimental protocol, p.10 and Supplementary Note 4, Eqs. (95) and (96), pp.24-25: the errors are the standard error of the average over the N_U sampled local Cliffords. Its own error-bar method."
+  ],
+  "oliviero-magic-protocol-demonstrated-ibm-falcon": [
+   "setup",
+   "Abstract p.1 and Results p.2: the paper states it proposes and experimentally demonstrates the protocol, and names the devices (ibmq_quito, 5 qubits; ibmq_casablanca, 7 qubits, both IBM Quantum Falcon). Supplementary Tables III to V give the data for both. The value states the protocol and devices, which are the paper's setup."
+  ]
+ },
+ "theory_low": {
+  "oliviero-excess-magic-distinguish-random-hard": "Introduction p.1 claims a proof; Supplementary Note 1 pp.12-13 gives only Eq. (6), a Markov bound on a Pauli expectation sampled from Xi_psi, then says 'intuitively' and 'simple fact' to reach 'exponentially difficult to distinguish from a random state'. The link from the Pauli-expectation bound to the distinguishing task is an interpretation, not a stated and proved theorem. Only the Markov bound is derived.",
+  "oliviero-extensive-magic-small-pauli-expectation": "Supplementary Note 1, p.13: a two-line derivation from Eq. (6) (Markov plus Jensen), not a stated theorem; the closing sentence calls it a 'simple fact'. The value drops the condition that P is sampled from the distribution Xi_psi, and 'overwhelming' is given only as an asymptotic ~ 1 - 2^(-alpha n/4). An informal bound, not a proved result.",
+  "oliviero-pauli-expectation-lower-bound-eq7": "Eq. (7) is stated for pure states and proved in Supplementary Note 3 A, pp.19 (Eqs. 47 to 53). But the proof uses the lower bound W(psi) >= 2/(d(d-1)) taken from Ref. [1] (Leone, Oliviero, Hamma, PRL 128, 050402) at Eq. (52) ('see [1]'). A proof that rests on a specific other paper's result is LOW by the rule. Cited result: W(psi) >= 2/(d(d-1)) from [1].",
+  "oliviero-single-qubit-m2-extremes": "Results, Measuring magic, p.3: the closed form M2(|P_theta>) and its extremes are stated, not derived. I checked that 1 - log2(3/2) at pi/4 and 0 at pi/2 follow from the formula (Pauli expectations cos, sin, 0, 1), so the values are right. Still a stated, unproved result, not a definition and not a proved result.",
+  "oliviero-purity-weights-proof-eqs-4-5": "The only quote is 'Let us now prove Eqs. (4) and (5)...', which carries none of the statement. The value goes beyond it: it says the probabilities are 'measured', while Eqs. (4) and (5), p.7, use the ideal probabilities Pr(psi_C|s) summed over all 24^n local Cliffords. The proof is in the paper (Eqs. 8 to 11, p.8) and a fresh quote of Eqs. (4), (5), (11) with the ideal-probability condition might be HIGH on proved result.",
+  "oliviero-variance-bound-stabilizer-purity": "The value states no bound; the quotes are a pointer ('lengthy algebra') and a use of Bernstein. The proof in Supplementary Note 3 B, pp.19-22 (Eqs. 54 to 71) is sketchy: the combinatorial coefficients in Eq. (69) (192, 6792, 5056, 8179, 128) are given without derivation, and some steps rest on the cited bound tr(Q psi) <= 1/d from [1]. Not a clean proved result.",
+  "oliviero-stabilizer-purity-resources-eps-minus-2": "Methods p.9 (checked on the page image: O(eps^-2) with N_M = O(sqrt d)). The scaling is argued from the asymptotic 'regime of interest' variance form with unspecified constants c1, c2 and Bernstein's inequality. An informal scaling argument, not a proved result.",
+  "oliviero-variance-regime-large-d-nm": "Methods p.9: 'In the regime of interest, i.e. d >> 1 and N_M >> 1 the variance scales like ...'. The page image shows d >> 1 and N_M >> 1. It is a regime condition on an approximate scaling (with the symbol 'approximately less than' and unspecified constants), part of the informal resource argument. Not a definition, setup or proved result.",
+  "oliviero-faithful-measurement-needs-exponentially-small-error": "Methods p.9: an inference by the authors from the range d^-2 <= W <= d^-1 (a bound cited from [1], not proved here) that the error must be about d^-1. A claim and interpretation, not a proved result.",
+  "oliviero-purity-estimation-cost-eps-minus-2": "Methods p.9 (page image confirms O(eps^-2 sqrt(d^3))): follows from Var = O(d/N_U) for N_M = O(sqrt d) in Supplementary Note 3 C, pp.22-24. The variance bound there (Eqs. 72 to 94) is given with unexplained counts and a bound by 'inspection'. An informal scaling, not a clean proof.",
+  "oliviero-total-resources-eps-minus-2-d-squared": "Methods Eq. (17), p.9; Results p.3 says 'we prove'. Eq. (17) is obtained by combining the informal scalings above (replace eps by eps/d) in the 'regime of interest', with constants and failure probability left implicit. Its basis is the unproved-in-detail variance bounds, not a stated and proved theorem.",
+  "oliviero-haar-average-magic-shift-robust": "Results p.4 and Supplementary Note 2 A, pp.14-15: the result is delta M = O(S2(q)) obtained by averaging each term in the log separately, dropping 'the O(1) factor' and using typicality from [1]. An approximate, authors' derivation; the text itself says it is 'inspired by experimental results'. Not a proved result.",
+  "oliviero-purity-protected-from-gate-imperfection": "Results p.6; Supplementary Note 2 B, Eqs. (27) and (28), pp.16-17. The argument uses the fact that the Clifford group is a unitary 3-design (cited to Scott, Webb, Zhu [12-14]) and Haar-measure invariance (cited to Collins [15, 16]), plus the P_eps-doped Clifford average from [10, 11]. It is a short derivation relying on cited results. Cited results used: the Clifford 3-design property [12-14]."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "result_type_fix": {
+  "oliviero-accuracy-guarantee-crude-bounds": "theoretical"
+ }
+}

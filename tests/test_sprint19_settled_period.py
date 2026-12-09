@@ -25,7 +25,9 @@ def test_no_stored_reason_runs_not_upgraded_into_a_grade_note(live_conn):
     assert s.missing(live_conn) == []
     joined = live_conn.execute("SELECT count(*) FROM records WHERE instr(certainty_reasons, ?) > 0",
                                (s.JOINED,)).fetchone()[0]
-    assert joined == 41
+    # 41 at the fix (2026-11-30); each later team-lead grade adds one, written with the period (53 after Sprint 20's
+    # q10 and q12, 2026-12-08), so the count only grows. missing() above is the guard.
+    assert joined >= 41
 
 
 def test_the_note_is_format_only():
