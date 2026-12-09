@@ -801,6 +801,9 @@ and in git. Remaining items below.
   runs, its pairs checked by `f146_checks.py`, and any upgrade written
   through `sync_decided_assertion` with a verified backup.
 - Depends on: nothing.
+- **Closed as measured, 2026-12-08** (Sprint 20 q6 = b): recall, cost and
+  precision are in `docs/INTAKE_WORKFLOW.md` section 88; no map ran. The
+  follow-ups are F165 (a reranker) and F166 (the map, sized by F165).
 
 **F156. A resolver for the values read from code: the 2 Cyc HIGH items computed from their sources, not stored (~120m) Priority 40** (NEW 2026-11-28, Sprint 19 q8 = a, taken as recommended under the team lead's "do as recommended"; confirmed by the team lead 2026-11-29, "q8. a")
 - Phase: Platform
@@ -1042,6 +1045,47 @@ and in git. Remaining items below.
   until the team lead removes it.
 - Depends on: nothing. Risk: a package with no 3.14 wheel (checked in
   step 1 before anything is installed).
+
+**F165. Rerank each assertion's nearest 20 with a local cross-encoder, and measure it on the 24 known relations and a judged sample, before any agreement map (~240m) Priority 30** (NEW 2026-12-08, Sprint 20 q6 = b, team lead: "b for next sprint"; the order with F166 is q15, taken as recommended)
+- Phase: Reading (cross-paper analysis)
+- Value: F154's meaning screen finds 5 of the 24 known relations at each
+  assertion's nearest neighbor but 11 of 24 in its nearest 20; a stronger
+  judge over those 20 may lift them to the top, so the map judges the
+  pairs most likely to be related.
+- Platform: `scripts/sprint20_f154_screen.py` (its `embed`, `recall`,
+  `sample`), the venv at `D:\Data\Harold\EvidenceBasedDB\work\f154\venv`
+  (fastembed's `TextCrossEncoder`), `scripts/f146_checks.py map` for the
+  judged sample. No API spend.
+- Snapshot as of 2026-12-08 (`docs/sprints/SPRINT_20_DECISIONS.md` q15):
+  the nearest 20 are 752,010 pairs, 11 of 24 known relations (13 of 24
+  with only pairs that share a context). A 2,000-pair spike on the CPU:
+  `Xenova/ms-marco-MiniLM-L-6-v2` 103 pairs a second (about 2.0 h for
+  all), `BAAI/bge-reranker-base` 16 a second (about 12.7 h). Speed only.
+- How: embed again first (the vectors are stale since the Sprint 20 apply,
+  and `recall` refuses them); rerank the nearest 20; measure recall on
+  the 24 at the reranked top 1, 2, 3 and 5 and at score thresholds; judge
+  a sample of about 300 reranked pairs in 3 map runs (with controls) for
+  precision; record each count as a snapshot with its date.
+- Acceptance: recall and precision recorded by threshold, with 95%
+  intervals; a forecast for F166 (pairs, runs, subagent hours) at the
+  threshold proposed; the vectors and scores stored with their resolver,
+  source, fingerprint and date (ADR-0004 A11).
+- Depends on: nothing.
+
+**F166. The agreement map on the pairs F165 keeps (~60m of coordinator checking per 10 runs; the number of runs is set by F165) Priority 40** (NEW 2026-12-08, Sprint 20 q6, team lead: "also card c"; made to depend on F165 by q15, taken as recommended)
+- Phase: Reading (cross-paper analysis)
+- Value: agreement and conflict between papers that word one finding
+  differently, judged by subagents, with the q12 rule's upgrades
+  (Sprint 18: LOW to MODERATE, MODERATE to HIGH, for an independent
+  "supports" pair where each side rests on an experiment or a proof).
+- Platform: `scripts/f146_checks.py map`, `check`; Sonnet 5.5 subagents.
+- Size: set from F165's measured threshold, and decided by the team lead
+  before any run. Not stated here: without F165, the full nearest-neighbor
+  set is 39,349 pairs (about 394 runs, about 28 subagent hours, q6).
+- Acceptance: every run checked by `f146_checks.py check`, controls
+  right; any upgrade only after the ADR-0004 amendment F154's card names,
+  written through `sync_decided_assertion` with a verified backup.
+- Depends on: F165.
 
 ## Design documents governing this repository
 

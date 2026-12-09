@@ -131,7 +131,10 @@ REQUOTE: dict[str, str] = {}  # a confirmed stored assertion rebuilt from the re
 # decision at Sprint 8 Manual Validation (Q7)"; scripts/sprint15_mv_decisions.py); apply_changes keeps such a grade
 TEAM_LEAD_GRADE = "the team lead's decision at"
 NOT_IN_PAPER: dict[str, str] = {}  # the coordinator's decision on a stored claim the paper does not hold
-VENDOR_DESCRIPTIONS: set[str] = set()
+# id -> why: a vendor's description of its own product, MODERATE by store.grading's vendor rule, not a result. Filled
+# from a review's "vendor_description" table (Sprint 20 q12 = b, team lead 2026-12-08: two QCi package descriptions a
+# reviewer had ruled LOW stay at their stored MODERATE).
+VENDOR_DESCRIPTIONS: dict[str, str] = {}
 FIELD_STATEMENTS: set[str] = set()
 
 THEORY_LOW: dict[str, str] = {}  # a theoretical result kept LOW, with its cause
@@ -180,7 +183,7 @@ _TABLES = {"quote_edits": QUOTE_EDITS, "extra_quotes": EXTRA_QUOTES, "value_repl
            "requote": REQUOTE, "not_in_paper": NOT_IN_PAPER, "theory_low": THEORY_LOW,
            "measured_despite": MEASURED_DESPITE, "result_type_fix": RESULT_TYPE_FIX, "extent_fix": EXTENT_FIX,
            "id_fix": ID_FIX, "reenter": REENTER, "anchor_fix_on": ANCHOR_FIX_ON, "settled": SETTLED,
-           "claim_type_fix": CLAIM_TYPE_FIX}
+           "claim_type_fix": CLAIM_TYPE_FIX, "vendor_description": VENDOR_DESCRIPTIONS}
 RESULT_TYPES = {"measured": "measured result", "claim": "authors' claim", "cited": "cited claim",
                 "field": "field statement", "setup": "authors' claim"}
 

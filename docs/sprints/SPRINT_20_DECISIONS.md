@@ -338,6 +338,15 @@ The rules:
     - Pro: the widest coverage the screen gives.
     - Con: about 28 subagent hours for about 23% related pairs and 5 of
       24 known relations.
+- **Answer** (team lead, 2026-12-08): "b for next sprint also card c - can
+  c be reduced if b runs first? or should we run b and c or should we run c
+  first, then determine a follow-up to replace b?" The question is q15.
+- Changed since asked (2026-12-08): option b says the nearest 20 hold 12
+  of the 24 known relations. From the saved 2026-12-04 neighbor lists
+  (before the F114 apply), the nearest 20 hold 11 of 24 (752,010 pairs),
+  and the nearest 50 hold 12 of 24; with only assertions sharing a context,
+  the nearest 20 hold 13 of 24 (745,070 pairs). The vectors are stale since
+  the apply, so the next run embeds again first.
 
 ## q7. The 6 F157 values that say more than their papers
 - Asked: 2026-12-04 (Sprint 20 Task D, after the batch of 470 was applied)
@@ -388,6 +397,7 @@ The rules:
   - **c.** Leave the 6 as they are and track them.
     - Pro: no effort now.
     - Con: 6 HIGH values stay unsupported in part.
+- **Answer** (team lead, 2026-12-08): "a"
 
 ## q8. The 12 F157 control assertions whose audit answer was wrong
 - Asked: 2026-12-04 (Sprint 20 Task D)
@@ -430,6 +440,7 @@ The rules:
   - **c.** Leave them as they are.
     - Pro: no effort.
     - Con: the same as b, with no card.
+- **Answer** (team lead, 2026-12-08): "a"
 
 ## q9. Whether a paper's list of open problems in its field is HIGH or LOW
 - Asked: 2026-12-04 (Sprint 20 Task A, F114 sign-off)
@@ -458,6 +469,11 @@ The rules:
     - Pro: those facts are HIGH.
     - Con: almost any sentence can be made HIGH by wording it as "the
       authors state"; about 60m of rework.
+- **Answer** (team lead, 2026-12-08): "s"
+- Applied as recommended (2026-12-08, under "do as recommended"): "s" is
+  not an option; it is read as "a", the key beside it and the
+  Recommendation. Option a changes nothing (the rule stays), so one letter
+  overrides it.
 
 ## q10. 10 stored HIGH assertions that F114's reviewers would regrade LOW
 - Asked: 2026-12-04 (Sprint 20 Task A, F114 sign-off)
@@ -512,6 +528,9 @@ The rules:
   - **c.** Decide each one in a later message.
     - Pro: a decision on each.
     - Con: 10 more answers before the apply.
+- **Answer** (team lead, 2026-12-08): "regrade all of them MODERATE". Each
+  of the 10 is set MODERATE, its stored value and quotes kept, with the
+  reviewer's reason and the decision in its stored reason.
 
 ## q11. 2 stored HIGH assertions whose values hold one strong and one weak claim
 - Asked: 2026-12-04 (Sprint 20 Task A, F114 sign-off)
@@ -546,6 +565,9 @@ The rules:
   - **b.** Regrade each whole value LOW.
     - Pro: no new assertions.
     - Con: the HIGH scope fact is recorded as LOW.
+- **Answer** (team lead, 2026-12-08): "a". The new LOW assertions are
+  `gqml-tools-broader-applicability-claim` and
+  `dirac1-gp-networkx-plotting-claim`.
 
 ## q12. 4 stored MODERATE assertions that F114's reviewers would regrade LOW
 - Asked: 2026-12-04 (Sprint 20 Task A, F114 sign-off)
@@ -577,6 +599,13 @@ The rules:
   - **b.** Keep each at MODERATE, with its corrected value.
     - Pro: no grade change.
     - Con: two vendor descriptions stay above the vendor rule.
+- **Answer** (team lead, 2026-12-08): "b"
+- Changed since asked (2026-12-08): the Con above was wrong. store.grading
+  holds a vendor's description of its own product at MODERATE ("Not
+  upgraded: a description of the product, not a result"), and that is the
+  stored reason of both QCi packages. The reviewer's LOW ruling missed that
+  rule. The two are kept MODERATE through it (sign-off
+  `vendor_description`), not above it.
 
 ## q13. 1 stored MODERATE assertion that its reviewer would regrade HIGH
 - Asked: 2026-12-04 (Sprint 20 Task A, F114 sign-off)
@@ -604,6 +633,7 @@ The rules:
   - **b.** Keep it MODERATE, with the corrected value.
     - Pro: no grade change.
     - Con: a derived construction stays below HIGH.
+- **Answer** (team lead, 2026-12-08): "a"
 
 ## q14. The 17 F157 requotes that F146's re-check still calls "held in part"
 - Asked: 2026-12-04 (Sprint 20 Task D, the planned re-check)
@@ -644,3 +674,140 @@ The rules:
   - **b.** Add the 17 to F157's next batch.
     - Pro: no work now.
     - Con: 17 HIGHs stay part held until then.
+- **Answer** (team lead, 2026-12-08): "a"
+
+## q15. In which order F154's two follow-ups run: the reranker (q6 b) and the full map (q6 c)
+- Asked: 2026-12-08 (Sprint 20 Task E, the team lead's question on q6:
+  "can c be reduced if b runs first? or should we run b and c or should we
+  run c first, then determine a follow-up to replace b?")
+- What it is: q6 = b carded a reranker for next sprint, and the team lead
+  asked to card c (the map on all 39,349 nearest-neighbor pairs) too. This
+  is the order of the two, and whether b's result sizes c.
+- What it prevents and/or catches: it prevents about 28 subagent hours
+  spent judging pairs that the reranker would then discard or replace.
+- Prevention or control: prevention.
+- Long-term value: the map judges the pairs most likely to be related, and
+  its size is set by a measure, not a guess.
+- Evidence: from the saved 2026-12-04 neighbor lists
+  (`D:\Data\Harold\EvidenceBasedDB\work\f154\near.json`), computed
+  2026-12-08:
+  - c's 39,349 pairs are each assertion's single nearest neighbor. They
+    hold 5 of the 24 known relations. They are a subset of b's
+    candidates.
+  - b reranks each assertion's nearest 20: 752,010 pairs that hold 11 of
+    the 24 (13 of 24 with only pairs that share a context).
+  - A timing spike on 2,000 of those pairs, on this computer's CPU, with
+    no store write: `Xenova/ms-marco-MiniLM-L-6-v2` scored 103 pairs a
+    second (about 2.0 hours for all 752,010); `BAAI/bge-reranker-base`
+    scored 16 a second (about 12.7 hours). Speed only; neither one's
+    quality is measured yet.
+  - c, if it runs at its full size: about 394 runs, about 28 subagent
+    hours and about 50 million subagent tokens (q6).
+- Extends: F154, q6, F146's map.
+- Effort: a. b next sprint as carded, about 3 to 4 hours with the
+  reranker's CPU time and a judged sample of about 300 pairs (3 map runs);
+  c's size is set after. b. b as in a, plus c at 39,349 pairs, about 28
+  subagent hours more. c. about 28 subagent hours first, then b redesigned.
+- Options:
+  - **a. (Recommendation)** b first; c is carded to depend on b. b reranks
+    each assertion's nearest 20 on the CPU, and a judged sample of about
+    300 pairs measures its precision. c then runs only on the pairs above
+    the threshold b measures, and its size and go-ahead are decided from
+    b's numbers.
+    - Pro: c is cut by b's measured threshold, not by a guess; no
+      subagent hours spent on c's top-1 set, which holds 5 of the 24.
+    - Con: c's size is unknown until b runs; if b keeps the top pair of
+      every assertion, c is still about 39,000 pairs.
+  - **b.** Run b and c side by side, c at its full 39,349 pairs.
+    - Pro: the widest map results soonest.
+    - Con: about 28 subagent hours on a set that b's candidates already
+      contain and rank again.
+  - **c.** c first, at its full size; use its about 9,000 related pairs as
+    labels to design what replaces b.
+    - Pro: a large labeled set instead of 24 known relations.
+    - Con: about 28 subagent hours to get labels that a sample of about
+      300 pairs gives for about 3 runs; it judges the screen that misses
+      19 of the 24.
+- Applied as recommended (2026-12-08, under "do as recommended"): cards
+  F165 (b) and F166 (c, depends on F165) are written in
+  `docs/ALL_SPRINTS_MASTER_PLAN.md`. One letter overrides it.
+
+## q16. Whether to add rules to the "protect-main-and-develop" GitHub ruleset
+- Asked: 2026-12-08 (the team lead's question: "I added a github ruleset to
+  the repository. Does it make sense? Would you recommend changes?")
+- What it is: the ruleset (active, no bypass) covers the default branch,
+  `main` and `develop` (the default branch is `develop`, so it is named
+  twice, which does no harm). It blocks deleting the branch and force
+  pushes. It does not block a direct push, and it does not need CI to pass
+  before a merge.
+- What it prevents and/or catches: with a pull request required, no
+  commit reaches `develop` or `main` except through a pull request; with
+  the CI check required, a red CI cannot be merged.
+- Prevention or control: prevention.
+- Long-term value: the sprint workflow (feature branch, pull request to
+  `develop`, then `develop` to `main`) is enforced by GitHub, not only by
+  the docs.
+- Evidence: `gh api repos/kimmeyh/EvidenceBasedDB/rulesets/29062341`, read
+  2026-12-08: rules "deletion" and "non_fast_forward", bypass list empty.
+  CI (`.github/workflows/ci.yml`) runs only on pull requests to `develop`
+  (the team lead's rule, 2026-10-13), and its check is named "test".
+  Things a ruleset cannot do here:
+  - Required approvals must stay 0. GitHub does not let an author approve
+    their own pull request, so 1 approval would block every merge.
+  - A required CI check on `main` would block every `develop` to `main`
+    pull request, because CI never runs on those.
+  - "Claude never merges" cannot be enforced by a ruleset, because Claude
+    uses the team lead's own GitHub login.
+- Extends: CLAUDE.md standing rules (all merges are the team lead's);
+  `.github/workflows/ci.yml`.
+- Effort: a. about 5m in the GitHub settings, by the team lead. b. about
+  3m. c. none.
+- Options:
+  - **a. (Recommendation)** Keep the ruleset. Add "Require a pull request
+    before merging" with 0 required approvals. Add a second ruleset for
+    `develop` only, with "Require status checks to pass" naming "test".
+    - Pro: no direct pushes to either branch; a red CI on a sprint pull
+      request cannot be merged.
+    - Con: an urgent one-line fix also needs a pull request and a green
+      CI (add "Repository admin" to the bypass list if you want an
+      override).
+  - **b.** Keep the ruleset and add only "Require a pull request before
+    merging", 0 approvals.
+    - Pro: no direct pushes; nothing depends on CI.
+    - Con: a red CI can still be merged.
+  - **c.** Keep it as it is.
+    - Pro: no change.
+    - Con: a direct push to `develop` or `main` is still allowed.
+
+## q17. The repository is public, but CLAUDE.md and ADR-0005 say it is private
+- Asked: 2026-12-08 (found while reading the ruleset for q16)
+- What it is: GitHub reports `kimmeyh/EvidenceBasedDB` as public. Its
+  events show it was made public on 2026-09-15. CLAUDE.md says "It is
+  private", and ADR-0005 says "private for now" and makes section 5's
+  inline-citation rule a hard constraint "while that repository is
+  private".
+- What it prevents and/or catches: it prevents the docs stating a
+  visibility the repository does not have, and a session acting on it.
+- Prevention or control: control.
+- Long-term value: the docs match the repository; any later change of
+  visibility is a recorded decision.
+- Evidence: `gh api repos/kimmeyh/EvidenceBasedDB` read 2026-12-08:
+  `"visibility": "public"`; the repository's events list one
+  "PublicEvent", 2026-09-15T02:46:44Z. No PDF is in git (ADR-0005 section
+  3, guarded by tests); the store is outside git.
+- Extends: ADR-0005 (dated amendments only), CLAUDE.md.
+- Effort: a. about 20m: a dated ADR-0005 amendment and the CLAUDE.md
+  line. b. about 5m in the GitHub settings by the team lead; I have not
+  checked whether this account's plan enforces rulesets on a private
+  repository, so the ruleset of q16 may stop working.
+- Options:
+  - **a. (Recommendation)** Keep it public and record it: a dated
+    ADR-0005 amendment and a corrected CLAUDE.md line. The inline-citation
+    rule stays.
+    - Pro: the docs match what has been true since 2026-09-15; the
+      ruleset keeps working.
+    - Con: everything in git stays readable by anyone.
+  - **b.** Make it private again, as the docs say.
+    - Pro: the docs are right again with no amendment.
+    - Con: rulesets on a private repository may need a paid plan
+      (not checked).

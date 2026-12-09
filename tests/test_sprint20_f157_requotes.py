@@ -96,3 +96,23 @@ def test_a_short_item_without_quotes_and_a_wrong_control_are_named(conn):
                         {"c1": "value says more than the source"}, {})
     assert any(p.startswith("a1: 'quotes too short' needs source_quotes") for p in got), got
     assert any(p.startswith("control c1") for p in got), got
+
+
+def test_a_decided_cut_writes_the_narrower_value_and_its_basis_and_refuses_a_value_that_moved(conn):
+    """The team lead's q7, q8 and q14 = a (2026-12-08): a "value says more" item takes its cut value, with its cut
+    basis added as quotes, checked by require_verbatim against the cut value; a cut whose basis does not hold its
+    number, a value changed since the reader saw it, and a result neither requoted nor cut are refused. Proven red
+    2026-12-08: with the cut's value left as stored (INJECTED, `a.value = ...` removed), the written value was the
+    stored one and the first assertion failed."""
+    item = {"id": "a1", "value": VALUE, "file": "paper.pdf"}
+    cut = {"class": f157.MORE, "why": "w", "cut_value": "The budget is fixed at 40 hours",
+           "cut_basis": ["The budget is fixed at 40 hours"]}
+    a, _, fields = f157.decided_one(conn, item, cut, {})
+    assert a.value == "The budget is fixed at 40 hours" and fields == {"value", "citation_context"}
+    assert a.citation_context.endswith('"The budget is fixed at 40 hours" (p.3)')
+    with pytest.raises(ValueError):
+        f157.decided_one(conn, item, {**cut, "cut_value": "The budget is fixed at 50 hours"}, {})
+    with pytest.raises(ValueError, match="changed in the store"):
+        f157.decided_one(conn, {**item, "value": "older"}, cut, {})
+    with pytest.raises(ValueError, match="neither requoted nor cut"):
+        f157.decided_one(conn, item, {"class": "quotes hold it", "why": "w"}, {})

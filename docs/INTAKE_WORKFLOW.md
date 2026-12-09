@@ -12,13 +12,13 @@ typed; `tests/test_doc_counts.py` fails when it no longer matches the store.
 The counts in the dated sections below are snapshots as of their own dates.
 
 <!-- doc_counts: begin (written by scripts/doc_counts.py; do not edit by hand) -->
-Counts from the store as of 2026-12-04, printed by `scripts/doc_counts.py` (never typed):
+Counts from the store as of 2026-12-08, printed by `scripts/doc_counts.py` (never typed):
 
-- Assertions: 46,738 (HIGH 14,178, MODERATE 130, LOW 32,427, VERY-LOW 1, UNGRADED 2).
-- HIGH by the basis it started from: the paper's own setup 4,503; the paper's own definition 3,072; the paper's own stated limit 2,553; the paper's own proved result 1,803; the paper's own scope 1,708; a result proved in the paper 367; other 172.
-- LOW by the basis it started from: an empirical result from one study 9,736; the authors' own claim 9,438; a claim the source cites from other work 6,997; a theoretical result 4,767; vendor primary documentation of its own product 919; a statement about the field 404; the authors' own claim or a claim they cite 126; other 40.
+- Assertions: 47,440 (HIGH 14,365, MODERATE 139, LOW 32,933, VERY-LOW 1, UNGRADED 2).
+- HIGH by the basis it started from: the paper's own setup 4,570; the paper's own definition 3,106; the paper's own stated limit 2,582; the paper's own proved result 1,852; the paper's own scope 1,725; a result proved in the paper 358; other 172.
+- LOW by the basis it started from: an empirical result from one study 9,830; the authors' own claim 9,562; a claim the source cites from other work 7,061; a theoretical result 4,890; vendor primary documentation of its own product 1,022; a statement about the field 404; the authors' own claim or a claim they cite 124; other 40.
 - Papers and other sources: 2,375 (read 1,855, seen 520).
-- Ledger groups: 971; with a read file 265; with a review file 247.
+- Ledger groups: 971; with a read file 265; with a review file 252.
 <!-- doc_counts: end -->
 
 ## 1. The one rule
@@ -5345,6 +5345,33 @@ runs.
   (`evidence-20261204T211653584665-...db`); 3,371 quotes checked, 48
   sources read; a second apply wrote nothing. The 13 groups with
   certainty changes are applied after the answers, the same way.
+- **The second apply, 2026-12-08**, after the team lead's answers
+  (`docs/sprints/SPRINT_20_DECISIONS.md` q10 to q13): the 13 groups
+  finalized with the decisions in `escalations\<g>.json`, trial on a copy,
+  then live after a verified backup
+  (`evidence-20261208T185242359128-...db`); 718 quotes checked, 13 sources
+  read; a second apply wrote nothing. The 19 rows decided:
+  - q10, "regrade all of them MODERATE": the 10 stored HIGHs are MODERATE,
+    their values and quotes as stored, the reviewer's reason and the
+    decision in the stored reason.
+  - q11 = a: `gqml-label-invariance-setting` and
+    `dirac1-gp-results-summary` cut to their scope halves, still HIGH; the
+    other halves are 2 new LOW assertions,
+    `gqml-tools-broader-applicability-claim` and
+    `dirac1-gp-networkx-plotting-claim`.
+  - q12 = b: the 4 stay MODERATE. The two QCi package descriptions take
+    store.grading's own MODERATE for a vendor's product description,
+    through a new sign-off table, `vendor_description`; the guard that
+    refuses a team-lead MODERATE on a vendor's claim is unchanged.
+  - q13 = a: `killoran-cvqnn-embeds-classical-network` is HIGH on a
+    proved result, with its corrected value.
+  - Two quote fixes the dry run asked for: an added quote holding Ref.
+    [17] for `ragone-variance-inverse-dla-dimension`, and the scope
+    sentence for `dirac1-gp-results-summary`, whose read entry had none.
+  - g848-r1's reader called the stored "absence" of
+    `dirac1-gp-qubo-not-discussed` a vendor's claim; `f117_review` now
+    takes a claim_type_fix on a row it does not write when the fix is the
+    claim type the store holds.
 - **The gate found three applier defects before the apply**, each fixed
   with a test proven red: the second reads' reviews clashed with their
   parents' ("graded HIGH by two groups", and one assertion built twice);

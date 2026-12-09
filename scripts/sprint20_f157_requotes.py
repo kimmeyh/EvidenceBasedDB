@@ -278,8 +278,136 @@ def apply_(args: list[str]) -> int:
     return 0
 
 
+# The team lead's decisions of 2026-12-08 (docs/sprints/SPRINT_20_DECISIONS.md): q7 = a, the 6 values that say more
+# than their papers take their cut values; q8 = a, the 12 controls the audit wrongly called "held" take their readers'
+# requotes (11) or cut value (1); q14 = a, the 17 the re-check (F146's audit prompt) called "held in part" are read
+# again (run s001) and take its requotes or cut values.
+DECIDED_ON = "2026-12-08"
+Q7 = ("f114-calibrated-plugin-misses-known-ceiling", "gqa-local-decoupling-condition", "gr-sequential-learning-50",
+      "park-qmp-future-work", "qil-small-scale-limit", "uavqd-operator-pool")
+Q8 = ("cha-multiqubit-single-parameter-scaling", "limit-data-and-code-availability",
+      "gpsr-full-reconstruction-2r-plus-1", "bowles-entanglement-test-design", "setup-graphs-and-benchmarks",
+      "hqnn-classical-branch-and-combination", "paoa-markov-flow-formalism", "def-qml-informal",
+      "step-to-solution-definition", "qnn-nonlinearity-obstacle", "ghosh-compute-resources",
+      "cerezo25-no-data-generated")
+Q14_RUN = "s001"
+RECHECK = WORK / "recheck"
+# The REQUOTE_MARK words ("quotes added that hold the value") keep an older applier from writing over these rows.
+DECIDED_NOTE = (f"{DECIDED_ON} (Sprint 20 Task D, F157, the team lead's q7, q8 and q14 = a): the value cut to what the "
+                "paper holds where it said more, and quotes added that hold the value (INTAKE_WORKFLOW.md section "
+                "87); scripts/sprint20_f157_requotes.py")
+
+
+def recheck_ids() -> list[str]:
+    """The items F146's audit prompt still called "held in part" after the batch's apply (q14)."""
+    runs = json.loads((RECHECK / "state.json").read_text(encoding="utf-8"))
+    out = []
+    for run, info in sorted(runs.items()):
+        res = json.loads((RECHECK / "out" / f"{run}.json").read_text(encoding="utf-8"))
+        out += [i for i in info["items"] if res[i]["verdict"] != "held"]
+    return sorted(out)
+
+
+def recheck(args: list[str]) -> int:
+    """q14 = a: run s001, the 17 again as they stand in the store, each with the re-check's why (what its quotes
+    leave out). No hidden controls: the coordinator checks all 17 against their papers."""
+    src = WORK / "in" / f"{Q14_RUN}.json"
+    if src.exists():
+        raise SystemExit(f"REFUSED: {src} exists; a run's input is never rewritten")
+    conn = sqlite3.connect(t.STORE, uri=True)
+    whys = {}
+    for run in json.loads((RECHECK / "state.json").read_text(encoding="utf-8")):
+        whys.update({k: v["why"] for k, v in json.loads((RECHECK / "out" / f"{run}.json").read_text(
+            encoding="utf-8")).items()})
+    body = []
+    for rid in recheck_ids():
+        a = q23.stored_assertion(conn, rid)
+        x = {"id": rid, "value": a.value, "quotes": a.citation_context or "", "provenance": a.provenance}
+        body.append({**reader_item(x, t.source_file(conn, rid)), "recheck_why": whys[rid]})
+    print(f"{Q14_RUN}: {len(body)} items, {sum(1 for x in body if not x['file'])} without a local file")
+    if "--write" in args:
+        src.write_text(json.dumps({"run": Q14_RUN, "items": body}, indent=1, ensure_ascii=False), encoding="utf-8")
+    else:
+        print("DRY RUN: nothing written. Re-run with --write.")
+    return 0
+
+
+def anchor_of(provenance: str) -> str:
+    return provenance.split(", ", 1)[1] if ", " in provenance else provenance
+
+
+def decided_one(conn, item: dict, r: dict, texts: dict[str, str]):
+    """(assertion, verified, fields) for one decided item: a "quotes too short" item's quotes added; a "value says
+    more" item's value cut to its cut_value, with its cut_basis added as quotes. The value as the reader saw it must
+    still be the stored one."""
+    a = q23.stored_assertion(conn, item["id"])
+    if a.value != item["value"]:
+        raise ValueError(f"{item['id']}: its value changed in the store since the reader saw it")
+    if not item["file"]:
+        raise ValueError(f"{item['id']}: no local copy to check the quotes against")
+    text = texts.setdefault(item["file"], source_text(item["file"]))
+    if r.get("class") == SHORT:
+        a.citation_context = q23.with_added(a.citation_context, q23_cited(r["source_quotes"], r["anchor"]))
+        fields = {"citation_context"}
+    elif r.get("class") == MORE and str(r.get("cut_value") or "").strip() and r.get("cut_basis"):
+        a.value = r["cut_value"].strip()
+        a.citation_context = q23.with_added(a.citation_context, q23_cited(r["cut_basis"], anchor_of(a.provenance)))
+        fields = {"value", "citation_context"}
+    else:
+        raise ValueError(f"{item['id']}: decided, but its result is neither requoted nor cut: {r.get('class')!r}")
+    return a, require_verbatim(a.id, a.citation_context, text, value=a.value), fields
+
+
+def decided_results() -> dict[str, tuple[dict, dict]]:
+    """id -> (the item as its reader saw it, the reader's result), for every id q7, q8 and q14 decided."""
+    state = json.loads((WORK / "state.json").read_text(encoding="utf-8"))
+    out = {}
+    for run in state["runs"]:
+        if (WORK / "out" / f"{run}.json").exists():
+            given, _, result = _run_files(run)
+            items = {x["id"]: x for x in given["items"]}
+            out.update({k: (items[k], result[k]) for k in (*Q7, *Q8) if k in items and k in result})
+    s = WORK / "out" / f"{Q14_RUN}.json"
+    if s.exists():
+        given = json.loads((WORK / "in" / f"{Q14_RUN}.json").read_text(encoding="utf-8"))["items"]
+        result = json.loads(s.read_text(encoding="utf-8"))
+        out.update({x["id"]: (x, result[x["id"]]) for x in given if x["id"] in result})
+    return out
+
+
+def decided(args: list[str]) -> int:
+    """Write q7, q8 and q14: every check before any write; verified backup first; a second apply writes nothing."""
+    apply = "--apply" in args
+    want = [*Q7, *Q8, *recheck_ids()]
+    got = decided_results()
+    missing = [k for k in want if k not in got]
+    if missing:
+        raise SystemExit(f"REFUSED: no reader's result for {missing}")
+    _, DB_PATH, _ = script_paths(__file__)
+    texts: dict[str, str] = {}
+    with connect(DB_PATH) as conn:
+        plan = [decided_one(conn, *got[k], texts) for k in want]
+    cuts = [a.id for a, _, f in plan if "value" in f]
+    print(f"{len(plan)} decided: {len(plan) - len(cuts)} requoted, {len(cuts)} cut ({', '.join(cuts)}); every quote "
+          "verbatim in its paper, every figure quoted")
+    if not apply:
+        print("DRY RUN: nothing written. Re-run with --apply.")
+        return 0
+    backup_before_write(DB_PATH, "Sprint 20 F157 decided q7 q8 q14")
+    written = 0
+    with connect(DB_PATH) as conn:
+        for a, verified, fields in plan:
+            written += bool(sync_decided_assertion(conn, a, verified, DECIDED_NOTE, DECIDED_ON, fields))
+    print(f"{written} written, {len(plan) - written} already as wanted")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
+    if args[:1] == ["recheck"]:
+        return recheck(args[1:])
+    if args[:1] == ["decided"]:
+        return decided(args[1:])
     if args[:1] == ["draw"]:
         return draw(args[1:])
     if args[:1] == ["check"]:

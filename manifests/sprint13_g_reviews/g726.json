@@ -1,0 +1,90 @@
+{
+ "group": "g726",
+ "reviewed_on": "2026-12-08",
+ "tag": "Sprint 20 Task A, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "egger-ws-qaoa-definition": [
+   "definition",
+   "Section 2.2, p.2: the paper defines warm-starting as initializing hybrid algorithms from a QP or SDP relaxation solution and states its focus on QAOA."
+  ],
+  "egger-ws-qaoa-initial-state": [
+   "definition",
+   "Section 2.2, p.2, Eq. (1): the paper defines the WS-QAOA initial state as a product of R_Y(theta_i) rotations of |0> that corresponds to c* of (QP). Its own construction."
+  ],
+  "egger-regularization-parameter-definition": [
+   "definition",
+   "Section 2.2, p.3: the paper defines epsilon in [0, 0.5] and the clipped angle theta_i, and states its limiting case epsilon = 0.5 (equal superposition state, X mixer) as a direct consequence of that definition."
+  ],
+  "egger-reachability-issue-integral-relaxation": [
+   "stated limit",
+   "Section 2.2, p.3: the authors state a caveat of their own unregularized warm start (a qubit initialized at c*_i = 0 or 1 stays put under ZZ-only H_C, so the optimal discrete and continuous solutions may be unreachable). It is a stated limit, not a measurement. result_type should be 'claim' or 'theoretical', not 'measured'; no experiment is involved."
+  ],
+  "egger-modified-mixer-definition": [
+   "definition",
+   "Section 2.3, p.4: the paper defines the modified mixer R_Y(-theta_i) R_Z(-2 beta) R_Y(theta_i). The quote is cut at 'we multiply the', but the passage continues 'offdiagonal elements in (2) by -1', so the value is supported."
+  ],
+  "egger-ws-rqaoa-procedure": [
+   "definition",
+   "Section 2.3, p.4 and Fig. 3: the paper defines WS-RQAOA (GW pre-solver with N cuts, best M unique cuts, averaged probabilities, replace z_i by sign(M_ij) z_j, stop at n_stop). The value matches the passage."
+  ],
+  "egger-design-questions-what-when-how": [
+   "scope",
+   "Section 2.4, p.5: the authors state the design framework (what, when, how to round) that the paper organizes around and summarizes in Table 1. It frames the paper's own coverage."
+  ],
+  "egger-portfolio-problem-setup": [
+   "setup",
+   "Section 3, p.6: n = 6 assets, simulated price series, budget B = 3 with penalty lambda = 3, mapping to an Ising Hamiltonian are all stated as the paper's own setup (Appendix H gives the data generation)."
+  ],
+  "egger-portfolio-simulation-setup": [
+   "setup",
+   "Section 3, p.6: the paper states it uses the Qiskit state-vector simulator, with random initial guesses for beta and gamma uniform on +-2pi given to COBYLA. Its own simulation setup."
+  ],
+  "egger-maxcut-eps-study-setup": [
+   "setup",
+   "Section 4, p.7-8: ten fully connected 30-node graphs, ten GW cuts per graph, five best studied, grid search over 25 gamma values from -2pi to 2pi seeding COBYLA (with a fit in beta). All stated as the paper's protocol."
+  ],
+  "egger-ws-rqaoa-benchmark-setup": [
+   "setup",
+   "Section 4, p.8: 20 and 30 node graphs, two graph types, 100 graphs per size and type, N = 10, M = 5, p = 1, epsilon = 0.25, n_stop = n/2 with diagonalization. Stated as the paper's protocol."
+  ],
+  "egger-low-n-avoids-giving-max-cut": [
+   "stated limit",
+   "Section 4, p.8: the authors state why they chose a low N (to avoid handing QAOA the maximum cut, Appendix B) and that this holds only for the small graphs used; larger graphs would need a much larger N. It is a caveat on their own design. result_type should be 'setup', not 'measured'."
+  ],
+  "egger-appendix-g-maxcut-reduction": [
+   "proved result",
+   "Appendix G, p.14: the statement 'replacing Z_i by +-Z_j in a MAXCUT problem gives a MAXCUT problem with one node less' is derived in full in Eqs. (24)-(27) with the identity w(1 - alpha ZZ) = alpha w (1 - ZZ) + w(1 - alpha); the dropped term is a constant offset. The weight update is the paper's Eq. (27). The text layer loses the 'not equal' sign in Eq. (27); the update is clear from Eq. (26)."
+  ],
+  "egger-portfolio-data-generation": [
+   "setup",
+   "Appendix H, p.14: geometric Brownian motion over N = 250 days, mean uniform on [-5%, 5%] and standard deviation uniform on [-20%, 20%] (as printed), Eq. (28). The paper's own data-generation setup."
+  ],
+  "egger-limit-higher-depth-single-graph": [
+   "scope",
+   "Section 5, p.10 and Section 4, p.8-9: the authors state the extent of their higher-depth experiment (one six-node graph, p = 1 to 6). It is a statement of the paper's own coverage. result_type should be 'setup' or scope, not 'measured'. Section 4 describes this run as non-recursive WS-QAOA, while the conclusion says WS-RQAOA; the value repeats the conclusion's wording."
+  ],
+  "egger-ws-qaoa-qiskit-implementation": [
+   "setup",
+   "Section 5, p.10 and reference [94]: the authors (IBM Quantum) state that WS-QAOA is implemented in Qiskit, as of the paper's access date 25 April 2021. It is their own software setup, not a result. Scoped to that date."
+  ]
+ },
+ "theory_low": {
+  "egger-ws-qaoa-converges-adiabatic": "Section 2.2, p.3: a two-sentence argument that cites the adiabatic theorem and [16]. No theorem is stated, no conditions (spectral gap, schedule) are given, and there is no proof. The text itself says the evolution speed is limited by the gap. Not a proved result.",
+  "egger-warm-start-qaoa-inherits-gw-guarantee": "The narrowed value matches Section 2.3, p.4: with the modified mixer, epsilon = 0.25, beta_1 = pi/2 and gamma_1 = 0, Eq. (3) maps each qubit to the flipped bit, so the GW cut is representable (checked: theta = pi/3, R_Y(2 theta) then R_Z(-pi) then R_Y(-theta) takes |0> to |1>). It is a short constructive argument, not a stated theorem. 'At least as good as GW rounding' needs the optimizer to reach that point, and the 'any depth p' claim in Section 1 is cited to [58]. Informal argument, so LOW."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "egger-warm-start-qaoa-inherits-gw-guarantee": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 20 (q12), 2026-12-08: kept at the stored MODERATE, not the review's LOW (\"q12. b\")"
+  ]
+ },
+ "result_type_fix": {
+  "egger-reachability-issue-integral-relaxation": "claim",
+  "egger-low-n-avoids-giving-max-cut": "setup",
+  "egger-limit-higher-depth-single-graph": "setup"
+ }
+}

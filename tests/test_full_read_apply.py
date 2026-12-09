@@ -646,6 +646,31 @@ def test_the_vendor_rule_holds_on_the_claim_type_a_row_is_written_with(monkeypat
     g.refuse_vendor_grade("x", "vendor-self-claim", "low")
 
 
+def test_a_reviews_vendor_description_grades_the_row_moderate(tmp_path, monkeypatch):
+    """Sprint 20 q12 = b (team lead, 2026-12-08): a review's vendor_description table fills VENDOR_DESCRIPTIONS, which
+    grades a vendor's product description MODERATE (store.grading's rule). Proven red 2026-12-08: with the table left
+    out of _TABLES (INJECTED), the row was graded LOW."""
+    import json
+    g = _script()
+    a = {"claim_type": "vendor-self-claim", "result_type": "vendor"}
+    assert g._reviewed_certainty("pkg", a)[0] == "low"
+    vendor = {}
+    tables = {k: ({} if k != "vendor_description" else vendor) for k in g._TABLES}
+    monkeypatch.setattr(g, "_TABLES", tables)
+    monkeypatch.setattr(g, "VENDOR_DESCRIPTIONS", vendor)
+    for name in ("REVIEWED_ON", "GROUP_TAG", "GROUP_READER", "RECORD_READER", "RECORD_TAG", "UNREAD", "ADD",
+                 "CORRECTED"):
+        monkeypatch.setattr(g, name, {})
+    reviews, reads = tmp_path / "reviews", tmp_path / "reads"
+    reviews.mkdir()
+    reads.mkdir()
+    _review(reviews / "g857.json", "g857", {}, vendor_description={"pkg": "q12 = b"})
+    (reads / "group_g857.json").write_text(json.dumps({"papers": []}), encoding="utf-8")
+    g._load_reviews(reviews, reads, {})
+    assert g._reviewed_certainty("pkg", a) == ("moderate", f"{g.f80.VENDOR_START}. Not upgraded: a description of "
+                                                           "the product, not a result")
+
+
 def test_an_ocr_quote_is_marked_and_an_image_files_high_is_corroborated():
     """F115 (Sprint 15 Task F) and the team lead's Q3 (2026-11-01): a quote found only in OCR text says "OCR" in its
     anchor; a claim from an image file outside a PDF is HIGH only with a named corroboration. Proven to fail by

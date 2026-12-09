@@ -13,7 +13,16 @@ this project keeps having to replace with a step.
 
 ## [Unreleased]
 
-### 2026-11-30 to 2026-12-04 (Sprint 20, in progress)
+### 2026-11-30 to 2026-12-08 (Sprint 20, in progress)
+
+- **feat**: Sprint 20 Task A (F114): the 13 groups the team lead decided (q10 to q13, 2026-12-08) finalized and
+  applied after a verified backup: 10 HIGH to MODERATE, 2 values split (HIGH scope half, new LOW half), 4 kept
+  MODERATE, 1 MODERATE to HIGH. `f117_review` and `full_read_apply` read a new sign-off table, `vendor_description`
+  (store.grading's MODERATE for a vendor's product description); `f117_review` takes a claim_type_fix on an unwritten
+  row when it is the stored claim type. Three tests, each proven red. F154 closed as measured (q6 = b); F165 and F166
+  carded (q15); q15 to q17 written. INTAKE_WORKFLOW.md section 86. `sprint20_f157_requotes.py` gains `recheck`
+  (q14's run s001) and `decided` (q7, q8 and q14: requotes and cut values, checked whole before any write), with a
+  test proven red. `test_sprint19_settled_period` counts at least 41 grade notes, not exactly 41
 
 - **docs**: Sprint 20 Task D (F157): the planned re-check of the 459 requotes with F146's audit prompt (3 Sonnet 5.5
   runs, 9 controls all right): 442 held, 17 held in part, 0 not held. The 17 go to the team lead as q14.
