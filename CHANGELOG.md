@@ -15,6 +15,9 @@ this project keeps having to replace with a step.
 
 ### 2026-11-30 to 2026-12-08 (Sprint 20, in progress)
 
+- **fix**: CI installs numpy: `tests/test_sprint20_f154_screen.py` imports it, and CI (which installs pytest alone)
+  failed on every push from 94b38ea (2026-12-04) to 5f074b6; found at the Manual Validation hand-over
+
 - **feat**: Sprint 20 Task D (F157): the team lead's q7, q8 and q14 = a applied after a verified backup: 33 rows (25
   requoted, 8 values cut to what their papers hold), 2 more found held and not written; a second apply writes
   nothing. `decided` takes a cut already written on a re-run (the trial's second apply refused it; test extended).
