@@ -266,7 +266,7 @@ def test_a_full_run_is_not_repeated_on_a_tree_and_store_that_already_passed_it()
     assert not rs.full_run_already_passed(None, "t1", "s1")
 
 
-def test_the_suite_line_names_the_branchs_last_ci_result():
+def test_the_suite_line_names_the_last_ci_result_on_the_branch():
     """Sprint 20 retrospective i2: CI failed on every push from 94b38ea to 5f074b6 and nothing local read it.
     Proven red 2026-12-08: with `ci_note` reporting the first run, not the newest completed one (INJECTED), a run in
     progress hid the failure before it."""

@@ -60,6 +60,14 @@ def test_a_paper_with_no_coordinator_read_says_so():
     assert source_checks.shown(None) == "no check by the coordinator recorded in the paper's reads"
 
 
+def test_a_read_with_no_detail_shows_no_trailing_colon():
+    """PR #199 Copilot review (2026-12-09). Proven red 2026-12-08: with the colon always added (INJECTED, the old
+    line), it read "2026-12-08, Claude, full: "."""
+    assert source_checks.shown({"read_on": "2026-12-08", "extent": "full", "detail": ""}) == "2026-12-08, Claude, full"
+    assert source_checks.shown({"read_on": "2026-12-08", "extent": "partial", "detail": "x"}) == \
+        "2026-12-08, Claude, partial: x"
+
+
 @pytest.mark.live_store
 def test_every_paper_shows_its_newest_coordinator_read(live_conn):
     """The card's acceptance: for every paper with a coordinator read, the shown date is its newest one, compared

@@ -15,6 +15,9 @@ this project keeps having to replace with a step.
 
 ### 2026-11-30 to 2026-12-08 (Sprint 20, in progress)
 
+- **fix**: PR #199 Copilot review: a "Checked against source" line for a read with no detail has no trailing colon
+  (test proven red); a test name reworded. The inventory's cut "guards" text is by design (a 240-character cap)
+
 - **process**: Sprint 20 retrospective (team lead all "Very Good"; the four ADR amendments approved). i1:
   `tests/test_ci_dependencies.py` fails on a module-level import CI does not install (proven red without numpy). i2:
   `run_suite.py`'s SUITE line ends with the branch's newest completed CI result, "CI unknown" when gh does not

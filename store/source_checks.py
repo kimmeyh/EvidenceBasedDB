@@ -39,4 +39,5 @@ def shown(read: dict | None) -> str:
     """The "Checked against source" line's value."""
     if read is None:
         return "no check by the coordinator recorded in the paper's reads"
-    return f"{read['read_on']}, {COORDINATOR}, {read['extent']}: {read['detail']}"
+    head = f"{read['read_on']}, {COORDINATOR}, {read['extent']}"
+    return f"{head}: {read['detail']}" if read.get("detail") else head  # no trailing colon when a read has no detail
