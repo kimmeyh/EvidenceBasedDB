@@ -19,7 +19,8 @@ this project keeps having to replace with a step.
   Sprint 20 heading closed, Sprint 20's shipped cards F154, F156 and F159 pruned by hand, F163 cut to its open step
   (q1, the UnderwriteBench leaderboard); F114's snapshot: the list moved to bc7e127e19 and adds 4 papers; ADR-0004
   and ADR-0005 current (Sprint 20 changed no schema; A11 to A14 were re-read against the code at Phase 5); no paper
-  due for its re-check (`probe_reference_fields.py --due`, 0)
+  due for its re-check (`probe_reference_fields.py --due`, 0). Also names 2b86227 (Sprint 20's last status commit:
+  retrospective complete, PR #199 ready), which went in with no entry of its own
 
 ### 2026-11-30 to 2026-12-08 (Sprint 20, PR #199, merged to develop 2026-12-09 and to main via PR #205 the same day; tagged sprint-20)
 

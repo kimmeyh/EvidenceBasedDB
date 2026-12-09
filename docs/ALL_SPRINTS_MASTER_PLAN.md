@@ -648,8 +648,8 @@ and in git. Remaining items below.
   saved into `Papers\` after 2026-12-01. Step (2), the list moved from
   24853a7acb to bc7e127e19 (2026-12-07) and adds 4 papers, none in the
   store: arXiv 2612.01736 (Dunjko, "On Benchmarking Quantum Algorithms
-  Without Quantum Computers"), 2612.02404 (Kurkin, Molteni and Dunjko,
-  "Towards understanding quantum advantage in generative modeling"),
+  Without Quantum Computers"), 2612.02404 (Kurkin, Molteni and Dunjko, on
+  understanding quantum advantage in generative modeling),
   2612.06245 (Montgomery and Johri, "Interpretability in Quantum Machine
   Learning") and 2612.07237 (Lee and Kim, "Quantum Kernel Methods for
   Functional Data"). The list is unchanged otherwise: g853 first.
