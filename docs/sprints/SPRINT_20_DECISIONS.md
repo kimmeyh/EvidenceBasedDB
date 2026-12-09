@@ -818,3 +818,98 @@ The rules:
 - Changed since asked (2026-12-08): the Evidence said no PDF is in git,
   "guarded by tests". No test guards it: `.gitignore` excludes `*.pdf`
   and `*.db`, and `git ls-files` lists none. ADR-0005 A14 says so.
+
+## i1. A test finds a module CI does not install
+- Asked: 2026-12-08
+- What it is: a new test, `tests/test_ci_dependencies.py`, reads every
+  module-level import in `tests/`, `scripts/` and `store/`. It fails on
+  any module that is not in the standard library, not part of this
+  repository, and not on CI's `pip install` line in
+  `.github/workflows/ci.yml`. It runs locally and on CI.
+- What it prevents and/or catches: it catches, at the desk, a test that
+  imports a package CI does not install. `tests/test_sprint20_f154_screen.py`
+  imported numpy; CI installed pytest alone, and failed on every push
+  from 94b38ea to 5f074b6.
+- Prevention or control: control (it finds the import after it is
+  written, before the push).
+- Long-term value: a new dependency cannot turn CI red unseen; the test
+  names the package and the files.
+- Evidence: 7 pushes, 2026-12-04 16:21 to 2026-12-08 20:29, all red on
+  CI for this one cause; found at the Manual Validation hand-over;
+  fixed in 9181b63. An import inside a function (fastembed) is not
+  checked: it runs only when called.
+- Extends: CI's `-m "not live_store"` run; Sprint 9 retrospective I7
+  (an unmarked test sees CI's machine locally).
+- Effort: a. about 20m, one test file, done; run cost under 1 s per
+  gate and per CI run. b. 0.
+- Options:
+  - **a. (Recommendation)** Now: the test, proven red by taking numpy
+    out of ci.yml.
+    - Pro: the next missing package fails the gate, not CI four days
+      later.
+    - Con: it reads module-level imports only.
+  - **b.** Skip, track.
+    - Pro: nothing to run.
+    - Con: the same cause can turn CI red again.
+
+## i2. Every gate's SUITE line names the branch's last CI result
+- Asked: 2026-12-08
+- What it is: `scripts/run_suite.py` ends its SUITE line with the
+  branch's newest completed CI run, from `gh run list`: "CI success on
+  9181b63", or "CI FAILURE on 5f074b6: read it with gh run view". When
+  gh or the network does not answer it says "CI unknown" and never
+  fails the gate.
+- What it prevents and/or catches: it catches a red CI at the next
+  commit gate. The cause of the four red days was not the import alone:
+  nothing read CI between pushes, and the gate line is the line read
+  after every commit.
+- Prevention or control: control.
+- Long-term value: every CI failure, whatever its cause, is seen within
+  one commit.
+- Evidence: Sprint 20, 7 red pushes unseen (above); Sprint 9, CI red
+  from 2026-10-15 to 2026-10-18 (deb726d); Sprint 19, one CI failure (a
+  Linux path) found by CI. About 2 s of gh per gate.
+- Extends: F150 (`run_suite.py --changed` gates every commit);
+  "`gh pr ready` waits for CI green".
+- Effort: a. about 25m, the runner and one test, done; run cost about
+  2 s per gate. b. about 30m more. c. 0.
+- Options:
+  - **a. (Recommendation)** Now: the note in the SUITE line, test
+    proven red.
+    - Pro: seen where every gate is read; never blocks a commit that
+      fixes the red.
+    - Con: a note, not a stop; it still has to be read.
+  - **b.** The gate fails while the branch's last CI run is red.
+    - Pro: cannot be missed.
+    - Con: blocks the commit that fixes CI unless it is told apart;
+      about 30m more.
+  - **c.** Skip, track.
+    - Pro: nothing changes.
+    - Con: a red CI stays unseen until the hand-over.
+
+## i3. A fact in a question's Evidence or Con is checked before it is written
+- Asked: 2026-12-08
+- What it is: a line in `docs/SPRINT_RETROSPECTIVE.md`, "Presenting
+  improvements, questions and decisions": a fact about this repository
+  or the store in an Evidence, Pro or Con line is checked by a command
+  or a read in the same turn, before the entry is written.
+- What it prevents and/or catches: it prevents an entry that asks the
+  team lead to decide on a wrong fact. q17's Evidence said tests guard against PDFs in git (none
+  do); q12's Con said no rule kept a vendor's description MODERATE (the
+  store has one, VENDOR_DESCRIPTIONS).
+- Prevention or control: prevention (a better method of writing the
+  entry).
+- Long-term value: each answer rests on facts that were true when it was
+  given.
+- Evidence: 2 in Sprint 20, each found after the answer and recorded in
+  a "Changed since asked" line; neither changed the decision.
+- Extends: CLAUDE.md "Answering Standards" (verify before answering);
+  F151's stored entries.
+- Effort: a. about 5m, one line; nothing to run. b. 0.
+- Options:
+  - **a. (Recommendation)** Now: the line.
+    - Pro: 5 minutes; applies to the next entry.
+    - Con: nothing enforces it.
+  - **b.** Skip, track.
+    - Pro: no new rule.
+    - Con: a third wrong fact may change a decision.

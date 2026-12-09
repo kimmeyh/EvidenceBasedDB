@@ -57,10 +57,27 @@ repository exists. No other F# from either source repository applies here.
 | 17 | docs/sprints/SPRINT_17_SUMMARY.md | [OK] Complete | 2026-11-07 to 2026-11-10 |
 | 18 | docs/sprints/SPRINT_18_SUMMARY.md | [OK] Complete | 2026-11-13 to 2026-11-23 |
 | 19 | docs/sprints/SPRINT_19_SUMMARY.md | [OK] Complete | 2026-11-24 to 2026-11-30 |
+| 20 | docs/sprints/SPRINT_20_SUMMARY.md | [OK] Complete | 2026-12-01 to 2026-12-08 |
 
 ## Last Completed Sprint
 
-Sprint 19 is below; Sprint 18 follows it for continuity.
+Sprint 20 is below; Sprint 19 follows it for continuity.
+
+### Sprint 20: 60 Papers, Two Resolvers, a Current Check Date, Requotes, and a Meaning-Based Pair Screen (2026-12-01 to 2026-12-08, PR #199)
+
+Five tasks, five issues (#200-#204). **Reading**: 61 papers read in full
+and applied (F114 with F163; the QCi pages with their images); 13 groups
+graded by the team lead (q10 to q13). **Computed**: the check date from
+the reads (F159, ADR-0005 A13); two Cyc resolvers stored with how they
+were computed (F156; ADR-0004 A11, ADR-0005 A12). **Audit**: one F157
+batch, 459 requoted plus 33 decided rows (q7, q8, q14). **Screen**: F154
+measured and closed; F165 and F166 carded. Store (snapshot 2026-12-08):
+43,404 -> 47,440 assertions (13,412 -> 14,365 HIGH); 2,375 papers.
+Manual Validation complete; four ADR amendments approved (A11 to A14).
+Retrospective: team lead all "Very Good"; i1 (a test for modules CI does
+not install), i2 (the SUITE line names the last CI result), i3 (facts in
+a question checked first). Full detail:
+`docs/sprints/SPRINT_20_SUMMARY.md`.
 
 ### Sprint 19: Questions Kept in Full, Free Ids, One Full Suite, and 60 Papers from One List (2026-11-24 to 2026-11-30, PR #191, merged to develop and to main via PR #198 on 2026-11-30; tagged sprint-19)
 

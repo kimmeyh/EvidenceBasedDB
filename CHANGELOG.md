@@ -15,6 +15,12 @@ this project keeps having to replace with a step.
 
 ### 2026-11-30 to 2026-12-08 (Sprint 20, in progress)
 
+- **process**: Sprint 20 retrospective (team lead all "Very Good"; the four ADR amendments approved). i1:
+  `tests/test_ci_dependencies.py` fails on a module-level import CI does not install (proven red without numpy). i2:
+  `run_suite.py`'s SUITE line ends with the branch's newest completed CI result, "CI unknown" when gh does not
+  answer (proven red). i3: a fact in a question's Evidence, Pro or Con is checked before it is written
+  (SPRINT_RETROSPECTIVE.md). SPRINT_20_RETROSPECTIVE.md, SPRINT_20_SUMMARY.md, the master plan's Last Completed Sprint
+
 - **fix**: CI installs numpy: `tests/test_sprint20_f154_screen.py` imports it, and CI (which installs pytest alone)
   failed on every push from 94b38ea (2026-12-04) to 5f074b6; found at the Manual Validation hand-over
 
