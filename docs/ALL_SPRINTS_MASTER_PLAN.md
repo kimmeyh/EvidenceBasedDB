@@ -444,15 +444,18 @@ F25 D1-D3 so it measures adjudication of corrected records.
 Sprint 20 carry-forward, after PR #199 merged to develop and PR #205 merged
 develop to main).
 
-- **Scope**: not yet selected (Phase 1.4, 2026-12-09). Open: q1
-  (`docs/sprints/SPRINT_21_DECISIONS.md`, F163's leaderboard step).
+- **Scope**: not yet selected (Phase 1.4, 2026-12-09).
+- **q1 = a** (team lead, 2026-12-10): the UnderwriteBench leaderboard is
+  not entered; F163 is closed and its card removed by hand. Its history
+  is in git before 2026-12-10.
 
 ## Next Sprint Candidates
 
 Refined 2026-12-09 after Sprint 20 (Sprint 21 Phase 1.2); Sprint 20's
 shipped cards F154 (closed as measured, q6 = b), F156 and F159 pruned BY
-HAND (Edit tool, card by card). F163 is cut to its one open step, the
-UnderwriteBench leaderboard (q1); its read shipped in Sprint 20. F114 and
+HAND (Edit tool, card by card). F163 was cut to its one open step, the
+UnderwriteBench leaderboard (q1); its read shipped in Sprint 20. q1 = a
+(2026-12-10) closed it, and its card was removed by hand. F114 and
 F157 stay: each runs a share every sprint. Refined 2026-11-30 after
 Sprint 19 (Sprint 20 Phase 1.2); Sprint 19's
 shipped cards F150, F151, F152, F153, F155 and F158 pruned BY HAND (Edit
@@ -900,29 +903,6 @@ and in git. Remaining items below.
 - Depends on: nothing.
 
 ### Carded during Sprint 20 (2026-12-03 onward)
-
-**F163. Decide whether Mancilla's UnderwriteBench leaderboard gets its own record, the one step left of F163 (~5m; ~45m if entered and read) Priority 12** (NEW 2026-12-03, team lead: "Can you add this paper for the next sprint"; its read shipped in Sprint 20 as F114's 61st paper, team lead 2026-12-04; cut to this step 2026-12-09, Sprint 21 Phase 1.2)
-- Phase: Sourcing / intake
-- Value: this closes F163 on a decided step, and settles whether the
-  store holds the board's own figures or only the post's account of them.
-- Platform: `scripts/intake.py` (reference path); the F114 reading
-  pipeline; `D:\Data\Harold\EvidenceBasedDB\References\`.
-- Done in Sprint 20 (2026-12-04): the post saved with its 3 images in
-  `D:\Data\Harold\EvidenceBasedDB\References\2026-12_Mancilla_The-bar-for-quantum-credit-models\`,
-  entered, and read in full as
-  `mancilla-2026-bar-quantum-credit-models-substack` (27 assertions;
-  INTAKE_WORKFLOW.md section 86). The full card is in git before
-  2026-12-09.
-- Open: scope step (3), whether the UnderwriteBench leaderboard
-  (https://maximer-v.github.io/underwritebench/) is entered as its own
-  record. Asked as Sprint 21 q1 (`docs/sprints/SPRINT_21_DECISIONS.md`).
-  The store's `mancilla-underwritebench-setup` says the board is the
-  author's personal project, so its figures are not an independent
-  source.
-- Acceptance: q1 answered; under b, the board saved with its images and
-  SHA-256, entered at `seen`, and read in full as one of F114's papers,
-  every figure quoted from the saved copy; under a, the card removed.
-- Depends on: q1.
 
 **F164. Move this repository from Python 3.12 to Python 3.14, every script, hook, test, package and virtual environment checked (~240m [no-history]) Priority 50** (NEW 2026-12-04, team lead at Sprint 20 Phase 3.7: "add to backlog - upgrade from python 3.12 to python 3.14 - needs to be very thorough and may need updates to other packages used"; the priority is Claude's proposal, for the team lead to set at refinement)
 - Phase: Process / platform

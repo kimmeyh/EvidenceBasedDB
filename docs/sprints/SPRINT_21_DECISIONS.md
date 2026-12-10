@@ -63,3 +63,4 @@ The rules:
   - **c.** Card it for a later sprint.
     - Pro: decided later, with Phase 2's needs known.
     - Con: F163 stays open on one small step.
+- **Answer** (team lead, 2026-12-10): "q1. a"

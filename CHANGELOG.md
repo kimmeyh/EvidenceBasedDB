@@ -15,6 +15,10 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **docs**: Sprint 21 q1 = a (team lead, 2026-12-10): the UnderwriteBench leaderboard is not entered as its own
+  record; F163 is closed and its card removed from the master plan by hand. The answer is recorded in
+  `docs/sprints/SPRINT_21_DECISIONS.md`.
+
 - **docs**: Sprint 21 Phase 1.1 to 1.4: sprint-20 tagged on 7ae663e (PR #205), status advanced to Sprint 21, the
   Sprint 20 heading closed, Sprint 20's shipped cards F154, F156 and F159 pruned by hand, F163 cut to its open step
   (q1, the UnderwriteBench leaderboard); F114's snapshot: the list moved to bc7e127e19 and adds 4 papers; ADR-0004
