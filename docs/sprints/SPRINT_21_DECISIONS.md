@@ -64,3 +64,106 @@ The rules:
     - Pro: decided later, with Phase 2's needs known.
     - Con: F163 stays open on one small step.
 - **Answer** (team lead, 2026-12-10): "q1. a"
+
+## q2. How this repository reaches Python 3.14 without moving the other repositories on this computer (F164)
+- Asked: 2026-12-11 (Sprint 21 Phase 3, planning)
+- What it is: F164's step 3 left open where the 3.14 packages go and how
+  the hooks and commands find 3.14. Today `python` is 3.12 for every
+  repository on this computer, from the machine PATH.
+- What it prevents and/or catches: it prevents the move to 3.14 here from
+  silently moving two other repositories' hooks to an interpreter that
+  has none of their packages.
+- Prevention or control: prevention.
+- Long-term value: a. this repository runs on 3.14, with the interpreter
+  named in each hook and command, and a test catches a bare `python`.
+  b. every repository on this computer runs one interpreter. c. this
+  repository's packages are kept apart from every other.
+- Evidence: checked 2026-12-11.
+  - `C:\python312\` and `C:\python312\Scripts\` are on the machine PATH,
+    not the user PATH. `python` is 3.12.10. The `py` launcher's default
+    is 3.14.10 (`C:\Python314\python.exe`), which holds only pip.
+  - This repository's `.claude/settings.json` runs 14 hook commands as
+    `python ...`. CI pins `python-version: "3.12"`. Its documents
+    (`docs/`, `CLAUDE.md`, `README.md`, `.claude/skills/`) hold 43
+    commands that start `python` in 20 files.
+  - `hsbc-qfraud-phase2` runs 13 hook commands as `python ...` and
+    `hsbc-quantum-fraud-2026` runs 11; both pin CI to 3.12.
+    `spamfilter-multi` has no python hook. This repository cannot test
+    or change those repositories (read only).
+  - The packages this repository imports: pytest, numpy, defusedxml,
+    anthropic, python-dotenv (global); fastembed and numpy (the F154
+    venv, 3.12.10); rapidocr and onnxruntime (`ocr-venv`, 3.12.10).
+- Extends: F164's step 3 and step 5.
+- Effort: a. about 30m more than the card's 240m (14 hooks, 43 commands,
+  CI, a test). b. about the card's 240m, plus your change to the machine
+  PATH (it needs administrator rights). c. about 45m more than the card
+  (as a, with longer paths and a venv to build and document).
+- Options:
+  - **a. (Recommendation)** Only this repository moves. The packages go
+    into `C:\Python314`. Every hook, CI and every documented command here
+    call `py -3.14`. A test fails on a hook or documented command that
+    calls bare `python`. The machine PATH is not changed, so the other
+    repositories stay on 3.12.
+    - Pro: the other repositories are not touched; the interpreter is
+      named in each command, so it cannot change under a PATH edit; going
+      back is one change of the hook commands.
+    - Con: `python` typed by hand in this repository still runs 3.12; the
+      test catches it in documents and hooks, not in a terminal.
+  - **b.** Every repository moves. The packages go into `C:\Python314`,
+    and you move `C:\Python314` ahead of `C:\python312` on the machine
+    PATH. No command changes.
+    - Pro: one interpreter everywhere; no command text changes.
+    - Con: the two HSBC repositories' 24 hooks move to 3.14 at the same
+      moment, untested, without their packages; this session cannot test
+      or fix them.
+  - **c.** Only this repository moves, into its own 3.14 virtual
+    environment at `D:\Data\Harold\github\EvidenceBasedDB\.venv`
+    (ignored by git). Every hook, CI and documented command calls
+    `.venv\Scripts\python.exe`.
+    - Pro: this repository's packages are kept apart from every other
+      repository's; a fresh build is one command from the requirements.
+    - Con: the longest command text; the venv is rebuilt if the folder
+      moves; about 15m more than a.
+
+## q3. Which model reranks F165's 752,010 pairs, and how long the computer runs it (F165)
+- Asked: 2026-12-11 (Sprint 21 Phase 3, planning)
+- What it is: F165 reranks each assertion's nearest 20 with a local
+  cross-encoder. Its card names the two models the Sprint 20 spike timed
+  but does not choose one.
+- What it prevents and/or catches: it prevents a 12.7-hour CPU run
+  being started, or skipped, on a model whose quality on this store no
+  one has measured.
+- Prevention or control: prevention.
+- Long-term value: a. the full rerank, plus a measured answer to whether
+  the slower model is worth its CPU time. b. the full rerank with the
+  slower model only. c. both full reranks, compared on every pair.
+- Evidence: Sprint 20 q15 (`docs/sprints/SPRINT_20_DECISIONS.md`), a
+  2,000-pair spike on this computer's CPU, 2026-12-08:
+  `Xenova/ms-marco-MiniLM-L-6-v2` scored 103 pairs a second (about 2.0
+  hours for all 752,010); `BAAI/bge-reranker-base` scored 16 a second
+  (about 12.7 hours). Speed only; neither one's quality is measured. The
+  F154 venv holds fastembed 0.9.1 and onnxruntime 1.32.0 (CPU), checked
+  2026-12-11.
+- Extends: F165's "How"; Sprint 20 q15.
+- Effort: a. about 2.0 hours of CPU for the full run, plus minutes for
+  the slower model on the subset; the card's 240m of coordinator time.
+  b. about 12.7 hours of CPU; the same coordinator time. c. about 14.7
+  hours of CPU; about 30m more coordinator time to compare the two.
+- Options:
+  - **a. (Recommendation)** The faster model (MiniLM) reranks all
+    752,010 pairs. The slower model (bge-reranker-base) scores only the
+    nearest 20 of the assertions in the 24 known relations and the judged
+    sample of about 300 pairs, so the two are compared on the same
+    measured pairs.
+    - Pro: about 2 hours of CPU; the comparison says, with numbers,
+      whether a 12.7-hour run would change recall.
+    - Con: if the slower model is better, its full run is a later
+      decision, and F166 waits for it.
+  - **b.** The slower model reranks all 752,010 pairs.
+    - Pro: one run with the slower model, if it is the better one.
+    - Con: about 12.7 hours of CPU, chosen before any measure of quality;
+      the computer is slow for other work while it runs.
+  - **c.** Both models rerank all 752,010 pairs.
+    - Pro: the two compared on every pair.
+    - Con: about 14.7 hours of CPU; most of the comparison's value comes
+      from the measured pairs that a already scores with both.

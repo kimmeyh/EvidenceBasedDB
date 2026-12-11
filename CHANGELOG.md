@@ -15,6 +15,9 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **docs**: Sprint 21 plan drafted (`docs/sprints/SPRINT_21_PLAN.md`): tasks A (F160) to F (F164), about 954
+  minutes; q2 (how the repository reaches Python 3.14) and q3 (which reranker) written to the decisions file.
+
 - **docs**: Sprint 21 scope selected (team lead, 2026-12-11, Phase 1.4): F114 (60 papers), F160 (one share), F157
   (one requote batch), F165, F167 and F164, recorded in the master plan's Current sprint section.
 
