@@ -444,7 +444,10 @@ F25 D1-D3 so it measures adjudication of corrected records.
 Sprint 20 carry-forward, after PR #199 merged to develop and PR #205 merged
 develop to main).
 
-- **Scope**: not yet selected (Phase 1.4, 2026-12-09).
+- **Scope** (DEFINED, team lead, 2026-12-11, Phase 1.4): F114 (60
+  papers), F160 (one sprint's share), F157 (one requote batch), F165,
+  F167 and F164. Not selected: F166, F161, F162 and F39; F138 and F90 stay
+  on HOLD.
 - **q1 = a** (team lead, 2026-12-10): the UnderwriteBench leaderboard is
   not entered; F163 is closed and its card removed by hand. Its history
   is in git before 2026-12-10.

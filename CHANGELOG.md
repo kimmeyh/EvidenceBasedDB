@@ -15,6 +15,9 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **docs**: Sprint 21 scope selected (team lead, 2026-12-11, Phase 1.4): F114 (60 papers), F160 (one share), F157
+  (one requote batch), F165, F167 and F164, recorded in the master plan's Current sprint section.
+
 - **docs**: Sprint 21 q1 = a (team lead, 2026-12-10): the UnderwriteBench leaderboard is not entered as its own
   record; F163 is closed and its card removed from the master plan by hand. The answer is recorded in
   `docs/sprints/SPRINT_21_DECISIONS.md`.
