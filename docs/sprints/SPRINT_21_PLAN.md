@@ -16,7 +16,7 @@ answer that differs is absorbed in the commit that records it.
 
 **Approved**: not yet.
 
-**Issues**: created at approval. **PR**: draft, opened with this plan.
+**Issues**: created at approval. **PR**: #206, draft.
 
 ## Objective
 
