@@ -13,7 +13,27 @@ this project keeps having to replace with a step.
 
 ## [Unreleased]
 
-### 2026-11-30 to 2026-12-08 (Sprint 20, in progress)
+### 2026-12-09 (Sprint 21, in progress)
+
+- **docs**: Sprint 21 plan drafted (`docs/sprints/SPRINT_21_PLAN.md`): tasks A (F160) to F (F164), about 954
+  minutes; q2 (how the repository reaches Python 3.14) and q3 (which reranker) written to the decisions file. Draft
+  PR #206 opened, its number recorded in the plan and the sprint status.
+
+- **docs**: Sprint 21 scope selected (team lead, 2026-12-11, Phase 1.4): F114 (60 papers), F160 (one share), F157
+  (one requote batch), F165, F167 and F164, recorded in the master plan's Current sprint section.
+
+- **docs**: Sprint 21 q1 = a (team lead, 2026-12-10): the UnderwriteBench leaderboard is not entered as its own
+  record; F163 is closed and its card removed from the master plan by hand. The answer is recorded in
+  `docs/sprints/SPRINT_21_DECISIONS.md`.
+
+- **docs**: Sprint 21 Phase 1.1 to 1.4: sprint-20 tagged on 7ae663e (PR #205), status advanced to Sprint 21, the
+  Sprint 20 heading closed, Sprint 20's shipped cards F154, F156 and F159 pruned by hand, F163 cut to its open step
+  (q1, the UnderwriteBench leaderboard); F114's snapshot: the list moved to bc7e127e19 and adds 4 papers; ADR-0004
+  and ADR-0005 current (Sprint 20 changed no schema; A11 to A14 were re-read against the code at Phase 5); no paper
+  due for its re-check (`probe_reference_fields.py --due`, 0). Also names 2b86227 (Sprint 20's last status commit:
+  retrospective complete, PR #199 ready), which went in with no entry of its own
+
+### 2026-11-30 to 2026-12-08 (Sprint 20, PR #199, merged to develop 2026-12-09 and to main via PR #205 the same day; tagged sprint-20)
 
 - **fix**: PR #199 Copilot review: a "Checked against source" line for a read with no detail has no trailing colon
   (test proven red); a test name reworded. The inventory's cut "guards" text is by design (a 240-character cap)
