@@ -38,9 +38,10 @@ def ci_installs() -> set[str]:
     for line in INSTALL.findall(text):
         tokens = line.split()
         for i, token in enumerate(tokens):
-            if token == "-r":
+            if token in ("-r", "--requirement"):
+                assert i + 1 < len(tokens), f"ci.yml's install line ends with {token} and names no file"
                 names |= requirement_names(ROOT / tokens[i + 1])
-            elif not token.startswith("-") and tokens[i - 1] not in ("-r", "--python"):
+            elif not token.startswith("-") and (i == 0 or tokens[i - 1] not in ("-r", "--requirement", "--python")):
                 names.add(token)
     return names
 

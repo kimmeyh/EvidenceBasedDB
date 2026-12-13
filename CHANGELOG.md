@@ -15,6 +15,18 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **fix**: Sprint 21 Task F (F164), from the fresh-eyes review of 949f701: the hooks' `|| exit 2` is replaced. With
+  it, a missing or broken `.venv` blocked every tool (Read, Edit and the shell included, so the venv could not be
+  rebuilt from inside the session), and a Stop hook that crashed would loop. Each hook now runs under the venv and,
+  only when that interpreter is missing (exit 127: a fresh clone, a venv being rebuilt, Linux or macOS), runs the
+  same hook under the global `python`; every other exit code passes through as before. Only 127 falls back, because
+  a hook that ran has read its input. Fired by bash for 9 hooks under the venv and with the venv path missing (each
+  blocked and allowed correctly both ways) and live once. The F164 test checks the new form and now runs the venv
+  interpreter and checks it is 3.14 (a venv whose base interpreter is gone still has its python.exe); both proven
+  red. `test_ci_dependencies` reads `--requirement` too and names an install line that ends without a file. The
+  settings comment no longer says the hooks run unmodified on any OS. Also from this sprint's Task F commit:
+  `test_full_suite_once` and `test_hand_download_list` assert the venv command the documents now name. The sprint's
+  one full suite passed under 3.14 before this fix: 1,902 passed.
 - **feat**: Sprint 21 Task F (F164, #212, q2 = c): this repository runs on Python 3.14.11 in uv-made venvs, never pip
   or `--system`. Three environments, each made by `uv venv --python 3.14` and filled by `uv pip install -r` from a
   pinned file: the main `.venv` (`requirements-dev.txt`, `requirements-batch.txt`), `ocr-venv`
