@@ -15,6 +15,29 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **feat**: Sprint 21 Task F (F164, #212, q2 = c): this repository runs on Python 3.14.11 in uv-made venvs, never pip
+  or `--system`. Three environments, each made by `uv venv --python 3.14` and filled by `uv pip install -r` from a
+  pinned file: the main `.venv` (`requirements-dev.txt`, `requirements-batch.txt`), `ocr-venv`
+  (`requirements-ocr.txt`) and the F154 venv (new `requirements-embed.txt`); the 3.12 ones kept beside them as
+  `ocr-venv-312` and `work\f154\venv-312`, and the global 3.12 left as it is. The 14 hook commands run
+  `"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe" "<hook>" || exit 2`, so a missing interpreter or a crashing hook
+  blocks instead of switching the guard off (fired by bash for 9 hooks and live once; the 4 stateful hooks by their
+  own tests under 3.14). CI: setup-uv v10.4.2, Python 3.14, its own `.venv` from `requirements-dev.txt`. Current
+  instructions name `.venv/Scripts/python.exe` (SPRINT_EXECUTION_WORKFLOW, SPRINT_CHECKLIST, TESTING_STRATEGY,
+  WINDOWS_POWERSHELL_GUIDE, LEARNING_SYNTHESIS, the hand-download skill). New
+  `tests/test_sprint21_f164_python314.py` (fails on a hook not on the venv or not failing closed, a missing
+  interpreter, a bare `python` or a pip install in current instructions; each proven red); `test_hook_registration`
+  reads the venv form and no longer passes a command it cannot read; `test_ci_dependencies` reads the requirements
+  files CI installs (proven red). Package versions changed: main, Python 3.12.10 to 3.14.11, numpy 1.26.2 to 2.5.5,
+  pytest pinned at 8.4.1 (was unpinned), colorama 0.4.6 and packaging 26.4 added by pytest; ocr-venv, numpy 2.5.4 to
+  2.5.5, opencv-python-headless 5.0.0.93 to 5.1.0.95, flatbuffers 25.12.19 to 26.12.11, protobuf 7.36.2 to 7.37.0,
+  certifi, charset-normalizer, idna, packaging and pyyaml by a patch each (all unpinned dependencies of rapidocr and
+  onnxruntime, resolved fresh); F154 venv, flatbuffers, protobuf, filelock 4.3.2 to 4.5.3, hf-xet 1.8.0 to 1.8.2 and
+  idna (unpinned dependencies of fastembed). pip is gone from both venvs (uv has no need of it). Checks under 3.14:
+  1,654 non-live tests passed; the OCR worker read a rendered page; the MiniLM reranker scored its two smoke pairs as
+  before (0.89, -11.15); a dry run of 9 reusable write-shaped scripts. Found: `qmlpapers_manifest.py` rewrites three
+  tracked manifests in its default mode (restored); `check_local_sources.py` names 2 local copies changed since
+  their hash (q14, card F168).
 - **data**: Sprint 21 Task B done (F114, #208): the 60 papers reviewed and applied in one run
   (`scripts/full_read_apply.py --apply --telemetry`, 2026-12-13): 4,122 new assertions (1,399 HIGH, 2,723 LOW), 54
   updated, 4,176 quotes checked against their papers, the 4 list papers moved to `read`; verified backup first; a

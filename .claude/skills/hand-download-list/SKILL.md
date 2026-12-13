@@ -14,7 +14,7 @@ time, so it is never stale and never kept by hand.
 1. Run, from the repository root:
 
    ```
-   python scripts/hand_download_list.py
+   .venv/Scripts/python.exe scripts/hand_download_list.py
    ```
 
 2. Show the output to the team lead as printed. Do not reorder, trim or

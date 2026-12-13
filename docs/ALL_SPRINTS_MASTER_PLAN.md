@@ -976,6 +976,19 @@ and in git. Remaining items below.
   until the team lead removes it.
 - Depends on: nothing. Risk: a package with no 3.14 wheel (checked in
   step 1 before anything is installed).
+- Done in Sprint 21 Task F (snapshot as of 2026-12-13; q2 = c, with uv):
+  every package installed on 3.14.11 from a wheel (uv resolved and
+  installed each, 2026-12-12 and 2026-12-13); the 3.13 and 3.14 removals
+  read (docs.python.org) and none used here; three uv-made 3.14 venvs
+  (main `.venv`, `ocr-venv`, the F154 venv), the 3.12 ones kept as
+  `-312`; the 14 hooks on `.venv/Scripts/python.exe` and failing closed;
+  CI on setup-uv and 3.14; current instructions on the venv, guarded by
+  `tests/test_sprint21_f164_python314.py`. The plan counted 43
+  documented commands in 20 files; the rule used instead (current
+  instructions only, never dated history or script docstrings) found 25
+  in 8 files (pip and `--system` install lines included), each changed. The full suite under 3.14 is the sprint's
+  one full run, at Phase 5. CHANGELOG lists every version change. The
+  card is removed at Sprint 22's Phase 1.2 sweep.
 
 **F165. Rerank each assertion's nearest 20 with a local cross-encoder, and measure it on the 24 known relations and a judged sample, before any agreement map (~240m) Priority 30** (NEW 2026-12-08, Sprint 20 q6 = b, team lead: "b for next sprint"; the order with F166 is q15, taken as recommended)
 - Phase: Reading (cross-paper analysis)
@@ -1059,6 +1072,27 @@ and in git. Remaining items below.
   Sprint 18 prompt run again: 17 of 80 (14% to 31%); the new prompt
   (`manifests/sprint21_f167/AUDIT_PROMPT.md`, a quote for each part):
   4 of 59 (3% to 16%). The card is removed at Sprint 21's Phase 1.2 sweep.
+
+**F168. Check the 2 local source copies whose SHA-256 changed, and run the local-source check each Phase 1.3 (~30m) Priority 40** (NEW 2026-12-13, Sprint 21 q14, taken as recommended; found by Task F's dry run of `scripts/check_local_sources.py` under Python 3.14)
+- Phase: Store maintenance (source fingerprints)
+- Value: a stored value is only as good as the text it quotes; a changed
+  source file is the evidence the "COMPUTED" rule names for computing
+  again.
+- Platform: `scripts/check_local_sources.py` (`--record-hashes`).
+- Evidence (snapshot as of 2026-12-13, SPRINT_21_DECISIONS q14): 2 of
+  1,887 local copies differ from their recorded SHA-256:
+  `hsbc-qfraud-phase2-f152-sprint28-result` (Phase 2's
+  `docs\phase2\F152_EXP2_RESULT.md`, changed in Phase 2's d8a8e08) and
+  `mancilla-2026-bar-quantum-credit-models-substack` (its bundle, file
+  date 2026-12-04).
+- How: for each, read the assertions that cite it against the new text;
+  where they hold, re-record the hash with its date; where not, re-read
+  the source. Add the check to Phase 1.3 of
+  `docs/SPRINT_EXECUTION_WORKFLOW.md`.
+- Acceptance: both records hashed again or re-read, with the reason
+  recorded; the workflow names the check; a test fails when Phase 1.3
+  does not name it.
+- Depends on: nothing.
 
 ## Design documents governing this repository
 

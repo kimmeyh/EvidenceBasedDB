@@ -584,3 +584,43 @@ The rules:
   - **b.** Keep it LOW, with the narrowed value.
     - Pro: no grade change.
     - Con: a stated limit graded as a claim.
+
+## q14. What happens to the 2 local source copies whose SHA-256 no longer matches the store (F164 finding)
+- Asked: 2026-12-13 (Sprint 21 Phase 4, Task F)
+- What it is: Task F's dry run of `scripts/check_local_sources.py` under
+  Python 3.14 found 2 of 1,887 local copies changed since their hash was
+  recorded (1,874 unchanged; 11 folders not hashed). Both changes predate
+  this sprint, and Python 3.14 did not cause them:
+  - `hsbc-qfraud-phase2-f152-sprint28-result`:
+    `D:\Data\Harold\github\hsbc-qfraud-phase2\docs\phase2\F152_EXP2_RESULT.md`,
+    last changed in Phase 2's commit d8a8e08 ("apply the D9 claim audit
+    of the preregistration draft"), file date 2026-11-18.
+  - `mancilla-2026-bar-quantum-credit-models-substack`:
+    `D:\Data\Harold\EvidenceBasedDB\References\bundles\mancilla-2026-bar-quantum-credit-models-substack.md`,
+    file date 2026-12-04.
+- What it prevents and/or catches: it catches stored assertions whose
+  source text may have changed under them. Nothing runs this check on a
+  schedule, so the drift went unseen until now.
+- Prevention or control: control.
+- Long-term value: each stored value still matches the text it cites.
+- Evidence: `.venv/Scripts/python.exe -X utf8 scripts/check_local_sources.py`,
+  2026-12-13: "1887 local-access record(s): 2 local copy changed (SHA-256
+  differs), 1874 local copy present (SHA-256 unchanged), 11 local copy
+  present (a folder; not hashed)".
+- Extends: the "Determinate facts are COMPUTED" rule (a changed
+  fingerprint is the evidence to compute again).
+- Effort: a. about 5m now (a card); about 30m in a later sprint. b. about
+  30m added to this sprint. c. none.
+- Options:
+  - **a. (Recommendation)** Card it as F168 (Priority 40): read each
+    changed copy against the assertions that cite it, then re-record its
+    hash or re-read it; and run the check at each Phase 1.3.
+    - Pro: no change to this sprint's approved scope; nothing is lost.
+    - Con: the 2 records wait until a sprint selects the card.
+  - **b.** Do it this sprint.
+    - Pro: closed now.
+    - Con: about 30 minutes added to an approved scope.
+  - **c.** Leave it.
+    - Pro: no work.
+    - Con: 2 records cite text that may have changed, and the next drift
+      is found only by chance.

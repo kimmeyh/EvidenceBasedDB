@@ -131,7 +131,7 @@ verified backup). Counts are a snapshot as of 2026-09-24.
     two independent LOW supports;
   - `learning-method-check-metric-and-power-before-reading-a-difference`
     (method, MODERATE): two HIGH supports.
-- `python scripts/learnings.py` prints each learning with its evidence,
+- `.venv/Scripts/python.exe scripts/learnings.py` prints each learning with its evidence,
   sources and verbatim sentences; nothing it prints is stored.
 - **A defect in the pilot itself, caught by a guard**: the promotion went
   `seen` -> `read` and skipped `screened`'s obligation (applicability,
