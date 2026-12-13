@@ -24,8 +24,11 @@ this project keeps having to replace with a step.
   was taken for a re-entry and finalize refused); both guards proven red. The first reader files, checked
   (g928, g972 to g975, g207-r1, g167-r1, g748, g246-r1, g186-r1); two reader values corrected where the text layer
   lost a superscript (g972, g974; section 89). Finalized reviews wait outside the repository until the apply.
-- **feat**: Task D: three "held" controls the readers answered "quotes too short", the coordinator agreeing, listed
-  in `AGREED_CONTROLS` for the team lead (section 91).
+- **feat**: Task D: eighteen "held" controls (all 19 runs checked) the readers answered "quotes too short", the
+  coordinator agreeing, listed in `AGREED_CONTROLS` for the team lead (section 91). Task B: twenty more reader files
+  checked (g165-r2, g179-r1, g183-r2, g187-r1, g193-r2, g208-r1, g218-r1, g227-r1, g231-r1, g244-r1, g247-r1,
+  g250-r2, g252-r2, g267-r1, g292-r1, g725, g742, g797, g880, g887); g227-r1's value corrected where
+  the text layer lost an exponent (section 89).
 
 - **feat**: Sprint 21 Task C (F167, #209): `scripts/sprint21_f167_audit.py` draws 100 audit-"held" items and runs a
   paper-open truth pass, the Sprint 18 audit prompt again, and a new prompt over the same items with known-answer

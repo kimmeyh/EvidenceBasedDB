@@ -82,8 +82,35 @@ s20.f153_ids = lambda *a: skip_ids()
 AGREED_CONTROLS = {
     "cha-section33-simulation-strategy": (s20.SHORT, "the stored quote says the input is λ and never says λ is the "
                                                      "generalized Bloch vector the value names"),
+    "framework-contribution-scope": (s20.SHORT, "the stored fragments stop before 'the creation of QCNN search "
+                                                "spaces' and before 'complexity'"),
+    "ippdt-theorem-4-16-gap-fidelity":(s20.SHORT, "the stored quotes give the hypothesis, two proof fragments and "
+                                                   "the certificate, but not the two-sided bound, Eq. (64), itself"),
+    "lemma4-orthogonal-state-opposite-expectation": (s20.SHORT, "the stored quotes begin mid-statement and leave "
+                                                                "out the X, Y and Z computation the value names"),
+    "microheaters-and-tm-mode-design": (s20.SHORT, "the stored quotes leave out the reason for TM modes (the "
+                                                   "highest thermo-optic coefficient) and stop before 'flow'"),
     "pulsed-sim-setup": (s20.SHORT, "no stored quote says the results come from numerical simulation"),
+    "babu-split-and-platform": (s20.SHORT, "the stored quote stops at 'the IBM', before 'computing platform'"),
+    "experiment-simplified-ansatz-p1": (s20.SHORT, "the stored quote never says the difference is from the "
+                                                   "numerical simulations"),
+    "f151-hgb-default-l2-zero-unstable-at-extreme-imbalance": (s20.SHORT, "no stored quote names the estimator "
+                                                                          "class, the deduplicated ULB data or "
+                                                                          "the AUPRC metric"),
+    "facial-key-lemma": (s20.SHORT, "no stored quote states the bridge-arc setting or the sentence that names "
+                                    "the walk"),
+    "gbqhd-experiment-setup": (s20.SHORT, "no stored quote says the 1000 runs are of the classical methods from "
+                                          "uniform random starts, or that the quantum ones use numerical integration"),
+    "li2024-device-g-and-q": (s20.SHORT, "no stored quote names g as the photon-photon coupling coefficient"),
+    "qhd-cd-heavy-edge-coarsening":(s20.SHORT, "no stored quote says 'at each coarsening step' or gives the edge "
+                                                "weight formula"),
+    "qrnn-qubit-count-formula": (s20.SHORT, "the stored quote stops at 'and ord', before ord is defined"),
+    "qtc-pipeline-setup":(s20.SHORT, "no stored quote says the 20 features are TF-IDF features"),
+    "qtransformer-survey-two-paradigms": (s20.SHORT, "the stored quote never says the studies are of quantum "
+                                                     "Transformers"),
     "rbf-baseline-setup": (s20.SHORT, "no stored quote says the RBF kernel is the classical baseline"),
+    "reshqcnn-synthetic-data": (s20.SHORT, "no stored quote ties 'idealized conditions' to noise, so 'noise-free' "
+                                           "is not held"),
 }
 _RUN_FILES = s20._run_files
 

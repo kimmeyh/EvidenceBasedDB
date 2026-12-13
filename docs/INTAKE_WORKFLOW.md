@@ -12,13 +12,13 @@ typed; `tests/test_doc_counts.py` fails when it no longer matches the store.
 The counts in the dated sections below are snapshots as of their own dates.
 
 <!-- doc_counts: begin (written by scripts/doc_counts.py; do not edit by hand) -->
-Counts from the store as of 2026-12-12, printed by `scripts/doc_counts.py` (never typed):
+Counts from the store as of 2026-12-13, printed by `scripts/doc_counts.py` (never typed):
 
 - Assertions: 47,440 (HIGH 14,365, MODERATE 139, LOW 32,933, VERY-LOW 1, UNGRADED 2).
 - HIGH by the basis it started from: the paper's own setup 4,570; the paper's own definition 3,106; the paper's own stated limit 2,582; the paper's own proved result 1,852; the paper's own scope 1,725; a result proved in the paper 358; other 172.
 - LOW by the basis it started from: an empirical result from one study 9,830; the authors' own claim 9,562; a claim the source cites from other work 7,061; a theoretical result 4,890; vendor primary documentation of its own product 1,022; a statement about the field 404; the authors' own claim or a claim they cite 124; other 40.
 - Papers and other sources: 2,379 (read 1,855, seen 524).
-- Ledger groups: 975; with a read file 273; with a review file 252.
+- Ledger groups: 975; with a read file 278; with a review file 252.
 <!-- doc_counts: end -->
 
 ## 1. The one rule
@@ -5597,7 +5597,10 @@ runs.
   bits in polynomial time", added with its quote. g974: the noise
   variance 0.5 squared; and `lee-fqk-bike-assumptions-not-verified`'s
   result type set to theoretical (a scope limit, not a measurement).
-  Each group's full check: 0 problems after the fix.
+  g227-r1: `hva-setup-gradient-sampling-210-circuits` says the circuit
+  count is two to the tenth, as the rendered page shows (the text layer
+  prints 210); its review decision set to high on setup, with a
+  coordinator note. Each group's full check: 0 problems after the fix.
 - **Two fixes to the tooling, each with a guard proven red**:
   `scripts/f117_review.py` had no Sprint 21 tag, so the reviews would
   have named Sprint 15's reader; `scripts/part_groups.py` did not read
@@ -5696,9 +5699,25 @@ Every count is a snapshot as of 2026-12-12.
   read the value, its quotes and the new quote; where the reader is
   right, the control is listed in the script's `AGREED_CONTROLS` with
   the reason, its run's check passes, and it is not applied here: each
-  goes to the team lead, as Sprint 20's q8 did. So far: r001's
-  `cha-section33-simulation-strategy`, r002's `pulsed-sim-setup`, r004's
-  `rbf-baseline-setup`.
+  goes to the team lead, as Sprint 20's q8 did. All 19 runs checked,
+  18 agreed controls: r018's `li2024-device-g-and-q`, r019's
+  `f151-hgb-default-l2-zero-unstable-at-extreme-imbalance` (whose stored
+  quote "Leading alternative not ruled out: a larger
+  `min_samples_leaf`" is not verbatim in its source, which bolds the
+  first words; for the team lead with the controls), r017's
+  `experiment-simplified-ansatz-p1`, r013's `babu-split-and-platform` and
+  `qrnn-qubit-count-formula`, r014's `facial-key-lemma`, r015's
+  `gbqhd-experiment-setup`, r016's `qhd-cd-heavy-edge-coarsening`, r001's `cha-section33-simulation-strategy`, r002's
+  `pulsed-sim-setup`, r004's `rbf-baseline-setup`, r005's
+  `ippdt-theorem-4-16-gap-fidelity`, r008's
+  `framework-contribution-scope`, r009's
+  `qtransformer-survey-two-paradigms`, r010's
+  `lemma4-orthogonal-state-opposite-expectation` and
+  `microheaters-and-tm-mode-design`, r011's `qtc-pipeline-setup`, and
+  r012's `reshqcnn-synthetic-data`. In each, the value names a part
+  (a reason, a qualifier such as "TF-IDF" or "noise-free", a
+  computation) that no stored quote states: the part-by-part miss F167
+  measured.
 - **Task B's finalized reviews** wait outside the repository
   (`work\f114\review\held_s21\`) until the apply: the live re-apply tests
   (`tests/test_full_read_apply.py`) take every review in
