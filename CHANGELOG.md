@@ -15,6 +15,9 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **docs**: Sprint 21 Phase 5: `docs/sprints/SPRINT_21_VALIDATION.json`, the 10 Manual Validation steps (q9 to q13,
+  q7, a new F114 paper, the F165 forecast, the 3.14 interpreter); `scripts/validation_steps.py` passes all 10. Every
+  task issue (#207 to #212) closed with its commits.
 - **fix**: Sprint 21 Task F (F164), from the fresh-eyes review of 949f701: the hooks' `|| exit 2` is replaced. With
   it, a missing or broken `.venv` blocked every tool (Read, Edit and the shell included, so the venv could not be
   rebuilt from inside the session), and a Stop hook that crashed would loop. Each hook now runs under the venv and,
