@@ -15,6 +15,10 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **docs**: Sprint 21 q2's evidence corrected in a dated "Changed since asked" line (2026-12-12): spamfilter-multi
+  already runs its hooks as `py -3.14` (its ADR-0051); hsbc-qfraud-phase2 is still on 3.12, and its QCi packages
+  require Python below 3.14.
+
 - **docs**: Sprint 21 plan drafted (`docs/sprints/SPRINT_21_PLAN.md`): tasks A (F160) to F (F164), about 954
   minutes; q2 (how the repository reaches Python 3.14) and q3 (which reranker) written to the decisions file. Draft
   PR #206 opened, its number recorded in the plan and the sprint status.

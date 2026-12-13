@@ -124,6 +124,19 @@ The rules:
       repository's; a fresh build is one command from the requirements.
     - Con: the longest command text; the venv is rebuilt if the folder
       moves; about 15m more than a.
+- Changed since asked (2026-12-12): the Evidence line "`spamfilter-multi`
+  has no python hook" was wrong. Its search matched only commands that
+  start `python`. Read again 2026-12-12: `spamfilter-multi` runs its 13
+  hook commands as `py -3.14 ...`, since e33ee965 (2026-11-24, its Sprint
+  86 Task 9), under its ADR-0051 (team lead, 2026-11-04: "yes, python
+  3.14 is currently preferred"). That is option a's form. `hsbc-qfraud-phase2`
+  has not moved: 13 hook commands `python ...`, CI `python-version:
+  "3.12"`, its `.venv` on 3.12.10, and its `.venv` holds qci-client 5.0.3
+  and eqc-models 0.22.1, which its own `docs/phase2/DIRAC_3S_SITE_SWEEP.md`
+  records as requiring Python below 3.14 (lines 159 to 167). So under
+  option b, Phase 2's hooks would move to 3.14 while its QCi packages
+  cannot. Asked by the team lead 2026-12-12: "haven't all the active
+  repositories already moved to 3.14 (spamfilter-multi and hsbc phase 2)?"
 
 ## q3. Which model reranks F165's 752,010 pairs, and how long the computer runs it (F165)
 - Asked: 2026-12-11 (Sprint 21 Phase 3, planning)
