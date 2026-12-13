@@ -15,6 +15,12 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **docs**: Sprint 21 plan approved (team lead, 2026-12-12), with uv with a venv for every environment taken into
+  Task F (300m; total about 984m). Issues #207 to #212 created.
+
+- **docs**: Sprint 21 q2 answered (team lead, 2026-12-12: "q2. a", then "Changing to q2. c (venv)"): this repository
+  moves to a 3.14 virtual environment at `.venv`; plan Task F rewritten for it (285m, total about 969m).
+
 - **docs**: Sprint 21 q3 answered (team lead, 2026-12-12: measure each reranker's quality, speed and CPU, pick the
   best). On the 11 known relations in reach, MiniLM scored mean reciprocal rank 0.600 at 114 pairs a second (about
   1.8 CPU hours for all pairs); bge-reranker-base 0.578 at 18 a second (about 11.3 hours); the embedding order alone

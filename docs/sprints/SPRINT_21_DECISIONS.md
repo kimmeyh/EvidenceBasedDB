@@ -137,6 +137,8 @@ The rules:
   option b, Phase 2's hooks would move to 3.14 while its QCi packages
   cannot. Asked by the team lead 2026-12-12: "haven't all the active
   repositories already moved to 3.14 (spamfilter-multi and hsbc phase 2)?"
+- **Answer** (team lead, 2026-12-12): "q2. a"
+- **Answer** (team lead, 2026-12-12, changed): "Changing to q2. c (venv)"
 
 ## q3. Which model reranks F165's 752,010 pairs, and how long the computer runs it (F165)
 - Asked: 2026-12-11 (Sprint 21 Phase 3, planning)

@@ -9,14 +9,21 @@ F160 (one share), F157 (one requote batch), F165, F167 and F164. q1 = a
 F166, F161, F162 and F39 were not selected, so model assignments rest on
 `.claude/model_assignment_heuristics.json` (last changed 2026-11-07).
 
-**Decisions**: `docs/sprints/SPRINT_21_DECISIONS.md`. q1 is answered, and q3
-(2026-12-12: measured, MiniLM picked); q2 (F164, how the repository
-reaches 3.14) is open. The tasks below are written for each recommended option; an
-answer that differs is absorbed in the commit that records it.
+**Decisions**: `docs/sprints/SPRINT_21_DECISIONS.md`. q1, q2 and q3 are answered:
+q3 (2026-12-12: measured, MiniLM picked) and q2 = c (2026-12-12, changed
+from a: a 3.14 virtual environment for this repository). Each answer is
+absorbed in the tasks below.
 
-**Approved**: not yet.
+**Approved**: team lead, 2026-12-12 ("Sprint plan approved as amended (with any comments I provided), proceed with
+execution"), with q2 = c and the uv change below.
 
-**Issues**: created at approval. **PR**: #206, draft.
+**uv with a venv** (team lead, 2026-12-12: "we should be using uv with venv for python packages"; "Can we change it
+to use uv with venv in this sprint along with the python 3.14 change"): until now the global 3.12 packages were
+installed with `uv pip install --system`, and `ocr-venv` and the F154 venv were made with `python -m venv`. Task F
+moves all three environments to uv-built 3.14 venvs.
+
+**Issues**: #207 (A), #208 (B), #209 (C), #210 (D), #211 (E), #212 (F), created
+2026-12-12 at approval. **PR**: #206, draft.
 
 ## Objective
 
@@ -46,7 +53,7 @@ term.
 | C | **F167, the audit's wrong "held".** (1) About 100 items F146's audit called "held", drawn with a fixed seed across the audit's runs; each read against its paper as F157 reads, in runs of 25 with controls. (2) The wrong-"held" rate with its 95% interval. (3) The wrong ones read for a shared cause; `manifests/sprint18_f146/AUDIT_PROMPT.md` changed (for example, name the quote that holds each part of the value); a test in `tests/test_reader_prompts.py`'s pattern, proven red on the old prompt. (4) The same 100 audited again with the new prompt; the rate after, with its interval. (5) The count of stored "held" items the rate puts in doubt, recorded with its date. No store write | 120m | about 8 subagent runs of 25 items (4 reads, 4 re-audits), about 10 minutes each | Claude, top tier; Sonnet 5.5 subagents |
 | D | **F157, requote batch 2.** About 470 of the remaining "held in part" HIGH items, drawn by `scripts/sprint20_f157_requotes.py` with a new seed, batch 1's items left out (a batch parameter added; Sprint 20's batch draws the same items as before, tested). Each item read against its paper by Sonnet 5.5 subagents in runs of 25 with controls; every proposed quote checked by `require_verbatim` before any write; a value that says more than its paper cut to what the paper holds, or graded LOW with its reason, each named for sign-off. Verified backup first; the re-check uses C's fixed audit prompt | 90m (re-estimated from the card's 45m: Sprint 20's batch needed q7, q8 and q14) | about 19 subagent runs of 25 items, about 10 minutes each, about 190 subagent minutes | Claude, top tier (sign-off); Sonnet 5.5 subagents |
 | E | **F165, rerank the nearest 20.** q3 (2026-12-12, measured at planning: MiniLM picked on quality and value): the vectors computed again (`sprint20_f154_screen.py embed`; the Sprint 20 apply made them stale), the nearest 20 listed again; `Xenova/ms-marco-MiniLM-L-6-v2` scores all of them (about 752,010 pairs); no second model (q3's comparison was done at planning). Recall on the 24 at the reranked top 1, 2, 3 and 5 and at score thresholds; a judged sample of about 300 pairs in 3 map runs with controls, for precision; both with 95% intervals. A forecast for F166 (pairs, runs, subagent hours) at the proposed threshold. The vectors and scores kept with their resolver, source, fingerprint and date (ADR-0004 A11). The run writes heartbeat progress to a file. No store write | 240m | the MiniLM run, about 1.8 to 2.0 hours of CPU at 103 to 114 pairs a second (Sprint 20 spike; q3's measure); the embedding of about 47,440 assertions, minutes; 3 map runs, about 30 subagent minutes | Claude, top tier; Sonnet 5.5 map runs |
-| F | **F164, Python 3.14.** q2 = a. (1) Inventory: every module-level and function-level import in `scripts/`, `store/`, `tests/` and `.claude/hooks/` mapped to its package (pytest, pytest-xdist, numpy, defusedxml, anthropic, python-dotenv; fastembed in the F154 venv; rapidocr and onnxruntime in `ocr-venv`); each package's 3.14 wheel checked on PyPI or its release notes, with the date. (2) The Python 3.13 and 3.14 "What's New" removals and deprecations read; the code searched for each one. (3) The packages installed into `C:\Python314` with `uv pip install --system --python 3.14`, versions pinned in the requirements files. (4) The 14 hook commands, CI's `python-version` and the 43 documented commands changed to `py -3.14`; a test fails on a hook or documented command with bare `python`, proven red. (5) Each hook proven to fire under 3.14 (one injected block each); `ocr-venv` and the F154 venv rebuilt on 3.14 and their tests run; one dry run of each write-shaped script. (6) The sprint's one full suite runs under 3.14. 3.12 stays installed as the fallback. Every package version changed listed in the CHANGELOG with its reason. Done last, after every store write, so no apply runs across the switch | 270m [no-history] (the card's 240m plus 30m for q2 = a) timebox | the full suite under 3.14 once; two venv rebuilds, minutes | Claude, top tier |
+| F | **F164, Python 3.14.** q2 = c. (1) Inventory: every module-level and function-level import in `scripts/`, `store/`, `tests/` and `.claude/hooks/` mapped to its package (pytest, pytest-xdist, numpy, defusedxml, anthropic, python-dotenv; fastembed in the F154 venv; rapidocr and onnxruntime in `ocr-venv`); each package's 3.14 wheel checked on PyPI or its release notes, with the date. (2) The Python 3.13 and 3.14 "What's New" removals and deprecations read; the code searched for each one. (3) Every environment made and filled by uv, never pip or `--system`: a 3.14 virtual environment at `D:\Data\Harold\github\EvidenceBasedDB\.venv` (already ignored by git) made with `uv venv --python 3.14` and filled with `uv pip install -r <requirements> --python .venv\Scripts\python.exe`, versions pinned; `ocr-venv` and the F154 venv rebuilt the same way on 3.14; the global 3.12 and `C:\Python314` left as they are. A test fails on a documented install command that uses pip or `--system`, proven red. (4) The 14 hook commands and the 43 documented commands changed to `.venv\Scripts\python.exe`; CI's `python-version` set to 3.14 and CI makes its own `.venv` with uv from the same requirements files; a test fails on a hook or documented command with bare `python`, proven red. (5) Each hook proven to fire under 3.14 (one injected block each); `ocr-venv` and the F154 venv rebuilt on 3.14 and their tests run; one dry run of each write-shaped script. (6) The sprint's one full suite runs under 3.14. 3.12 stays installed as the fallback. Every package version changed listed in the CHANGELOG with its reason. Done last, after every store write, so no apply runs across the switch | 300m [no-history] (the card's 240m plus 45m for q2 = c and 15m for uv in every environment) timebox | the full suite under 3.14 once; three venv builds, minutes | Claude, top tier |
 
 **Sequence**: A first (25m), so B's selection uses the updated order.
 B's selection and intake next, so its readers start and run in the
@@ -56,8 +63,8 @@ the background beside them. One apply at a time: D's when it is ready,
 then B's. F last, after every store write; its full suite under 3.14 is
 the sprint's one full suite before the Manual Validation hand-over.
 
-**Total**: about 954 minutes at the estimates (A 25, B 209, C 120, D
-90, E 240, F 270), plus about 1,700 agent minutes of reading, about 270
+**Total**: about 984 minutes at the estimates (A 25, B 209, C 120, D
+90, E 240, F 300), plus about 1,700 agent minutes of reading, about 270
 subagent minutes of audit and requote runs, about 30 of map runs, and
 about 2 hours of CPU in the background (a usage-limit pause is waited
 out, never cut around). No findings allowance: verification does not
@@ -118,7 +125,8 @@ recorded there, verbatim, dated from the clock.
 - q1. Whether the UnderwriteBench leaderboard gets its own record:
   answered "q1. a" (2026-12-10).
 - q2. How this repository reaches Python 3.14 without moving the other
-  repositories on this computer (F164): open.
+  repositories on this computer (F164): answered "q2. a", then changed
+  to "q2. c (venv)" (2026-12-12).
 - q3. Which model reranks F165's 752,010 pairs, and how long the computer
   runs it: answered 2026-12-12 (measure quality, speed and CPU, pick the
   best); MiniLM picked, mean reciprocal rank 0.600 against bge's 0.578,
@@ -158,7 +166,7 @@ tests are proven red by injection under 3.14.
 | A requote says more than its paper | `require_verbatim` before any write; each overstatement named for sign-off |
 | The reranker run slows the readers | It runs on the CPU in the background; readers are subagents and use little local CPU |
 | The Python switch breaks a hook in mid-sprint | F runs last, after every store write; 3.12 stays installed; going back is one change to the hook commands |
-| The switch moves the other repositories | q2 = a leaves the machine PATH unchanged |
+| The switch moves the other repositories | q2 = c: a venv in this repository; the machine PATH unchanged |
 | An agent writes a result by script or by edit | The i1 sentence in every prompt; `tests/test_reader_prompts.py` |
 | A write reaches a sibling repository | Sibling repositories read only (q2's evidence was a read) |
 | Session continuity | `sprint_status.json` note at every task start, with the clock time; readers' progress files |
@@ -170,12 +178,12 @@ tests are proven red by injection under 3.14.
 - C: the wrong-"held" rate before and after with intervals; the prompt change and its test proven red; the count in doubt recorded with its date
 - D: about 470 items decided and written, backup first; a second apply writes nothing; the re-check gives "held" for every requoted item; the count left recorded with its date
 - E: recall by top-k and threshold, precision from the judged sample, both with intervals; the two models compared on the same pairs; the F166 forecast; scores kept with how they were computed
-- F: every package's 3.14 check recorded; the hooks, CI and documented commands on `py -3.14` with the test proven red; each hook proven to fire; both venvs rebuilt; the full suite passed under 3.14; the CHANGELOG list of version changes
+- F: every package's 3.14 check recorded; the hooks and documented commands on `.venv\Scripts\python.exe` and CI on 3.14, with the test proven red; each hook proven to fire; the repository venv built and both other venvs rebuilt; the full suite passed under 3.14; the CHANGELOG list of version changes
 - CI green on the sprint PR (on 3.14) before Manual Validation
 
 ## Out of scope
 
 F166 (depends on E), F161, F162 and F39 (not selected). F138 and F90
 (HOLD). Any requote beyond D's batch. Any grade change from E. Any change
-to the machine PATH (q2 = a). Any write to `hsbc-qfraud-phase2`,
+to the machine PATH (q2 = c). Any write to `hsbc-qfraud-phase2`,
 `hsbc-quantum-fraud-2026` or `spamfilter-multi`.
