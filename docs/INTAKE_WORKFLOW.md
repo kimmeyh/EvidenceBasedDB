@@ -18,7 +18,7 @@ Counts from the store as of 2026-12-13, printed by `scripts/doc_counts.py` (neve
 - HIGH by the basis it started from: the paper's own setup 4,570; the paper's own definition 3,106; the paper's own stated limit 2,582; the paper's own proved result 1,852; the paper's own scope 1,725; a result proved in the paper 358; other 172.
 - LOW by the basis it started from: an empirical result from one study 9,830; the authors' own claim 9,562; a claim the source cites from other work 7,061; a theoretical result 4,890; vendor primary documentation of its own product 1,022; a statement about the field 404; the authors' own claim or a claim they cite 124; other 40.
 - Papers and other sources: 2,379 (read 1,855, seen 524).
-- Ledger groups: 975; with a read file 278; with a review file 252.
+- Ledger groups: 975; with a read file 282; with a review file 252.
 <!-- doc_counts: end -->
 
 ## 1. The one rule
@@ -5748,3 +5748,47 @@ Every count is a snapshot as of 2026-12-12.
   (`tests/test_full_read_apply.py`) take every review in
   `manifests/sprint13_g_reviews` as applied already, and two went red
   while seven reviews were finalized and not applied.
+- **Applied as recommended** (2026-12-13, `decided --apply`, the team
+  lead's standing "do as recommended"; SPRINT_21_DECISIONS.md q4 to q8,
+  each one letter to reverse): q4 = a, the 5 cut values; q5 = a, the 18
+  agreed controls' quotes; q7 = a, f151's quote split into two verbatim
+  pieces. 23 written after a verified backup
+  (`evidence-20261213T032047968861-sprint21-sprint-21-f157-batch-2-decided-q4-q5-q7.db`);
+  a second apply wrote 0. q6 = a and q8 = a need no write now.
+
+## 92. F165: a cross-encoder rerank of each assertion's nearest 20, measured (Sprint 21 Task E)
+
+Every count is a snapshot as of 2026-12-13.
+
+- **The script**: `scripts/sprint21_f165_rerank.py`, run with the F154
+  venv's Python (fastembed 0.9.1). `near` lists each assertion's nearest
+  20 from papers it does not share, from F154's vectors embedded again
+  first (47,440 assertions; the plan's 752,010 pairs had grown to
+  822,229 distinct pairs). `score` reads each pair with
+  `Xenova/ms-marco-MiniLM-L-6-v2` (q3), in 42 resumable chunks with a
+  heartbeat: 118.2 minutes on the CPU, about 116 pairs a second. The
+  scores are stored in `work\f165\scores_all.json` with the resolver,
+  the source (the values of both sides), a SHA-256 of that source and
+  the date (`scores.json`). No store write.
+- **Recall on the 24 known relations** (`recall`): the rerank does not
+  lift them. At each assertion's top 1: reranked 4 of 24 (95% interval
+  7% to 36%), the embedding order 5 of 24. Top 5: 6 and 6. Top 10: 8
+  and 6. Top 20: 11 and 11 (the rerank only reorders the 20). 13 of the
+  24 are in no assertion's nearest 20, so no rerank of the 20 can find
+  them; most of those are Cyc or cross-topic relations whose two claims
+  share few words. By score: at 4 or more, 3 of 24 and 24,256 pairs; at
+  6 or more, 2 of 24 and 3,110 pairs.
+- **Precision** (`sample 300 --min 4.0`, 3 map runs of 100 with 3
+  controls each, Sprint 18's map prompt, each checked clean by `check`
+  and every control answered right): 97 of 300 related (32%; per run 35,
+  32 and 30), 73 of them from independent papers. F154's coordinator
+  sample (section 88) found 7 of 30 related at the nearest neighbor and
+  19 of 30 at a cosine of 0.9 or more.
+- **Forecast for F166** (`forecast`): at a score of 4 or more, 24,256
+  pairs, 243 runs, about 40 subagent hours, at about a third related; at
+  6 or more, 3,110 pairs, 32 runs, about 5.2 subagent hours. The known
+  relations show either threshold misses most of what a reader would
+  call related, so the rerank buys precision, not recall.
+- **Tests**: `tests/test_sprint21_f165_rerank.py` (the Wilson interval,
+  the score order, the best rank from either side, a fixed draw), each
+  proven red by injection.

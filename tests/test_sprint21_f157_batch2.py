@@ -53,6 +53,20 @@ def test_the_skip_set_holds_every_item_and_control_of_a_state_file(tmp_path):
     assert b2.run_input_ids(tmp_path / "in") == {"e"}
 
 
+def test_the_f151_quote_fix_replaces_once_and_refuses_a_context_it_was_not_written_for():
+    """Proven red 2026-12-13: with `fixed_quotes` returning the context unchanged when the old quote is absent
+    (INJECTED `return context` in place of the raise), the last assertion failed."""
+    import pytest
+    b2 = _load("test_b2_fix", "sprint21_f157_batch2.py")
+    aid = "f151-hgb-default-l2-zero-unstable-at-extreme-imbalance"
+    old, new = b2.QUOTE_FIX[aid]
+    once = b2.fixed_quotes(aid, f'"x" (a); {old}')
+    assert once == f'"x" (a); {new}' and b2.fixed_quotes(aid, once) == once
+    assert b2.fixed_quotes("other", "anything") == "anything"
+    with pytest.raises(ValueError, match="not in the stored quotes"):
+        b2.fixed_quotes(aid, '"x" (a)')
+
+
 def test_the_recheck_total_refuses_a_run_with_no_result_or_a_problem(tmp_path, monkeypatch, capsys):
     """Proven red 2026-12-13: with `recheck_report` skipping a run that has no result instead of refusing
     (INJECTED `continue` without the append), the total printed 1 item and the first assertion failed."""

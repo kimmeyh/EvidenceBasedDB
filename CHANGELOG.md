@@ -15,6 +15,12 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **feat**: Sprint 21 Task E done (F165, #211): 822,229 pairs reranked by MiniLM; the rerank does not lift the 24
+  known relations (top 1: 4 against the embedding order's 5); at a score of 4 or more, 97 of 300 judged related;
+  the F166 forecast by threshold; `recall` prints the embedding-order baseline. INTAKE_WORKFLOW.md section 92.
+  Task D: q4, q5 and q7 applied as recommended by the new `decided` command (23 written after a verified backup; a
+  second apply wrote 0; its quote-fix guard proven red); q4 to q8 in SPRINT_21_DECISIONS.md. Task B: ten more
+  reader files checked (g161-r3, g224-r2, g231-r2, g233-r1, g263-r1, g278-r1, g293-r1, g891, g687, g735).
 - **feat**: Sprint 21 Task D done (F157 batch 2, #210): the 462 requotes applied (verified backup; a second apply
   wrote 0) and re-checked by F167's part-by-part prompt in 19 runs: 394 of 462 now "held" (85.3%, 81.8% to 88.2%),
   68 "held in part", 0 "not held". `recheck-report` totals the runs and refuses while one is missing or has a

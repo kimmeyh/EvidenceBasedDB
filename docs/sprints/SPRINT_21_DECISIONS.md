@@ -203,3 +203,174 @@ The rules:
     5, but 11 relations are too few to tell those apart (one or two
     relations each). So F165 runs MiniLM only, and the subset comparison
     in option a is dropped as done.
+
+## q4. Whether the 5 F157 batch 2 items whose value says more than the paper take their cut values (F157)
+- Asked: 2026-12-13 (Sprint 21 Phase 4, Task D)
+- What it is: batch 2's readers, each with the paper open, found 5 of
+  the 470 items state more than the paper does. Each reader wrote a cut
+  value that says only what the paper holds, with verbatim quotes for
+  it. The apply wrote the 462 short-quote fixes and left these 5 as
+  they are, because a changed value is the team lead's call (as Sprint
+  20 q7 was).
+- What it prevents and/or catches: it catches 5 stored HIGH values that
+  overstate their source:
+  - `certrand-lemmas-5-5-to-5-7`: Lemma 5.6 needs K at least 4 T^2 2^B n
+    samples, not K of order T^2 2^n.
+  - `def-quantum-volume`: the paper defines log2(VQ) as the arg max of
+    min(m, d(m)); it does not say the circuits have m qubits and depth m.
+  - `qci-photons-page-is-overview`: the page says it is a high-level
+    overview; it never says it holds no results or proofs.
+  - `shao-sample-complexity`: the 1152 bound is a sufficient choice, not
+    a minimum; the inner-layer count is a different formula.
+  - `shmueli-gap-loss-gaussian`: the text that might tie the
+    approximation to the bigger gap is scrambled; only the density
+    reason is legible.
+- Prevention or control: control.
+- Long-term value: a. the 5 values say only what their papers hold, each
+  with quotes that hold it. b. the values stay, graded LOW. c. no change.
+- Evidence: `work\f157b2\out\r003.json`, `r006.json`, `r014.json` and
+  `r017.json` (each item's "why", `cut_value` and `cut_basis`), read
+  2026-12-13; INTAKE_WORKFLOW.md section 91.
+- Extends: F157 batch 1's cuts (Sprint 20 q7).
+- Effort: a. about 10m (a verified write of 5 values; a second apply
+  writes 0). b. about 10m. c. none.
+- Options:
+  - **a. (Recommendation)** Write the 5 cut values, each with its
+    quotes, after a verified backup.
+    - Pro: the 5 values match their papers; the same handling as batch
+      1's 6 cuts.
+    - Con: the 5 values become narrower; consumer text that cites the old
+      wording would need its own check.
+  - **b.** Keep the 5 values and grade each LOW with the reader's reason.
+    - Pro: the wording a consumer may cite is kept.
+    - Con: 5 overstated values stay in the store.
+  - **c.** Leave the 5 as they are.
+    - Pro: no work.
+    - Con: 5 HIGH values that overstate their papers stay HIGH.
+
+## q5. Whether the 18 batch 2 "held" controls the readers found short take the readers' quotes (F157)
+- Asked: 2026-12-13 (Sprint 21 Phase 4, Task D)
+- What it is: each F157 run carried controls, items F146's audit called
+  "held". In 18 of them the reader answered "quotes too short", and the
+  coordinator read each value, its stored quotes and the reader's new
+  quote and agreed: the value names a part no stored quote states. The
+  18 are listed with their reasons in `AGREED_CONTROLS` in
+  `scripts/sprint21_f157_batch2.py`; the apply did not write them.
+- What it prevents and/or catches: it catches 18 more of the audit's
+  wrong "held" (the class F167 measured at 34/99), and fixes them with
+  the quotes the readers found.
+- Prevention or control: control.
+- Long-term value: a. the 18 hold on their quotes like the 462. b. the
+  18 stay as they are until a later batch draws them.
+- Evidence: the 18 ids, each with the part it misses, are in section 91
+  of INTAKE_WORKFLOW.md and in `AGREED_CONTROLS`. Two examples:
+  `li2024-device-g-and-q` (no stored quote names g as the photon-photon
+  coupling coefficient) and
+  `f151-hgb-default-l2-zero-unstable-at-extreme-imbalance` (no stored
+  quote names the estimator class, the data or the metric).
+- Extends: Sprint 20 q8 (batch 1's 12 controls fixed the same way).
+- Effort: a. about 15m (the readers' quotes written by the same applier
+  after a verified backup; a second apply writes 0). b. none.
+- Options:
+  - **a. (Recommendation)** Write the readers' quotes to the 18, as
+    Sprint 20 q8 did for batch 1's 12.
+    - Pro: 18 more items hold on their quotes; no later batch spends a
+      read on them.
+    - Con: about 15m; quotes only, no value changes.
+  - **b.** Leave the 18 for a later batch.
+    - Pro: no work now.
+    - Con: 18 known short items stay short, and a later batch must find
+      them again.
+
+## q6. What happens to the 2 batch 2 items whose paper's text layer cannot be read (F157)
+- Asked: 2026-12-13 (Sprint 21 Phase 4, Task D)
+- What it is: for `cao26-lemma-16-moment-generating` and
+  `cao26-propositions-21-25-training`, the reader could not tell whether
+  the quotes hold the value. The paper's text layer turns every symbol
+  in the lemma, the propositions and Table II into replacement
+  characters, so no bound can be quoted.
+- What it prevents and/or catches: it prevents two HIGH items being
+  counted as checked when their quotes cannot be checked.
+- Prevention or control: control.
+- Long-term value: a. the two are recorded with batch 1's 3 text-layer
+  leftovers, the class a text quote cannot hold. b. the two read LOW
+  until a copy with a usable text layer is found.
+- Evidence: `work\f157b2\out\r002.json`, read 2026-12-13: "In the text
+  layer of Lemma 16 and its proof the symbols are replacement
+  characters, so the bound (B5), the observable and the number of
+  samples cannot be read". Batch 1 left 3 items for the same reason
+  (the F157 card, Sprint 20).
+- Extends: F157 batch 1's leftovers.
+- Effort: a. about 5m (a note in section 91 and the F157 card). b. about
+  10m (a verified write of two grades).
+- Options:
+  - **a. (Recommendation)** Leave both HIGH and record them with batch
+    1's 3 as items a text quote cannot hold.
+    - Pro: a proved result is not downgraded for a defect in the PDF's
+      text layer; the list of such items is kept in one place.
+    - Con: two HIGH items keep quotes that do not show their bound.
+  - **b.** Grade both LOW with the reason "the statement cannot be
+    quoted from this copy".
+    - Pro: every HIGH item has quotes that hold it.
+    - Con: a result the paper proves reads as LOW.
+
+## q7. Whether the f151 stored quote that is not verbatim in its source is replaced (F157)
+- Asked: 2026-12-13 (Sprint 21 Phase 4, Task D)
+- What it is: `f151-hgb-default-l2-zero-unstable-at-extreme-imbalance`
+  (a Phase 2 result) stores the quote "Leading alternative not ruled
+  out: a larger `min_samples_leaf`". The source file bolds the first
+  words, so the stored text is not verbatim in it. The batch 2 reader
+  found this; the quote was stored that way at intake.
+- What it prevents and/or catches: it catches a stored quote that a
+  verbatim check of its own source cannot find.
+- Prevention or control: control.
+- Long-term value: a. every quote of this item is found verbatim in its
+  source. b. the defect stays, recorded.
+- Evidence: INTAKE_WORKFLOW.md section 91; the r019 reader's result in
+  `work\f157b2\out\r019.json`.
+- Extends: q5 (the same item is one of the 18 agreed controls).
+- Effort: a. about 5m, in the same verified write as q5. b. none.
+- Options:
+  - **a. (Recommendation)** Replace the stored quote with two verbatim
+    pieces of the source, "Leading alternative not ruled out" and "a
+    larger `min_samples_leaf`, which also limits small leaves", in the
+    same write as q5.
+    - Pro: both pieces pass a verbatim check; no markdown asterisks;
+      one write covers q5 and q7.
+    - Con: one quote becomes two.
+  - **b.** Leave it, recorded in section 91.
+    - Pro: no work.
+    - Con: one stored quote fails a verbatim check of its own source.
+
+## q8. When the 68 requoted items still "held in part" after the re-check are read again (F157)
+- Asked: 2026-12-13 (Sprint 21 Phase 4, Task D)
+- What it is: the re-check by F167's part-by-part prompt held 394 of the
+  462 requoted items; 68 are still "held in part". The reasons the
+  readers gave are mostly a formula the text layer garbles (a lost
+  square root, a lost exponent, a cut-off bound) or a quote that stops
+  before a qualifier.
+- What it prevents and/or catches: it prevents 68 items being counted as
+  fixed when a part of each value still has no quote.
+- Prevention or control: control.
+- Long-term value: a. the 68 get a second read, from the rendered pages,
+  in the next batch. b. they get it this sprint. c. they stay as they
+  are.
+- Evidence: `python -X utf8 scripts/sprint21_f157_batch2.py
+  recheck-report`, 2026-12-13: "19 runs, 462 requoted items: {'held':
+  394, 'held in part': 68}" and "held now: 394/462 = 85.3% (95% interval
+  81.8% to 88.2%)". Batch 1's 17 left were read again the same way
+  (Sprint 20 q14).
+- Extends: Sprint 20 q14.
+- Effort: a. about 45m in Sprint 22, inside F157's share. b. about 45m
+  more this sprint, outside the approved scope. c. none.
+- Options:
+  - **a. (Recommendation)** Read the 68 again first in Sprint 22's F157
+    batch, from the rendered pages where the text layer fails.
+    - Pro: inside a planned batch; no change to this sprint's scope.
+    - Con: the 68 wait one sprint.
+  - **b.** Read them again this sprint.
+    - Pro: batch 2 closes complete.
+    - Con: about 45m added to an approved scope.
+  - **c.** Leave them.
+    - Pro: no work.
+    - Con: 68 known short items stay short.

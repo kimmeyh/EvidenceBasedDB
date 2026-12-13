@@ -992,6 +992,14 @@ and in git. Remaining items below.
   threshold proposed; the vectors and scores stored with their resolver,
   source, fingerprint and date (ADR-0004 A11).
 - Depends on: nothing.
+- **Done, Sprint 21 Task E (snapshot as of 2026-12-13,
+  `docs/INTAKE_WORKFLOW.md` section 92)**: 822,229 pairs scored in 118
+  minutes. The rerank does not lift the known relations: top 1 finds 4
+  of 24 (the embedding order 5), top 20 finds 11 of 24, and 13 are in no
+  nearest 20. At a score of 4 or more, 24,256 pairs, 97 of 300 judged
+  related (73 from independent papers); F166 at that threshold is about
+  243 runs and 40 subagent hours; at 6 or more, 3,110 pairs and about
+  5.2 hours.
 
 **F166. The agreement map on the pairs F165 keeps (~60m of coordinator checking per 10 runs; the number of runs is set by F165) Priority 40** (NEW 2026-12-08, Sprint 20 q6, team lead: "also card c"; made to depend on F165 by q15, taken as recommended)
 - Phase: Reading (cross-paper analysis)

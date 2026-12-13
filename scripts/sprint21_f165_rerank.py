@@ -204,10 +204,14 @@ def recall(args: list[str]) -> int:
     got = rerank_ranks(known, order)
     listed = {p for p, r in got.items() if r}
     print(f"{len(known)} known relations between two papers; {len(listed)} of them in some assertion's nearest {K}")
-    print("reranked top t (each assertion keeps its t highest-scored of its nearest 20):")
+    cosine = {a: [(b, 0.0) for b in lst] for a, lst in nf["near"].items()}  # F154's order, nearest first
+    base = rerank_ranks(known, cosine)
+    print("top t (each assertion keeps its t first of its nearest 20), reranked against F154's embedding order:")
     for t in TOPS:
         hit = sum(1 for r in got.values() if r and r <= t)
-        print(f"  top {t}: recall {pct(hit, len(known))}; {pairs_at_top(order, t):,} distinct pairs to judge")
+        was = sum(1 for r in base.values() if r and r <= t)
+        print(f"  top {t}: reranked recall {pct(hit, len(known))}, embedding order {was}/{len(known)}; "
+              f"{pairs_at_top(order, t):,} distinct pairs to judge")
     print("score threshold (every listed pair at a score of T or more):")
     for th in THRESHOLDS:
         hit = sum(1 for p in known if pair_key(*p) in scores and scores[pair_key(*p)] >= th)

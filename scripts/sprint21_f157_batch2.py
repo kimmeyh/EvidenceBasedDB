@@ -16,6 +16,8 @@ since the audit): every item and control of batch 1 and its re-read run s001, an
 - `recheck-check <run>`: the result in WORK\recheck\out\cNNN.json, by F167's `check new` rules (each "held" names a
   stored quote for each part of the value).
 - `recheck-report`: the totals over every re-check run; refuses while any run is missing or has a problem.
+- `decided [--apply]`: q4, q5 and q7 (SPRINT_21_DECISIONS.md) as recommended: the 5 cut values, the 18 agreed
+  controls' quotes, and f151's quote fix; verified backup first.
 """
 from __future__ import annotations
 
@@ -175,6 +177,78 @@ def recheck_check(run: str) -> int:
     return 1 if bad else 0
 
 
+# Applied as recommended (docs/sprints/SPRINT_21_DECISIONS.md, the team lead's standing "do as recommended", each
+# reported in full so one letter reverses it): q4 = a, the 5 values that say more than their papers take their cut
+# values; q5 = a, the 18 agreed controls take their readers' quotes; q7 = a, f151's stored quote that is not verbatim
+# in its source (the source bolds its first words) is replaced by two verbatim pieces.
+DECIDED_ON = "2026-12-13"
+Q4 = ("certrand-lemmas-5-5-to-5-7", "def-quantum-volume", "qci-photons-page-is-overview", "shao-sample-complexity",
+      "shmueli-gap-loss-gaussian")
+QUOTE_FIX = {"f151-hgb-default-l2-zero-unstable-at-extreme-imbalance": (
+    '"Leading alternative not ruled out: a larger `min_samples_leaf`" (Mechanism, markdown bold dropped)',
+    '"Leading alternative not ruled out" (Mechanism); "a larger `min_samples_leaf`, which also limits small leaves" '
+    '(Mechanism)')}
+DECIDED_NOTE = (f"{DECIDED_ON} (Sprint 21 Task D, F157 batch 2, q4, q5 and q7 as recommended): the value cut to what "
+                "the paper holds where it said more, or quotes added that hold the value (INTAKE_WORKFLOW.md section "
+                "91); scripts/sprint21_f157_batch2.py")
+
+
+def fixed_quotes(aid: str, context: str) -> str:
+    """The stored quotes with QUOTE_FIX applied; refuses when the quote to replace is not there (and not already
+    replaced), so a fix never lands on a context it was not written for."""
+    if aid not in QUOTE_FIX:
+        return context
+    old, new = QUOTE_FIX[aid]
+    if old in context:
+        return context.replace(old, new)
+    if new in context:
+        return context
+    raise ValueError(f"{aid}: the quote QUOTE_FIX replaces is not in the stored quotes")
+
+
+def decided_one(conn, item: dict, r: dict, texts: dict[str, str]):
+    if item["id"] not in QUOTE_FIX:
+        return s20.decided_one(conn, item, r, texts)
+    a = s20.q23.stored_assertion(conn, item["id"])
+    if a.value != item["value"]:
+        raise ValueError(f"{item['id']}: its value changed in the store since the reader saw it")
+    text = texts.setdefault(item["file"], s20.source_text(item["file"]))
+    a.citation_context = s20.q23.with_added(fixed_quotes(a.id, a.citation_context),
+                                            s20.q23_cited(r["source_quotes"], r["anchor"]))
+    return a, s20.require_verbatim(a.id, a.citation_context, text, value=a.value), {"citation_context"}
+
+
+def decided(args: list[str]) -> int:
+    """Write q4, q5 and q7: every check before any write; verified backup first; a second apply writes nothing."""
+    want = [*Q4, *AGREED_CONTROLS]
+    state = json.loads((WORK / "state.json").read_text(encoding="utf-8"))
+    got = {}
+    for run in state["runs"]:
+        if (WORK / "out" / f"{run}.json").exists():
+            given, _, result = s20._run_files(run)
+            items = {x["id"]: x for x in given["items"]}
+            got.update({k: (items[k], result[k]) for k in want if k in items and k in result})
+    missing = [k for k in want if k not in got]
+    if missing:
+        raise SystemExit(f"REFUSED: no reader's result for {missing}")
+    _, db_path, _ = s20.script_paths(s20.__file__)
+    texts: dict[str, str] = {}
+    with s20.connect(db_path) as conn:
+        plan = [decided_one(conn, *got[k], texts) for k in want]
+    cuts = [a.id for a, _, f in plan if "value" in f]
+    print(f"{len(plan)} decided: {len(plan) - len(cuts)} requoted, {len(cuts)} cut; every quote verbatim in its paper")
+    if "--apply" not in args:
+        print("DRY RUN: nothing written. Re-run with --apply.")
+        return 0
+    s20.backup_before_write(db_path, "Sprint 21 F157 batch 2 decided q4 q5 q7")
+    written = 0
+    with s20.connect(db_path) as conn:
+        for a, verified, fields in plan:
+            written += bool(s20.sync_decided_assertion(conn, a, verified, DECIDED_NOTE, DECIDED_ON, fields))
+    print(f"{written} written, {len(plan) - written} already as wanted")
+    return 0
+
+
 def recheck_report() -> int:
     """The re-check's totals over every run, with a 95% Wilson interval on the share now held. Refuses while a run
     has no result or a result with a problem, so a total never counts an unchecked run."""
@@ -213,6 +287,8 @@ def main(argv: list[str] | None = None) -> int:
         return recheck_draw(args[1:])
     if args[:1] == ["recheck-report"]:
         return recheck_report()
+    if args[:1] == ["decided"]:
+        return decided(args[1:])
     if args[:1] == ["recheck-check"]:
         return recheck_check(args[1])
     if args[:1] in (["draw"], ["check"], ["verify"], ["report"], ["apply"]):
