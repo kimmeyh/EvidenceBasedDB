@@ -15,6 +15,11 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **data**: Sprint 21 Task B (F114, #208) setup: the 4 new list papers fetched from arXiv, entered at `seen`
+  (`manifests/sprint21_f114_list_papers.json`, 7/7 checks each), joined to the ledger as g972 to g975 and placed
+  first in the ranking; `scripts/sprint21_f114_local.py` selects the 60 (g853 and three unapplied Batch API reads
+  skipped, each with its reason); the Sprint 21 reader and review prompts; INTAKE_WORKFLOW.md section 89.
+
 - **data**: Sprint 21 Task A (F160, #207): 6 of the 21 papers with no citation count now have one, from OpenAlex by
   DOI, with the work it resolved to and its abstract, in `manifests/sprint19_reading_ranking.json` (never the
   store); 15 left (2026-12-12).

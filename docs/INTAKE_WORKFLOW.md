@@ -12,13 +12,13 @@ typed; `tests/test_doc_counts.py` fails when it no longer matches the store.
 The counts in the dated sections below are snapshots as of their own dates.
 
 <!-- doc_counts: begin (written by scripts/doc_counts.py; do not edit by hand) -->
-Counts from the store as of 2026-12-08, printed by `scripts/doc_counts.py` (never typed):
+Counts from the store as of 2026-12-12, printed by `scripts/doc_counts.py` (never typed):
 
 - Assertions: 47,440 (HIGH 14,365, MODERATE 139, LOW 32,933, VERY-LOW 1, UNGRADED 2).
 - HIGH by the basis it started from: the paper's own setup 4,570; the paper's own definition 3,106; the paper's own stated limit 2,582; the paper's own proved result 1,852; the paper's own scope 1,725; a result proved in the paper 358; other 172.
 - LOW by the basis it started from: an empirical result from one study 9,830; the authors' own claim 9,562; a claim the source cites from other work 7,061; a theoretical result 4,890; vendor primary documentation of its own product 1,022; a statement about the field 404; the authors' own claim or a claim they cite 124; other 40.
-- Papers and other sources: 2,375 (read 1,855, seen 520).
-- Ledger groups: 971; with a read file 265; with a review file 252.
+- Papers and other sources: 2,379 (read 1,855, seen 524).
+- Ledger groups: 975; with a read file 265; with a review file 252.
 <!-- doc_counts: end -->
 
 ## 1. The one rule
@@ -5545,3 +5545,46 @@ precision samples. It runs with the venv at
 - **No map has run.** Whether one runs, and at what size, is q6 in
   `docs/sprints/SPRINT_20_DECISIONS.md`. No grade changes before the
   ADR-0004 amendment the card names.
+
+## 89. F114 at 60 papers: 4 new list papers and 56 from the list (Sprint 21 Task B)
+
+Every count is a snapshot as of 2026-12-12. This section is written
+before any of its manifests is applied, and is added to as the release
+runs.
+
+- **Step 1**: no PDF in `Papers\` newer than 2026-12-01 that no record
+  names (checked 2026-12-11).
+- **Step 2, Christophe Pere's list** (head bc7e127e19, 2026-12-07): 4
+  papers, none in the store. Each fetched once from arxiv.org on
+  2026-12-12 into `Papers\` (named `YYYY-MM_Author_Title_<arXiv id>.pdf`,
+  SHA-256 in each record's evidence) and entered at `seen` by
+  `manifests/sprint21_f114_list_papers.json`, context `qml`:
+  `dunjko-2026-benchmarking-quantum-algorithms-without-quantum` (34
+  pages), Kurkin, Molteni and Dunjko's paper on quantum advantage in
+  generative modeling (g973, 37), `montgomery-2026-interpretability-quantum-machine-learning` (12)
+  and `lee-2026-quantum-kernel-methods-functional-data` (60). They join
+  the ledger (`scripts/sprint19_f114_ledger.py --write`) and count inside
+  the 60, read first.
+- **The space-logistics page (g853) is skipped again**, with section
+  86's reason: its saved page holds the site's menus and no article, and
+  its one linked document is a version of
+  `bahengam-2025-quantum-assisted-space-logistics-mission`, read in full.
+  So the 56 from the list are places 2 to 57 on 2026-12-12.
+- **Changed 2026-12-12, when the selection ran**: the 4 new papers are
+  places 1 to 4 (the ranking manifest's `first` list), so g853 is place
+  5. Three papers in the next places are skipped by the rule Sprint 20
+  used, not read again as the plan said: perlin-2021 (g230),
+  pelofske-2023 (g230) and herbert-2022 (g156) each have a reader file
+  from F144's Batch API reads that is written and not applied. The 56
+  are places 6 to 63. Perrier 2021 (QDataset) is among them because Task
+  A gave it a count of 77.
+- **Dunjko's Quantum Views page (g725) has no content images.** Its 12
+  `<img>` tags are the journal's logo, a mail icon and ten sponsor and
+  index logos; its `<svg>` elements are share buttons; its one PDF link
+  is a later work that cites it. So nothing is fetched, no bundle is
+  built, and it is read from its saved HTML (section 85's rule is met:
+  every image was looked at and none is part of the article).
+- **The selection** (`scripts/sprint21_f114_local.py`, saved in
+  `manifests/sprint21_reading_selection.json`): 60 papers, briefs
+  written. **Prompts**: `manifests/sprint21_f114_reads/READER_PROMPT.md`
+  and `REVIEW_PROMPT.md`, Sprint 20's unchanged.
