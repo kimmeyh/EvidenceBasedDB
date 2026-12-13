@@ -18,7 +18,7 @@ Counts from the store as of 2026-12-12, printed by `scripts/doc_counts.py` (neve
 - HIGH by the basis it started from: the paper's own setup 4,570; the paper's own definition 3,106; the paper's own stated limit 2,582; the paper's own proved result 1,852; the paper's own scope 1,725; a result proved in the paper 358; other 172.
 - LOW by the basis it started from: an empirical result from one study 9,830; the authors' own claim 9,562; a claim the source cites from other work 7,061; a theoretical result 4,890; vendor primary documentation of its own product 1,022; a statement about the field 404; the authors' own claim or a claim they cite 124; other 40.
 - Papers and other sources: 2,379 (read 1,855, seen 524).
-- Ledger groups: 975; with a read file 271; with a review file 252.
+- Ledger groups: 975; with a read file 273; with a review file 252.
 <!-- doc_counts: end -->
 
 ## 1. The one rule
@@ -5588,6 +5588,25 @@ runs.
   `manifests/sprint21_reading_selection.json`): 60 papers, briefs
   written. **Prompts**: `manifests/sprint21_f114_reads/READER_PROMPT.md`
   and `REVIEW_PROMPT.md`, Sprint 20's unchanged.
+- **Coordinator value fixes** (2026-12-12), each after a reviewer
+  rendered the page: where the text layer lost a superscript, the value
+  says so, as section 47 did. g972: Lemma 1's degree bound min(n, d^L),
+  the (2^k, 0) and (2^k, eps)-dominating samplers, n = 10^8 (in words,
+  since the number check reads only the quotes' digits), and
+  Proposition 4's condition "assuming gate entries are computable to b
+  bits in polynomial time", added with its quote. g974: the noise
+  variance 0.5 squared; and `lee-fqk-bike-assumptions-not-verified`'s
+  result type set to theoretical (a scope limit, not a measurement).
+  Each group's full check: 0 problems after the fix.
+- **Two fixes to the tooling, each with a guard proven red**:
+  `scripts/f117_review.py` had no Sprint 21 tag, so the reviews would
+  have named Sprint 15's reader; `scripts/part_groups.py` did not read
+  the Sprint 21 selection, so g157-r1 (one paper of g157) was taken for
+  a re-entry and finalize refused every re-entry-named group.
+- **A review with no basis**: g928's reviewer graded
+  `quantum-perceptron-numerical-only-hardware-cited` "HIGH on stated
+  limit" in its why but left `basis` empty; the coordinator filled the
+  basis from the why.
 
 ## 90. F167: how often F146's audit calls a part-held value "held" (Sprint 21 Task C)
 
@@ -5647,4 +5666,41 @@ Every count is a snapshot as of 2026-12-12. No store write.
   (`tests/test_reader_prompts.py`) after its four runs; the sentence was
   added then. The runs wrote with the Write tool.
 - **Not done**: the store is unchanged. The 2,015 to 3,456 in doubt are
-  F157's work; F167's card holds the forecast.
+  F157's work; F167's card records the count.
+
+## 91. F157 batch 2: 470 more "held in part" items requoted (Sprint 21 Task D)
+
+Every count is a snapshot as of 2026-12-12.
+
+- **The script**: `scripts/sprint21_f157_batch2.py` runs batch 1's code
+  (`scripts/sprint20_f157_requotes.py`, section 87) on its own copy of
+  that module, with three things changed: the folder
+  (`work\f157b2`), the seed (`F157-sprint21-batch2-2026-12-12`) and the
+  date. Batch 1's module is never edited, so it still draws, checks and
+  applies what it did (`tests/test_sprint21_f157_batch2.py`, proven red).
+  The plan said "add a batch and seed parameter" to the Sprint 20
+  script; a wrapper does the same without touching batch 1's code.
+- **The draw**: 470 items from a pool of 4,047, after leaving out 593
+  (F153's, batch 1's items, controls and re-read run s001, and F167's
+  items and controls) and 32 changed since the audit. 19 runs (18 of 28
+  and one of 26 with its controls), every item with a local file. No
+  item or control is one batch 1 or F167 used.
+- **The prompt**: `manifests/sprint21_f157_batch2/REQUOTE_PROMPT.md`,
+  batch 1's with its paths and check changed and, from F167, the reader
+  lists each part of the value and makes sure a quote states it.
+- **The re-check** after the apply uses F167's audit prompt
+  (`recheck-draw`, `recheck-check`).
+- **Controls the readers got "wrong"**: a "held" control is an item
+  F146's audit called "held", and F167 found about a third of those are
+  not. Where a reader answered one "quotes too short", the coordinator
+  read the value, its quotes and the new quote; where the reader is
+  right, the control is listed in the script's `AGREED_CONTROLS` with
+  the reason, its run's check passes, and it is not applied here: each
+  goes to the team lead, as Sprint 20's q8 did. So far: r001's
+  `cha-section33-simulation-strategy`, r002's `pulsed-sim-setup`, r004's
+  `rbf-baseline-setup`.
+- **Task B's finalized reviews** wait outside the repository
+  (`work\f114\review\held_s21\`) until the apply: the live re-apply tests
+  (`tests/test_full_read_apply.py`) take every review in
+  `manifests/sprint13_g_reviews` as applied already, and two went red
+  while seven reviews were finalized and not applied.

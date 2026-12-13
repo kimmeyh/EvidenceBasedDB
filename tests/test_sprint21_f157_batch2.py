@@ -1,0 +1,53 @@
+"""Sprint 21 Task D (F157 batch 2): the batch runs batch 1's code with its own folder and seed, and batch 1 is left
+as it was.
+
+Proven red 2026-12-12 by injection: with batch 2 taking the Sprint 20 module by a plain import, so that it changed
+that module's globals, the first test failed (batch 1's SEED read batch 2's); with `state_ids` reading only "items",
+the second failed (the control id "c" was missing).
+"""
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load(name: str, file: str):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / file)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_batch_2_leaves_batch_1s_seed_folder_and_skip_set_as_they_were(monkeypatch):
+    s20 = _load("sprint20_f157_requotes", "sprint20_f157_requotes.py")
+    monkeypatch.setitem(sys.modules, "sprint20_f157_requotes", s20)  # what a plain import would find
+    before = (s20.SEED, s20.WORK, s20.f153_ids)
+    b2 = _load("test_b2", "sprint21_f157_batch2.py")
+    assert (s20.SEED, s20.WORK, s20.f153_ids) == before
+    assert s20.SEED == "F157-sprint20-2026-12-04"
+    assert b2.s20 is not s20 and b2.s20.SEED == b2.SEED != s20.SEED and b2.s20.WORK == b2.WORK != s20.WORK
+
+
+def test_an_agreed_control_takes_the_readers_class_and_no_other_control_changes(monkeypatch):
+    """Proven red 2026-12-12: with `_run_files_agreed` returning the controls unchanged (INJECTED), the agreed
+    control kept its "quotes hold it" key."""
+    b2 = _load("test_b2_agreed", "sprint21_f157_batch2.py")
+    monkeypatch.setattr(b2, "_RUN_FILES", lambda run: ({}, {"rbf-baseline-setup": "quotes hold it",
+                                                            "other": "quotes hold it"}, {}))
+    _, controls, _ = b2._run_files_agreed("r004")
+    assert controls == {"rbf-baseline-setup": "quotes too short", "other": "quotes hold it"}
+    assert b2.s20._run_files is b2._run_files_agreed
+
+
+def test_the_skip_set_holds_every_item_and_control_of_a_state_file(tmp_path):
+    b2 = _load("test_b2_ids", "sprint21_f157_batch2.py")
+    state = tmp_path / "state.json"
+    state.write_text(json.dumps({"runs": {"001": {"items": ["a", "b"], "controls": {"c": "held"}},
+                                          "002": {"items": ["d"], "controls": {}}}}), encoding="utf-8")
+    assert b2.state_ids(state) == {"a", "b", "c", "d"}
+    assert b2.state_ids(tmp_path / "missing.json") == set()
+    (tmp_path / "in").mkdir()
+    (tmp_path / "in" / "s001.json").write_text(json.dumps({"items": [{"id": "e"}]}), encoding="utf-8")
+    assert b2.run_input_ids(tmp_path / "in") == {"e"}

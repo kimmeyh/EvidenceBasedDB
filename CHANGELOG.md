@@ -15,6 +15,18 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **feat**: Sprint 21 Task D setup (F157 batch 2, #210): `scripts/sprint21_f157_batch2.py` (batch 1's code on its
+  own module copy, own folder and seed; a re-check by F167's prompt), its 470-item draw, and
+  `manifests/sprint21_f157_batch2/REQUOTE_PROMPT.md`; `tests/test_sprint21_f157_batch2.py` (proven red);
+  INTAKE_WORKFLOW.md section 91.
+- **fix**: Sprint 21 Task B (F114, #208): `scripts/f117_review.py` names Sprint 21's own reader tag (without it the
+  groups fell through to Sprint 15's); `scripts/part_groups.py` reads the Sprint 21 selection (without it g157-r1
+  was taken for a re-entry and finalize refused); both guards proven red. The first reader files, checked
+  (g928, g972 to g975, g207-r1, g167-r1, g748, g246-r1, g186-r1); two reader values corrected where the text layer
+  lost a superscript (g972, g974; section 89). Finalized reviews wait outside the repository until the apply.
+- **feat**: Task D: three "held" controls the readers answered "quotes too short", the coordinator agreeing, listed
+  in `AGREED_CONTROLS` for the team lead (section 91).
+
 - **feat**: Sprint 21 Task C (F167, #209): `scripts/sprint21_f167_audit.py` draws 100 audit-"held" items and runs a
   paper-open truth pass, the Sprint 18 audit prompt again, and a new prompt over the same items with known-answer
   controls; `manifests/sprint21_f167/TRUTH_PROMPT.md` and `AUDIT_PROMPT.md` (a quote for each part of a "held"
