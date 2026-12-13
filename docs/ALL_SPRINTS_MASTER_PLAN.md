@@ -869,6 +869,14 @@ and in git. Remaining items below.
 - Acceptance per sprint: each paper of the sprint's share has a count or
   a recorded reason why none exists; `reading_list.py` ranks it by the
   count; the number left recorded with its date.
+- **Share 1, Sprint 21 Task A (snapshot as of 2026-12-12)**: the first 6
+  with no count in list order. OpenAlex, queried by DOI, now gives each a
+  count: g853's QCi page 0 (the AIAA SciTech 2025 paper it links,
+  doi:10.2514/6.2025-1107), Khan 2025 52 and Perrier 2021 77 (each arXiv
+  DOI resolves to its journal version), and the three Zenodo code
+  repositories 1, 5 and 0 (their own counts, not their papers'). Each
+  abstract is saved beside its count, except VQE_Tetris, whose Zenodo
+  record has none. 15 papers on the list still have no count.
 - Depends on: nothing.
 
 **F161. Check the 27 Sprints 9 to 11 results stored LOW as "an empirical result" that a classifier called theoretical or mixed (~60m) Priority 50** (NEW 2026-10-25, Sprint 13 Task F, INTAKE_WORKFLOW.md section 49; held on F57's card until 2026-12-01, carded on its own when F57 was removed)

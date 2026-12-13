@@ -15,6 +15,10 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **data**: Sprint 21 Task A (F160, #207): 6 of the 21 papers with no citation count now have one, from OpenAlex by
+  DOI, with the work it resolved to and its abstract, in `manifests/sprint19_reading_ranking.json` (never the
+  store); 15 left (2026-12-12).
+
 - **docs**: Sprint 21 plan approved (team lead, 2026-12-12), with uv with a venv for every environment taken into
   Task F (300m; total about 984m). Issues #207 to #212 created.
 
