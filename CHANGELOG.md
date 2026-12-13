@@ -15,6 +15,11 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **docs**: Sprint 21 q3 answered (team lead, 2026-12-12: measure each reranker's quality, speed and CPU, pick the
+  best). On the 11 known relations in reach, MiniLM scored mean reciprocal rank 0.600 at 114 pairs a second (about
+  1.8 CPU hours for all pairs); bge-reranker-base 0.578 at 18 a second (about 11.3 hours); the embedding order alone
+  0.503. MiniLM picked; plan Task E rewritten to run it only.
+
 - **docs**: Sprint 21 q2's evidence corrected in a dated "Changed since asked" line (2026-12-12): spamfilter-multi
   already runs its hooks as `py -3.14` (its ADR-0051); hsbc-qfraud-phase2 is still on 3.12, and its QCi packages
   require Python below 3.14.

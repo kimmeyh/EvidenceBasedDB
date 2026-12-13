@@ -180,3 +180,24 @@ The rules:
     - Pro: the two compared on every pair.
     - Con: about 14.7 hours of CPU; most of the comparison's value comes
       from the measured pairs that a already scores with both.
+- **Answer** (team lead, 2026-12-12): "q3. can you do a quick quality ranking of each, determine a value score based on quality, time in pairs per second and overall CPU time needed - then pick the best and ust it?"
+- Outcome (2026-12-12, measured as asked; no write): a script outside the
+  repository scored, with each model, the nearest 20 (by the 2026-12-04
+  embedding, `work\f154\near.json`) of every assertion in a known relation
+  whose partner is among them: 16 query sides, 11 of the 24 relations,
+  320 pairs a model. Quality is the partner's best rank from either side.
+  - Embedding order, no rerank: top-1 5/11, top-3 5/11, top-5 6/11, mean
+    reciprocal rank 0.503.
+  - `Xenova/ms-marco-MiniLM-L-6-v2`: top-1 6/11, top-3 6/11, top-5 6/11,
+    mean reciprocal rank 0.600; 114 pairs a second; all 752,010 pairs
+    about 1.8 CPU hours.
+  - `BAAI/bge-reranker-base`: top-1 5/11, top-3 7/11, top-5 8/11, mean
+    reciprocal rank 0.578; 18 pairs a second; about 11.3 CPU hours.
+  - Value (gain in mean reciprocal rank over the embedding order, per CPU
+    hour of the full run): MiniLM +0.097, 0.053 per hour; bge +0.075,
+    0.0066 per hour, about 8 times less.
+  - Picked: MiniLM, the higher quality by mean reciprocal rank and top-1,
+    at about a sixth of the CPU. bge places more partners in the top 3 and
+    5, but 11 relations are too few to tell those apart (one or two
+    relations each). So F165 runs MiniLM only, and the subset comparison
+    in option a is dropped as done.
