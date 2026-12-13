@@ -374,3 +374,213 @@ The rules:
   - **c.** Leave them.
     - Pro: no work.
     - Con: 68 known short items stay short.
+
+## q9. 7 stored HIGH assertions whose proof takes a step from another paper (F114)
+- Asked: 2026-12-13 (Sprint 21 Phase 4, Task B, F114 sign-off)
+- What it is: Sprint 21's reviewers would regrade 7 stored HIGHs LOW,
+  because each proof takes a key step from a paper the store has not
+  read. It is the same class as Sprint 20 q10, which the team lead
+  answered "regrade all of them MODERATE":
+  - g161-r3 `shallow-circuit-learning-poly-time`: the 2D-state half rests
+    on Theorem 9, whose proof takes the main result of [84]; the value
+    also omits that the time is polynomial only for constant depth.
+  - g167-r1 `vqc-qsvm-solve-k-forrelation`: proved on top of Aaronson and
+    Ambainis [26] (the circuit identity, Theorem 2, the Theorem 1
+    gadget); the VQC bias interval is printed with a sign error.
+  - g227-r1 `hva-local-hamiltonian-gradients-not-exponentially-small`:
+    proved only for short times (Proposition 1); long times rest on
+    numerics and a conjecture; Proposition 3 rests on Ref. [48]. The
+    narrowed value says so.
+  - g282-r1 `qelm-exponential-concentration`: Theorems 4 and 5 are
+    proved; Theorem 6 uses a lemma from Ref. [30], and "useless
+    input-agnostic oracles" is the authors' reading.
+  - g748 `pqc-can-fit-arbitrary-labels-theorem`: Theorem 2's proof takes
+    its amplitude-encoding step from Ref. [94]; the value drops the
+    poly(n) conditions.
+  - g880 `qrc-dissipation-universality-proof`: Appendix B rests on
+    lemmas and theorems of [36], [100], [101] and [102] and needs
+    spatial multiplexing, which the value omits.
+  - g928 `quantum-perceptron-universal-approximator`: the proof rests on
+    Cybenko's theorem [43] and drops the quantum fluctuation term. The
+    narrowed value carries the conditions.
+- What it prevents and/or catches: it prevents a HIGH on a result whose
+  proof rests on another paper's theorem, or on a value that drops its
+  conditions.
+- Prevention or control: control.
+- Long-term value: the 7 are graded by the same rule as Sprint 20's 10.
+- Evidence: `D:\Data\Harold\EvidenceBasedDB\work\f114\review\escalations\<group>.pending.json`
+  for each group, written 2026-12-12 and 2026-12-13, with each value,
+  anchor and reason.
+- Extends: F114; F129; Sprint 20 q10.
+- Effort: none beyond the planned apply, for every option.
+- Options:
+  - **a. (Recommendation)** Set all 7 MODERATE, with each reviewer's
+    value and reason, as Sprint 20 q10's answer did. Name any you want
+    another grade ("q9. a except <id> low").
+    - Pro: one rule across two sprints; the reasons are recorded.
+    - Con: 7 fewer HIGHs.
+  - **b.** Regrade all 7 LOW, as the reviewers proposed.
+    - Pro: the reviewers' rule, unchanged.
+    - Con: differs from Sprint 20's answer for the same class.
+  - **c.** Keep all 7 HIGH as stored.
+    - Pro: no grade changes.
+    - Con: 7 HIGHs rest on steps from papers the store has not read.
+
+## q10. 3 stored grades whose values hold one strong and one weak claim (F114)
+- Asked: 2026-12-13 (Sprint 21 Phase 4, Task B, F114 sign-off)
+- What it is: in each value, one half is a stated limit (HIGH) and the
+  other half is a measured result or the authors' claim (LOW). The
+  reviewer graded the whole by the weaker half, which would make it LOW.
+  It is the same class as Sprint 20 q11, answered "a" (split):
+  - g687 `belis-limits-nq4-no-preclusion`: "for nq = 4 the quantum model
+    consistently performs worse" (measured, p.7, Fig. 4a) and "our
+    findings do not preclude other classical algorithms" (stated limit,
+    p.8).
+  - g928 `quantum-perceptron-proof-neglects-quantum-fluctuations`: "the
+    demonstration is a classical limit and neglects the quantum
+    fluctuations" (stated limit, Supplement VIII, p.8) and "contains the
+    classical neural network as a limit and therefore satisfies the
+    universal approximation theorem" (the authors' claim, p.2).
+  - g291-r1 `zhang-generalization-open`: "a proof of the generalization
+    scaling is open" (stated limit, p.4) and "1/N scaling agrees with
+    classical machine learning" (the authors' comparison with cited
+    work).
+- What it prevents and/or catches: it prevents a HIGH on a value with a
+  claim its paper does not support, and it prevents losing the HIGH
+  half.
+- Prevention or control: control.
+- Long-term value: each value says one thing at one grade.
+- Evidence: `escalations\g687.pending.json`, `g928.pending.json` and
+  `g291-r1.pending.json` in
+  `D:\Data\Harold\EvidenceBasedDB\work\f114\review\`, 2026-12-12 and
+  2026-12-13.
+- Extends: F114; Sprint 20 q11.
+- Effort: a. about 30m: 3 values cut to their stated-limit halves and 3
+  new LOW assertions added, in the planned apply. b. none.
+- Options:
+  - **a. (Recommendation)** Split each: the stated-limit half stays
+    HIGH, and the other half becomes a new LOW assertion with its reason.
+    - Pro: nothing is lost; each grade fits its claim; matches Sprint 20
+      q11.
+    - Con: about 30 minutes more.
+  - **b.** Regrade each whole value LOW.
+    - Pro: no new assertions.
+    - Con: 3 HIGH stated limits are recorded as LOW.
+
+## q11. 11 stored HIGH assertions that are the authors' claim, or a proof the paper leaves incomplete (F114)
+- Asked: 2026-12-13 (Sprint 21 Phase 4, Task B, F114 sign-off)
+- What it is: the reviewers would regrade 11 stored HIGHs LOW. None
+  rests on another paper; each is the authors' own reading, a hedged
+  claim, a simulated result stated as general, or a proof the paper
+  does not finish:
+  - g160-r3 `nisqrc-memory-tradeoff`: "a fundamental trade-off" is
+    asserted, with numerical support only (Fig 2b,c).
+  - g165-r2 `innocenti-qelm-nonlinearity-from-encoding`: "the only
+    possible source" overstates a single-injection argument; Section IV
+    shows nonlinear functionals with multiple injections.
+  - g165-r2 `innocenti-qelm-sampling-noise`: a simulated result stated
+    for "any property-reconstruction protocol".
+  - g165-r2 `innocenti-qelm-training-analogy`: an analogy, the authors'
+    interpretation.
+  - g218-r1 `classical-fourier-algorithm-complexity`: the abstract's
+    level-m bound O(N 2^m) is never derived; the body derives only the
+    whole-expansion bound, informally.
+  - g229-r1 `zx-method-not-complete`: Theorem 2's proof is a
+    counterexample (Fig. 9 and 10) that rests on a matrix computation
+    the paper calls "tedious" and does not show.
+  - g233-r1 `quantum-bound-stronger-than-classical`: "apparently
+    stronger", a hedged comparison.
+  - g233-r1 `quantum-nfl-lower-bound`: the proof uses Eq. (5) with a
+    fragmentary derivation and a Haar-guess step that is not derived.
+  - g252-r2 `barren-plateau-mitigation-proof`: the variance formula it
+    rests on, Eq. (30), is asserted, not proved, for the tanh loss. The
+    narrowed value carries the Haar and super-polynomial conditions.
+  - g282-r1 `qelm-random-reservoir-unscalable`: "strongly indicates ...
+    unscalable" is the authors' reading of a one-line Theorem 3 and
+    numerics.
+  - g291-r1 `zhang-quddpm-proposal`: the value turns an aim ("to enable
+    efficiently trainable") into a fact, and the expressivity claim is
+    argued only in outline.
+- What it prevents and/or catches: it prevents a HIGH on a claim its own
+  paper does not prove or measure.
+- Prevention or control: control.
+- Long-term value: stored HIGHs match the rule the reviews use.
+- Evidence: `escalations\<group>.pending.json` for g160-r3, g165-r2,
+  g218-r1, g229-r1, g233-r1, g252-r2, g282-r1 and g291-r1 in
+  `D:\Data\Harold\EvidenceBasedDB\work\f114\review\`, 2026-12-12 and
+  2026-12-13.
+- Extends: F114; F129.
+- Effort: none beyond the planned apply, for every option.
+- Options:
+  - **a. (Recommendation)** Regrade all 11 LOW, each with its
+    reviewer's value and reason. Name any you want kept ("q11. a except
+    <id>").
+    - Pro: one rule for every grade; the reasons are recorded.
+    - Con: 11 fewer HIGHs.
+  - **b.** Set all 11 MODERATE.
+    - Pro: a smaller step down.
+    - Con: MODERATE has so far meant a step taken from another paper
+      (Sprint 20 q10); these rest on no paper.
+  - **c.** Keep all 11 HIGH as stored.
+    - Pro: no grade changes.
+    - Con: 11 HIGHs on claims their papers do not settle.
+
+## q12. 1 stored HIGH whose corrected value has one error of its own (F114)
+- Asked: 2026-12-13 (Sprint 21 Phase 4, Task B, F114 sign-off)
+- What it is: g254-r1 `obppp-complexity` (Shao 2024). The reader's
+  narrowed value adds Theorem 1's conditions (Eq. 2, sparse O and rho,
+  a fixed minimal noise rate) and the Case 2 quasi-polynomial limit.
+  The reviewer found it also says "the target error" must be fixed:
+  Theorem 1 takes any epsilon, and only the Case 2 polynomial relation
+  needs a fixed ||O||/epsilon and delta (Section III, p.4). The reviewer
+  graded the value LOW for that error, and said a corrected value could
+  be HIGH on proved result.
+- What it prevents and/or catches: it prevents a wrong condition entering
+  the store, and a proved theorem losing its HIGH over a wording slip.
+- Prevention or control: control.
+- Long-term value: one correct value at its earned grade.
+- Evidence: `D:\Data\Harold\EvidenceBasedDB\work\f114\review\escalations\g254-r1.pending.json`,
+  2026-12-13.
+- Extends: F114.
+- Effort: a. about 10m: the coordinator removes "and the target error"
+  and adds the Case 2 condition, with the quotes checked, in the
+  planned apply. b. none. c. none.
+- Options:
+  - **a. (Recommendation)** Correct the value (fixed noise rate only;
+    Case 2's polynomial relation needs a fixed ||O||/epsilon and delta)
+    and keep it HIGH on proved result.
+    - Pro: the theorem keeps its grade; the conditions are right.
+    - Con: a coordinator's fix to a reader's value, about 10 minutes.
+  - **b.** Take the reader's value as it is, graded LOW.
+    - Pro: no edit.
+    - Con: a wrong condition enters the store.
+  - **c.** Keep the stored value and HIGH.
+    - Pro: no change.
+    - Con: the stored value omits every condition of Theorem 1.
+
+## q13. 1 stored LOW that its reviewer would regrade HIGH (F114)
+- Asked: 2026-12-13 (Sprint 21 Phase 4, Task B, F114 sign-off)
+- What it is: g928 `quantum-perceptron-numerical-only-hardware-cited`
+  (Torrontegui 2019). The narrowed value says only what the paper
+  states about its own example: it trains a small network classically
+  to detect primes, it is overfitted with the training and test sets
+  the same, and it "does not measure the predictive power" (Supplement
+  XI.B and XI.C, p.10; Section VI, p.4). The reviewer graded it HIGH on
+  stated limit. The stored value also held the Fig. 3b claim, which the
+  reader entered separately.
+- What it prevents and/or catches: it prevents a stated limit of the
+  paper's own work staying LOW.
+- Prevention or control: control.
+- Long-term value: the same rule as Sprint 20 q13, applied upward.
+- Evidence: `D:\Data\Harold\EvidenceBasedDB\work\f114\review\escalations\g928.pending.json`,
+  2026-12-12.
+- Extends: F114; Sprint 20 q13.
+- Effort: none beyond the planned apply.
+- Options:
+  - **a. (Recommendation)** Regrade it HIGH on stated limit, with the
+    narrowed value.
+    - Pro: the grade fits what the paper says about itself.
+    - Con: none found.
+  - **b.** Keep it LOW, with the narrowed value.
+    - Pro: no grade change.
+    - Con: a stated limit graded as a claim.

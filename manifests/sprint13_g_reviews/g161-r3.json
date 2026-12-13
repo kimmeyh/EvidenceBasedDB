@@ -1,0 +1,328 @@
+{
+ "group": "g161-r3",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "shallow-circuit-general-circuits-ancilla-any-gates": [
+   "scope",
+   "Section 1.2.1 and Theorem 5 (Section 5.1.1, Eq. 86): constant depth, any number m of ancillas, arbitrary SU(4) gates on any pair, result unitary on the n system qubits."
+  ],
+  "shallow-circuit-thm1-general-constant-depth": [
+   "proved result",
+   "Theorem 1 = Theorem 5, proved in Section 5.3.1 with Lemmas 9, 10, 12, 13, 14. Tools used are Bernstein, a union bound and exact few-qubit synthesis (textbook). Sample size n^2 log(n)/eps^2 read on the rendered p.5."
+  ],
+  "shallow-circuit-thm1-finite-gate-zero-error": [
+   "proved result",
+   "Theorem 5 second part, proved in Section 5.3.2: Lemma 14 (support), Lemma 15 (exact reconstruction by brute-force minimum), then Lemma 9."
+  ],
+  "shallow-circuit-thm2-geometric-local": [
+   "proved result",
+   "Theorem 2 = Theorem 7, proved in Section 5.5 (Lemmas 11, 16, 17, 18, 19, 9). The value drops d,k=O(1) but says only what the theorem says. The SU(4) net is a standard covering argument."
+  ],
+  "shallow-circuit-thm2-linear-depth-blowup": [
+   "proved result",
+   "Read off the second depth bullet of Theorem 7: (k+1)(2d+1)+1 for fixed k, proved in Lemma 18 and Section 5.5.1 (p.43-46)."
+  ],
+  "shallow-circuit-open-3d-states": [
+   "stated limit",
+   "Section 1.2.3: the authors state that 3D lattices and more general geometries remain open for state learning, so Theorem 4 does not cover them."
+  ],
+  "shallow-circuit-open-beyond-polylog-depth": [
+   "stated limit",
+   "Section 1.3: the authors state that structural assumptions beyond polylog depth remain an open question, so their depth results do not cover it."
+  ],
+  "shallow-circuit-promise-required": [
+   "scope",
+   "Section 1.3: the authors state their guarantees hold under the promise that the channel is a unitary from a shallow circuit, and that the promise may fail."
+  ],
+  "shallow-circuit-no-guarantee-without-promise": [
+   "stated limit",
+   "Section 1.3: the authors state the learned circuit has no guarantee of closeness when the promise fails. Section 9 repeats it (the learned map 'could be arbitrary')."
+  ],
+  "shallow-circuit-verification-uses-classical-dataset": [
+   "setup",
+   "Section 1.3 and Section 9 (just before Theorem 10): the verification algorithm takes a randomized measurement dataset of the map. This is the algorithm's input as the paper specifies it, not a guarantee claim."
+  ],
+  "shallow-circuit-verification-weak-guarantee": [
+   "stated limit",
+   "Section 1.3: the authors state the verification only guarantees small average-case distance and that stronger schemes need further work. This matches Theorem 10 (d_ave only)."
+  ],
+  "shallow-circuit-sewing-arbitrary-inversion": [
+   "proved result",
+   "Lemma 7 (Section 5.2.1, p.26 of paper): any strong eps_i-approximate local inversions sew to within sum eps_i. The proof is a telescoping sum plus Watrous Thm 3.55 (textbook). 'Arbitrary element' is exactly this hypothesis."
+  ],
+  "shallow-circuit-fresh-ancilla-repair": [
+   "definition",
+   "Definition 13, Remark 5 and Eq. 109 formalize the ancilla-swap construction. Eq. 109 gives the exact identity by cancellation, and Lemma 7 proves the error bound."
+  ],
+  "shallow-circuit-learns-unitary-and-inverse": [
+   "proved result",
+   "Lemma 7 / Theorem 5: the sewed 2n-qubit circuit approximates U tensor U-dagger, from data about U alone. Section 2.1.1 states that U-dagger is implemented the same way."
+  ],
+  "shallow-circuit-learned-circuit-is-shallow": [
+   "proved result",
+   "Lemma 13 (Section 5.3.1, p.32-33): greedy colouring gives a constant number of colours, so constant depth. Uses exact few-qubit synthesis (Fact 4, textbook) for the constant-size blocks."
+  ],
+  "shallow-circuit-quantum-query-ideas": [
+   "setup",
+   "Describes the paper's own algorithm. Section 6.2 and Lemma 22 do the colouring and decoupling, and Lemmas 20-21 do the tournament. It states the design, not a guarantee."
+  ],
+  "shallow-circuit-heisenberg-sewing-identity": [
+   "proved result",
+   "Lemma 9 (p.28-29): the sewn Heisenberg-evolved Paulis give U tensor U-dagger within the sum of errors. Eq. 116 gives the identity, and the proof is in the paper."
+  ],
+  "shallow-circuit-1d-csp-dynamic-programming": [
+   "proved result",
+   "Section 8.1 (p.54-57): ground-truth inversions satisfy the constraints, so a solution exists. The dynamic program has pseudocode and a running-time analysis."
+  ],
+  "shallow-circuit-definition-randomized-dataset": [
+   "definition",
+   "Definition 8 (Section 5): random single-qubit stabilizer inputs, apply U, random Pauli measurement of every qubit."
+  ],
+  "shallow-circuit-definition-average-case-distance": [
+   "definition",
+   "Definition 3 (p.12): expectation over Haar-uniform pure states of 1 minus the fidelity of the two outputs."
+  ],
+  "shallow-circuit-strong-local-identity-idea": [
+   "definition",
+   "Definition 5 (Eq. 31): d_diamond(U, I on qubit i tensor the reduced channel) <= eps."
+  ],
+  "shallow-circuit-lemma1-pauli-characterization": [
+   "proved result",
+   "Lemma 1 (p.14-16), both directions proved. Forward gives the bound eps, backward gives 2 eps (Eq. 51), so 'up to a constant factor' is right. Conditions are in the text."
+  ],
+  "shallow-circuit-lemma2-global-nonidentity": [
+   "proved result",
+   "Lemma 2 (p.16), proof by contradiction on p.18 using only the triangle inequality and the definitions. The value's 'half the parameter' matches the paper's norm-form bound."
+  ],
+  "shallow-circuit-lemma3-global-identity": [
+   "proved result",
+   "Lemma 3 (p.16), proved p.18-19 by telescoping and Prop 2, with Watrous Thm 3.55 (textbook). The value says 'a constant multiple', true; the constant is loosely normalized in the proof but the claim holds."
+  ],
+  "shallow-circuit-prop2-stabilizer-decomposition": [
+   "proved result",
+   "Proposition 2 (p.17), proved in the paper: 10^|S| density matrices, real coefficients summing to 1, absolute sum 3^|S|, each with a stabilizer state on S."
+  ],
+  "shallow-circuit-weak-local-identity-average-only": [
+   "stated limit",
+   "Section 4.2: the authors state that the weak definition only guarantees average-case distance. Lemmas 5 and 6 are in d_ave only."
+  ],
+  "shallow-circuit-thm5-general-shallow": [
+   "proved result",
+   "Theorem 5 (p.22), proved in Section 5.3.1 via Lemmas 9, 10, 12, 13, 14. Conditions (SU(4), ancillas, constant depth) are in the quotes; sample size n^2 log(n/delta)/eps^2 is in the text."
+  ],
+  "shallow-circuit-thm5-finite-gate-exact": [
+   "proved result",
+   "Theorem 5 second part, proved in Section 5.3.2 (Lemma 15 exact reconstruction, then Lemma 9). The gate set must be finite and of constant size, as the value says."
+  ],
+  "shallow-circuit-definition-geometric-locality": [
+   "definition",
+   "Definition 9: graph with bounded degree, gates on edges, circuit of such gates."
+  ],
+  "shallow-circuit-definition-lightcone": [
+   "definition",
+   "Definition 10: qubits within graph distance d."
+  ],
+  "shallow-circuit-thm6-geometric-local-statement": [
+   "proved result",
+   "Theorem 6 (p.23-24), proved in Section 5.4 using Lemmas 16, 11, 13, 9. The value states the doubled-qubit geometrically local output circuit."
+  ],
+  "shallow-circuit-remark3-doubled-geometry": [
+   "definition",
+   "Remark 3 and Eq. 95 define the extended graph. Each added qubit joins only its partner."
+  ],
+  "shallow-circuit-lemma7-sewed-local-inversions": [
+   "proved result",
+   "Lemma 7 (p.26), proof p.26 by telescoping with the diamond-norm representation (Watrous, textbook). Hypothesis: strong eps_i-approximate local inversions. Conclusion: d_diamond <= sum eps_i."
+  ],
+  "shallow-circuit-lemma8-projection-unitary": [
+   "proved result",
+   "Lemma 8 (p.27), proved by the Eq. 113 argument. Nearest unitary in operator norm is U V-dagger from the SVD, computed in polynomial time."
+  ],
+  "shallow-circuit-lemma9-sewed-heisenberg": [
+   "proved result",
+   "Lemma 9 (p.28-29), full proof in the paper (Eqs. 115-125). The error is at most the sum over qubits and Paulis of eps_{i,P}."
+  ],
+  "shallow-circuit-lemma10-few-body-unknown-support": [
+   "proved result",
+   "Lemma 10 (p.29-30), proved with Bernstein's inequality (textbook) and truncation of small coefficients. Gives spectral error eps and support contained in the true support."
+  ],
+  "shallow-circuit-lemma11-few-body-known-support": [
+   "proved result",
+   "Lemma 11 (p.30-31), proved by the same Bernstein argument as Lemma 10."
+  ],
+  "shallow-circuit-lemma12-reuse-dataset": [
+   "proved result",
+   "Lemma 12 (p.31-32), short complete proof: E[3<s|P|s>] gives the Heisenberg-evolved expectation (Eq. 149)."
+  ],
+  "shallow-circuit-lemma13-sew-constant-depth": [
+   "proved result",
+   "Lemma 13 (p.32-33), proved by greedy colouring. Conditions (constant supports, constant overlap) are in the proof. Exact synthesis on O(1) qubits is Fact 4, textbook (Barenco et al., Nielsen-Chuang)."
+  ],
+  "shallow-circuit-lemma14-support-constant": [
+   "proved result",
+   "Lemma 14 (p.34-35), proof by counting gate sequences in the paper: |S(i)| <= 2^d and overlaps at most 2^{2d}."
+  ],
+  "shallow-circuit-lemma15-exact-reconstruction": [
+   "proved result",
+   "Lemma 15 (p.37-38), full proof: min-distance gaps delta_dist and delta_supp, the choice eps~ = min/3, and the unique minimizer. Finite gate set is a hypothesis."
+  ],
+  "shallow-circuit-lemma16-lightcone-properties": [
+   "proved result",
+   "Lemma 16 (p.39), short complete proof: supp in L_d(i), size <= (Delta+1)^d, overlap only within distance 2d."
+  ],
+  "shallow-circuit-definition-lattice-coloring": [
+   "definition",
+   "Definition 17 (p.41): k+1 colours, constant-size regions, same-colour regions at least the stated distance apart."
+  ],
+  "shallow-circuit-lemma17-same-color-disjoint": [
+   "proved result",
+   "Lemma 17 (p.43), proof from 3d separation: lightcones spread d on each side, so the supports stay separated by d."
+  ],
+  "shallow-circuit-lemma18-total-depth": [
+   "proved result",
+   "Lemma 18 (p.43): same-colour region operators commute and act in parallel, each of depth 2d+1, k+1 colours, plus the global swap, depth (k+1)(2d+1)+1. Proved in the paper."
+  ],
+  "shallow-circuit-compile-by-net-search": [
+   "setup",
+   "Section 5.5.1, Step 2 'Compiling' (p.45-46) states the method itself: an eps-net over lightcone circuits and a brute-force search. It describes the algorithm, not a guarantee."
+  ],
+  "shallow-circuit-lemma19-circuit-net": [
+   "proved result",
+   "Lemma 19 (p.45): enumerate architectures, then an SU(4) net with (c0/eps)^{c1} elements (a standard covering argument). The value matches the paper's loose exponential-in-(n,d,1/eps) bound."
+  ],
+  "shallow-circuit-lemma22-queries-every-channel": [
+   "proved result",
+   "Lemma 22 (p.51-52), complete proof: greedy colouring of the 3d-distance graph, one query per colour, tensor product of the channels (Eq. 267)."
+  ],
+  "shallow-circuit-prop3-logdepth-hardness-learn": [
+   "proved result",
+   "Proposition 3 (p.53-54): explicit O(log n)-depth ancilla circuit for the marked-state phase (Eqs. 278-279), then the Grover lower bound. That bound (Bennett et al. [106], Zalka [95]) is textbook-standard. The statement is exp(Omega(n)) queries to 1/3 diamond distance."
+  ],
+  "shallow-circuit-prop3-logdepth-hardness-distinguish": [
+   "proved result",
+   "Proposition 3 second bullet, same proof: identity versus U_x is the Grover decision problem. U_x is 2-far from identity, so it is at least 1/3-far. Grover bound is textbook-standard."
+  ],
+  "shallow-circuit-prop3-even-with-quantum-queries": [
+   "proved result",
+   "Section 7 intro and Proposition 3: the Grover lower bound covers coherent quantum queries. Contrast with Theorem 5 (polynomial for constant depth). Grover bound is textbook-standard."
+  ],
+  "shallow-circuit-prop3-grover-reduction": [
+   "proved result",
+   "Proof step of Proposition 3 (p.54): distinguishing identity from U_x, x in {0,1}^n, is Grover search, so Omega(2^{n/2}) queries. The Grover lower bound is textbook-standard, cited as [106]."
+  ],
+  "shallow-circuit-thm9-remark-scope": [
+   "scope",
+   "Remark 8 (p.55): claim 1 holds for any gate set and any depth, while claims 2 and 3 are for a finite gate set and constant depth."
+  ],
+  "shallow-circuit-1d-state-dp-local-inversion": [
+   "proved result",
+   "Section 8.1 (p.56-57): CSP over candidate local inversions, with the dynamic program, pseudocode and O(m N^2) running time given in the paper."
+  ],
+  "shallow-circuit-lemma24-finite-correlation-length": [
+   "proved result",
+   "Lemma 24 (p.58), proof: the lightcones of two regions at distance 2d are disjoint, so the reduced state is a product."
+  ],
+  "shallow-circuit-lemma25-pure-halves": [
+   "proved result",
+   "Lemma 25 (p.59) is the eps=0 case of Lemma 29, whose proof is in the paper (Eq. 302): the largest eigenvalue of the reduced state of a pure state is 1."
+  ],
+  "shallow-circuit-lemma26-disentangle-1d": [
+   "proved result",
+   "Lemma 26 (p.60-61), proof in the paper using Uhlmann's theorem and strong subadditivity (textbook, Lemma 27). Finite correlation length l is a hypothesis."
+  ],
+  "shallow-circuit-viewpoint1-exponential-blowup": [
+   "stated limit",
+   "Section 8.3 (p.62): 'The main drawback of the above argument is that the learned circuit depth has an exponential blowup.' It is the paper's own stated drawback of the Viewpoint 1 route, which gives depth 2^O(d^2) without ancilla."
+  ],
+  "shallow-circuit-su4-needs-robustness": [
+   "stated limit",
+   "Section 8.4 (p.65): the exact disentangling of Sections 8.1-8.3 does not carry over to SU(4) gates, which needs the robust Lemmas 29-32. This is a limit of the paper's finite-gate-set route as it states it."
+  ],
+  "shallow-circuit-lemma29-approximately-pure": [
+   "proved result",
+   "Lemma 29 (p.66), proof in the paper: lambda_max of a product state is the product of the lambda_max, so each is at least 1-eps (Eq. 302)."
+  ],
+  "shallow-circuit-lemma31-robust-local-global": [
+   "proved result",
+   "Section 8.4 and Lemma 31 (p.66-69): both ingredients are made robust in the proof (Uhlmann, SSA, Fannes-Audenaert, Pinsker; all textbook). The bound 13 n eps^{1/16} + 4 n delta^{1/4} is on the rendered p.67."
+  ],
+  "shallow-circuit-lemma31-statement": [
+   "proved result",
+   "Lemma 31 (p.67), proved p.67-69. The rendered page shows the conditions and the bound (305): 13 n eps^{1/16} + 4 n delta^{1/4}, with an odd number of systems, matching the value. Tools used are textbook."
+  ],
+  "shallow-circuit-lemma32-learned-state-distance": [
+   "proved result",
+   "Lemma 32 (p.69-70), short complete proof (Eqs. 323-328): the bound sqrt(2 eps + N delta) follows from the fidelity bound."
+  ],
+  "shallow-circuit-thm9-claim2-depth-and-lattice": [
+   "proved result",
+   "Proof of claim 2 (p.64): the learned circuit is depth-2d region circuits plus the depth-d inversion, so depth 3d on an extended 2D lattice. It is a count from the construction, not dependent on [84]."
+  ],
+  "shallow-circuit-verification-based-on-weak-identity": [
+   "setup",
+   "Section 9 proof of Theorem 10 (p.73): 'The verification algorithm is based on the concept of weak approximate local identity presented in Section 4.2.' It is the paper's own description of its algorithm."
+  ],
+  "shallow-circuit-local-minima-setup-1d": [
+   "setup",
+   "Section 10 (p.77), Eqs. 382-383: the 1D parameterized circuit of SWAP exponentials and the unknown tensor-product-of-SWAPs unitary, as the paper sets them up."
+  ],
+  "shallow-circuit-prop4-exponential-local-minima": [
+   "proved result",
+   "Proposition 4 (p.78-80), full proof in the paper: explicit minima theta_m (Eq. 390) with cost at least 1 above the global minimum, then block-wise bounds (Eqs. 399-420) show they are local minima on an l-infinity ball of radius pi/4. Local cost (Eq. 384)."
+  ],
+  "shallow-circuit-depth-limit": [
+   "proved result",
+   "Section 1.3 states the consequence of Proposition 3 (Section 7), proved with the textbook Grover lower bound [106]: exp(Omega(n)) queries to learn O(log n)-depth circuits to 1/3 diamond distance. The 'cannot be extended' clause is the authors' stated limit of their own result."
+  ]
+ },
+ "theory_low": {
+  "shallow-circuit-local-inversion-idea": "Section 1, p.3 (PDF p.5 text) is an overview claim about the technique. The proofs come later; as written it is the authors' claim, not a stated theorem.",
+  "shallow-circuit-thm2-polylog-depth-quasipoly": "Theorems 2 and 7 are stated for d,k=O(1). The polylog-depth case is an authors' remark by substitution into the formulas, with no separate statement or proof.",
+  "shallow-circuit-thm3-quantum-queries": "Theorem 8's proof rests on Lemma 20, which rests on Lemma 21. Lemma 21 takes Lemma 1 of Duan-Feng-Ying [98] (perfect distinguishability) as a step. A cited result is a proof step. The 'exponential improvement' clause is also a comparison, not a stated result.",
+  "shallow-circuit-thm3-optimal": "Optimality needs the upper bound (Theorem 8, which rests on [98]) and the lower bounds, which Section 6 argues in one line only (informal).",
+  "shallow-circuit-thm4-2d-states": "Theorem 9 claim 1: the proof needs Lemma 23, whose proof takes the main result of Huang-Kueng-Preskill [84] as a step. Cited result, so not proved here.",
+  "shallow-circuit-thm4-finite-gate-zero-error": "Theorem 9 claim 2: exact learning of the reduced density matrices uses Lemma 23, i.e. the main result of [84], cited.",
+  "shallow-circuit-thm4-polylog-quasipoly": "Remark 8 consequence of claim 1 of Theorem 9, whose proof depends on [84] through Lemma 23.",
+  "shallow-circuit-geometric-poly-time-depth": "Section 1.3: an authors' consequence of Theorem 7's running time, obtained by substituting d=polylog. Theorem 7 assumes d=O(1), and there is no separate statement or proof.",
+  "shallow-circuit-verification-detects-failure": "The fail guarantee is Theorem 10 case 1, which depends on Lemma 33. Lemma 33 takes learned reduced channels from cited results [85-87,108]. 'Can tell' is also stated only for average-case distance.",
+  "shallow-circuit-local-inversion-exists": "Section 2 gives an informal lightcone argument with a picture. The formal version (Eqs. 260-271) is only for finite gate sets in Section 6.2. No general lemma states it.",
+  "shallow-circuit-local-inversion-brute-force": "Section 2 overview sketch. Theorems 5-7 use the Heisenberg-observable route and not enumeration of inversions. Enumeration appears only in Section 8 for states and is not proved for unitaries.",
+  "shallow-circuit-prop1-frobenius-average-case": "The proof (p.13) starts from Eq. 22, the average-gate-fidelity formula taken 'from [96]' (Nielsen). A cited result is used as a step.",
+  "shallow-circuit-corollary1-local-synthesis": "Corollary 1 is Fact 4 (exact synthesis, cited to [101,102]) plus a swap argument. Its content is the gate-count and time bound from the cited fact, and the value drops that bound. The value says 'few qubits'; the paper says any n.",
+  "shallow-circuit-lemma4-weak-equals-influence": "The proof uses Fact 2, the Haar-average formula from Nielsen [96], a cited result. 'Influence' is from the junta paper [104].",
+  "shallow-circuit-lemma5-weak-global-nonidentity": "The proof (p.21) uses Fact 2 (Nielsen [96], cited) in Eq. 80.",
+  "shallow-circuit-lemma6-weak-global-identity": "The proof (p.21) uses Fact 2 (Nielsen [96], cited) in Eq. 80, plus a union bound.",
+  "shallow-circuit-thm7-depth-time-tradeoff": "Section 5.1.2 (p.24): 'can be controlled' and 'substantially worse' are the authors' qualitative description. The two bullets give numbers, but the comparison is an interpretation.",
+  "shallow-circuit-sewing-remark-order": "Remark 4 is stated without proof and is imprecise. The sewed unitary itself depends on the order. Only the Lemma 7 error bound holds for any order.",
+  "shallow-circuit-fact5-backward-lightcone-size": "Fact 5 (p.36) is stated and attributed to 'a counting argument similar to the proof of Lemma 14'. No proof is given, so it is argued informally.",
+  "shallow-circuit-thm8-quantum-query-exact": "Theorem 8's proof uses Lemma 20, whose proof uses Lemma 21. Lemma 21 takes Lemma 1 of Duan-Feng-Ying [98] as a step. Cited result.",
+  "shallow-circuit-thm8-lower-bounds-trivial": "Section 6 (p.47): the lower bounds are given by a one-line informal argument ('trivial'), not a proof.",
+  "shallow-circuit-quantum-queries-noise-tolerant": "The claim is motivation for Lemma 20, which rests on Lemma 21 and [98]. The 'incoherent noise' tolerance is not separately proved.",
+  "shallow-circuit-lemma20-perfect-inversion": "The Lemma 20 proof (p.50) is a tournament built on Lemma 21. Lemma 21 uses Lemma 1 of [98] (Duan-Feng-Ying) as a step. Cited result.",
+  "shallow-circuit-lemma21-perfect-distinguish": "The Lemma 21 proof (p.48-49) invokes 'Lemma 1 of [98]' for a CPTP map taking the output states to the pure states. Cited result used as a step.",
+  "shallow-circuit-thm9-claim1-su4-states": "Claim 1 of Theorem 9 is proved in Section 8.4 using Lemma 23. Lemma 23 takes the main result of Huang-Kueng-Preskill [84] as a step. Cited result.",
+  "shallow-circuit-thm9-claim2-finite-gate": "Claim 2 uses exactly learned reduced density matrices (Lemma 23, via [84], cited). Sample size O(log) depends on that cited result.",
+  "shallow-circuit-thm9-claim3-no-ancilla": "Claim 3 (p.64-65) uses Lemma 23 (cited [84]) for the learned reduced density matrices, and the depth and overlap formulas are not in the text layer.",
+  "shallow-circuit-lemma23-reduced-density-matrices": "Lemma 23 (p.57): the proof reduces to 'the main result of [84]' (Huang-Kueng-Preskill) for the Pauli estimates. A cited result used as a step.",
+  "shallow-circuit-2d-disentangle-to-1d": "Section 8.2 (p.59) states this unconditionally. It holds exactly only for finite gate sets, where inversions are exact. For SU(4) the state is disentangled only approximately (Section 8.4). The value drops that condition.",
+  "shallow-circuit-viewpoint2-ancilla": "Section 8.3 (p.60): 'much stronger characterization' and 'derives Viewpoint 1 as a corollary' are argued in prose ('Clearly'), an authors' interpretation, not a stated lemma.",
+  "shallow-circuit-lemma28-local-to-global": "Lemma 28 (p.62) is stated for any number of regions, but the proof is only for three subsystems and says 'generalizing to more subsystems is straightforward'. The general case is not proved.",
+  "shallow-circuit-thm10-verification": "Theorem 10 (p.73-75) is proved from Lemma 33, which takes learned reduced channels from cited results [85-87,108]. Cited results used as a step.",
+  "shallow-circuit-verification-dual-outcome-prose": "Prose form of Theorem 10 (Section 9, p.73). It depends on Lemma 33 and on the cited process-tomography results [85-87,108].",
+  "shallow-circuit-verified-approximation-claim": "The pass-case guarantee depends on Lemma 33 (cited [85-87,108]). 'Can be certain' also overstates a probabilistic guarantee (probability >= 1-delta).",
+  "shallow-circuit-lemma33-check-weak-local-identity": "Lemma 33 (p.76): the proof learns reduced channels 'from the results in [85-87, 108]', which are cited results used as the step.",
+  "shallow-circuit-prop4-minima-neighborhood-volume": "The value holds two claims. The neighborhood volume follows from Proposition 4. But 'no barren plateau is present' is cited to [17] ('local cost [17]'), not proved. Graded by the weaker.",
+  "shallow-circuit-learning-poly-time": "The unitary half is proved (Theorem 5). The 2D state half rests on Theorem 9, whose proof takes the main result of [84] as a step through Lemma 23, so it is not proved here. The polynomial time holds only for constant depth d, which the value omits. A certainty change for the team lead."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "shallow-circuit-learning-poly-time": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 21 q9 = a, applied as recommended under the team lead's standing rule of 2026-11-22, 2026-12-13: the proof takes a key step from a paper the store has not read: The unitary half is proved (Theorem 5). The 2D state half rests on Theorem 9, whose proof takes the main result of [84] as a step through Lemma 23, so it is not proved here. The polynomial time holds only for constant depth d, which the value omits. A certainty change for the team lead."
+  ]
+ }
+}

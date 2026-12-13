@@ -1,0 +1,132 @@
+{
+ "group": "g193-r2",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "lvqe-sim-scope-40-qubits-352-params": [
+   "scope",
+   "Abstract p.1 and Section VI-A p.7 and Section VII p.12 state the size of the paper's own simulations: up to 40 qubits and 352 parameters."
+  ],
+  "lvqe-grow-ansatz-before-convergence": [
+   "definition",
+   "Section I p.2 and Section IV p.5 define the procedure: stop after a fixed number of iterations (Algorithm 1, before convergence) and add a layer; the paper says it does not converge a single layer. The local-optimum reason is the authors' stated heuristic motive, not a tested result."
+  ],
+  "lvqe-initial-ansatz-product-state": [
+   "definition",
+   "Section IV p.6: initial ansatz is one Ry per qubit (Layer 0, Fig. 2 and Algorithm 1 step 1), a product state with no entanglement."
+  ],
+  "lvqe-new-layer-identity-initialization": [
+   "definition",
+   "Section IV p.5, Eq. (8) and Algorithm 1 step 4: new layer parameters start at zero so Ry(0)=I and CNOT^2=I; the paper shows the state is unchanged. A definition of its own initialization."
+  ],
+  "lvqe-optimizes-all-parameters-no-freezing": [
+   "definition",
+   "Section IV p.6: L-VQE optimizes all parameters with no earlier layer fixed, set against layer-wise learning [33]. Defines the algorithm itself. Algorithm 1 step 5 agrees."
+  ],
+  "lvqe-chain-nearest-neighbor-assumption": [
+   "scope",
+   "Section I p.2: the study uses a chain with nearest neighbor connectivity. The remark that most hardware contains a line is the authors' aside; the item states only their assumption."
+  ],
+  "lvqe-chain-restriction-enables-tensor-network-benchmark": [
+   "scope",
+   "Section I p.2 states the reason for its own restriction to the chain class: it permits large simulations with tensor network techniques. Section VI-A p.7 agrees (1-D shallow ansatz, MPS)."
+  ],
+  "lvqe-two-dimensional-layouts-not-studied": [
+   "stated limit",
+   "Section I p.2: two-dimensional layouts are not considered in the present study. This is the covered scope. The clause that such circuits are not in general classically efficiently simulable is background stated without proof; the item grades on the not-studied part. The result_type should be scope, not setup."
+  ],
+  "lvqe-iteration-counts-picked-empirically": [
+   "setup",
+   "Section IV p.5: 'In our experiments, the number of iterations is picked empirically' (and grows linearly with system size). States how its own iteration counts were set."
+  ],
+  "lvqe-k0-200-iterations-before-growth": [
+   "setup",
+   "Section VI-B p.8: k0 = 200 in Algorithm 1 for L-VQE with 1 and 2 layers; Layer 0 runs 200 iterations and the parameters are reused. Own setup."
+  ],
+  "lvqe-approximation-ratio-definition": [
+   "definition",
+   "Section II-A p.3, Eq. (5): rho = <psi|H|psi>/Cbkv, with Cbkv the global optimum if available or the best known value otherwise. The paper defines its own metric. The quote carries only the Cbkv clause, but Eq. (5) in the passage supports the numerator."
+  ],
+  "lvqe-binary-encoding-log2k-variables-per-node": [
+   "definition",
+   "Section V p.6, Eqs. (10) to (12): N = ceil(log2 k) binary variables per node (the text layer drops the ceiling brackets, as the value states); the resulting Hamiltonian (12) has products of Z operators, and the paper calls these many-body interactions. A definition of its own encoding."
+  ],
+  "lvqe-qaoa-setup-four-gnp-graphs": [
+   "setup",
+   "Section VI-A p.7: 4 gnp random graphs with 7, 8, 9, 10 nodes, p up to 10, generated with Networkx."
+  ],
+  "lvqe-qaoa-simulation-limited-20-qubits": [
+   "stated limit",
+   "Section VI-A p.7: the authors limit QAOA simulations to 20 qubits because of simulation complexity and parameter optimization. A stated limit on its own coverage. The result_type should be scope, not measured."
+  ],
+  "lvqe-qaoa-aposmm-30000-iteration-limit": [
+   "setup",
+   "Section VI-A p.7 and Appendix A p.16: APOSMM limit of 30,000 iterations, chosen from an empirical observation that COBYLA restarts at least 10 times. The observation is a stated reason for the setting, not a result being claimed."
+  ],
+  "lvqe-qaoa-parameters-exhaustively-optimized-multistart": [
+   "setup",
+   "Section VI-A p.7: COBYLA as local optimizer in the libEnsemble implementation of APOSMM, a multistart method. Own optimizer setup. 'Exhaustively' is the authors' word for the procedure."
+  ],
+  "lvqe-lvqe-vs-qaoa-ten-seeds-best-reported": [
+   "setup",
+   "Section VI-A pp.7 and 8: L-VQE run 10 times per graph with different seeds, 3,000 iterations per run, best result reported. Own protocol; it also shows the best-of-10 selection."
+  ],
+  "lvqe-no-optimizer-hyperparameter-tuning": [
+   "scope",
+   "Section VI-A p.7: the authors do not specifically investigate various optimizers and do not tune optimizer hyperparameters. States what the study does not cover."
+  ],
+  "lvqe-mps-simulator-exact-no-truncation": [
+   "setup",
+   "Section VI-A p.7: 'Our proprietary MPS simulator uses an exact representation of the wave function without any truncation.' Own simulator setup."
+  ],
+  "lvqe-table1-cnot-count-limits": [
+   "stated limit",
+   "Table 1 caption, p.8: the authors state that the QAOA CNOT count can fall with better optimization and native gates, and would rise with non-full connectivity. These are caveats on their own gate-count comparison. The result_type should be scope or setup, not measured."
+  ],
+  "lvqe-vqe-comparison-16-networkx-graphs-qubits": [
+   "setup",
+   "Section VI-B p.8 and Table 2: 16 NetworkX instances; 34 qubits for windmill (17 nodes) and 40 qubits for the others (20 nodes)."
+  ],
+  "lvqe-vqe-comparison-10-random-seeds": [
+   "setup",
+   "Section VI-B p.8: for each graph and each approach the ansatz is initialized with 10 different random seeds."
+  ],
+  "lvqe-finite-sample-cost-2000-samples": [
+   "setup",
+   "Section VI-B1 p.8 (and Table 9 caption): cost estimated as the mean of 2,000 samples."
+  ],
+  "lvqe-heuristic-no-quality-guarantee": [
+   "stated limit",
+   "Section VI-C1 p.11: 'our algorithm is heuristic by design and there is no guarantee of obtaining a solution with specified quality.' The authors' own caveat on their scaling analysis. The result_type should be scope, not measured."
+  ],
+  "lvqe-main-experiments-had-no-gate-noise": [
+   "stated limit",
+   "Section VI-C2 p.11: the experiments before the noisy-simulation section are simulated with no gate noise. States what those experiments do not include. The result_type should be scope, not measured."
+  ],
+  "lvqe-noisy-sim-setup-all-16-graphs-10-runs": [
+   "setup",
+   "Section VI-C2 p.11: realistic error rates (Appendix B), all 16 graphs, 10 runs each for Layer 1 and Layer 2. Own setup."
+  ],
+  "lvqe-noise-model-trapped-ion-rates": [
+   "setup",
+   "Appendix B p.17: the rates pd = 1.5e-4, pdep = 8e-4, pd,1 = pd,2 = 7.5e-4, pa = 1e-4, pxx = 1e-3, ph = 1.25e-3 are listed as used (Eq. 22 in the paper's text). Own noise-model parameters."
+  ],
+  "lvqe-entanglement-experiment-t-gate-replacement": [
+   "setup",
+   "Section VI-D pp.11 and 12: same methodology as [8], CNOT replaced by a T gate acting on both qubits; 4 graphs (caveman, gnp, random, gaussian), 10 repeats with different seeds, Layer 0 plus Layer 1 ansatz of Fig. 2. Own setup."
+  ],
+  "lvqe-simulation-scope-classical": [
+   "scope",
+   "Every part of the widened value is stated: MPS in MATLAB, up to 40 qubits and 352 parameters (Section VI-A p.7, Section VII p.12); QAOA via Qiskit Aer limited to 20 qubits (Section VI-A p.7); noisy trapped-ion simulator (Section VII p.12). It states the paper's own simulation setup and scope, and it is a superset of the stored value."
+  ]
+ },
+ "theory_low": {
+  "lvqe-table1-gate-count-scaling-claim": "textbook, stated not proved (F129): Table 1 p.8 gives the gate-count formulas (5n(n-1)p CNOTs for QAOA, l(4n-2) for L-VQE) and the caption states quadratic against linear scaling, but no derivation is shown. The result depends on the assumed full connectivity and compilation.",
+  "lvqe-four-body-z-compiles-to-six-cnots": "textbook, stated not proved (F129): Section VI-A p.8 states the 6-CNOT plus one Rz compilation of a 4-body Z product under full connectivity with no derivation.",
+  "lvqe-many-body-terms-cnot-overhead-2n-minus-2": "textbook, stated not proved (F129): Section V p.7 states that a product of N Pauli Z operators needs 2(N-1) CNOTs with no derivation. The 'no significant overhead' conclusion is the authors' interpretation."
+ },
+ "keep_stored": {},
+ "requote": {}
+}

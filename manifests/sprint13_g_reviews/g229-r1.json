@@ -1,0 +1,125 @@
+{
+ "group": "g229-r1",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "peham-zx-counterexample-circuits": [
+   "setup",
+   "Proof of Theorem 2, p.9: the paper states that Fig. 9 holds the ZX-diagrams of the circuits in Fig. 4, with the ancilla input and output set to |0>. This is the paper's own construction of its counterexample, not a result. Fig. 9 and Fig. 4 checked on the rendered page."
+  ],
+  "peham-zx-problem-definition-global-phase": [
+   "definition",
+   "Section III, p.4: the paper defines the equivalence checking problem as U' = e^{i theta} U, equivalently U†U' = e^{i theta} I, with theta in (-pi, pi]. The text layer drops primes, but the passage is clear."
+  ],
+  "peham-zx-ancilla-definition": [
+   "definition",
+   "Section III, p.4: 'Ancillary qubits have a constant initial state, being either in the |0> or |1> state.' The paper's own definition of ancillas for its problem."
+  ],
+  "peham-zx-ancilla-reduction": [
+   "scope",
+   "Section V-C, p.8: the authors state how their method handles ancillas, by replacing each ancilla input and output with the state and effect (X-spiders with phase 0 or pi). This is the paper's stated method and scope. It is not a proof; Example 10 only illustrates it for one CNOT."
+  ],
+  "peham-zx-example5-cnot-ancilla-is-x": [
+   "proved result",
+   "Example 5, Section III, p.5: an explicit matrix computation in the paper fixes the ancilla to |1> and obtains |1><0| + |0><1| = X. The whole calculation is on the page, with its condition (CNOT target on qubit 0, ancilla the last qubit, constant |1>)."
+  ],
+  "peham-zx-graph-like-definition": [
+   "definition",
+   "Section IV-B, p.6: the paper lists the four conditions that define a graph-like ZX-diagram. The value's parenthetical (condition 4) is in the same list."
+  ],
+  "peham-zx-miter-not-identity-inconclusive": [
+   "scope",
+   "Section IV-B, p.7: the paper states what its algorithm concludes. An identity (bare wires) means equivalent. Otherwise nothing is concluded, since there are generally multiple reduced gadget forms. This is the stated scope of the algorithm."
+  ],
+  "peham-zx-rounding-strategy-unsound": [
+   "stated limit",
+   "Section V-A, p.7: the authors say the interleaved rounding algorithm is 'obviously not correct in a formal sense' because it can attest non-equivalent circuits to be equivalent. A limit the paper states about its own proposed method. The result_type 'claim' is acceptable."
+  ],
+  "peham-zx-rounding-no-absolute-error": [
+   "stated limit",
+   "Section V-A, p.7: the authors say the rounding threshold gives no indication about the absolute error, that the tolerance cannot be used to assess the Hilbert-Schmidt inner product tr([[D†D']]), and that the approach 'is still lacking'. All of it is in the passage, and it is a limit stated about their own method."
+  ],
+  "peham-zx-trace-not-practical": [
+   "stated limit",
+   "Section V-A, p.7: the authors say the diagrammatic trace definition is 'hardly helpful' for computing the trace and suggest leaving the ZX framework for tensor network methods. A stated limit of their own approach."
+  ],
+  "peham-zx-aim-evaluate": [
+   "scope",
+   "Abstract, p.1: 'The aim of this work is to evaluate the ZX-calculus as a tool for equivalence checking of quantum circuits.' The paper's own stated aim and scope."
+  ],
+  "peham-zx-cannot-prove-nonequivalence-intro": [
+   "stated limit",
+   "Section I, p.2: the authors state that, because the ZX approach may fail to prove equivalence, it cannot prove non-equivalence, only indicate it. A caveat the paper states about its own method. It rests on their Theorem 2, whose proof is graded low, but this item is the stated limit itself."
+  ],
+  "peham-zx-pyzx-limitations": [
+   "setup",
+   "Section VII, p.10: the paper states that pyzx lacks layout permutations, inaccuracies and ancillary qubits, and that Python is slower than a compiled language, as its reasons for the C++ re-implementation. This is the paper's own setup rationale. The Python-speed clause is also in the passage."
+  ],
+  "peham-zx-cpp-qcec-implementation": [
+   "setup",
+   "Section VII, p.10 (also Section I, p.2): the paper states the algorithm was re-implemented in C++ and integrated into QCEC, part of the MQT. The paper's own implementation setup."
+  ],
+  "peham-zx-comparison-design": [
+   "setup",
+   "Section VII, p.10: the paper states the comparison design: path-sums (Feynver) on random Clifford circuits, and decision diagrams (QCEC) on a broad range of circuits. Its own experimental design."
+  ],
+  "peham-zx-qcec-config-16-sims": [
+   "setup",
+   "Section VII-C, p.10: for QCEC the routine runs in parallel with a sequence of 16 simulation runs, and stops early if the simulations prove non-equivalence. The paper's own configuration."
+  ],
+  "peham-zx-qiskit-compile-version": [
+   "setup",
+   "Section VII-C, p.10: 'All circuits have been compiled using qiskit-terra 0.18.3, either with the optimization level O1 or O2 depending on the benchmark set.' The paper's own setup."
+  ],
+  "peham-zx-random-clifford-setup": [
+   "setup",
+   "Section VII-C, p.10-11: a large set of random Clifford circuits with varying qubit and gate counts, generated and verified with both tools, each optimized with O2. The paper's own setup. The text names Feynver as the comparison tool."
+  ],
+  "peham-zx-reversible-benchmarks-compiled": [
+   "setup",
+   "Section VII-C, p.11: the reversible set is compiled to the 65-qubit IBM Manhattan architecture at O0, O1 and O2, and O1 and O2 are checked against the unoptimized compiled circuit. The paper's own setup."
+  ],
+  "peham-zx-quantum-benchmarks-use-cases": [
+   "setup",
+   "Section VII-C, p.11: the paper states the two use cases for the quantum benchmarks, compilation verification to IBM Manhattan with arbitrary single-qubit rotations and CNOT, and original against O2-optimized circuits. Its own setup."
+  ],
+  "peham-zx-three-configurations": [
+   "setup",
+   "Section VII-C, p.11: each benchmark has three configurations, equivalent circuits, one with a random gate removed, and one with a CNOT control and target swapped. The paper's own setup."
+  ],
+  "peham-zx-random-cliffordt-setup": [
+   "setup",
+   "Section VII-C, p.11: random circuits of CNOT, Hadamard and T gates, each gate 20% Hadamard and 20% T, equivalent instances only (checked against O1 and O2 versions). The paper's own setup."
+  ],
+  "peham-zx-test-machine": [
+   "setup",
+   "Section VII-C, p.11: a 4.2 GHz Intel machine (text layer 'i77700K', probably i7-7700K, not confirmed by the paper), Ubuntu 18.04, 32 GiB main memory. The paper's own setup, and the value flags the text-layer spelling."
+  ],
+  "peham-zx-timeout-memory-limit-plot": [
+   "setup",
+   "Section VII-D, p.12: a point at 3600 s in Fig. 12a means the check hit the 3600 s timeout or, for decision diagrams, exceeded the memory limit. The paper's own statement of how its plots encode failures."
+  ],
+  "benchmark-hard-timeout-1h": [
+   "setup",
+   "Section VII-C, p.11: 'Each benchmark was run with a hard timeout of 1 h for each method.' The paper's own setup. The stored value is a correct but shorter form."
+  ]
+ },
+ "theory_low": {
+  "peham-zx-theorem1-clifford-complete": "Theorem 1, Section VI, p.8: the statement as quoted drops the hypothesis that G and G' are equivalent. Read literally it claims the identity for any two Clifford circuits. The proof assumes [[D†D']] = I_n. The proof is also semi-formal: it relies on LC and P removing all interior Clifford spiders (taken from the cited rewrite system [27],[28]) and on diagram steps ('similar reasoning can be applied'). Conditions dropped and argued informally, so not a proved-result basis.",
+  "peham-zx-theorem1-proof-outline": "p.8-9: the first quoted step (LC and P remove every interior Clifford spider) is asserted, not proved here, and rests on the cited rewrite system [27],[28]. The proof of the phases and line separation is a sketch that assumes D†D' = identity and says 'similar reasoning can be applied'. An informal argument, not a proved result.",
+  "peham-zx-theorem2-incomplete-ancilla": "Theorem 2, p.9: the proof is by counterexample, but the key facts rest on Fig. 9 and Fig. 10 (checked on rendered p.8) and on a matrix computation the paper says is 'tedious' and does not show. The paper does not prove that Fig. 10a is the identity. The value says it 'proves' this; the passage only states it.",
+  "peham-zx-theorem2-proof-bruteforce": "p.9: the authors say the proof is 'brute-force calculation' and that the identity check 'can be checked by (tedious) computation'. The computation is stated, not shown. The reduced form and non-identity claim rest on Fig. 10b. A claim about the authors' stated proof method, not a proved result.",
+  "peham-zx-example4-ancilla-gate-counts": "Example 4, p.4: the counts (33 against 31 gates, 12 against 14 CNOTs) are stated by the authors for the circuits of Fig. 4. They are not derived in the text and are not a theorem, definition or setup. An authors' statement about a figure.",
+  "zx-method-not-complete": "The Abstract (p.1) only states that the method is shown to be incomplete. The support is Theorem 2 (p.9), whose proof is a counterexample resting on Fig. 9 and 10 and on a matrix computation the paper does not show ('tedious', stated not shown). The passage lacks a shown derivation that Fig. 10a is the identity. Certainty change for the team lead: the claim is probably true, but the paper only states the key check."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "zx-method-not-complete": [
+   "low",
+   "Set LOW, the team lead's decision at Sprint 21 q11 = a, applied as recommended under the team lead's standing rule of 2026-11-22, 2026-12-13: the authors' claim, or a proof the paper leaves incomplete; the reviewer's reason is the base of the stored reason"
+  ]
+ }
+}

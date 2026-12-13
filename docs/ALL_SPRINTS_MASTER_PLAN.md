@@ -659,6 +659,16 @@ and in git. Remaining items below.
   2612.06245 (Montgomery and Johri, "Interpretability in Quantum Machine
   Learning") and 2612.07237 (Lee and Kim, "Quantum Kernel Methods for
   Functional Data"). The list is unchanged otherwise: g853 first.
+- **Snapshot as of 2026-12-13** (Sprint 21 Task B, after both applies):
+  the 60 papers (the 4 list papers and places 6 to 63) read in full,
+  reviewed and applied in one run: 4,122 new assertions (1,399 HIGH,
+  2,723 LOW), 54 updated, 23 certainty changes applied as recommended
+  (Sprint 21 q9 to q13). `python scripts/reading_list.py` lists 1,134
+  papers not read in full (1,190 plus the 4 list papers, less the 60):
+  826 read in part, 26 read but never applied, 282 never read. The top
+  paper is still g853 (skipped, section 86's reason), then the three
+  F144 reader files written and not applied (g230 twice, g156).
+  INTAKE_WORKFLOW.md section 89.
 - **Changed 2026-11-05 (team lead, Sprint 16 scope selection)**: "combine
   F95 and F98 into F114 and default to 30 total papers per sprint (but
   only 20 for this sprint in order to test out the new reading updates)

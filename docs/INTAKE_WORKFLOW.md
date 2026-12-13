@@ -14,11 +14,11 @@ The counts in the dated sections below are snapshots as of their own dates.
 <!-- doc_counts: begin (written by scripts/doc_counts.py; do not edit by hand) -->
 Counts from the store as of 2026-12-13, printed by `scripts/doc_counts.py` (never typed):
 
-- Assertions: 47,440 (HIGH 14,365, MODERATE 139, LOW 32,933, VERY-LOW 1, UNGRADED 2).
-- HIGH by the basis it started from: the paper's own setup 4,570; the paper's own definition 3,106; the paper's own stated limit 2,582; the paper's own proved result 1,852; the paper's own scope 1,725; a result proved in the paper 358; other 172.
-- LOW by the basis it started from: an empirical result from one study 9,830; the authors' own claim 9,562; a claim the source cites from other work 7,061; a theoretical result 4,890; vendor primary documentation of its own product 1,022; a statement about the field 404; the authors' own claim or a claim they cite 124; other 40.
-- Papers and other sources: 2,379 (read 1,855, seen 524).
-- Ledger groups: 975; with a read file 282; with a review file 252.
+- Assertions: 51,562 (HIGH 15,747, MODERATE 146, LOW 35,666, VERY-LOW 1, UNGRADED 2).
+- HIGH by the basis it started from: the paper's own setup 5,145; the paper's own definition 3,381; the paper's own stated limit 2,778; the paper's own proved result 2,066; the paper's own scope 1,870; a result proved in the paper 335; other 172.
+- LOW by the basis it started from: an empirical result from one study 10,825; the authors' own claim 10,395; a claim the source cites from other work 7,577; a theoretical result 5,256; vendor primary documentation of its own product 1,028; a statement about the field 423; the authors' own claim or a claim they cite 124; other 38.
+- Papers and other sources: 2,379 (read 1,859, seen 520).
+- Ledger groups: 975; with a read file 282; with a review file 269.
 <!-- doc_counts: end -->
 
 ## 1. The one rule
@@ -5610,6 +5610,45 @@ runs.
   `quantum-perceptron-numerical-only-hardware-cited` "HIGH on stated
   limit" in its why but left `basis` empty; the coordinator filled the
   basis from the why.
+- **More coordinator fixes** (2026-12-13): g916's reviewer graded
+  `th-competing-interests-affiliations` HIGH; finalize refused it as a
+  vendor's own claim (QC Ware and Itau employ the authors). The reviewer
+  reported a rewrite that did not land, so the coordinator set the one
+  decision low with that reason. g157-r1's reviewer skipped pp.10 and 11;
+  the coordinator read both and found only the reference list. g161-r3's
+  reader left Lemmas 27, 30, 31 (in part) and 32 and Facts 1, 2 and 5
+  out; it was sent back, entered them from the rendered pages, and every
+  later reader prompt says to enter every theorem, lemma and fact.
+  g263-r1's reader entered Table S1 only as a figure entry, since its
+  numbers cannot be quoted from the text layer.
+- **Certainty changes, applied as recommended** (2026-12-13, under the
+  team lead's standing rule of 2026-11-22; each reversible by one letter,
+  `docs/sprints/SPRINT_21_DECISIONS.md` q9 to q13): 23 stored grades the
+  reviewers would change, in 16 groups. q9: 7 HIGHs whose proof takes a
+  step from an unread paper set MODERATE, as Sprint 20 q10's answer did.
+  q10: 3 values split, the stated-limit half kept HIGH and the other half
+  a new LOW (`belis-nq4-quantum-kernel-worse`,
+  `quantum-perceptron-contains-classical-limit-claim`,
+  `zhang-generalization-1-over-n-agrees-classical`). q11: 11 HIGHs that
+  are the authors' claim or an unfinished proof regraded LOW; the 10 the
+  reader confirmed keep their stored value and quotes, and only the grade
+  and its reason change. q12: `obppp-complexity`'s value corrected (any
+  truncation error; Case 2's polynomial bound needs delta and a finite
+  ||O||/epsilon, p.4) and kept HIGH on proved result. q13:
+  `quantum-perceptron-numerical-only-hardware-cited` HIGH on stated limit.
+- **The apply** (`scripts/full_read_apply.py --apply --telemetry`,
+  2026-12-13): the 60 reviews, held outside the repository until then,
+  were moved into `manifests/sprint13_g_reviews/` and entered in one run.
+  The dry run checked 4,176 quotes against their papers and refused none
+  (after 4 refusals were fixed: confirmed rows regraded LOW must take the
+  team-lead-set form, which keeps their stored quotes). Written: 4,122
+  new assertions (1,399 HIGH, 2,723 LOW), 54 stored assertions updated,
+  14 grades changed on confirmed rows, a full read row for each of the 60
+  sources, and the 4 list papers moved to `read` with context `qml`.
+  Backup
+  `D:\Data\Harold\EvidenceBasedDB\store\backups\evidence-20261213T071514643741-sprint21-sprint-13-task-g-f113-and-sprint-14-task.db`
+  (verified). A second apply wrote nothing (45,806 rows exist; 0 quotes
+  checked).
 
 ## 90. F167: how often F146's audit calls a part-held value "held" (Sprint 21 Task C)
 

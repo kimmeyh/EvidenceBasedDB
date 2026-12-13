@@ -1,0 +1,246 @@
+{
+ "group": "g974",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "lee-fqk-scope-function-to-scalar": [
+   "scope",
+   "Section I, p.1: the authors state the paper's focus on the function-to-scalar setting."
+  ],
+  "lee-fqk-noise-model-setup": [
+   "setup",
+   "Section I, p.1: the authors state their noise assumption (conditional mean zero, bounded conditional variance, no parametric law). Section V.A, p.8 repeats it as the class Q_tau."
+  ],
+  "lee-fqk-ideal-expectation-scope": [
+   "scope",
+   "Section V.A, p.8: the authors state that the statistical analysis uses ideal expectation values and defer finite shots to Section VII."
+  ],
+  "lee-fqk-minimax-fixed-input-law": [
+   "setup",
+   "Section V.A, p.8: the quote states P_X and tau are fixed independently of M and n. The value calls tau a noise-variance constant; tau bounds the conditional second moment (E(eps^2|X) <= tau^2), so this is close enough."
+  ],
+  "lee-fqk-feature-map-def": [
+   "definition",
+   "Definition 1, Section II.A, p.3: the paper defines Phi(x,t) = rho_x(t) with |psi_x(t)> = U(x(t))|psi_0>, pointwise, with a fixed normalized initial state."
+  ],
+  "lee-fqk-induced-kernel-def": [
+   "definition",
+   "Section II.B, p.3-4: K(x,x') := <Phi_x, Phi_x'>_G, equation (6), then stated equivalently as the integral over T of kappa((x,t),(x',t)). Definition of the paper's own object."
+  ],
+  "lee-fqk-kernel-psd": [
+   "proved result",
+   "Section II.B, p.4: the claim is stated and the one-line proof is in the same passage (the double sum equals the squared G norm of sum c_m Phi_xm, so it is at least zero). Complete and elementary."
+  ],
+  "lee-fqk-prop1-herm-real-hilbert": [
+   "proved result",
+   "Proposition 1, p.3, proved in Section S.2 A, p.34: linear subspace over R, closed as the kernel of the continuous map J - I, real-valued restricted inner product. The 'not a complex subspace' remark is shown on p.3 (iB is not Hermitian)."
+  ],
+  "lee-fqk-functional-linear-model-def": [
+   "definition",
+   "Definition 3, Section III.A, p.4: the paper defines the functional linear model f(x) = <Phi_x, B0>_G and states in what sense it is linear (in the feature, not in the input)."
+  ],
+  "lee-fqk-quantum-model-def": [
+   "definition",
+   "Definition 4, Section III.B, p.4-5: the paper defines the functional quantum model f_M(x) = integral of tr(rho_x(t) M(t)) dt, with M a Hermitian measurement function that need not be PSD."
+  ],
+  "lee-fqk-prop3-feature-subspace": [
+   "proved result",
+   "Proposition 3, p.5, proved in Section S.2 B, p.34 by orthogonal decomposition M = M_eff + M_res with M_res orthogonal to H_Phi. Condition M in G_Herm is in the quote. H_Phi is closed (Remark 1 takes the closure)."
+  ],
+  "lee-fqk-prop4-reproducing": [
+   "proved result",
+   "Proposition 4, p.6, f(x) = <f, K(x,.)> for all f in H_K, proved in Section S.2 C, p.34-35 (identity on H_K,0, bounded evaluation, extension by the completion). The value only says it follows from the construction in Definition 5, which the quoted sentence and the proof support."
+  ],
+  "lee-fqk-theorem1-isometry": [
+   "proved result",
+   "Theorem 1, p.6, proved in Section S.1 A, p.26-27: linearity, isometry on the dense span H_Phi,0, extension, surjectivity by density and closedness of the range. Items (i) and (ii) follow from bijectivity. The quotes carry the setting (H_K, H_Phi from (14), Psi from (19))."
+  ],
+  "lee-fqk-prop5-representer": [
+   "proved result",
+   "Proposition 5, Section IV.A, p.7, proved in Section S.2 D, p.35: existence and uniqueness from the coercive quadratic form (lambda > 0), representer form by orthogonal decomposition. Squared loss and lambda > 0 are stated in the passage."
+  ],
+  "lee-fqk-prop6-normal-equation": [
+   "proved result",
+   "Proposition 6, p.7, equation (26) (Sigma_hat + lambda I) M_opt = g_hat, proved in Section S.2 E, p.36 from the Frechet derivative of the quadratic objective. The text defines Sigma_hat as the uncentered empirical covariance operator. The garbled layer does not hide the statement: it is legible in the passage."
+  ],
+  "lee-fqk-prop7-kernel-expansion": [
+   "proved result",
+   "Proposition 7, Section IV.B, p.7, f_opt(x) = sum alpha_m K(x_m, x), proved in Section S.2 F, p.36 from Proposition 5 (and Theorem 1) with the symmetry of K. The value matches the statement and the sentence 'admits a finite kernel expansion'."
+  ],
+  "lee-fqk-prop8-covariance-correspondence": [
+   "proved result",
+   "Proposition 8, p.9, mu_K,n = Psi_n mu_Phi,n and C_K,n = Psi_n C_Phi,n Psi_n^-1, proved in Section S.2 G, p.36-37 using that bounded linear maps commute with Hilbert-space expectations. Condition (fixed n, X an X-valued random element) is in the quote."
+  ],
+  "lee-fqk-prop9-covariance-trace-class": [
+   "proved result",
+   "Proposition 9, p.9, proved in Section S.2 H, p.37: bounded (norm at most E||Z||^2), self-adjoint, PSD, trace class by Tonelli and Parseval with E||Z_n||^2 finite (it is at most |T|); compact because trace class is compact (textbook)."
+  ],
+  "lee-fqk-covariance-null-space-constants": [
+   "proved result",
+   "Section V.B, p.10: complete derivation in the passage. With B_n = I/|T|, Psi_n(P B_n)(x) = 1, so 1 is in H_K,n; <K_X - mu, 1> = 0 so C_K,n 1 = 0 and 1 is in the null space. Not a numbered proposition but the argument is full and rigorous."
+  ],
+  "lee-fqk-prop10-centered-intercept": [
+   "proved result",
+   "Proposition 10, Section V.C, p.10, equations (51) and (52), proved in Section S.2 I, p.38: the intercept is profiled out (S.41), substitution gives the centered objective, existence by projection and coercivity, uniqueness by strict convexity. The value matches the statement; the quotes are thin but the passage settles it."
+  ],
+  "lee-fqk-prop11-centered-representer": [
+   "proved result",
+   "Proposition 11, p.10, equation (53), proved in Section S.2 J, p.38 by the same orthogonal projection argument as Proposition 5, applied to the centered training features. The statement is legible on p.10."
+  ],
+  "lee-fqk-prediction-risk-def": [
+   "definition",
+   "Definition 6, p.11, equations (61)-(63): E_n(M) as the expected squared centered pairing, equivalently a variance over X*; the text states the loss does not penalize a constant offset. The identity with the variance form is stated in the definition."
+  ],
+  "lee-fqk-assumption-a1": [
+   "definition",
+   "Assumption (A1), Section V.D, p.13, equation (77): the paper states the condition as written in the value (c1 a_n k^-2r2 <= s_k,n <= c2 a_n k^-2r1, r2 >= r1 > 1/2, constants independent of n and M, a_n positive bounded, no monotonicity). A hypothesis the paper itself defines."
+  ],
+  "lee-fqk-assumption-a2": [
+   "definition",
+   "Assumption (A2), Section V.D, p.13, equation (78): E{(f-Ef)^4} <= c0 [E{(f-Ef)^2}]^2 for every n and every f in H_K,n, with c0 independent of n, M and f. The inequality is legible in the text layer. The 'convenient sufficient assumption' sentence is on p.14."
+  ],
+  "lee-fqk-theorem2-upper-bound": [
+   "proved result",
+   "Theorem 2, Section V.F, p.14, proved in Section S.1 B, p.27-31 using Lemmas S.3 to S.5, which the paper proves in S.3 C to E (S.3 is 'following Lemma 1 of [14]' but is derived in full). I checked the order bookkeeping (S.16), (S.17) and the absorption step. No other paper's theorem is used as a step. Conditions are in the quotes: (A2), upper (A1), M a_nM to infinity, lambda_M of the stated order, R fixed."
+  ],
+  "lee-fqk-theorem3-lower-bound": [
+   "proved result",
+   "Theorem 3, p.14, proved in Section S.1 C, p.31-33 by a Gaussian-submodel packing argument. It uses Theorem 2.5 and Lemma 2.9 of Tsybakov's textbook [22] (finite-hypothesis bound, Varshamov-Gilbert), which are textbook tools, not a specific paper's lemma. Conditions (lower (A1), M a_nM to infinity, R fixed, no fourth moment) are in the quotes."
+  ],
+  "lee-fqk-bounds-mismatch-r1-r2": [
+   "stated limit",
+   "Section V.F, p.14: the authors state that for r1 < r2 the upper and lower bounds do not match in general, and give the ratio (80), which tends to zero when r2 > r1. A limit on their own results."
+  ],
+  "lee-fqk-lemma1-e1-large-n-limit": [
+   "proved result",
+   "Lemma 1, Section V.D, p.12, proved in Section S.3 A, p.47-48: expansion log cos^2 u = -u^2 + O(u^4) gives the pointwise limit exp(-gamma^2 ||v-v'||^2 / 4), then dominated convergence with integrand in [0,1]. Conditions (encoding (69), x, x' in L_2^4([0,1])) are in the quote. All four components appear in (71)."
+  ],
+  "lee-fqk-lemma1-no-injectivity": [
+   "stated limit",
+   "Lemma 1, p.12: the authors state the lemma does not assert injectivity of the finite-n periodic encoding. A caveat on their own lemma."
+  ],
+  "lee-fqk-lemma2-e2-limit-and-trace": [
+   "proved result",
+   "Lemma 2, Section V.D, p.13, proved in Section S.3 B, p.48-49: the limit by Taylor expansion and dominated convergence, tr(C) = 1 - E K(X,X') by K(x,x) = 1, strict bounds 0 < v_e < 1 because K_inf > 0 and K_inf < 1 for x different from x' (gamma > 0), and X, X' differ with positive probability. Covers E1 via Lemma 1."
+  ],
+  "lee-fqk-lemma2-no-eigenvalue-decay": [
+   "stated limit",
+   "Lemma 2, p.13: the authors state that the conclusions concern limiting kernels and the covariance trace and do not give decay rates for individual eigenvalues. A limit on their own lemma."
+  ],
+  "lee-fqk-e2-block-classical-tractable": [
+   "stated limit",
+   "Section V.D, p.13: the authors state that with q at most 4 exact evaluation uses at most 16 amplitudes per block, that this construction is classically tractable, and that it is not intended to establish quantum advantage. A statement of the scope of their own construction, with its reason."
+  ],
+  "lee-fqk-low-n-input-projection": [
+   "stated limit",
+   "Section V.D, p.12: the authors state that for n >= 4 there is no linear compression, so comparisons involving n = 1, 2, 3 also reflect a change in the input representation. A caveat on their own construction and comparisons (the result_type 'setup' is fine)."
+  ],
+  "lee-fqk-prop13-eigenvalue-bounds": [
+   "proved result",
+   "Proposition 13, Section V.E, p.13, proved in Section S.2 L, p.39-42: the multiset of eigenvalues is {l_k * eigenvalues of the interval covariance}; lower bound from the opposite sign patterns with explicit constants (S.48)-(S.49), upper bound by rank at most 15 and counting. I checked the cos^2(1), cos^2(2) < e^-1 step. Conditions (gamma = 1, zeta >= 0, r > 1/2, input law (67), constants independent of e, n, rho, zeta) are in the quotes."
+  ],
+  "lee-fqk-prop13-a1-a2-hold": [
+   "proved result",
+   "Proposition 13, p.13: the stated consequence that (A1) holds with r1 = r2 = r and a_n = 1 and (A2) holds with c0 = 1024, proved in Section S.2 L, p.41-42 (infinite positive spectrum, and the fourth-moment bound max{3, 1/p*} = 1024 from p* = 1/1024)."
+  ],
+  "lee-fqk-phase-scaled-definition": [
+   "definition",
+   "Section VI.A, p.15: the paper defines the phase-scaled encodings by t_n = 1/(2 sqrt(n)) (equation 81), gamma = t_n in (69), gamma = zeta = t_n in (73), identity gates unchanged, and says they differ from the fixed-strength encodings."
+  ],
+  "lee-fqk-prop14-phase-scaled-spectrum": [
+   "proved result",
+   "Proposition 14, Section VI.A, p.15, proved in Section S.2 M, p.42-44: upper bound tr(Gamma) <= 12 t_n^2 = 3 a_n via the overlap bound 1 - u <= 6 t_n^2 / m, lower bound from opposite sign patterns, same counting as Proposition 13, and (A2) with c0 = 1024. I checked the variance bounds 4, 24, 10. Conditions are in the quotes."
+  ],
+  "lee-fqk-simulation-spectra-setup": [
+   "setup",
+   "Section VI.A, p.16: Mspec = 400 input functions shared across the two encodings (for each rho), n in {1,2,4,8,16}, and Figures 1 and 2 show the first 30 positive eigenvalues."
+  ],
+  "lee-fqk-simulation-noise-setup": [
+   "setup",
+   "Section VI.A, p.16, equation after (89). I rendered page 16: it reads eps_i ~ N(0, 0.5^2), so the printed 0.52 is the flat text-layer form of 0.5 squared (variance 0.25). The value is clumsy; it should say variance 0.5 squared, not 0.52."
+  ],
+  "lee-fqk-simulation-design-setup": [
+   "setup",
+   "Section VI.A, p.17: the quote gives n in {1,2,4,8,16}, rho in {0,0.3,0.75}, M in {100,200,400}, 100 independent repetitions per rho, 100 test inputs each. Matches the value."
+  ],
+  "lee-fqk-simulation-ridge-grids": [
+   "setup",
+   "Section S.4 B, p.56: for E1(a) and E2(a) the ridge penalties are a_n {e^-b : b = 1..16}; for Gaussian functional kernel ridge regression {e^-b : b = 1..16}. Matches the value."
+  ],
+  "lee-fqk-simulation-no-qubit-effect-limit": [
+   "stated limit",
+   "Section VI.A, p.17: the authors state that, because the target varies with n and some ridge penalties reach the grid boundary, the finite-sample comparisons do not isolate a qubit-number effect at a fixed target or show quantum advantage (kernels evaluated classically). A caveat on their own measured results."
+  ],
+  "lee-fqk-simulation-grid-boundary-limit": [
+   "stated limit",
+   "Section S.4 C, p.57: the authors state that some selected values reach the grid boundary (at most 61% and 54% of repetitions) so grid sensitivity has not been established. A limit stated on their own results."
+  ],
+  "lee-fqk-finite-interval-approximation-limit": [
+   "stated limit",
+   "Section VI.A p.16 and S.4 A p.55: the computation keeps the first 256 intervals; the finite-interval covariance has rank at most 15K, so it does not literally satisfy the infinite-spectrum clause of (A1); the infinite-spectrum assertions of Proposition 14 concern the population process. A limit of the numerical construction against the theory."
+  ],
+  "lee-fqk-bike-data-setup": [
+   "setup",
+   "Section VI.B, p.17-18: four hourly curves on [0,1] per day, response the daily rental total, 238 non-holiday weekdays (the sentence crosses a page break and the second quote carries its end)."
+  ],
+  "lee-fqk-bike-one-dataset-limit": [
+   "stated limit",
+   "Section VI.B, p.18: the authors state the figure and table summarize one dataset and do not establish an across-dataset gain from more qubits. A caveat on their own measured result."
+  ],
+  "lee-fqk-bike-assumptions-not-verified": [
+   "stated limit",
+   "Section VI.B, p.18: the authors state that the (A1)-(A2) verification of Proposition 13 applies to the constructed input distribution, not to the bike-sharing data. A limit on the reach of their theory (its true type is theoretical scope, not measured)."
+  ],
+  "lee-fqk-no-quantum-advantage-claim": [
+   "scope",
+   "Section VII.A, p.19: the authors state they make no claim of quantum computational advantage and that the discussion concerns the measurement-level realization. A statement of their own scope."
+  ],
+  "lee-fqk-finite-shot-psd-fix": [
+   "setup",
+   "Section VII.B, p.20: the paper states that separate finite-shot estimates can make the Gram matrix have negative eigenvalues and that it replaces them by zero (the Frobenius-closest PSD matrix) for finite-shot ridge fitting. Its own procedure."
+  ],
+  "lee-fqk-prop15-finite-shot-stability": [
+   "proved result",
+   "Proposition 15, Section VII.B, p.21, proved in Section S.2 N, p.45-47. I checked the steps: Hoeffding and a union bound over N = M(M+1)/2 pairs (textbook tools), the PSD-projection Frobenius inequality, the bounds on alpha and v*, and the final bound (115). Conditions (fixed data, x*, n, lambda > 0, S independent shots per pair and point, 0 < delta < 1) are in the quotes."
+  ],
+  "lee-fqk-prop15-conditional-only": [
+   "stated limit",
+   "Section VII.B, p.21: the authors state that the probability statement is conditional on the fixed training data and a single fixed test input and does not establish a population prediction-risk rate for the finite-shot procedure. A limit on their own proposition."
+  ],
+  "lee-fqk-experiments-use-ideal-overlaps": [
+   "setup",
+   "Section VII.B, p.21: the authors state the reported experiments use ideal overlaps rather than sampled shots, and the displayed spectra and risks use ideal pointwise overlaps and exact interval integration. Their own experimental setup."
+  ],
+  "lee-fqk-future-work-mixed-states": [
+   "stated limit",
+   "Section VIII, p.21-22: the authors state that growing block sizes or inter-block interactions need a separate analysis, that the paper focuses on pure-state representations (mixed states a natural extension), and that errors-in-variables is another direction. What their work does not cover."
+  ],
+  "lee-fqk-lemma-s3-bias-bound": [
+   "proved result",
+   "Lemma S.3, p.28, proved in Section S.3 C, p.49: functional calculus and the maximum of u^nu/(1+u) at u = nu/(1-nu), giving (1-nu)^(1-nu) nu^nu lambda^nu ||f0||. The bound is legible in the text layer on p.28 (S.14). Self-contained (it only echoes Lemma 1 of [14]); the conditions (n, 0 < nu < 1) are in the quote."
+  ],
+  "lee-fqk-lemma-s4-perturbation": [
+   "proved result",
+   "Lemma S.4, p.28, proved in Section S.3 D, p.49-53 with the fourth-moment bound (S.69) from (A2), Jensen, and the spectral sums (S.73)-(S.74), valid for (1-2nu)(2 r1) > 1, which is the stated range of nu. The second part is 'a similar argument' but I checked its sum and the order matches. Conditions are in the quotes."
+  ],
+  "lee-fqk-lemma-s5-noise-term": [
+   "proved result",
+   "Lemma S.5, p.28, proved in Section S.3 E, p.54-55: Parseval, E(eps_m Z) = 0, the conditional second-moment bound tau^2, the spectral sum (S.74), Markov, and eps_bar = O_p(M^-1/2) for the intercept term. I checked the rate matches the statement. Conditions are in the quotes (0 < nu <= 1/2, lambda_M / a_nM to zero)."
+  ]
+ },
+ "theory_low": {
+  "lee-fqk-example1-pauli-x": "Example 1, p.4: a worked example. The closing sentence that a pointwise single-qubit encoding 'naturally yields an integrated similarity measure' is the authors' interpretation, not a theorem. The kernel formula is garbled in the text layer and the quotes do not carry it.",
+  "lee-fqk-example2-theta1-independent": "Example 2, p.5: a worked example, not a theorem. The paper says 'A direct calculation gives' the integrand and shows no derivation. The independence from theta_1 reads off the displayed formula (13), but it is an example remark and the quote drops the encoding and measurement setup.",
+  "lee-fqk-matching-rate-r1-eq-r2": "Section V.F, p.14. Two issues. The match follows from Theorems 2 and 3 only under their conditions (A2, lambda_M of the stated order, M a_nM to infinity, R fixed), which the value drops. The phrase 'the usual two-sided polynomial eigenvalue condition of classical functional linear regression' rests on citations [14,15,21], a field statement. Graded by the weaker part.",
+  "lee-fqk-rate-reduces-classical": "Section V.F, p.14. The sentence is a specialization of Theorems 2 and 3 with a_n bounded away from zero. The value omits r1 = r2 and the theorem conditions. 'Usual' and 'classical' compare to the cited literature, which this paper does not prove.",
+  "lee-fqk-no-growth-restriction-on-n": "Section V.F, p.15. An unlabeled consequence argued in a few lines: it combines tr(C) comparable to a_n with the positive limiting trace from Lemma 2, which holds only for a nondegenerate input distribution. The value drops that condition. It is a derived remark, not a stated and proved theorem.",
+  "lee-fqk-phase-scaled-kernel-const-limit": "Section VI.A, p.15: the pointwise limit to the constant kernel 1 is asserted by 'the same pointwise expansion and dominated convergence argument as in Lemmas 1 and 2'. It is not stated as a lemma and not separately proved.",
+  "lee-fqk-phase-scaled-condition-m-over-n": "Section V.F, p.15. The value holds three claims. The trace going to zero follows from Proposition 14 (trace comparable to 1/n) and the substitution M a_nM = M/n_M is arithmetic. But 'the kernel converges to the constant 1' rests on the unproved by-analogy argument (see lee-fqk-phase-scaled-kernel-const-limit). Graded by the weaker part.",
+  "lee-fqk-conclusion-minimax-order-phase-scaled": "Section VIII, p.21: a one-line restatement in the conclusions. The rate n^(-1/3) M^(-2/3) is Theorems 2 and 3 with Proposition 14 at r = 1, but the quote drops their conditions (lambda_M tuning, R fixed, M/n to infinity as the only partial condition). The claim is a summary, not a stated and proved result at this place.",
+  "lee-fqk-conclusion-fixed-strength-assumptions": "Section VIII, p.21: a conclusion that summarizes Proposition 13 and the theorems. 'Yields the classical polynomial minimax rate' needs the Theorem 2 and 3 conditions, which the quotes (split across hyphenated line breaks) and the value drop. The proved basis is in the Proposition 13 items."
+ },
+ "keep_stored": {},
+ "requote": {}
+}

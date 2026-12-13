@@ -1,0 +1,90 @@
+{
+ "group": "g233-r1",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "classical-risk-definition": [
+   "definition",
+   "Preliminaries, p.1, Eq. (1): the paper defines the risk as the probability, under the uniform distribution over X, that h is incorrect. The text layer prints an equals sign where the page has a not-equal sign; the prose quote is exact."
+  ],
+  "classical-nfl-nontrivial-n": [
+   "setup",
+   "Preliminaries, p.1: the paper states n < |X| as its own assumption, with the reason in parentheses."
+  ],
+  "quantum-risk-definition": [
+   "definition",
+   "The quantum NFL theorem section, p.2, Eq. (5): the paper introduces the quantum risk as the trace-norm distance between the outputs of U and V, averaged over pure states."
+  ],
+  "quantum-setting-unitary-device-model": [
+   "scope",
+   "Introduction, p.1, and Conclusions, p.4: the paper states that its bound concerns a device modelled as a unitary process trained with quantum examples."
+  ],
+  "quantum-setting-reproducible-device": [
+   "setup",
+   "The quantum NFL theorem section, p.2: the paper states the device it imagines, reproducibly applied to chosen inputs, so training pairs are easy to prepare."
+  ],
+  "hypothesis-v-best-guess": [
+   "setup",
+   "Proof section, p.3: the paper's own parenthetical states the role of V in its own proof (best guess for U given S). It is a statement of the paper's setup, not a result."
+  ],
+  "unitary-block-decomposition": [
+   "proved result",
+   "Proof section, p.3, Eqs. (8) and (9): the paper gives the argument in place. Rows and columns of a unitary have norm 1, so with 1_n in the upper block the off-diagonal blocks vanish and W is unitary. The argument is elementary and complete."
+  ],
+  "haar-identity-s2": [
+   "proved result",
+   "Supplement, pp.5-6, Eqs. (15) to (22): proved by an infinitesimal change of variables and Haar invariance, then a diagram chain to S2 = SWAP/d. Rendered p.6 checked: the diagram chain is complete."
+  ],
+  "haar-identity-trace-squared-u": [
+   "proved result",
+   "Supplement, p.6, Eq. (23): follows from Eq. (22) by taking the trace, with tr(SWAP) = d. Proved in the paper."
+  ],
+  "s4-definition": [
+   "definition",
+   "Supplement, Eq. (24), p.6: S4 is defined as the Haar integral of U-dagger, U-dagger, U, U. The p.8 sentence says its explicit representation is used in the final line of the risk derivation; the paper does say that."
+  ],
+  "qnn-case-setup-two-qubits": [
+   "setup",
+   "Case study, p.3: the paper states the QNN has two input and two output neurons, mapping two qubits to two qubits."
+  ],
+  "qnn-case-variational-optimisation": [
+   "setup",
+   "Case study, p.3: the paper states how it treats the QNNs and refers to [19] for the architecture and optimisation."
+  ],
+  "qnn-case-procedure": [
+   "setup",
+   "Case study, p.3: the paper states the procedure: Haar-random U, n = 1 to 4 random pairs, optimise C, evaluate the risk on random inputs, empirical average."
+  ],
+  "qnn-case-verification-limit": [
+   "stated limit",
+   "Case study, p.4: the authors state that three empirical averages make the overhead substantial and rule out verification for larger systems. It is a limit on their own numerical check. The result_type should be a limit, not 'measured'."
+  ],
+  "setup-ideal-realisable-pairs": [
+   "setup",
+   "The quantum NFL theorem section, p.2, Eqs. (3) and (4): the paper states the training pairs are assumed ideal and realisable and that V must reproduce U exactly on the training inputs."
+  ]
+ },
+ "theory_low": {
+  "quantum-nfl-theorem-statement": "Eq. (6), p.2, proof p.3. The proof rests on the closed form Eq. (5), whose derivation is only a diagram fragment on p.8 (the paper says 'see the supplementary material'). The Haar average step is framed as 'the only strategy left open is to guess W randomly', not shown from the conditioning on S. The value also drops the assumption that the n training inputs span an n-dimensional subspace, which the proof uses silently. The proof is not complete in the paper.",
+  "quantum-risk-closed-form": "Eq. (5), p.2. The paper defers the derivation to the supplement. The supplement (p.8) holds only the S4 representation and one diagram line that begins the computation; the last step is not completed. Rendered pp.7 and 8 checked. The identity is not fully proved in the paper.",
+  "risk-depends-on-training-count-only": "Proof section, p.3: one sentence asserts the average over S is trivial. It is justified only later through the block decomposition, and only after the Haar assumption on W. The sentence alone is an assertion, not a proof.",
+  "haar-average-trace-squared": "Eqs. (11) and (12), p.3. The computation holds only under the Haar-guess reduction for W, which the quotes drop and which the paper does not argue. The vanishing of the linear term is stated without a reason, and the unit value of the third integrand is proved only for U(d) (Eq. 23), not stated for U(d-n). The value omits these conditions.",
+  "s4-explicit-form-coefficients": "p.8, rendered and checked: the coefficients match the four-term diagram sum. The value gives the coefficients but not which wiring carries each, so it is incomplete. The derivation uses the identity (ii) by 'a similar argument' only, so the result is not fully proved in the paper.",
+  "classical-nfl-invertible-bound": "Supplement, p.8, Eq. (26): the bound comes from 'inserting' a reduced output-set size into the classical NFL formula (2), which is cited from [27] and [29], not proved here. The argument is informal and the paper says the result is 'readily obtained'. Cited-result basis plus an informal argument.",
+  "quantum-nfl-lower-bound": "Abstract, p.1: the claim 'we find a lower bound' rests on the p.3 proof, which uses Eq. (5) with only a fragmentary derivation (p.8) and a Haar-guess step presented as a strategy rather than derived. The abstract sentence is an authors' claim; the passage does not settle it as a complete proof. Team lead decides the change."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "quantum-bound-stronger-than-classical": [
+   "low",
+   "Set LOW, the team lead's decision at Sprint 21 q11 = a, applied as recommended under the team lead's standing rule of 2026-11-22, 2026-12-13: the authors' claim, or a proof the paper leaves incomplete; the reviewer's reason is the base of the stored reason"
+  ],
+  "quantum-nfl-lower-bound": [
+   "low",
+   "Set LOW, the team lead's decision at Sprint 21 q11 = a, applied as recommended under the team lead's standing rule of 2026-11-22, 2026-12-13: the authors' claim, or a proof the paper leaves incomplete; the reviewer's reason is the base of the stored reason"
+  ]
+ }
+}

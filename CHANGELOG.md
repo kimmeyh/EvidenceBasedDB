@@ -15,6 +15,14 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **data**: Sprint 21 Task B done (F114, #208): the 60 papers reviewed and applied in one run
+  (`scripts/full_read_apply.py --apply --telemetry`, 2026-12-13): 4,122 new assertions (1,399 HIGH, 2,723 LOW), 54
+  updated, 4,176 quotes checked against their papers, the 4 list papers moved to `read`; verified backup first; a
+  second apply wrote nothing. The 60 reviews, held outside the repository until the apply, are in
+  `manifests/sprint13_g_reviews/`. 23 certainty changes in 16 groups applied as recommended (SPRINT_21_DECISIONS.md
+  q9 to q13): 7 MODERATE, 3 splits with 3 new LOW halves, 11 LOW, 1 value corrected and kept HIGH, 1 LOW to HIGH.
+  Eight more reader files checked (g157-r1, g160-r3, g254-r1, g257-r1, g916, g226-r1, g281-r2, g229-r1). F114 card
+  snapshot: 1,134 papers left. INTAKE_WORKFLOW.md section 89.
 - **feat**: Sprint 21 Task E done (F165, #211): 822,229 pairs reranked by MiniLM; the rerank does not lift the 24
   known relations (top 1: 4 against the embedding order's 5); at a score of 4 or more, 97 of 300 judged related;
   the F166 forecast by threshold; `recall` prints the embedding-order baseline. INTAKE_WORKFLOW.md section 92.

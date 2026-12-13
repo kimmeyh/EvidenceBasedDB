@@ -1,0 +1,116 @@
+{
+ "group": "g172-r1",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "qumolgan-models-setup": [
+   "setup",
+   "Section II, p.5: the paper states MolGAN as base and the three hybrid variants it uses; Table I (p.5) agrees. Its own setup."
+  ],
+  "qumolgan-pipeline-pennylane-pytorch": [
+   "setup",
+   "Section II, p.5: the paper states its implementation tools; repeated in Section IV, p.12."
+  ],
+  "qumolgan-vqc-ingredients-definition": [
+   "definition",
+   "Section II.A, p.6: the paper defines its VQC as three ingredients (initial state, circuit, measurement). Appendix C repeats it."
+  ],
+  "qumolgan-r-gate-definition": [
+   "definition",
+   "Section II.A, Eq. (6), p.6: the paper defines R(a,b,g) = Rz(g)Ry(b)Rz(a) and gives the matrix."
+  ],
+  "qumolgan-noise-vqc-architecture": [
+   "setup",
+   "Section II.B, p.7 and Figure 2 caption, p.8: noise from the VQC for QuMolGAN; 4-qubit ansatz, Ry and Rz initialization with angles z1, z2 from a uniform distribution. Figure 2 circuit matches (page 8 text and caption)."
+  ],
+  "qumolgan-patch-generator-architecture": [
+   "setup",
+   "Section II.C, p.7: patch method, multiple VQC sub-generators, concatenated patches (Figure 3), each ansatz a single layer of a 4-qubit circuit. Its own architecture."
+  ],
+  "qumolgan-discriminator-architecture": [
+   "setup",
+   "Section II.D, pp.8-9, Figure 5: amplitude encoding, strongly entangling layers, one-qubit expectation measurement. Its own architecture."
+  ],
+  "qumolgan-discriminator-9-qubits-3-layers": [
+   "setup",
+   "Section II.D, p.9: 'In our experiment, we use 9 qubits ... three-layer'; Figure 6 caption p.10 says the same."
+  ],
+  "qumolgan-cq-input-vector-450": [
+   "setup",
+   "Section IV.C.1, p.17: flattened bond matrix concatenated with the atom vector gives size 450; Figure 13 caption (p.18) agrees."
+  ],
+  "qumolgan-noise-training-setup": [
+   "setup",
+   "Section IV.A, p.12: same hyper-parameters except learning rates 0.04 and 0.001, WGAN loss, three parameterized layers. Training protocol only, no result."
+  ],
+  "qumolgan-base-model-molgan-hr-3-layers": [
+   "setup",
+   "Section IV, p.12: states the base model and base circuit chosen for the experiments. The value states the choice, not the appendix result that motivated it."
+  ],
+  "qumolgan-goal-directed-loss-definition": [
+   "definition",
+   "Section IV.A, Eq. (8), pp.14: the paper defines the generator loss as alpha*L_WGAN + (1-alpha)*L_RL with alpha in [0,1]."
+  ],
+  "qumolgan-goal-directed-setup": [
+   "setup",
+   "Section IV.A, p.15: alpha values, 150 epochs, z dim 4, unique score added to the goal. Setup only; Table IV outcomes are not in the value."
+  ],
+  "qumolgan-mlp-discriminator-setup": [
+   "setup",
+   "Section IV.C, p.16: the paper states it changed the discriminator to an MLP with fewer parameters for the fair baseline (MolGAN-CC)."
+  ],
+  "qumolgan-cq-30-epoch-limit": [
+   "stated limit",
+   "Section IV.C.2, p.18: the authors state both models were trained and evaluated only to epoch 30, not 150. It is a limit of their own comparison, and the true type is setup (a protocol choice). The convergence reason is their claim; the value reports it as theirs."
+  ],
+  "qumolgan-cc-cannot-reach-50-parameters": [
+   "stated limit",
+   "Section IV.C.3, p.19: the authors state the classical MLP cannot be reduced to 50 parameters with a 450-input vector, so Table VII (p.20) gives three larger sizes (22K, 45K, 82K). A limit on their own baseline; true type is setup. Not a measurement."
+  ],
+  "qumolgan-quantum-advantage-definition": [
+   "definition",
+   "Section I, p.3: the paper says what it calls quantum advantages (better performance than classical methods using quantum properties). A term definition in the paper's own words."
+  ],
+  "qumolgan-validity-definition": [
+   "definition",
+   "Section III.A, p.10: validity defined as valid molecules over all generated molecules."
+  ],
+  "qumolgan-uniqueness-definition": [
+   "definition",
+   "Section III.A, p.10: uniqueness defined as unique molecules over valid molecules."
+  ],
+  "qumolgan-novelty-definition": [
+   "definition",
+   "Section III.A, p.10: novelty explicitly 'defined as' valid molecules not in training data over all valid molecules."
+  ],
+  "qumolgan-evaluation-5000-samples": [
+   "setup",
+   "Section III.A, p.10: 5,000 noise samples (Gaussian for MolGAN, VQC for QuMolGAN) fed to the trained generator. Evaluation protocol."
+  ],
+  "qumolgan-kl-score-definition": [
+   "definition",
+   "Section III.A, Eq. (7), pp.10-11: rendered page 10 shows S = (1/9) sum_i exp(-D_KL,i) over nine descriptors, which the value states; the text layer drops the 1/9. 'Larger S means better capture' follows directly from the definition."
+  ],
+  "qumolgan-qm9-dataset-size": [
+   "setup",
+   "Section III.B, p.11: all experiments use QM9, 133,171 molecules with at most nine heavy atoms."
+  ],
+  "qumolgan-appendix-a-generator-sizes": [
+   "setup",
+   "Appendix A, Table IX footnote, p.26: parameter counts 396,610, 59,202 and 7,794 for the three generators. Setup facts of its own baselines."
+  ],
+  "qumolgan-appendix-b-training-setup": [
+   "setup",
+   "Appendix B, p.26: 150 epochs, learning rates 0.001 and 0.04. Training setup of its own experiment."
+  ],
+  "qumolgan-scope-qm9": [
+   "scope",
+   "Section I, p.4 (the stored anchor says p.3; the text puts it on p.4): the paper states its training tasks are on QM9 with classical and quantum GANs. Section III.B, p.11 confirms all experiments use QM9."
+  ]
+ },
+ "theory_low": {},
+ "keep_stored": {},
+ "requote": {}
+}

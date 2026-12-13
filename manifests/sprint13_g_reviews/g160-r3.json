@@ -1,0 +1,157 @@
+{
+ "group": "g160-r3",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "nisqrc-measure-reset-step": [
+   "definition",
+   "Section I.A, p.4: the paper defines its measure-reset operation (projective measurement then deterministic reset, Kraus operators Kj = |b0><bj|) and uses it throughout."
+  ],
+  "qvt-memory-time-definition": [
+   "definition",
+   "Section I.B, p.5: the paper defines nM = -1/ln|lambda_2| for the null-input map P0 and states it is dimensionless and converts through multiplication by tau."
+  ],
+  "nisqrc-memory-readout-split-not-optimized": [
+   "stated limit",
+   "Section II, p.9: the authors state they use M ~ R and that the optimal separation may depend on the task. This is a caveat on the scope of their own design, not a result."
+  ],
+  "ce-task-message-and-goal": [
+   "setup",
+   "Section I.C, p.6: the paper states its channel equalization task (message values from {-3,-1,1,3}, reconstruction from the corrupted signal)."
+  ],
+  "ce-task-corruption-model": [
+   "setup",
+   "Section I.C, p.6: the paper states its assumed corruption model (receiver saturation, inter-symbol interference, white noise)."
+  ],
+  "ce-task-distortion-kernel-and-polynomial": [
+   "setup",
+   "Supplementary Note 6, p.28: kernel h and polynomial f(x) = x + 0.06x^2 - 0.01x^3 are given explicitly. Values match the text."
+  ],
+  "ce-task-modifications-to-cited-channel": [
+   "setup",
+   "Supplementary Note 6, p.28: the authors state what they changed relative to the channel of ref [5] (two leading coefficients removed, quadratic term increased)."
+  ],
+  "ce-task-needs-memory-nonlinearity-filtering": [
+   "setup",
+   "Supplementary Note 6, p.28: the requirements and the direct-inverse bound follow by construction from the stated channel (h and f known). Part of the task setup."
+  ],
+  "sim-reservoir-hyperparameters": [
+   "setup",
+   "Supplementary Note 6, p.28: (2+4) qubits, M=2, R=4, eta_z = eps_z_rms = 0.5, eta_x = eps_x_rms = 2 in units of 1/tau, as quoted."
+  ],
+  "sim-training-and-memory-time-choice": [
+   "setup",
+   "Section I.C, p.7: training on 100 messages of length 100 by cross-entropy, and parameters chosen so nM is of order the kernel length 8. A stated simulation setup choice."
+  ],
+  "ce-baseline-logistic-regression-upper-bound": [
+   "setup",
+   "Supplementary Note 6, p.29: the paper defines its baseline (logistic regression on u(n), a one-layer perceptron with softmax) and how it is used as a bound."
+  ],
+  "fig3c-setup-lengths-and-averaging": [
+   "setup",
+   "Figure 3 caption, p.6: test lengths up to 5000, SNR 20 dB, training N=100, averaging over 8 test messages."
+  ],
+  "exp-hardware-qubit-layout": [
+   "setup",
+   "Section I.D, p.7: 7-qubit linear subgraph of ibm algiers with M=3 and R=4 in alternating positions."
+  ],
+  "exp-encoding-circuit-trotterized": [
+   "setup",
+   "Section I.D, p.7 and Methods D: the encoding circuit with composite rotations, Rzz gates and nT=3."
+  ],
+  "exp-coherence-and-run-time": [
+   "setup",
+   "Section I.D, p.7 and Supplementary Note 9, p.30: average T1=124 us, T2=91 us and Trun about 117 us, as stated in both places."
+  ],
+  "exp-limit-parameter-drift-and-contiguity": [
+   "stated limit",
+   "Section I.D, p.8: the authors state caveats on their own experimental comparison (non-contiguous shots, device drift, shorter lifetimes for some configurations). The result_type should be a stated limit; the caveat is HIGH on stated limit."
+  ],
+  "exp-limit-small-training-testing-sets": [
+   "stated limit",
+   "Section I.D, p.8: the authors state that resource constraints limit set sizes and can add variance."
+  ],
+  "exp-limit-sparser-connectivity-than-hamiltonian": [
+   "stated limit",
+   "Section I.D, p.8: the authors state there is room for improvement against the Hamiltonian-ansatz NISQRC, with reduced connectivity as the key difference. A caveat on their own experiment."
+  ],
+  "limit-no-exhaustive-design-study": [
+   "stated limit",
+   "Section II, p.9: the authors state they have not carried out an exhaustive study of optimal design principles."
+  ],
+  "limit-feature-space-exponential-undersampling": [
+   "stated limit",
+   "Section II, p.9: the authors state the exponential feature-space growth may cause under-sampling for large R and that mitigation was not needed at their device size."
+  ],
+  "method-exp-message-length-and-batches": [
+   "setup",
+   "Methods D, p.12: N=20, batches of 200 jobs with 100 circuits and 125 shots per circuit."
+  ],
+  "method-exp-no-washout-period": [
+   "setup",
+   "Methods D, p.12: the authors state they forego the initial washout period in the experiment."
+  ],
+  "method-exp-separate-measure-and-reset": [
+   "setup",
+   "Methods D, p.12: the authors state that in the experiment measurement and reset are separate operations, with their stated reason."
+  ],
+  "qvt-pk-traceless": [
+   "proved result",
+   "Supplementary Note 3, p.22-23: Tr(C(u)rho) = Tr(P0 rho) = 1 for all u, so every higher power of u has zero trace, giving Tr(Pk rho) = 0 for k >= 1. Short, complete derivation (Eqs 30-31)."
+  ],
+  "supp-sim-coherence-scan-setup": [
+   "setup",
+   "Supplementary Note 7, p.29: the simulation varies average coherence times over four orders of magnitude, with the standard deviations scaled alike."
+  ],
+  "supp-delay-experiment-run-times": [
+   "setup",
+   "Supplementary Note 8, p.30: the delays 20 us and 40 us and the resulting run times 497 us and 877 us are stated as the setup of the delay experiment."
+  ],
+  "supp-delay-experiment-cross-validation-averaging": [
+   "setup",
+   "Supplementary Note 8, p.30: the authors state the performance is cumulatively averaged over P permutations of the datasets."
+  ],
+  "supp-delay-data-taken-months-later-drift": [
+   "stated limit",
+   "Supplementary Note 8, p.30: the authors state that the data were taken months after the main-text data and that the slight drop is attributed to drift. A caveat on their own comparison (the drift cause is their attribution)."
+  ],
+  "supp-cnot-16-19-calibration-missing": [
+   "stated limit",
+   "Supplementary Table 1 caption, p.31: the authors state the CNOT 16-19 calibrations were not fitted and are not reported. A stated gap in their reported device parameters."
+  ],
+  "data-availability-raw-experimental-data-withheld": [
+   "scope",
+   "Data availability, p.12: the authors state the raw ibm algiers data are not in the repository (on request) and no external data was used."
+  ],
+  "nisqrc-hardware-extent": [
+   "stated limit",
+   "Introduction p.2 and Supplementary Note 8, p.30: the authors state longer durations are restricted by buffer clearance and that messages longer than N = 20 cannot be run on the classical backend as of now. The Trun = 117 us figure is setup; 'reliable' is their own descriptor inside the stated extent."
+  ]
+ },
+ "theory_low": {
+  "nisqrc-runtime-linear-in-n-s": "Section I.B, p.6 and Methods A: a cost-counting argument in prose, not a numbered result. The O(N^2 S) figure for other schemes is the authors' characterization of prior approaches (refs 26, 27, 50), not derived here.",
+  "nisqrc-without-reset-unital-trivial": "Section I.B, p.5: a main-text statement. The argument sits in Supplementary Notes 2 and 3 and is graded in its own items. The 'after nM steps' and 'all kernels vanish' claims are asserted here without proof.",
+  "nisqrc-no-reset-frobenius-proof": "Supplementary Note 2, p.19: Eqs 15-16 rest on one line ('the proof employs that the fully mixed state is the simultaneous fixed point of U and M_I, both unital CPTP'). No contraction argument is given. Eq 17 (limit equals the identity state) is asserted from 'non-increasing purity', and a non-increasing distance alone does not give convergence. The conclusion about memory and input independence depends on that unproved step.",
+  "nisqrc-no-reset-kernels-vanish-proof": "Supplementary Note 3, p.24: a short derivation that assumes the fixed point of M R0 is the identity (uniqueness is not shown). The value says 'all Volterra kernels must vanish', but the zero-th order kernel Tr(Mj I/2^L) is a nonzero constant (cf. Eq 43), and Methods B says 'k <= 1'. The value overstates the passage.",
+  "nisqrc-ancilla-scheme-amnesiac-analysis": "Section I.C, p.7: an analytic claim about another group's scheme (ref 30), stated in prose without a derivation. It is checked only by the simulation in Fig 3(c), which is a measured result.",
+  "qvt-readout-feature-from-effective-state": "Section I.A, p.4: the quoted passage is a pointer ('We show in Supplementary Note 2') with the equation garbled in the text layer. The efficiency claim is not settled by the quoted text. The derivation is in Supp. Note 2 (Eqs 11-13, 25) but is not quoted.",
+  "ce-snr-bounds-minimum-error": "Section I.C, p.6: a statement about what Fig 3(a) shows (the SNR floor of the exact inverse). The paper gives no derivation of the bound here, so it is a simulation outcome, not a proved result.",
+  "qvt-spectral-fading-weights": "Methods C, p.12: a derived statement (Eq 12) from the spectral decomposition, with the equation garbled in the text layer. Vanishing for alpha >= 2 needs |lambda_alpha| < 1, which is asserted, not proved. Not stated and proved as a theorem.",
+  "qvt-effective-task-dimension": "Methods C, p.12: an approximate argument ('approximately treat', Eq 13), not a theorem and not proved.",
+  "qvt-fixed-point-nonpreserving-condition": "Supplementary Note 3, p.24: explicit kernels are derived only to second order (Eqs 43-45). The all-k statement rests on 'the above calculation works for any contribution terms'. The sufficiency direction ('kernels can be nontrivial') is not proved. Only the contrapositive for k <= 2 is shown.",
+  "qvt-leading-order-kernels-explicit": "Supplementary Note 3, p.23: the kernel equations are garbled in the text layer and the quotes carry only their introductions. The value says this 'establishes all analytical expressions', which overstates a derivation given only to second order.",
+  "supp-multistep-contributions-weaker": "Supplementary Note 4, p.26: a qualitative statement from the spectral decomposition (Eq 53), not a theorem. Not proved with conditions.",
+  "supp-gradient-independence-argument": "Supplementary Note 5, p.27: an informal argument ('for generic input sequence', 'in principle'), not a stated and proved theorem.",
+  "nisqrc-memory-tradeoff": "Introduction p.2: 'a fundamental trade-off' between encoding step length and information-extraction rate is asserted in prose. It is supported only by the numerical dependence of nM on tau (Fig 2b,c). No derivation or proof of a fundamental limit at infinite coherence appears in the paper. A theoretical claim, not a stated limit of the paper's own results."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "nisqrc-memory-tradeoff": [
+   "low",
+   "Set LOW, the team lead's decision at Sprint 21 q11 = a, applied as recommended under the team lead's standing rule of 2026-11-22, 2026-12-13: the authors' claim, or a proof the paper leaves incomplete; the reviewer's reason is the base of the stored reason"
+  ]
+ }
+}
