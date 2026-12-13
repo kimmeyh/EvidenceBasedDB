@@ -15,6 +15,12 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **feat**: Sprint 21 Task D done (F157 batch 2, #210): the 462 requotes applied (verified backup; a second apply
+  wrote 0) and re-checked by F167's part-by-part prompt in 19 runs: 394 of 462 now "held" (85.3%, 81.8% to 88.2%),
+  68 "held in part", 0 "not held". `recheck-report` totals the runs and refuses while one is missing or has a
+  problem (test proven red). Task E (F165) started: `scripts/sprint21_f165_rerank.py` and
+  `tests/test_sprint21_f165_rerank.py` (four guards, each proven red). Task B: ten more reader files checked
+  (g172-r1, g175-r1, g176-r1, g204-r2, g213-r1, g216-r1, g249-r1, g282-r1, g291-r1, g291-r2). INTAKE_WORKFLOW.md section 91.
 - **feat**: Sprint 21 Task D setup (F157 batch 2, #210): `scripts/sprint21_f157_batch2.py` (batch 1's code on its
   own module copy, own folder and seed; a re-check by F167's prompt), its 470-item draw, and
   `manifests/sprint21_f157_batch2/REQUOTE_PROMPT.md`; `tests/test_sprint21_f157_batch2.py` (proven red);

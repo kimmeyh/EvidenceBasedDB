@@ -15,6 +15,7 @@ since the audit): every item and control of batch 1 and its re-read run s001, an
   audit prompt (`manifests/sprint21_f167/AUDIT_PROMPT.md`), inputs in WORK\recheck\in\cNNN.json.
 - `recheck-check <run>`: the result in WORK\recheck\out\cNNN.json, by F167's `check new` rules (each "held" names a
   stored quote for each part of the value).
+- `recheck-report`: the totals over every re-check run; refuses while any run is missing or has a problem.
 """
 from __future__ import annotations
 
@@ -174,10 +175,44 @@ def recheck_check(run: str) -> int:
     return 1 if bad else 0
 
 
+def recheck_report() -> int:
+    """The re-check's totals over every run, with a 95% Wilson interval on the share now held. Refuses while a run
+    has no result or a result with a problem, so a total never counts an unchecked run."""
+    runs = sorted(p.stem for p in (WORK / "recheck" / "in").glob("c*.json"))
+    total, failed = Counter(), []
+    for run in runs:
+        given = json.loads((WORK / "recheck" / "in" / f"{run}.json").read_text(encoding="utf-8"))["items"]
+        out = WORK / "recheck" / "out" / f"{run}.json"
+        if not out.exists():
+            failed.append(f"{run}: no result")
+            continue
+        result = json.loads(out.read_text(encoding="utf-8"))
+        if recheck_problems(given, result):
+            failed.append(f"{run}: has problems")
+            continue
+        total.update(result[x["id"]]["verdict"] for x in given)
+    if failed:
+        raise SystemExit("REFUSED: " + "; ".join(failed))
+    n, held = sum(total.values()), total["held"]
+    lo, hi = _wilson(held, n)
+    print(f"{len(runs)} runs, {n} requoted items: {dict(sorted(total.items()))}")
+    print(f"held now: {held}/{n} = {held / n:.1%} (95% interval {lo:.1%} to {hi:.1%})")
+    return 0
+
+
+def _wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    p, d = k / n, 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * (p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5 / d
+    return max(0.0, c - h), min(1.0, c + h)
+
+
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     if args[:1] == ["recheck-draw"]:
         return recheck_draw(args[1:])
+    if args[:1] == ["recheck-report"]:
+        return recheck_report()
     if args[:1] == ["recheck-check"]:
         return recheck_check(args[1])
     if args[:1] in (["draw"], ["check"], ["verify"], ["report"], ["apply"]):

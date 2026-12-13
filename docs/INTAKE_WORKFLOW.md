@@ -5718,6 +5718,31 @@ Every count is a snapshot as of 2026-12-12.
   (a reason, a qualifier such as "TF-IDF" or "noise-free", a
   computation) that no stored quote states: the part-by-part miss F167
   measured.
+- **The report and apply** (2026-12-12): of the 470 items, 462 "quotes
+  too short", 5 "value says more", 2 "cannot tell" and 1 "quotes hold
+  it". `apply --apply` wrote the 462 new quotes after a verified backup
+  (`evidence-20261213T021834856298-sprint21-sprint-20-f157-requotes.db`);
+  a second apply wrote 0. The 5 "value says more"
+  (`certrand-lemmas-5-5-to-5-7`, `def-quantum-volume`,
+  `qci-photons-page-is-overview`, `shao-sample-complexity`,
+  `shmueli-gap-loss-gaussian`) each carry a cut value, and the 2 "cannot
+  tell" (`cao26-lemma-16-moment-generating`,
+  `cao26-propositions-21-25-training`) are left as they are; all 7 go to
+  the team lead.
+- **The re-check** (2026-12-13; `recheck-draw`, 19 runs `c001` to
+  `c019`, each by a fresh reader on F167's part-by-part prompt, each
+  checked clean by `recheck-check`; totals by `recheck-report`, which
+  refuses while a run is missing or has a problem): of the 462 requoted
+  items, 394 are now "held" (85.3%, 95% interval 81.8% to 88.2%), 68
+  "held in part" and 0 "not held". Before the requote all 462 were
+  "held in part". The reasons the readers gave for the "held in part"
+  items they named are mostly a formula the text layer garbles (a lost
+  square root, a lost exponent, a cut-off bound) or a quote that stops
+  before a qualifier; for those, a reread from the rendered page is the
+  next step, not another text requote. Three runs needed a second
+  write: c005, c011 and c016 each named a part quote that was not
+  verbatim (a private-use glyph, a dropped space, "=" read as "is"), and
+  c011 also had a stray key; the check caught each.
 - **Task B's finalized reviews** wait outside the repository
   (`work\f114\review\held_s21\`) until the apply: the live re-apply tests
   (`tests/test_full_read_apply.py`) take every review in

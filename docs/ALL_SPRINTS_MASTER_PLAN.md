@@ -845,6 +845,15 @@ and in git. Remaining items below.
   layer drops (a lost "not in", a lost square root, a condition in
   symbols), which a quote cannot hold. About 4,200 of the 4,672 remain
   for later batches.
+- **Batch 2, Sprint 21 (snapshot as of 2026-12-13,
+  `docs/INTAKE_WORKFLOW.md` section 91)**: 470 drawn; 462 requoted, 5
+  "value says more" (each with a cut), 2 could not be told, 1 held; 18
+  of the "held" controls the readers called short, the coordinator
+  agreeing. All 7 and the 18 go to the team lead. The re-check, by
+  F167's stricter part-by-part prompt (not batch 1's prompt, so the two
+  rates do not compare), held 394 of 462 (85.3%, 95% interval 81.8% to
+  88.2%); 68 "held in part", 0 "not held". About 3,700 of the 4,672
+  remain.
 
 **F160. A citation count and an abstract for each paper on the list that has none, so it is ranked by relevance (~25m a sprint, 4 sprints) Priority 20** (NEW 2026-11-25, team lead at Sprint 19 q5 = b; carded 2026-12-01, Sprint 20 Phase 1.2, because Sprint 19 Task D step 5 did not write it)
 - Phase: Sourcing / extraction (F114's ranking)

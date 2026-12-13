@@ -51,3 +51,27 @@ def test_the_skip_set_holds_every_item_and_control_of_a_state_file(tmp_path):
     (tmp_path / "in").mkdir()
     (tmp_path / "in" / "s001.json").write_text(json.dumps({"items": [{"id": "e"}]}), encoding="utf-8")
     assert b2.run_input_ids(tmp_path / "in") == {"e"}
+
+
+def test_the_recheck_total_refuses_a_run_with_no_result_or_a_problem(tmp_path, monkeypatch, capsys):
+    """Proven red 2026-12-13: with `recheck_report` skipping a run that has no result instead of refusing
+    (INJECTED `continue` without the append), the total printed 1 item and the first assertion failed."""
+    import pytest
+    b2 = _load("test_b2_report", "sprint21_f157_batch2.py")
+    monkeypatch.setattr(b2, "WORK", tmp_path)
+    monkeypatch.setattr(b2, "recheck_problems", lambda given, result: ["bad"] if "x" in result else [])
+    (tmp_path / "recheck" / "in").mkdir(parents=True)
+    (tmp_path / "recheck" / "out").mkdir()
+    for run, ids in (("c001", ["a"]), ("c002", ["b"])):
+        (tmp_path / "recheck" / "in" / f"{run}.json").write_text(json.dumps({"items": [{"id": i} for i in ids]}),
+                                                                 encoding="utf-8")
+    (tmp_path / "recheck" / "out" / "c001.json").write_text(json.dumps({"a": {"verdict": "held"}}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="c002: no result"):
+        b2.recheck_report()
+    (tmp_path / "recheck" / "out" / "c002.json").write_text(json.dumps({"x": {"verdict": "held"}}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="c002: has problems"):
+        b2.recheck_report()
+    (tmp_path / "recheck" / "out" / "c002.json").write_text(json.dumps({"b": {"verdict": "held in part"}}),
+                                                            encoding="utf-8")
+    assert b2.recheck_report() == 0
+    assert "2 requoted items: {'held': 1, 'held in part': 1}" in capsys.readouterr().out
