@@ -15,6 +15,13 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **feat**: Sprint 21 Task C (F167, #209): `scripts/sprint21_f167_audit.py` draws 100 audit-"held" items and runs a
+  paper-open truth pass, the Sprint 18 audit prompt again, and a new prompt over the same items with known-answer
+  controls; `manifests/sprint21_f167/TRUTH_PROMPT.md` and `AUDIT_PROMPT.md` (a quote for each part of a "held"
+  value); `tests/test_sprint21_f167_audit.py` (proven red); INTAKE_WORKFLOW.md section 90. Result: the Sprint 18
+  audit's wrong "held" is 34/99 (26% to 44%); the old prompt run again 17/80, the new prompt 4/59. The plan's Task B
+  and C changes since approval are recorded in the plan.
+
 - **data**: Sprint 21 Task B (F114, #208) setup: the 4 new list papers fetched from arXiv, entered at `seen`
   (`manifests/sprint21_f114_list_papers.json`, 7/7 checks each), joined to the ledger as g972 to g975 and placed
   first in the ranking; `scripts/sprint21_f114_local.py` selects the 60 (g853 and three unapplied Batch API reads

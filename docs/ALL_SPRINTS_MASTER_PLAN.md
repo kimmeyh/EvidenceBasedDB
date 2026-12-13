@@ -1026,6 +1026,12 @@ and in git. Remaining items below.
   pattern; the count of stored "held" items the rate puts in doubt,
   recorded with its date.
 - Depends on: nothing.
+- Done in Sprint 21 Task C (snapshot as of 2026-12-12, INTAKE_WORKFLOW.md
+  section 90): the Sprint 18 audit's wrong "held" is 34 of 99 (26% to
+  44%), about 2,015 to 3,456 of its 7,832 "held" items in doubt. The
+  Sprint 18 prompt run again: 17 of 80 (14% to 31%); the new prompt
+  (`manifests/sprint21_f167/AUDIT_PROMPT.md`, a quote for each part):
+  4 of 59 (3% to 16%). The card is removed at Sprint 21's Phase 1.2 sweep.
 
 ## Design documents governing this repository
 

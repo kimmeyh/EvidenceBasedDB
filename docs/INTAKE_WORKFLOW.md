@@ -18,7 +18,7 @@ Counts from the store as of 2026-12-12, printed by `scripts/doc_counts.py` (neve
 - HIGH by the basis it started from: the paper's own setup 4,570; the paper's own definition 3,106; the paper's own stated limit 2,582; the paper's own proved result 1,852; the paper's own scope 1,725; a result proved in the paper 358; other 172.
 - LOW by the basis it started from: an empirical result from one study 9,830; the authors' own claim 9,562; a claim the source cites from other work 7,061; a theoretical result 4,890; vendor primary documentation of its own product 1,022; a statement about the field 404; the authors' own claim or a claim they cite 124; other 40.
 - Papers and other sources: 2,379 (read 1,855, seen 524).
-- Ledger groups: 975; with a read file 265; with a review file 252.
+- Ledger groups: 975; with a read file 271; with a review file 252.
 <!-- doc_counts: end -->
 
 ## 1. The one rule
@@ -5588,3 +5588,63 @@ runs.
   `manifests/sprint21_reading_selection.json`): 60 papers, briefs
   written. **Prompts**: `manifests/sprint21_f114_reads/READER_PROMPT.md`
   and `REVIEW_PROMPT.md`, Sprint 20's unchanged.
+
+## 90. F167: how often F146's audit calls a part-held value "held" (Sprint 21 Task C)
+
+Every count is a snapshot as of 2026-12-12. No store write.
+
+- **Why**: in Sprint 20 (section 87, q8) F157's readers, with each paper
+  open, found 12 of the 38 "held" controls not held. A wrong "held" hides
+  a value from every later requote batch.
+- **The draw** (`scripts/sprint21_f167_audit.py draw`, seed
+  `F167-sprint21-2026-12-12`): 100 of the 7,769 items F146's audit called
+  "held", spread across the audit's runs, after leaving out 46 that F153
+  or F157 drew or used as controls, 17 the store has changed since, and
+  the 2 computed values. Four runs of 25, each with 3 hidden controls.
+- **Three passes over the same items**: a truth pass, each item read
+  against its paper (`manifests/sprint21_f167/TRUTH_PROMPT.md`, F157's
+  prompt with the reader not told the audit's verdict); the Sprint 18
+  audit prompt run again as it stands, its paths only pointed at
+  `work\f167\audit\`; and a new prompt,
+  `manifests/sprint21_f167/AUDIT_PROMPT.md`, written after the first two
+  are read. Every item was drawn because the Sprint 18 audit called it
+  "held", so "before" is the old prompt run again the same day, never the
+  Sprint 18 verdicts: a second audit would call fewer of them "held" by
+  chance alone.
+- **Controls**, per run: a value from another paper (truth "value says
+  more than the source", audit "not held"); a Sprint 20 batch 1 item with
+  the quotes it had before its requote (truth "quotes too short", audit
+  "held in part"); a batch 1 item with its requoted quotes, which the
+  Sprint 20 re-check called "held" (truth "quotes hold it", audit "held").
+- **The truth pass** (4 runs, every check 0 problems, every control
+  right): of the 100 items, 65 "quotes hold it", 33 "quotes too short",
+  1 "value says more than the source" (its quote is from another paper)
+  and 1 "cannot tell" (no local file). **The Sprint 18 audit's wrong
+  "held": 34 of 99, 95% interval 26% to 44%**: of its 7,832 "held" items,
+  about 2,015 to 3,456 are in doubt.
+- **The shared cause**, read from the truth pass's `why` on the 34: a
+  value with several parts (a named case, a unit, a condition, a count, a
+  method name, a second clause) whose quotes state only some, or a quote
+  cut off before the part the value needs. The old prompt judged the
+  value whole.
+- **Old against new, same 100 items, same day**:
+  - the Sprint 18 prompt run again: 81 "held", 19 "held in part"; wrong
+    "held" 17 of 80 (95% interval 14% to 31%); 2 of the 65 truly held
+    items called "held in part";
+  - the new prompt, which names a stored quote for each part of a "held"
+    value (`check new` refuses a part whose quote is not the item's own):
+    59 "held", 41 "held in part"; wrong "held" 4 of 59 (95% interval 3%
+    to 16%); 10 of the 65 truly held items called "held in part".
+  The new prompt cuts the wrong "held" by about three quarters, at the
+  price of more false "held in part". A false "held in part" costs a
+  requote that finds the quotes already hold the value; a wrong "held"
+  hides a value from every later batch. Task D's re-check uses the new
+  prompt.
+- **Guards**: `tests/test_sprint21_f167_audit.py`: the wrong-"held"
+  count, the parts check (each proven red by injection), and the prompt
+  rule, whose second assertion fails on the Sprint 18 prompt. The gate
+  found the new prompt without the Write-tool-only sentence
+  (`tests/test_reader_prompts.py`) after its four runs; the sentence was
+  added then. The runs wrote with the Write tool.
+- **Not done**: the store is unchanged. The 2,015 to 3,456 in doubt are
+  F157's work; F167's card holds the forecast.
