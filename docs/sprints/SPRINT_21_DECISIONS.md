@@ -247,7 +247,7 @@ The rules:
   - **c.** Leave the 5 as they are.
     - Pro: no work.
     - Con: 5 HIGH values that overstate their papers stay HIGH.
-
+- **Answer** (team lead, 2026-12-14): "q4. a. you can make these changes per your recommendation without consulting me in the future """The apply wrote the 462 short-quote fixes and left these 5 as they are, because a changed value is the team lead's call (as Sprint 20 q7 was).""""
 ## q5. Whether the 18 batch 2 "held" controls the readers found short take the readers' quotes (F157)
 - Asked: 2026-12-13 (Sprint 21 Phase 4, Task D)
 - What it is: each F157 run carried controls, items F146's audit called
@@ -281,7 +281,7 @@ The rules:
     - Pro: no work now.
     - Con: 18 known short items stay short, and a later batch must find
       them again.
-
+- **Answer** (team lead, 2026-12-14): "q5. a. you can make these changes per your recommendation without consulting me in the future"
 ## q6. What happens to the 2 batch 2 items whose paper's text layer cannot be read (F157)
 - Asked: 2026-12-13 (Sprint 21 Phase 4, Task D)
 - What it is: for `cao26-lemma-16-moment-generating` and
@@ -313,7 +313,7 @@ The rules:
     quoted from this copy".
     - Pro: every HIGH item has quotes that hold it.
     - Con: a result the paper proves reads as LOW.
-
+- **Answer** (team lead, 2026-12-14): "q6. a"
 ## q7. Whether the f151 stored quote that is not verbatim in its source is replaced (F157)
 - Asked: 2026-12-13 (Sprint 21 Phase 4, Task D)
 - What it is: `f151-hgb-default-l2-zero-unstable-at-extreme-imbalance`
@@ -341,7 +341,7 @@ The rules:
   - **b.** Leave it, recorded in section 91.
     - Pro: no work.
     - Con: one stored quote fails a verbatim check of its own source.
-
+- **Answer** (team lead, 2026-12-14): "q7. a. you can make these changes per your recommendation without consulting me in the future"
 ## q8. When the 68 requoted items still "held in part" after the re-check are read again (F157)
 - Asked: 2026-12-13 (Sprint 21 Phase 4, Task D)
 - What it is: the re-check by F167's part-by-part prompt held 394 of the
@@ -374,7 +374,7 @@ The rules:
   - **c.** Leave them.
     - Pro: no work.
     - Con: 68 known short items stay short.
-
+- **Answer** (team lead, 2026-12-14): "q8. c"
 ## q9. 7 stored HIGH assertions whose proof takes a step from another paper (F114)
 - Asked: 2026-12-13 (Sprint 21 Phase 4, Task B, F114 sign-off)
 - What it is: Sprint 21's reviewers would regrade 7 stored HIGHs LOW,
@@ -425,7 +425,7 @@ The rules:
   - **c.** Keep all 7 HIGH as stored.
     - Pro: no grade changes.
     - Con: 7 HIGHs rest on steps from papers the store has not read.
-
+- **Answer** (team lead, 2026-12-14): "q9. c and target the unread papers for the next sprint"
 ## q10. 3 stored grades whose values hold one strong and one weak claim (F114)
 - Asked: 2026-12-13 (Sprint 21 Phase 4, Task B, F114 sign-off)
 - What it is: in each value, one half is a stated limit (HIGH) and the
@@ -466,7 +466,7 @@ The rules:
   - **b.** Regrade each whole value LOW.
     - Pro: no new assertions.
     - Con: 3 HIGH stated limits are recorded as LOW.
-
+- **Answer** (team lead, 2026-12-14): "q10. a. you can make these changes per your recommendation without consulting me in the future"
 ## q11. 11 stored HIGH assertions that are the authors' claim, or a proof the paper leaves incomplete (F114)
 - Asked: 2026-12-13 (Sprint 21 Phase 4, Task B, F114 sign-off)
 - What it is: the reviewers would regrade 11 stored HIGHs LOW. None
@@ -524,7 +524,7 @@ The rules:
   - **c.** Keep all 11 HIGH as stored.
     - Pro: no grade changes.
     - Con: 11 HIGHs on claims their papers do not settle.
-
+- **Answer** (team lead, 2026-12-14): "q11. b. you can make these changes per your recommendation without consulting me in the future"
 ## q12. 1 stored HIGH whose corrected value has one error of its own (F114)
 - Asked: 2026-12-13 (Sprint 21 Phase 4, Task B, F114 sign-off)
 - What it is: g254-r1 `obppp-complexity` (Shao 2024). The reader's
@@ -557,7 +557,7 @@ The rules:
   - **c.** Keep the stored value and HIGH.
     - Pro: no change.
     - Con: the stored value omits every condition of Theorem 1.
-
+- **Answer** (team lead, 2026-12-14): "q12. A"
 ## q13. 1 stored LOW that its reviewer would regrade HIGH (F114)
 - Asked: 2026-12-13 (Sprint 21 Phase 4, Task B, F114 sign-off)
 - What it is: g928 `quantum-perceptron-numerical-only-hardware-cited`
@@ -584,7 +584,7 @@ The rules:
   - **b.** Keep it LOW, with the narrowed value.
     - Pro: no grade change.
     - Con: a stated limit graded as a claim.
-
+- **Answer** (team lead, 2026-12-14): "q13. a"
 ## q14. What happens to the 2 local source copies whose SHA-256 no longer matches the store (F164 finding)
 - Asked: 2026-12-13 (Sprint 21 Phase 4, Task F)
 - What it is: Task F's dry run of `scripts/check_local_sources.py` under
@@ -624,3 +624,4 @@ The rules:
     - Pro: no work.
     - Con: 2 records cite text that may have changed, and the next drift
       is found only by chance.
+- **Answer** (team lead, 2026-12-14): "q14. c"

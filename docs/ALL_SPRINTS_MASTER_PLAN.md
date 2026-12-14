@@ -863,7 +863,14 @@ and in git. Remaining items below.
   F167's stricter part-by-part prompt (not batch 1's prompt, so the two
   rates do not compare), held 394 of 462 (85.3%, 95% interval 81.8% to
   88.2%); 68 "held in part", 0 "not held". About 3,700 of the 4,672
-  remain.
+  remain. The 68 stay as they are (Sprint 21 q8 = c, team lead
+  2026-12-14): no later batch reads them again unless drawn anew.
+- **Standing permission (team lead, 2026-12-14, Sprint 21 q4, q5 and
+  q7)**: "you can make these changes per your recommendation without
+  consulting me in the future". A batch's cut values (the value says
+  more than the paper), its agreed short "held" controls, and a stored
+  quote that is not verbatim in its source are written as recommended,
+  after a verified backup, and reported, not asked.
 
 **F160. A citation count and an abstract for each paper on the list that has none, so it is ranked by relevance (~25m a sprint, 4 sprints) Priority 20** (NEW 2026-11-25, team lead at Sprint 19 q5 = b; carded 2026-12-01, Sprint 20 Phase 1.2, because Sprint 19 Task D step 5 did not write it)
 - Phase: Sourcing / extraction (F114's ranking)
@@ -1073,25 +1080,67 @@ and in git. Remaining items below.
   (`manifests/sprint21_f167/AUDIT_PROMPT.md`, a quote for each part):
   4 of 59 (3% to 16%). The card is removed at Sprint 21's Phase 1.2 sweep.
 
-**F168. Check the 2 local source copies whose SHA-256 changed, and run the local-source check each Phase 1.3 (~30m) Priority 40** (NEW 2026-12-13, Sprint 21 q14, taken as recommended; found by Task F's dry run of `scripts/check_local_sources.py` under Python 3.14)
-- Phase: Store maintenance (source fingerprints)
-- Value: a stored value is only as good as the text it quotes; a changed
-  source file is the evidence the "COMPUTED" rule names for computing
-  again.
-- Platform: `scripts/check_local_sources.py` (`--record-hashes`).
-- Evidence (snapshot as of 2026-12-13, SPRINT_21_DECISIONS q14): 2 of
-  1,887 local copies differ from their recorded SHA-256:
-  `hsbc-qfraud-phase2-f152-sprint28-result` (Phase 2's
-  `docs\phase2\F152_EXP2_RESULT.md`, changed in Phase 2's d8a8e08) and
-  `mancilla-2026-bar-quantum-credit-models-substack` (its bundle, file
-  date 2026-12-04).
-- How: for each, read the assertions that cite it against the new text;
-  where they hold, re-record the hash with its date; where not, re-read
-  the source. Add the check to Phase 1.3 of
-  `docs/SPRINT_EXECUTION_WORKFLOW.md`.
-- Acceptance: both records hashed again or re-read, with the reason
-  recorded; the workflow names the check; a test fails when Phase 1.3
-  does not name it.
+F168 (check the 2 local source copies whose SHA-256 changed) was carded
+2026-12-13 as Sprint 21 q14's recommendation and withdrawn 2026-12-14 at
+the team lead's answer, q14 = c ("leave it"). Its number is not reused;
+the card text is in git.
+
+**F169. Read the 10 papers the Sprint 21 q9 proofs take a step from (~150m [no-history]) Priority 10** (NEW 2026-12-14, team lead at Sprint 21 Manual Validation: "q9. c and target the unread papers for the next sprint")
+- Phase: Sourcing / extraction (F114's reads)
+- Value: 7 stored HIGHs (kept HIGH as stored, q9 = c) each rest on a
+  step their own paper takes from another paper. Reading those papers
+  puts the step itself in the store, with its own quote and grade.
+- Platform: F114's reader, review and apply
+  (`manifests/sprint21_f114_reads/READER_PROMPT.md`,
+  `scripts/f117_review.py`, `scripts/full_read_apply.py`); a local copy
+  or the hand-download list for each paper.
+- The papers, from each source's reference list (snapshot as of
+  2026-12-14):
+  - `shallow-circuit-learning-poly-time` (Huang 2024, [84]): Huang,
+    Kueng and Preskill, "Predicting many properties of a quantum system
+    from very few measurements", Nature Physics 16 (2020). Not in the
+    store.
+  - `vqc-qsvm-solve-k-forrelation` (Jager 2023, [26]): Aaronson and
+    Ambainis, "Forrelation: A problem that optimally separates quantum
+    from classical computing", SIAM J. Comput. 47(3) (2018). Not in the
+    store.
+  - `hva-local-hamiltonian-gradients-not-exponentially-small` (Park
+    2024, [48]): Kuwahara, Mori and Saito, "Floquet-Magnus theory and
+    generic transient dynamics in periodically driven many-body quantum
+    systems", Annals of Physics 367 (2016). Not in the store.
+  - `qelm-exponential-concentration` (Xiong 2024, [30]): Thanasilp,
+    Wang, Cerezo and Holmes, "Exponential concentration and
+    untrainability in quantum kernel methods" (arXiv:2208.11060).
+    **Already read** (`thanasilp-2024-exponential-concentration-quantum-kernel-methods`,
+    tier read): check the lemma Theorem 6 uses against its assertions;
+    no new read.
+  - `pqc-can-fit-arbitrary-labels-theorem` (Gil-Fuster 2024, [94]):
+    Mottonen, Vartiainen, Bergholm and Salomaa, "Transformation of
+    quantum states using uniformly controlled rotations"
+    (quant-ph/0407010, 2004). Not in the store.
+  - `qrc-dissipation-universality-proof` (Sannia 2024, [36], [100],
+    [101], [102]): Chen and Nurdin, "Learning nonlinear input-output
+    maps with dissipative quantum systems", QIP 18.7 (2019); Chen,
+    "Nonlinear Convergent Dynamics for Temporal Information Processing
+    on Novel Quantum and Classical Devices", PhD thesis, UNSW (2022);
+    Nigro, "On the uniqueness of the steady-state solution of the
+    Lindblad-Gorini-Kossakowski-Sudarshan equation", J. Stat. Mech.
+    (2019); Grigoryeva and Ortega, "Universal Discrete-Time Reservoir
+    Computers with Stochastic Inputs and Linear Readouts Using
+    Non-Homogeneous State-Affine Systems", JMLR 19 (2018). None in the
+    store.
+  - `quantum-perceptron-universal-approximator` (Torrontegui 2019, [43]):
+    Cybenko's universal approximation theorem, as the reviewer names it
+    (Cybenko 1989); the entry was not found in the text layer of the
+    local copy, so the reference is checked on the rendered page first.
+    Not in the store.
+- How: enter each paper (local copy, or the hand-download list where no
+  free copy exists), read it in full under F114's rules (no budget),
+  then re-read each of the 7 HIGHs against the step its paper takes.
+- Acceptance: each of the 9 new papers read and applied, or named on the
+  hand-download list with its reason; the Thanasilp check recorded; each
+  of the 7 HIGHs carries a note naming the read of its step and what it
+  found.
 - Depends on: nothing.
 
 ## Design documents governing this repository

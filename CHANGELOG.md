@@ -15,6 +15,17 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **data**: Sprint 21 Manual Validation answers (team lead, 2026-12-14; `docs/sprints/SPRINT_21_DECISIONS.md`,
+  `docs/INTAKE_WORKFLOW.md` section 93). q9 = c: the 7 stored HIGHs whose proof takes a step from another paper are
+  HIGH again, as stored (they were set MODERATE as recommended); 3 written by the apply from their re-finalized
+  reviews, 4 confirmed rows by the new `scripts/sprint21_mv_q9_grades.py` (certainty and its reason only, quotes
+  checked). The 10 papers those steps come from are the new card F169 (9 not in the store; Thanasilp 2022 already
+  read). q11 = b: the 11 HIGHs that are the authors' claim or an unfinished proof are MODERATE (they were set LOW as
+  recommended); 8 reviews re-finalized, written by the apply. 14 reviews in `manifests/sprint13_g_reviews/` changed.
+  Each write took a verified backup; a second apply writes nothing. q8 = c: the 68 "held in part" items stay. q14 =
+  c: card F168 is withdrawn, its number not reused. q4, q5, q6, q7, q10, q12 and q13 stand as applied. The Manual
+  Validation checks of 3b05997 were Claude's own spot-checks, accepted by the team lead as run. Standing permissions
+  recorded for the classes of q4, q5, q7, q10 and q11: written as recommended, after a backup, and reported.
 - **docs**: Sprint 21 Phase 5: `docs/sprints/SPRINT_21_VALIDATION.json`, the 10 Manual Validation steps (q9 to q13,
   q7, a new F114 paper, the F165 forecast, the 3.14 interpreter); `scripts/validation_steps.py` passes all 10. Every
   task issue (#207 to #212) closed with its commits.

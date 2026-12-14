@@ -12,11 +12,11 @@ typed; `tests/test_doc_counts.py` fails when it no longer matches the store.
 The counts in the dated sections below are snapshots as of their own dates.
 
 <!-- doc_counts: begin (written by scripts/doc_counts.py; do not edit by hand) -->
-Counts from the store as of 2026-12-13, printed by `scripts/doc_counts.py` (never typed):
+Counts from the store as of 2026-12-14, printed by `scripts/doc_counts.py` (never typed):
 
-- Assertions: 51,562 (HIGH 15,747, MODERATE 146, LOW 35,666, VERY-LOW 1, UNGRADED 2).
-- HIGH by the basis it started from: the paper's own setup 5,145; the paper's own definition 3,381; the paper's own stated limit 2,778; the paper's own proved result 2,066; the paper's own scope 1,870; a result proved in the paper 335; other 172.
-- LOW by the basis it started from: an empirical result from one study 10,825; the authors' own claim 10,395; a claim the source cites from other work 7,577; a theoretical result 5,256; vendor primary documentation of its own product 1,028; a statement about the field 423; the authors' own claim or a claim they cite 124; other 38.
+- Assertions: 51,562 (HIGH 15,754, MODERATE 150, LOW 35,655, VERY-LOW 1, UNGRADED 2).
+- HIGH by the basis it started from: the paper's own setup 5,145; the paper's own definition 3,381; the paper's own stated limit 2,778; the paper's own proved result 2,073; the paper's own scope 1,870; a result proved in the paper 335; other 172.
+- LOW by the basis it started from: an empirical result from one study 10,824; the authors' own claim 10,393; a claim the source cites from other work 7,577; a theoretical result 5,248; vendor primary documentation of its own product 1,028; a statement about the field 423; the authors' own claim or a claim they cite 124; other 38.
 - Papers and other sources: 2,379 (read 1,859, seen 520).
 - Ledger groups: 975; with a read file 282; with a review file 269.
 <!-- doc_counts: end -->
@@ -5831,3 +5831,51 @@ Every count is a snapshot as of 2026-12-13.
 - **Tests**: `tests/test_sprint21_f165_rerank.py` (the Wilson interval,
   the score order, the best rank from either side, a fixed draw), each
   proven red by injection.
+
+## 93. Sprint 21 Manual Validation: the answers, and five standing permissions
+
+Team lead, 2026-12-14. Every count below is a snapshot as of that date.
+
+- **Answers that differ from the recommendation, and what was written:**
+  - **q9 = c** ("c and target the unread papers for the next sprint"):
+    the 7 stored HIGHs whose proof takes a step from another paper stay
+    HIGH, as stored. Each escalation decision is now `["high", "proved
+    result", ...]`; the 7 reviews were finalized again against a copy of
+    the pre-apply backup (`f117_review.py finalize <g> 2026-12-12 --store
+    <copy>`). The apply wrote 3 of them; the other 4 are confirmed rows
+    the apply does not rewrite, written by
+    `scripts/sprint21_mv_q9_grades.py` (certainty and its reason only,
+    quotes checked). The papers their steps come from are card F169.
+    The values narrowed this sprint (3 of the 7) are kept: each adds only
+    the paper's own conditions.
+  - **q11 = b**: the 11 HIGHs that are the authors' claim, or a proof the
+    paper does not finish, are MODERATE, not LOW. The decision is the
+    team-lead-set form (`{"grade": "moderate", ...}`) in each escalation;
+    8 reviews finalized again; the apply wrote them.
+  - **q8 = c**: the 68 requoted items still "held in part" stay as they
+    are.
+  - **q14 = c**: the 2 changed local copies are left; card F168 is
+    withdrawn.
+  - Backups: `evidence-20261214T001409168619-...`,
+    `evidence-20261214T001514301523-...` (the q9 script) and
+    `evidence-20261214T001726515859-...` (the apply), each verified. A
+    second apply writes nothing. The 18 rows read back with the new
+    grades and only the new decision in their reasons.
+- **Standing permissions** (q4, q5, q7, q10, q11: "you can make these
+  changes per your recommendation without consulting me in the future").
+  These classes are written as recommended, after a verified backup, and
+  reported in the sprint's decisions file as decided, not asked:
+  - a value that says more than its paper, cut to what the paper holds,
+    with verbatim quotes (q4);
+  - a "held" control that a reader found short, with the coordinator
+    agreeing, given the reader's quotes (q5);
+  - a stored quote not verbatim in its source, replaced by verbatim
+    pieces (q7);
+  - a value with one stated-limit half and one weaker half, split: the
+    stated-limit half HIGH, the other a new LOW (q10);
+  - a stored HIGH that is the authors' claim, or a proof the paper does
+    not finish, set MODERATE (q11, at the team lead's answer b).
+- **Not covered, still asked**: a stored HIGH whose proof takes a step
+  from another paper (q9's class). Sprint 20 q10 answered MODERATE and
+  Sprint 21 q9 answered keep HIGH and read the cited paper, so the next
+  such item is asked, with the latest answer as its recommendation.
