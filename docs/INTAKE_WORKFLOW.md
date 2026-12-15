@@ -12,7 +12,7 @@ typed; `tests/test_doc_counts.py` fails when it no longer matches the store.
 The counts in the dated sections below are snapshots as of their own dates.
 
 <!-- doc_counts: begin (written by scripts/doc_counts.py; do not edit by hand) -->
-Counts from the store as of 2026-12-14, printed by `scripts/doc_counts.py` (never typed):
+Counts from the store as of 2026-12-15, printed by `scripts/doc_counts.py` (never typed):
 
 - Assertions: 51,562 (HIGH 15,754, MODERATE 150, LOW 35,655, VERY-LOW 1, UNGRADED 2).
 - HIGH by the basis it started from: the paper's own setup 5,145; the paper's own definition 3,381; the paper's own stated limit 2,778; the paper's own proved result 2,073; the paper's own scope 1,870; a result proved in the paper 335; other 172.

@@ -15,6 +15,13 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 (Sprint 21, in progress)
 
+- **docs**: New card F170, Priority 10, ~400m [no-history] (`docs/ALL_SPRINTS_MASTER_PLAN.md`): the papers and
+  sources the team lead named on 2026-12-15 for the next sprint. 20 new papers (12 by Maxime Dupont and co-authors
+  on QAOA and quantum optimization, 4 from IonQ, eigenkit, Oh and Kais 2023, and 2 more), each resolved from arXiv,
+  the arXiv API's journal_ref or Crossref; 3 identities inferred from OCR text are marked for checking at intake.
+  Also the F114 full read of `flores-garrigos-2026-quantum-feature-selection-higher-order` (g738) brought forward,
+  and 3 new sources (the eigenkit repository, a LinkedIn post, a Zenodo code record of an already-read paper). Of
+  the 21 papers in the team lead's Copilot exchange, 20 were already in the store and read; only Oh and Kais is new.
 - **data**: Sprint 21 Manual Validation answers (team lead, 2026-12-14; `docs/sprints/SPRINT_21_DECISIONS.md`,
   `docs/INTAKE_WORKFLOW.md` section 93). q9 = c: the 7 stored HIGHs whose proof takes a step from another paper are
   HIGH again, as stored (they were set MODERATE as recommended); 3 written by the apply from their re-finalized

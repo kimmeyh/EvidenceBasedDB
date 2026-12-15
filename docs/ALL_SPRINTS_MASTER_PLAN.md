@@ -1143,6 +1143,138 @@ the card text is in git.
   found.
 - Depends on: nothing.
 
+**F170. Read the papers and sources the team lead named on 2026-12-15: 20 new papers, 1 full read brought forward, 3 other new sources (~400m [no-history]) Priority 10** (NEW 2026-12-15, team lead: "please add these papers to be read in the next sprint", then "These as well", and "can you find papers from this interaction and add them (only if not already in the papers we have)")
+- Phase: Sourcing / extraction (F114's reads)
+- Value: QAOA and quantum optimization work by Maxime Dupont and
+  co-authors (Rigetti), and IonQ's quantum fine-tuning, quantum feature
+  and distributed QAOA papers. These are near the HSBC fraud use, which
+  hsbc-qfraud-phase2 consumes.
+- Platform: `scripts/intake.py` for each new paper (each has a free
+  arXiv copy); F114's reader, review and apply
+  (`manifests/sprint21_f114_reads/READER_PROMPT.md`,
+  `scripts/f117_review.py`, `scripts/full_read_apply.py`).
+- The papers. Each identity was resolved 2026-12-15 from the arXiv
+  abstract page, the arXiv API's journal_ref, or Crossref (snapshot as of
+  that date). The team lead's list was partly an OCR text; three items
+  were resolved by inference, and are marked so:
+  - Dupont, Didier, Hodson, Moore and Reagor, "An entanglement
+    perspective on the quantum approximate optimization algorithm",
+    PRA 106, 022423 (2022), arXiv:2206.07024 (given as "PRA 706 022423").
+  - Dupont, Didier, Hodson, Moore and Reagor, "Calibrating the classical
+    hardness of the quantum approximate optimization algorithm",
+    PRX Quantum 3, 040339 (2022), arXiv:2206.06348.
+  - Dupont and Sundar, "Extending relax-and-round combinatorial
+    optimization solvers with quantum correlations", PRA 109, 012429
+    (2024), arXiv:2307.05821 (posted 2023). **Inferred** from "PRA 012429
+    (2023)": no volume was given; PRA 107 and 108 article 012429 are
+    other authors' papers, and this is the only Dupont paper with that
+    article number.
+  - Azses, Dupont, Evert, Reagor and Dalla Torre, "Navigating the
+    noise-depth tradeoff in adiabatic quantum circuits", PRB 107, 125127
+    (2023), arXiv:2209.11245 (given as "RRB 107, 725127").
+  - Maciejewski, Bach, Dupont, Lott, Sundar, Bernal Neira, Safro and
+    Venturelli, "A multilevel approach for solving large-scale QUBO
+    problems with noisy hybrid quantum approximate optimization", IEEE
+    HPEC 2024, DOI 10.1109/HPEC62836.2024.10938438, arXiv:2408.07793
+    (matched by title and authors).
+  - Dupont, Sundar, Evert, Bernal Neira, Peng, Jeffrey and Hodson,
+    "Benchmarking quantum optimization for the maximum-cut problem on a
+    superconducting quantum computer", PR Applied 23, 014045 (2025),
+    arXiv:2404.17579.
+  - Dupont, Oberoi and Sundar, "Optimization via quantum
+    preconditioning", PR Applied 24, 044013 (2025), arXiv:2502.18570.
+  - Sundar and Dupont, "Qubit-efficient quantum combinatorial
+    optimization solver", PR Applied 25, 034071 (2026), arXiv:2407.15539.
+    **Inferred** from "PRApplied 25, 034077 (2026)": no 034077 record
+    exists in Crossref, and the OCR text reads "1" as "7" in two other
+    items.
+  - Dupont, Sundar and Gowrishankar, "Self-consistent mean-field quantum
+    approximate optimization", arXiv:2603.09838 (2026).
+  - Ramesh, Sundar, Dupont and Bernal Neira, "Quantum preconditioning for
+    constrained optimization problems", arXiv:2608.28842 (2026).
+  - Dupont and Sundar, "Parisi energy before Parisi geometry in the
+    quantum approximate optimization algorithm", arXiv:2611.23645 (2026).
+    **Inferred** from the fragment "1.23645": the only Dupont arXiv id
+    that ends so.
+  - Cruz Serrallés, Ogunkoya, Kürkçüoğlu, Bornman, Tubman, Grassellino,
+    Zorzetti and Lattanzi, "Efficient floating-point arithmetic on
+    fault-tolerant quantum computers", arXiv:2510.20145 (2025).
+  - Leclerc et al. (36 authors, Pasqal), "One-to-one quantum simulation
+    of a frustrated magnet with 256 qubits", arXiv:2603.20372 (2026).
+  - Suresh, Courtney, Tao and Cao, "Formally verified harness for Shor's
+    order finding algorithm with O(n^(2+epsilon)) gate cost",
+    arXiv:2611.20342 (2026).
+  - "Measuring accuracy and energy-to-solution of quantum fine-tuning of
+    foundational AI models" (IonQ), arXiv:2605.02798 (2026).
+  - "... scaling quantum fine-tuning of foundational time series models
+    for classification" (IonQ), arXiv:2609.05408 (2026); the title's
+    first word is left out here because it is a British spelling, which
+    `tests/test_us_english.py` refuses even in a quoted title.
+  - Iaconis, Ray, Sekwao, Girotto and Roetteler, "Practical quantum
+    topological data analysis with applications to high-dimensional
+    feature extraction and time series analysis", arXiv:2607.27206
+    (2026).
+  - Kim et al. (ORNL, University of Tennessee, NVIDIA, IonQ), "DQAOA-GPT:
+    AI-accelerated distributed quantum optimization for combinatorial
+    problems", arXiv:2607.20225 (2026).
+  - Flores-Garrigós et al., "Quantum feature selection with higher-order
+    binary optimization on trapped-ion hardware", arXiv:2604.26834.
+    **Already in the store**
+    (`flores-garrigos-2026-quantum-feature-selection-higher-order`, 4
+    assertions, local copy in QMLPapers); its F114 full read (group g738)
+    has not run. This card brings that read forward; no new intake.
+  - Kim, Mei, Girotto, Yamada and Roetteler, "Quantum large language
+    model fine-tuning", arXiv:2504.08732. **Already read in full**
+    (`kim-2025-quantum-large-language-model-fine`, F114 group g177): no
+    new read. It is listed here only because the team lead named it.
+- The second list ("These as well", 2026-12-15), resolved the same day:
+  - Domingo, Tarpanov, Senokosov and Sagingalieva (EigenOrbit),
+    "eigenkit: A provider-neutral quantum computing library",
+    arXiv:2611.02979 (2026). New paper.
+  - `github.com/eigenorbit/eigenkit` (Apache-2.0; its README asks for
+    arXiv:2611.02979 as the citation). New repository source.
+  - `lnkd.in/p/e9PSKgqS`: J. Mancilla Montero's LinkedIn post on eigenkit
+    (simulator and hardware benchmark figures; "Code and paper in the
+    comments"). New reference source, transcribed by hand as
+    `mancilla-2026-linkedin-merlin-reproduces-18-qml-papers` was.
+  - `zenodo.org/records/19069313`: M. Wang (UCL),
+    "Quantum_Informed_Machine_Learning_for_Chaotic_Systems_with_Practical_Advantage_Code",
+    software, MIT, DOI 10.5281/zenodo.19069313 (2026-03-17). It is the
+    code of arXiv:2507.19861, which is already read
+    (`wang-2026-quantum-informed-machine-learning-predicting`). New code
+    source, linked to that paper; no new paper read.
+  - Already in the store, no new work: arXiv:2602.11092
+    (`notton-2026-merlin-discovery-engine-photonic-hybrid`, read);
+    `lnkd.in/p/es-nvegJ`
+    (`mancilla-2026-linkedin-merlin-reproduces-18-qml-papers`, read);
+    `github.com/merlinquantum/merlin` (`merlinquantum-merlin-github-repo`,
+    tier seen).
+- From the team lead's Copilot exchange (randomness, QBoost and few
+  training data in QML), 21 papers were named. 20 are already in the
+  store, all at tier read (checked 2026-12-15 by title and arXiv id,
+  for example `aaronson-2023-certified-randomness-quantum-supremacy`,
+  `caro-2022-generalization-quantum-machine-learning-few`,
+  `neven-2012-qboost-adiabatic-quantum-optimization`,
+  `loke-2026-cvqboosting-fraud-detection-smu`). One is new:
+  - Oh and Kais, "Comparison of quantum advantage experiments using
+    random circuit sampling", PRA 107, 022610 (2023); arXiv:2211.13267,
+    posted as "Race for quantum advantage using random circuit
+    sampling". New paper; the arXiv-to-journal match is from the
+    authors' Purdue publication list, and is confirmed at intake.
+- How: enter the 20 new papers from arXiv (none has a local copy as of
+  2026-12-15), read each in full under F114's rules (no budget), and
+  read g738 in full. Enter the eigenkit repository, the eigenkit
+  LinkedIn post and the Zenodo code record through `scripts/intake.py`.
+  The author lists not yet copied above are taken from each paper at
+  intake.
+- Acceptance: 20 new papers entered, read and applied; g738 read and
+  applied; the 3 other sources entered; each of the three inferred
+  identities, and the Oh and Kais title match, confirmed against the
+  paper's own journal reference at intake, or reported to the team lead
+  if it does not match.
+- Depends on: nothing. The estimate is F169's rate (about 17m a paper)
+  times 21 reads, plus intake.
+
 ## Design documents governing this repository
 
 - `docs/adr/0004-evidence-based-db.md` -- ACCEPTED, early-innovation, does NOT
