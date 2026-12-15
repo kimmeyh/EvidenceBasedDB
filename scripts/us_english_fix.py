@@ -182,6 +182,19 @@ PROTECTED: tuple[str, ...] = ("optimised-parameter-shift-two-versus-three-evalua
 if not all(PROTECTED):
     raise SystemExit("PROTECTED contains an empty span, which would disable every replacement")
 
+# A span in double quotes keeps its own spelling (team lead, 2026-12-15: "can you adjust so that quoted titles of
+# papers can include their exact spellings (an exception)"). A paper title is quoted in this repository's documents,
+# and CLAUDE.md already exempts text "quoted or cited verbatim from a paper or book"; a regex cannot tell a title
+# from another verbatim quote, so every double-quoted span is exempt. The span stays inside one paragraph (a blank
+# line ends it) and is at most 400 characters, so a stray unpaired quote cannot exempt the rest of a document.
+# Straight and curly quotes both count.
+QUOTED = re.compile(r'["“](?:[^"“”\n]|\n(?![ \t]*\n)){1,400}["”]')
+
+
+def blank_quoted(text: str) -> str:
+    """The text with every quoted span replaced by spaces; line breaks are kept, so line numbers do not move."""
+    return QUOTED.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
+
 
 def match_case(src: str, repl: str) -> str:
     if src.isupper():
@@ -227,6 +240,13 @@ def sweep(apply: bool) -> list[tuple[str, int]]:
                 masks[token] = span
                 text = text.replace(span, token)
 
+        def mask_quote(m: re.Match) -> str:
+            token = f"\x00QUOTE{len(masks)}\x00"
+            masks[token] = m.group(0)
+            return token
+
+        text = QUOTED.sub(mask_quote, text)
+
         count = 0
         for brit, us in PAIRS:
             pattern = re.compile(r"\b" + brit + r"\b", re.IGNORECASE)
@@ -238,7 +258,8 @@ def sweep(apply: bool) -> list[tuple[str, int]]:
 
             text = pattern.sub(sub, text)
 
-        for token, span in masks.items():
+        # Reverse order: a quote masked last may hold a PROTECTED token masked first.
+        for token, span in reversed(masks.items()):
             text = text.replace(token, span)
 
         if text != original:

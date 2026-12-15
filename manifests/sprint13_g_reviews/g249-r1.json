@@ -1,0 +1,166 @@
+{
+ "group": "g249-r1",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "qkm-model-count": [
+   "setup",
+   "Abstract p.1 and Section 1 p.3: the authors state the study resulted in over 20,000 trained models. It is the scale of their own study."
+  ],
+  "qkm-methods-studied": [
+   "setup",
+   "Section 1 p.2, Section 3.3 p.8 and Figure 2 caption p.5: QSVC for classification, QKRR and QSVR for regression, each with FQK and PQK. Stated setup."
+  ],
+  "qkm-classification-datasets": [
+   "setup",
+   "Section 3.2 p.6: two binary datasets, two curves diff and hidden manifold diff. Footnote 2 states the problems are balanced."
+  ],
+  "qkm-regression-datasets": [
+   "setup",
+   "Section 3.2 pp.6-7: Friedman #1, QFMNIST and NH3-PES, each described. Stated setup."
+  ],
+  "qkm-train-test-sizes": [
+   "setup",
+   "Section 3.2 p.6: M = 240 training and M' = 60 test points per dataset unless stated otherwise."
+  ],
+  "qkm-nh3-dataset-size": [
+   "setup",
+   "Section 3.2 p.7: 193 samples, 155 train, 38 test, stated verbatim."
+  ],
+  "qkm-twocurves-setup": [
+   "setup",
+   "Section 3.2 p.6: noise sigma 0.01, d = 4, D = 2 to 20 controls complexity. Stated generation setting."
+  ],
+  "qkm-hiddenmanifold-setup": [
+   "setup",
+   "Section 3.2 p.6: m = 2 to 20, feature dimension fixed at d = 4. Stated generation setting."
+  ],
+  "qkm-friedman-setup": [
+   "setup",
+   "Appendix D pp.25-26 and Section 3.2 p.7: sigma = 0.01, only d = 5 features enter the labels, datasets for d = 5 to 15."
+  ],
+  "qkm-qfmnist-setup": [
+   "setup",
+   "Section 3.2 p.7: PCA reduction, Havlicek-type encoding circuit, labels from first-qubit Pauli-Z expectation, d = 2 to 15. Stated construction."
+  ],
+  "qkm-preprocessing": [
+   "setup",
+   "Section 3.3 p.8: regression targets scaled to [0,1]; pipelines keep scaling inside cross-validation. Stated preprocessing."
+  ],
+  "qkm-fixed-qubits-performance": [
+   "setup",
+   "Section 4.1 p.8: nqubits fixed to the number of features, nlayers in [1,8] for each encoding circuit. Stated setup of the analysis."
+  ],
+  "qkm-classical-baselines": [
+   "setup",
+   "Section 4.1 p.8: KRR/SVR/SVC with RBF kernels, hyperparameters tuned by Optuna over the same ranges. Stated baseline setup."
+  ],
+  "qkm-hpo-objective": [
+   "setup",
+   "Appendix E p.26: maximizes the minimum of mean and median of five-fold CV scores; ROC-AUC for classification, negative MSE for regression."
+  ],
+  "qkm-hpo-sampler": [
+   "setup",
+   "Appendix E p.26: tree-structured Parzen estimator, other Optuna algorithms supported. Stated setup."
+  ],
+  "qkm-single-seed-limit": [
+   "stated limit",
+   "Appendix F p.26: the authors say validating stability across integer seeds is infeasible at this study size, so one seed is used. A limit on their own results. Reader type 'measured' should be a limit."
+  ],
+  "qkm-random-init-trainable-params": [
+   "setup",
+   "Section 3.1 p.6 and Section 5 p.16: trainable parameters randomly initialized with a fixed seed. Appendix H trains one circuit as a side test, so 'not trained in the main study' holds."
+  ],
+  "qkm-code-availability": [
+   "setup",
+   "Availability statement p.17 and Section 3.3 p.8: code is on GitLab (Schnabel, 2024)."
+  ],
+  "qkm-complexity-measure": [
+   "definition",
+   "Section 3.2 p.6: complexity C is the mean absolute Spearman correlation of normalized features to the output; lower C is harder. The paper adopts and defines it for its datasets."
+  ],
+  "qkm-fqk-definition": [
+   "definition",
+   "Section 2.2 p.4, Eqs. (3) and (4): Hilbert-Schmidt inner product, reduces to |<psi|psi'>|^2 for pure states, named FQK."
+  ],
+  "qkm-pqk-definition": [
+   "definition",
+   "Section 2.2 pp.4-5, Eqs. (5) to (7): k-RDM expectation values of a k-local operator as features, outer kernel kappa applied."
+  ],
+  "qkm-pqk-common-form": [
+   "definition",
+   "Section 2.2 p.5, Eq. (8): 1-RDM on all qubits with X, Y, Z and Gaussian outer kernel with gamma; the paper says this form is meant unless stated otherwise."
+  ],
+  "qkm-importance-method": [
+   "setup",
+   "Section 4.2 p.10: importances as implemented in Optuna, normalized to sum to one. Stated method."
+  ],
+  "qkm-importance-qubit-multiples": [
+   "setup",
+   "Figure 5 caption p.10 and Section 4.2 p.10: nqubits restricted to integer multiples of the feature count, max 15. Stated setup."
+  ],
+  "qkm-outer-kernels-studied": [
+   "setup",
+   "Section 3.3 p.7: Gaussian (RBF), Matern with nu = 3/2, and RationalQuadratic outer kernels."
+  ],
+  "qkm-measurement-operators-studied": [
+   "setup",
+   "Section 3.3 pp.7-8, Eqs. (10) to (14): 1-RDM, 2-RDM, and a combined 1+2 operator with different Pauli combinations."
+  ],
+  "qkm-pqk-analysis-scope": [
+   "scope",
+   "Section 4.4 p.14: the paper states it considers only these dataset instances for the PQK design analysis."
+  ],
+  "qkm-pqk-analysis-qubits-equal-features": [
+   "scope",
+   "Section 4.4 p.14: the authors restrict this analysis to qubits equal to features for simplicity, and note redundant encoding may help."
+  ],
+  "qkm-circuit-vs-kernel-open": [
+   "stated limit",
+   "Section 4.4 p.14: the authors say the analysis of Table 1 alone cannot decide whether circuit or outer kernel matters more. A limit on their own analysis. Reader type 'measured' should be a limit."
+  ],
+  "qkm-gram-distance-definition": [
+   "definition",
+   "Section 4.4 p.14, Eq. (15): d(G|G') is a root-mean-square-type measure over entrywise differences of normalized Gram matrices, with |G| the number of entries. Quotes carry the |G| clause; the paper defines it (after Bowles et al)."
+  ],
+  "qkm-bad-model-definition-mse": [
+   "definition",
+   "Figure 9 caption p.16: 'bad' is defined as MSE > 0.1, shown by the orange dashed line. It is a definition scoped to that figure."
+  ],
+  "qkm-future-work-tractability": [
+   "scope",
+   "Section 5 pp.16-17: the authors state that connecting bandwidth tuning, exponential concentration and classical tractability via the geometric difference is left to future work. Not covered by this paper."
+  ],
+  "qkm-correlation-significance-definition": [
+   "definition",
+   "Appendix B p.23: p <= 0.05 is the stated significance criterion, and Figs. 7, G11 and Table 1 highlight p <= 0.05 as significant. It is the paper's own criterion."
+  ],
+  "qkm-semi-partial-definition": [
+   "definition",
+   "Appendix B p.23: semi-partial correlation works like partial correlation but removes the controlling variables from only x or y. The paper defines the method it uses in Table 1."
+  ],
+  "qkm-h-kta-setup": [
+   "setup",
+   "Appendix H p.38: best ChebyshevPQC for two curves diff D = 13 and hidden manifold diff m = 13, KTA maximized on the training set with Adam. Stated setup."
+  ],
+  "qkm-h-kta-limit": [
+   "stated limit",
+   "Appendix H p.38: a detailed analysis of the optimizer issue and a broader range of datasets and circuits is beyond the scope of this work. A limit on its own study. Reader type 'measured' should be a limit."
+  ],
+  "qkm-benchmark-setup": [
+   "setup",
+   "Abstract p.1 (five dataset families, 64 datasets), Figure 2 caption p.5 (nine encoding circuits, up to 15 qubits) and Section 3.3 p.7 (PennyLane statevector simulator). Stated setup. Stored HIGH confirmed."
+  ],
+  "qkm-generalizability-limit": [
+   "stated limit",
+   "Section 5 p.16: the effective number of dataset families, dataset size and the train/test split are stated as a restriction that limits generalizability of the results. Stored HIGH confirmed. Reader type 'measured' should be a limit."
+  ]
+ },
+ "theory_low": {
+  "qkm-pqk-circuit-contribution-distance": "Section 4.4 p.15: an informal remark that d(G|G') measures the difference of projected circuit contributions F and F'. Only the Gaussian case follows from Eq. (8); the Matern and RationalQuadratic claim is asserted by reference to Eqs. (A2), (A3) with no derivation. Not a proved result."
+ },
+ "keep_stored": {},
+ "requote": {}
+}

@@ -13,7 +13,154 @@ this project keeps having to replace with a step.
 
 ## [Unreleased]
 
-### 2026-11-30 to 2026-12-08 (Sprint 20, in progress)
+### 2026-12-09 to 2026-12-15 (Sprint 21, in progress)
+
+- **fix**: A quoted paper title keeps its exact spelling (team lead, 2026-12-15). `scripts/us_english_fix.py` gains
+  `QUOTED`: a span in double quotes (straight or curly), inside one paragraph and at most 400 characters, is neither
+  flagged by `tests/test_us_english.py` nor rewritten by the fixer. A regex cannot tell a title from another verbatim
+  quote, so every quoted span is exempt, as CLAUDE.md already exempts text "quoted or cited verbatim". Two new tests,
+  each proven red by injection. F170's IonQ title "Towards scaling quantum fine-tuning..." is restored in full.
+- **docs**: New card F170, Priority 10, ~400m [no-history] (`docs/ALL_SPRINTS_MASTER_PLAN.md`): the papers and
+  sources the team lead named on 2026-12-15 for the next sprint. 20 new papers (12 by Maxime Dupont and co-authors
+  on QAOA and quantum optimization, 4 from IonQ, eigenkit, Oh and Kais 2023, and 2 more), each resolved from arXiv,
+  the arXiv API's journal_ref or Crossref; 3 identities inferred from OCR text are marked for checking at intake.
+  Also the F114 full read of `flores-garrigos-2026-quantum-feature-selection-higher-order` (g738) brought forward,
+  and 3 new sources (the eigenkit repository, a LinkedIn post, a Zenodo code record of an already-read paper). Of
+  the 21 papers in the team lead's Copilot exchange, 20 were already in the store and read; only Oh and Kais is new.
+- **data**: Sprint 21 Manual Validation answers (team lead, 2026-12-14; `docs/sprints/SPRINT_21_DECISIONS.md`,
+  `docs/INTAKE_WORKFLOW.md` section 93). q9 = c: the 7 stored HIGHs whose proof takes a step from another paper are
+  HIGH again, as stored (they were set MODERATE as recommended); 3 written by the apply from their re-finalized
+  reviews, 4 confirmed rows by the new `scripts/sprint21_mv_q9_grades.py` (certainty and its reason only, quotes
+  checked). The 10 papers those steps come from are the new card F169 (9 not in the store; Thanasilp 2022 already
+  read). q11 = b: the 11 HIGHs that are the authors' claim or an unfinished proof are MODERATE (they were set LOW as
+  recommended); 8 reviews re-finalized, written by the apply. 14 reviews in `manifests/sprint13_g_reviews/` changed.
+  Each write took a verified backup; a second apply writes nothing. q8 = c: the 68 "held in part" items stay. q14 =
+  c: card F168 is withdrawn, its number not reused. q4, q5, q6, q7, q10, q12 and q13 stand as applied. The Manual
+  Validation checks of 3b05997 were Claude's own spot-checks, accepted by the team lead as run. Standing permissions
+  recorded for the classes of q4, q5, q7, q10 and q11: written as recommended, after a backup, and reported.
+- **docs**: Sprint 21 Phase 5: `docs/sprints/SPRINT_21_VALIDATION.json`, the 10 Manual Validation steps (q9 to q13,
+  q7, a new F114 paper, the F165 forecast, the 3.14 interpreter); `scripts/validation_steps.py` passes all 10. Every
+  task issue (#207 to #212) closed with its commits.
+- **fix**: Sprint 21 Task F (F164), from the fresh-eyes review of 949f701: the hooks' `|| exit 2` is replaced. With
+  it, a missing or broken `.venv` blocked every tool (Read, Edit and the shell included, so the venv could not be
+  rebuilt from inside the session), and a Stop hook that crashed would loop. Each hook now runs under the venv and,
+  only when that interpreter is missing (exit 127: a fresh clone, a venv being rebuilt, Linux or macOS), runs the
+  same hook under the global `python`; every other exit code passes through as before. Only 127 falls back, because
+  a hook that ran has read its input. Fired by bash for 9 hooks under the venv and with the venv path missing (each
+  blocked and allowed correctly both ways) and live once. The F164 test checks the new form and now runs the venv
+  interpreter and checks it is 3.14 (a venv whose base interpreter is gone still has its python.exe); both proven
+  red. `test_ci_dependencies` reads `--requirement` too and names an install line that ends without a file. The
+  settings comment no longer says the hooks run unmodified on any OS. Also from this sprint's Task F commit:
+  `test_full_suite_once` and `test_hand_download_list` assert the venv command the documents now name. The sprint's
+  one full suite passed under 3.14 before this fix: 1,902 passed.
+- **feat**: Sprint 21 Task F (F164, #212, q2 = c): this repository runs on Python 3.14.11 in uv-made venvs, never pip
+  or `--system`. Three environments, each made by `uv venv --python 3.14` and filled by `uv pip install -r` from a
+  pinned file: the main `.venv` (`requirements-dev.txt`, `requirements-batch.txt`), `ocr-venv`
+  (`requirements-ocr.txt`) and the F154 venv (new `requirements-embed.txt`); the 3.12 ones kept beside them as
+  `ocr-venv-312` and `work\f154\venv-312`, and the global 3.12 left as it is. The 14 hook commands run
+  `"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe" "<hook>" || exit 2`, so a missing interpreter or a crashing hook
+  blocks instead of switching the guard off (fired by bash for 9 hooks and live once; the 4 stateful hooks by their
+  own tests under 3.14). CI: setup-uv v10.4.2, Python 3.14, its own `.venv` from `requirements-dev.txt`. Current
+  instructions name `.venv/Scripts/python.exe` (SPRINT_EXECUTION_WORKFLOW, SPRINT_CHECKLIST, TESTING_STRATEGY,
+  WINDOWS_POWERSHELL_GUIDE, LEARNING_SYNTHESIS, the hand-download skill). New
+  `tests/test_sprint21_f164_python314.py` (fails on a hook not on the venv or not failing closed, a missing
+  interpreter, a bare `python` or a pip install in current instructions; each proven red); `test_hook_registration`
+  reads the venv form and no longer passes a command it cannot read; `test_ci_dependencies` reads the requirements
+  files CI installs (proven red). Package versions changed: main, Python 3.12.10 to 3.14.11, numpy 1.26.2 to 2.5.5,
+  pytest pinned at 8.4.1 (was unpinned), colorama 0.4.6 and packaging 26.4 added by pytest; ocr-venv, numpy 2.5.4 to
+  2.5.5, opencv-python-headless 5.0.0.93 to 5.1.0.95, flatbuffers 25.12.19 to 26.12.11, protobuf 7.36.2 to 7.37.0,
+  certifi, charset-normalizer, idna, packaging and pyyaml by a patch each (all unpinned dependencies of rapidocr and
+  onnxruntime, resolved fresh); F154 venv, flatbuffers, protobuf, filelock 4.3.2 to 4.5.3, hf-xet 1.8.0 to 1.8.2 and
+  idna (unpinned dependencies of fastembed). pip is gone from both venvs (uv has no need of it). Checks under 3.14:
+  1,654 non-live tests passed; the OCR worker read a rendered page; the MiniLM reranker scored its two smoke pairs as
+  before (0.89, -11.15); a dry run of 9 reusable write-shaped scripts. Found: `qmlpapers_manifest.py` rewrites three
+  tracked manifests in its default mode (restored); `check_local_sources.py` names 2 local copies changed since
+  their hash (q14, card F168).
+- **data**: Sprint 21 Task B done (F114, #208): the 60 papers reviewed and applied in one run
+  (`scripts/full_read_apply.py --apply --telemetry`, 2026-12-13): 4,122 new assertions (1,399 HIGH, 2,723 LOW), 54
+  updated, 4,176 quotes checked against their papers, the 4 list papers moved to `read`; verified backup first; a
+  second apply wrote nothing. The 60 reviews, held outside the repository until the apply, are in
+  `manifests/sprint13_g_reviews/`. 23 certainty changes in 16 groups applied as recommended (SPRINT_21_DECISIONS.md
+  q9 to q13): 7 MODERATE, 3 splits with 3 new LOW halves, 11 LOW, 1 value corrected and kept HIGH, 1 LOW to HIGH.
+  Eight more reader files checked (g157-r1, g160-r3, g254-r1, g257-r1, g916, g226-r1, g281-r2, g229-r1). F114 card
+  snapshot: 1,134 papers left. INTAKE_WORKFLOW.md section 89.
+- **feat**: Sprint 21 Task E done (F165, #211): 822,229 pairs reranked by MiniLM; the rerank does not lift the 24
+  known relations (top 1: 4 against the embedding order's 5); at a score of 4 or more, 97 of 300 judged related;
+  the F166 forecast by threshold; `recall` prints the embedding-order baseline. INTAKE_WORKFLOW.md section 92.
+  Task D: q4, q5 and q7 applied as recommended by the new `decided` command (23 written after a verified backup; a
+  second apply wrote 0; its quote-fix guard proven red); q4 to q8 in SPRINT_21_DECISIONS.md. Task B: ten more
+  reader files checked (g161-r3, g224-r2, g231-r2, g233-r1, g263-r1, g278-r1, g293-r1, g891, g687, g735).
+- **feat**: Sprint 21 Task D done (F157 batch 2, #210): the 462 requotes applied (verified backup; a second apply
+  wrote 0) and re-checked by F167's part-by-part prompt in 19 runs: 394 of 462 now "held" (85.3%, 81.8% to 88.2%),
+  68 "held in part", 0 "not held". `recheck-report` totals the runs and refuses while one is missing or has a
+  problem (test proven red). Task E (F165) started: `scripts/sprint21_f165_rerank.py` and
+  `tests/test_sprint21_f165_rerank.py` (four guards, each proven red). Task B: ten more reader files checked
+  (g172-r1, g175-r1, g176-r1, g204-r2, g213-r1, g216-r1, g249-r1, g282-r1, g291-r1, g291-r2). INTAKE_WORKFLOW.md section 91.
+- **feat**: Sprint 21 Task D setup (F157 batch 2, #210): `scripts/sprint21_f157_batch2.py` (batch 1's code on its
+  own module copy, own folder and seed; a re-check by F167's prompt), its 470-item draw, and
+  `manifests/sprint21_f157_batch2/REQUOTE_PROMPT.md`; `tests/test_sprint21_f157_batch2.py` (proven red);
+  INTAKE_WORKFLOW.md section 91.
+- **fix**: Sprint 21 Task B (F114, #208): `scripts/f117_review.py` names Sprint 21's own reader tag (without it the
+  groups fell through to Sprint 15's); `scripts/part_groups.py` reads the Sprint 21 selection (without it g157-r1
+  was taken for a re-entry and finalize refused); both guards proven red. The first reader files, checked
+  (g928, g972 to g975, g207-r1, g167-r1, g748, g246-r1, g186-r1); two reader values corrected where the text layer
+  lost a superscript (g972, g974; section 89). Finalized reviews wait outside the repository until the apply.
+- **feat**: Task D: eighteen "held" controls (all 19 runs checked) the readers answered "quotes too short", the
+  coordinator agreeing, listed in `AGREED_CONTROLS` for the team lead (section 91). Task B: twenty more reader files
+  checked (g165-r2, g179-r1, g183-r2, g187-r1, g193-r2, g208-r1, g218-r1, g227-r1, g231-r1, g244-r1, g247-r1,
+  g250-r2, g252-r2, g267-r1, g292-r1, g725, g742, g797, g880, g887); g227-r1's value corrected where
+  the text layer lost an exponent (section 89).
+
+- **feat**: Sprint 21 Task C (F167, #209): `scripts/sprint21_f167_audit.py` draws 100 audit-"held" items and runs a
+  paper-open truth pass, the Sprint 18 audit prompt again, and a new prompt over the same items with known-answer
+  controls; `manifests/sprint21_f167/TRUTH_PROMPT.md` and `AUDIT_PROMPT.md` (a quote for each part of a "held"
+  value); `tests/test_sprint21_f167_audit.py` (proven red); INTAKE_WORKFLOW.md section 90. Result: the Sprint 18
+  audit's wrong "held" is 34/99 (26% to 44%); the old prompt run again 17/80, the new prompt 4/59. The plan's Task B
+  and C changes since approval are recorded in the plan.
+
+- **data**: Sprint 21 Task B (F114, #208) setup: the 4 new list papers fetched from arXiv, entered at `seen`
+  (`manifests/sprint21_f114_list_papers.json`, 7/7 checks each), joined to the ledger as g972 to g975 and placed
+  first in the ranking; `scripts/sprint21_f114_local.py` selects the 60 (g853 and three unapplied Batch API reads
+  skipped, each with its reason); the Sprint 21 reader and review prompts; INTAKE_WORKFLOW.md section 89.
+
+- **data**: Sprint 21 Task A (F160, #207): 6 of the 21 papers with no citation count now have one, from OpenAlex by
+  DOI, with the work it resolved to and its abstract, in `manifests/sprint19_reading_ranking.json` (never the
+  store); 15 left (2026-12-12).
+
+- **docs**: Sprint 21 plan approved (team lead, 2026-12-12), with uv with a venv for every environment taken into
+  Task F (300m; total about 984m). Issues #207 to #212 created.
+
+- **docs**: Sprint 21 q2 answered (team lead, 2026-12-12: "q2. a", then "Changing to q2. c (venv)"): this repository
+  moves to a 3.14 virtual environment at `.venv`; plan Task F rewritten for it (285m, total about 969m).
+
+- **docs**: Sprint 21 q3 answered (team lead, 2026-12-12: measure each reranker's quality, speed and CPU, pick the
+  best). On the 11 known relations in reach, MiniLM scored mean reciprocal rank 0.600 at 114 pairs a second (about
+  1.8 CPU hours for all pairs); bge-reranker-base 0.578 at 18 a second (about 11.3 hours); the embedding order alone
+  0.503. MiniLM picked; plan Task E rewritten to run it only.
+
+- **docs**: Sprint 21 q2's evidence corrected in a dated "Changed since asked" line (2026-12-12): spamfilter-multi
+  already runs its hooks as `py -3.14` (its ADR-0051); hsbc-qfraud-phase2 is still on 3.12, and its QCi packages
+  require Python below 3.14.
+
+- **docs**: Sprint 21 plan drafted (`docs/sprints/SPRINT_21_PLAN.md`): tasks A (F160) to F (F164), about 954
+  minutes; q2 (how the repository reaches Python 3.14) and q3 (which reranker) written to the decisions file. Draft
+  PR #206 opened, its number recorded in the plan and the sprint status.
+
+- **docs**: Sprint 21 scope selected (team lead, 2026-12-11, Phase 1.4): F114 (60 papers), F160 (one share), F157
+  (one requote batch), F165, F167 and F164, recorded in the master plan's Current sprint section.
+
+- **docs**: Sprint 21 q1 = a (team lead, 2026-12-10): the UnderwriteBench leaderboard is not entered as its own
+  record; F163 is closed and its card removed from the master plan by hand. The answer is recorded in
+  `docs/sprints/SPRINT_21_DECISIONS.md`.
+
+- **docs**: Sprint 21 Phase 1.1 to 1.4: sprint-20 tagged on 7ae663e (PR #205), status advanced to Sprint 21, the
+  Sprint 20 heading closed, Sprint 20's shipped cards F154, F156 and F159 pruned by hand, F163 cut to its open step
+  (q1, the UnderwriteBench leaderboard); F114's snapshot: the list moved to bc7e127e19 and adds 4 papers; ADR-0004
+  and ADR-0005 current (Sprint 20 changed no schema; A11 to A14 were re-read against the code at Phase 5); no paper
+  due for its re-check (`probe_reference_fields.py --due`, 0). Also names 2b86227 (Sprint 20's last status commit:
+  retrospective complete, PR #199 ready), which went in with no entry of its own
+
+### 2026-11-30 to 2026-12-08 (Sprint 20, PR #199, merged to develop 2026-12-09 and to main via PR #205 the same day; tagged sprint-20)
 
 - **fix**: PR #199 Copilot review: a "Checked against source" line for a read with no detail has no trailing colon
   (test proven red); a test name reworded. The inventory's cut "guards" text is by design (a 240-character cap)

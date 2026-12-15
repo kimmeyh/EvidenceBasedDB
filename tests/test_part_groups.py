@@ -57,6 +57,15 @@ def test_a_second_read_is_a_part_and_takes_nothing_out_of_the_group_read_first(t
     assert parts_mod.parts_of("g848", table, second) == set()
 
 
+def test_every_selection_since_sprint_19_is_a_ranking_part_groups_reads():
+    """Sprint 21 Task B: the Sprint 21 selection was not in RANKINGS, so its g157-r1 (one paper of g157) was taken
+    for a re-entry of g157 and finalize refused every re-entry-named group. Proven red 2026-12-12: with the Sprint 21
+    selection left out of RANKINGS (as it was), this test named it."""
+    names = {p.name for p in parts_mod.RANKINGS}
+    want = {"sprint19_reading_ranking.json"} | {p.name for p in (ROOT / "manifests").glob("sprint2*_reading_selection.json")}
+    assert want - names == set()
+
+
 def test_the_sprint_20_selection_marks_each_second_read():
     """The committed selection: each brief that reads a group already read under its own name is marked, and every
     QCi page Sprint 19 read in part is one of them."""

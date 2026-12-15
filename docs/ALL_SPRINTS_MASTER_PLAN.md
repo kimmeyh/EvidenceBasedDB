@@ -63,7 +63,7 @@ repository exists. No other F# from either source repository applies here.
 
 Sprint 20 is below; Sprint 19 follows it for continuity.
 
-### Sprint 20: 60 Papers, Two Resolvers, a Current Check Date, Requotes, and a Meaning-Based Pair Screen (2026-12-01 to 2026-12-08, PR #199)
+### Sprint 20: 60 Papers, Two Resolvers, a Current Check Date, Requotes, and a Meaning-Based Pair Screen (2026-12-01 to 2026-12-08, PR #199, merged to develop and to main via PR #205 on 2026-12-09; tagged sprint-20)
 
 Five tasks, five issues (#200-#204). **Reading**: 61 papers read in full
 and applied (F114 with F163; the QCi pages with their images); 13 groups
@@ -440,28 +440,27 @@ F25 D1-D3 so it measures adjudication of corrected records.
 
 ## Current sprint
 
-**Sprint 20** (branch `feature/20261130_Sprint_20`, cut 2026-11-30 at the
-Sprint 19 carry-forward, after PR #191 merged to develop and PR #198 merged
+**Sprint 21** (branch `feature/20261209_Sprint_21`, cut 2026-12-09 at the
+Sprint 20 carry-forward, after PR #199 merged to develop and PR #205 merged
 develop to main).
 
-- **Scope** (selected by the team lead 2026-12-01, Phase 1.4; defined,
-  never additive): F114 at 60 papers, F154, F157 (one batch), F156 and
-  F159. q1 = a (F159: the line computed from the newest coordinator
-  read) and q2 = a (F162 carded, not in scope). F160, F161 and F39 were
-  not selected.
-- **Plan**: `docs/sprints/SPRINT_20_PLAN.md` (Phase 3, drafted
-  2026-12-01). q3 = a (2026-12-04: the 8 QCi pages' images fetched and
-  the 8 read in full; every later web page read with its images,
-  INTAKE_WORKFLOW.md section 85). The same day the team lead amended the
-  "computed, never stored" rule (CLAUDE.md, ADR-0004 A11, ADR-0005 A12)
-  and asked for F164 (Python 3.14), carded, not in scope. The team lead
-  also took F163 into this sprint (2026-12-04) as F114's 61st paper:
-  Mancilla, "The bar for quantum credit models moved, and it is no longer
-  XGBoost" (Substack, 2026-12-03).
+- **Scope** (DEFINED, team lead, 2026-12-11, Phase 1.4): F114 (60
+  papers), F160 (one sprint's share), F157 (one requote batch), F165,
+  F167 and F164. Not selected: F166, F161, F162 and F39; F138 and F90 stay
+  on HOLD.
+- **q1 = a** (team lead, 2026-12-10): the UnderwriteBench leaderboard is
+  not entered; F163 is closed and its card removed by hand. Its history
+  is in git before 2026-12-10.
 
 ## Next Sprint Candidates
 
-Refined 2026-11-30 after Sprint 19 (Sprint 20 Phase 1.2); Sprint 19's
+Refined 2026-12-09 after Sprint 20 (Sprint 21 Phase 1.2); Sprint 20's
+shipped cards F154 (closed as measured, q6 = b), F156 and F159 pruned BY
+HAND (Edit tool, card by card). F163 was cut to its one open step, the
+UnderwriteBench leaderboard (q1); its read shipped in Sprint 20. q1 = a
+(2026-12-10) closed it, and its card was removed by hand. F114 and
+F157 stay: each runs a share every sprint. Refined 2026-11-30 after
+Sprint 19 (Sprint 20 Phase 1.2); Sprint 19's
 shipped cards F150, F151, F152, F153, F155 and F158 pruned BY HAND (Edit
 tool, card by card). F57 is removed too: Sprint 19 folded it into F114
 (q7 = a, team lead 2026-11-25), its ranking became F114's order, and its
@@ -492,7 +491,8 @@ F120 and the released copies F122 and F123 (Sprint 14; F114's first
 release shipped there, and the card stays for the rest); F115, F116,
 F124 to F130 and the released copies F131 to F133 (Sprint 15); F51,
 F134 to F137 and F139 (Sprint 16); F140 to F143 (Sprint 17); F144 to F149
-(Sprint 18); F150 to F153, F155 and F158 (Sprint 19); F57, folded into
+(Sprint 18); F150 to F153, F155 and F158 (Sprint 19); F154, F156 and
+F159 (Sprint 20); F57, folded into
 F114 (Sprint 19 q7 = a). F121 (a spike
 carded 2026-10-30) merged into F118 the same day, team lead: "Update
 card F118 and sit this in sprint 14 after F117 completes". F39 is
@@ -650,6 +650,25 @@ and in git. Remaining items below.
   count, and 3 have no local copy. The top paper is g853, a QCi page that
   Sprint 19 read in part (its missing parts are figures held as remote
   images).
+- **Snapshot as of 2026-12-09** (Sprint 21 Phase 1.2): step (1), no PDF
+  saved into `Papers\` after 2026-12-01. Step (2), the list moved from
+  24853a7acb to bc7e127e19 (2026-12-07) and adds 4 papers, none in the
+  store: arXiv 2612.01736 (Dunjko, "On Benchmarking Quantum Algorithms
+  Without Quantum Computers"), 2612.02404 (Kurkin, Molteni and Dunjko, on
+  understanding quantum advantage in generative modeling),
+  2612.06245 (Montgomery and Johri, "Interpretability in Quantum Machine
+  Learning") and 2612.07237 (Lee and Kim, "Quantum Kernel Methods for
+  Functional Data"). The list is unchanged otherwise: g853 first.
+- **Snapshot as of 2026-12-13** (Sprint 21 Task B, after both applies):
+  the 60 papers (the 4 list papers and places 6 to 63) read in full,
+  reviewed and applied in one run: 4,122 new assertions (1,399 HIGH,
+  2,723 LOW), 54 updated, 23 certainty changes applied as recommended
+  (Sprint 21 q9 to q13). `python scripts/reading_list.py` lists 1,134
+  papers not read in full (1,190 plus the 4 list papers, less the 60):
+  826 read in part, 26 read but never applied, 282 never read. The top
+  paper is still g853 (skipped, section 86's reason), then the three
+  F144 reader files written and not applied (g230 twice, g156).
+  INTAKE_WORKFLOW.md section 89.
 - **Changed 2026-11-05 (team lead, Sprint 16 scope selection)**: "combine
   F95 and F98 into F114 and default to 30 total papers per sprint (but
   only 20 for this sprint in order to test out the new reading updates)
@@ -802,64 +821,7 @@ and in git. Remaining items below.
   applied by local readers inside Tasks A to F (2,688 assertions
   entered).
 
-### Carded during Sprint 18 (2026-11-21)
-
-**F154. A semantic pair screen for the agreement map, measured against the 24 known relations before any run (~180m [no-history] timebox) Priority 30** (NEW 2026-11-22, team lead at Sprint 18 Manual Validation, q13 = a)
-- Phase: Reading (cross-paper analysis)
-- Value: this lets the map find agreement and conflict between papers that
-  word the same finding differently, which the word-overlap screen cannot
-  (recall 0 of 24 at every setting tried in Sprint 18).
-- Platform: `scripts/f146_checks.py` (`screen`, `known_pairs`, `map`); a
-  local embedding model (no API spend unless the team lead decides one);
-  `D:\Data\Harold\EvidenceBasedDB\work\f146\`.
-- The screen is chosen and tuned on recall against the store's 24 judged
-  relations between papers BEFORE any map run, and its precision is
-  sampled; the map runs only if recall is useful. Pairs the map judges
-  "supports" with both sides independent and both resting on an experiment
-  or a proof take the q12 rule (team lead, 2026-11-22): LOW to MODERATE,
-  MODERATE to HIGH; every other pair changes nothing. That rule changes a
-  grade for the first time only here (Sprint 18's 54 pairs gave none,
-  `docs/INTAKE_WORKFLOW.md` section 81), so the card adds its grading path
-  and a dated ADR-0004 amendment before any write.
-- Acceptance: recall on the 24 recorded, with the setting chosen; if a map
-  runs, its pairs checked by `f146_checks.py`, and any upgrade written
-  through `sync_decided_assertion` with a verified backup.
-- Depends on: nothing.
-- **Closed as measured, 2026-12-08** (Sprint 20 q6 = b): recall, cost and
-  precision are in `docs/INTAKE_WORKFLOW.md` section 88; no map ran. The
-  follow-ups are F165 (a reranker) and F166 (the map, sized by F165).
-
-**F156. A resolver for the values read from code: the 2 Cyc HIGH items computed from their sources, not stored (~120m) Priority 40** (NEW 2026-11-28, Sprint 19 q8 = a, taken as recommended under the team lead's "do as recommended"; confirmed by the team lead 2026-11-29, "q8. a")
-- Phase: Platform
-- Value: a determinate fact is computed, never stored (CLAUDE.md
-  standing rule); the quote audit can then skip these items with a
-  reason instead of failing them.
-- What exists (2026-11-28):
-  `cyc-2009-thirteen-weighted-strategic-heuristics` holds 13 scaling
-  factors that are Java constants in
-  `inference/harness/inference_strategic_heuristics.java` (the
-  `$list` constants, line 1316 for Occam's Razor);
-  `cyc-22-predicates-have-special-hl-support` holds a count of 22
-  HLPredicate instances in `opencyc-latest.owl.gz`. Both were checked by
-  hand on 2026-11-25 and match. Neither can pass the quote check: it
-  reads one document's text, and a count is never in a quote.
-- Local sources (team lead, q8 = a, 2026-11-29: "the opencyc repository
-  is local and could be found in" one of these), read-only and never
-  copied into this repository:
-  `D:\Data\Harold\EvidenceBasedDB\GitHubRepos\cyc-archive-docs`,
-  `D:\Data\Harold\EvidenceBasedDB\GitHubRepos\larkc-cyc-engine-source`,
-  `D:\Data\Harold\EvidenceBasedDB\GitHubRepos\opencyc-0.7.0`,
-  `D:\Data\Harold\EvidenceBasedDB\GitHubRepos\opencyc-4.0Linux`,
-  `D:\Data\Harold\EvidenceBasedDB\GitHubRepos\opencyc-4.0W11`, and
-  `D:\Data\Harold\github\opencycasanchez75`. The resolver finds which of
-  them holds the Java file and the OWL export first, and names the folder
-  and file it read.
-- Platform: a resolver per value that reads its source (the Java file;
-  the OWL export) and returns the value; the record holds the resolver,
-  not a copy; F146's audit lists resolver-backed items, never sends them.
-- Acceptance: each resolver's result matches the stored value; a
-  changed constant or count in a copy of the source turns its test red.
-- Depends on: nothing.
+### Carded during Sprint 19 (2026-11-25 to 2026-11-30)
 
 **F157. Requote the 4,672 "held in part" HIGH items from their papers, and fix the few that say more than their paper (~45m a batch, about 10 sprints) Priority 30** (NEW 2026-11-28, Sprint 19 q9 = a, taken as recommended under the team lead's "do as recommended")
 - Phase: Reading (beside F114, a share each sprint)
@@ -893,28 +855,22 @@ and in git. Remaining items below.
   layer drops (a lost "not in", a lost square root, a condition in
   symbols), which a quote cannot hold. About 4,200 of the 4,672 remain
   for later batches.
-
-**F159. A paper's "Checked against source" agrees with its reads (~90m) Priority 40** (NEW 2026-11-30, Sprint 19 retrospective i4, taken as recommended under the team lead's "do as recommended")
-- Phase: Store (paper fields)
-- Platform: `paper_fields.checked_against_source`, `paper_reads`,
-  `scripts/view.py`, `store/export.py`, ADR-0005 section 2.
-- Value: one answer to "when was this paper last checked against its
-  source", computed from the reads, as ADR-0005 A7 asks of determinate
-  facts.
-- Evidence (a snapshot as of 2026-11-30): Sprint 19 Manual Validation
-  step 3 showed `qci-applications-portfolio-optimization-on-dirac-3`
-  "Checked against source: 2026-10-15", while its reads (shown since
-  q15, 19f0810) include a coordinator check on 2026-11-29. The field is
-  written once at intake; no later apply updates it.
-- How: decide in refinement, as an ADR-0005 amendment, between (a) the
-  view and export compute the line from the newest coordinator read, the
-  field kept as the intake record and labeled so, and (b) every apply
-  that writes a coordinator read also updates the field. ADR-0005
-  section 2 requires the field on a "read" paper, so (a) keeps the
-  schema.
-- Acceptance: for every paper with a coordinator read, the line shown
-  matches its newest one; a test fails when they differ.
-- Depends on: nothing.
+- **Batch 2, Sprint 21 (snapshot as of 2026-12-13,
+  `docs/INTAKE_WORKFLOW.md` section 91)**: 470 drawn; 462 requoted, 5
+  "value says more" (each with a cut), 2 could not be told, 1 held; 18
+  of the "held" controls the readers called short, the coordinator
+  agreeing. All 7 and the 18 go to the team lead. The re-check, by
+  F167's stricter part-by-part prompt (not batch 1's prompt, so the two
+  rates do not compare), held 394 of 462 (85.3%, 95% interval 81.8% to
+  88.2%); 68 "held in part", 0 "not held". About 3,700 of the 4,672
+  remain. The 68 stay as they are (Sprint 21 q8 = c, team lead
+  2026-12-14): no later batch reads them again unless drawn anew.
+- **Standing permission (team lead, 2026-12-14, Sprint 21 q4, q5 and
+  q7)**: "you can make these changes per your recommendation without
+  consulting me in the future". A batch's cut values (the value says
+  more than the paper), its agreed short "held" controls, and a stored
+  quote that is not verbatim in its source are written as recommended,
+  after a verified backup, and reported, not asked.
 
 **F160. A citation count and an abstract for each paper on the list that has none, so it is ranked by relevance (~25m a sprint, 4 sprints) Priority 20** (NEW 2026-11-25, team lead at Sprint 19 q5 = b; carded 2026-12-01, Sprint 20 Phase 1.2, because Sprint 19 Task D step 5 did not write it)
 - Phase: Sourcing / extraction (F114's ranking)
@@ -939,6 +895,14 @@ and in git. Remaining items below.
 - Acceptance per sprint: each paper of the sprint's share has a count or
   a recorded reason why none exists; `reading_list.py` ranks it by the
   count; the number left recorded with its date.
+- **Share 1, Sprint 21 Task A (snapshot as of 2026-12-12)**: the first 6
+  with no count in list order. OpenAlex, queried by DOI, now gives each a
+  count: g853's QCi page 0 (the AIAA SciTech 2025 paper it links,
+  doi:10.2514/6.2025-1107), Khan 2025 52 and Perrier 2021 77 (each arXiv
+  DOI resolves to its journal version), and the three Zenodo code
+  repositories 1, 5 and 0 (their own counts, not their papers'). Each
+  abstract is saved beside its count, except VQE_Tetris, whose Zenodo
+  record has none. 15 papers on the list still have no count.
 - Depends on: nothing.
 
 **F161. Check the 27 Sprints 9 to 11 results stored LOW as "an empirical result" that a classifier called theoretical or mixed (~60m) Priority 50** (NEW 2026-10-25, Sprint 13 Task F, INTAKE_WORKFLOW.md section 49; held on F57's card until 2026-12-01, carded on its own when F57 was removed)
@@ -976,65 +940,6 @@ and in git. Remaining items below.
 - Depends on: nothing.
 
 ### Carded during Sprint 20 (2026-12-03 onward)
-
-**F163. Enter and read Mancilla's post "The bar for quantum credit models moved, and it is no longer XGBoost" (~45m) Priority 12** (NEW 2026-12-03, team lead: "Can you add this paper for the next sprint"; not in Sprint 20's scope, which is defined and never additive)
-- **Changed 2026-12-04: taken into Sprint 20 by the team lead.** Team
-  lead, at Sprint 20 Phase 3.7: "can you add this paper to be read (web
-  page) and include it in this sprint at one of the 60 or add as the
-  61st". It is Task A's 61st paper, so none of the 60 from the ranked
-  list is displaced. Scope steps (1), (2) and (4) are done in Task A; the
-  page and its 3 images were saved on 2026-12-04 in
-  `D:\Data\Harold\EvidenceBasedDB\References\2026-12_Mancilla_The-bar-for-quantum-credit-models\`
-  (`images\IMAGES.txt` lists each image's address and SHA-256). Step (3),
-  whether the UnderwriteBench leaderboard gets its own record, stays on
-  this card for Sprint 21's Phase 1.4.
-- Phase: Sourcing / intake, then reading (one of F114's new papers)
-- Value: the store gets a dated, sourced claim that tabular foundation
-  models, not tuned XGBoost, are now the classical bar a quantum credit
-  model must beat. This bears on Phase 2's classical bar and on every
-  quantum-versus-classical assertion the store holds for tabular data.
-- Platform: `scripts/intake.py` (reference path, INTAKE_WORKFLOW.md
-  section 4); `D:\Data\Harold\EvidenceBasedDB\References\`; the F114
-  reading pipeline.
-- Source: Javier Mancilla, "The bar for quantum credit models moved, and
-  it is no longer XGBoost", Quantum Fighter (Substack), 2026-12-03,
-  https://quantumfighter.substack.com/p/the-bar-for-quantum-credit-models
-  (the team lead's link carried email tracking parameters; the card keeps
-  the plain post URL).
-- **Facts at carding (snapshot as of 2026-12-03, from one fetch of the
-  page, read only, not yet checked against a saved copy)**:
-  - Subtitle: 28 models scored on the same 4,500 card clients; tabular
-    foundation models take the top four places with no training on the
-    data; the best simulated quantum model is 2.9 ROC-AUC points below.
-  - Data: UCI Default of Credit Card Clients (30,000 clients); 2,000
-    train, 1,000 validation, a frozen 4,500 test set; three seeds; paired
-    bootstrap intervals against XGBoost; metric ROC-AUC.
-  - Figures as the fetch reported them: two tabular foundation models at
-    0.776, XGBoost (100 Optuna trials) at 0.756 and tenth, the best
-    simulated quantum model (TF-CAQFM, 8 qubits) at 0.747.
-  - The post links no paper by DOI or arXiv id. It links one resource,
-    the UnderwriteBench leaderboard,
-    https://maximer-v.github.io/underwritebench/.
-  - The page shows Subscribe and Sign in prompts, but the fetch returned
-    the full text with no paywall notice.
-- Not found in the repository by title or by "underwritebench" (code
-  search, 2026-12-03). The store itself is local and was not checked.
-  Related records the author already has: `mancilla-2026-fourier-wall-spectra`
-  and `mancilla-2026-spectra-datasets-substack`.
-- Context by intake section 8: `qml` (quantum classifiers compared with
-  classical ones on the same data is the subject). Applicability `ml` for
-  the foundation-model baselines is the reader's to anchor.
-- Scope: (1) save the post's full text to `References\` under section 3's
-  convention, with its SHA-256, because a Substack post can change or go
-  behind a paywall; (2) enter it at `seen` as a hand-origin `Reference:`
-  record, `access` `<local copy> | <post URL>`; (3) decide at Phase 1.4
-  whether the UnderwriteBench leaderboard is entered as its own record;
-  (4) read the post in full as one of F114's new papers in the sprint
-  that selects this card, every figure quoted from the saved copy.
-- Acceptance: the record at `read` with its assertions, every quote
-  checked against the saved copy before any write; or at `seen` with the
-  reason it was not read.
-- Depends on: nothing.
 
 **F164. Move this repository from Python 3.12 to Python 3.14, every script, hook, test, package and virtual environment checked (~240m [no-history]) Priority 50** (NEW 2026-12-04, team lead at Sprint 20 Phase 3.7: "add to backlog - upgrade from python 3.12 to python 3.14 - needs to be very thorough and may need updates to other packages used"; the priority is Claude's proposal, for the team lead to set at refinement)
 - Phase: Process / platform
@@ -1078,6 +983,19 @@ and in git. Remaining items below.
   until the team lead removes it.
 - Depends on: nothing. Risk: a package with no 3.14 wheel (checked in
   step 1 before anything is installed).
+- Done in Sprint 21 Task F (snapshot as of 2026-12-13; q2 = c, with uv):
+  every package installed on 3.14.11 from a wheel (uv resolved and
+  installed each, 2026-12-12 and 2026-12-13); the 3.13 and 3.14 removals
+  read (docs.python.org) and none used here; three uv-made 3.14 venvs
+  (main `.venv`, `ocr-venv`, the F154 venv), the 3.12 ones kept as
+  `-312`; the 14 hooks on `.venv/Scripts/python.exe` and failing closed;
+  CI on setup-uv and 3.14; current instructions on the venv, guarded by
+  `tests/test_sprint21_f164_python314.py`. The plan counted 43
+  documented commands in 20 files; the rule used instead (current
+  instructions only, never dated history or script docstrings) found 25
+  in 8 files (pip and `--system` install lines included), each changed. The full suite under 3.14 is the sprint's
+  one full run, at Phase 5. CHANGELOG lists every version change. The
+  card is removed at Sprint 22's Phase 1.2 sweep.
 
 **F165. Rerank each assertion's nearest 20 with a local cross-encoder, and measure it on the 24 known relations and a judged sample, before any agreement map (~240m) Priority 30** (NEW 2026-12-08, Sprint 20 q6 = b, team lead: "b for next sprint"; the order with F166 is q15, taken as recommended)
 - Phase: Reading (cross-paper analysis)
@@ -1104,6 +1022,14 @@ and in git. Remaining items below.
   threshold proposed; the vectors and scores stored with their resolver,
   source, fingerprint and date (ADR-0004 A11).
 - Depends on: nothing.
+- **Done, Sprint 21 Task E (snapshot as of 2026-12-13,
+  `docs/INTAKE_WORKFLOW.md` section 92)**: 822,229 pairs scored in 118
+  minutes. The rerank does not lift the known relations: top 1 finds 4
+  of 24 (the embedding order 5), top 20 finds 11 of 24, and 13 are in no
+  nearest 20. At a score of 4 or more, 24,256 pairs, 97 of 300 judged
+  related (73 from independent papers); F166 at that threshold is about
+  243 runs and 40 subagent hours; at 6 or more, 3,110 pairs and about
+  5.2 hours.
 
 **F166. The agreement map on the pairs F165 keeps (~60m of coordinator checking per 10 runs; the number of runs is set by F165) Priority 40** (NEW 2026-12-08, Sprint 20 q6, team lead: "also card c"; made to depend on F165 by q15, taken as recommended)
 - Phase: Reading (cross-paper analysis)
@@ -1116,8 +1042,10 @@ and in git. Remaining items below.
   before any run. Not stated here: without F165, the full nearest-neighbor
   set is 39,349 pairs (about 394 runs, about 28 subagent hours, q6).
 - Acceptance: every run checked by `f146_checks.py check`, controls
-  right; any upgrade only after the ADR-0004 amendment F154's card names,
-  written through `sync_decided_assertion` with a verified backup.
+  right; any upgrade only after a dated ADR-0004 amendment adds the q12
+  rule's grading path (F154's card named it; that card is in git before
+  2026-12-09), written through `sync_decided_assertion` with a verified
+  backup.
 - Depends on: F165.
 
 **F167. Measure and fix why F146's audit calls a part-held value "held" (~120m) Priority 30** (NEW 2026-12-08, Sprint 20 Task D, the coordinator's follow-up named in the sprint's work; the priority is Claude's proposal, for the team lead to set at refinement)
@@ -1145,6 +1073,205 @@ and in git. Remaining items below.
   pattern; the count of stored "held" items the rate puts in doubt,
   recorded with its date.
 - Depends on: nothing.
+- Done in Sprint 21 Task C (snapshot as of 2026-12-12, INTAKE_WORKFLOW.md
+  section 90): the Sprint 18 audit's wrong "held" is 34 of 99 (26% to
+  44%), about 2,015 to 3,456 of its 7,832 "held" items in doubt. The
+  Sprint 18 prompt run again: 17 of 80 (14% to 31%); the new prompt
+  (`manifests/sprint21_f167/AUDIT_PROMPT.md`, a quote for each part):
+  4 of 59 (3% to 16%). The card is removed at Sprint 21's Phase 1.2 sweep.
+
+F168 (check the 2 local source copies whose SHA-256 changed) was carded
+2026-12-13 as Sprint 21 q14's recommendation and withdrawn 2026-12-14 at
+the team lead's answer, q14 = c ("leave it"). Its number is not reused;
+the card text is in git.
+
+**F169. Read the 10 papers the Sprint 21 q9 proofs take a step from (~150m [no-history]) Priority 10** (NEW 2026-12-14, team lead at Sprint 21 Manual Validation: "q9. c and target the unread papers for the next sprint")
+- Phase: Sourcing / extraction (F114's reads)
+- Value: 7 stored HIGHs (kept HIGH as stored, q9 = c) each rest on a
+  step their own paper takes from another paper. Reading those papers
+  puts the step itself in the store, with its own quote and grade.
+- Platform: F114's reader, review and apply
+  (`manifests/sprint21_f114_reads/READER_PROMPT.md`,
+  `scripts/f117_review.py`, `scripts/full_read_apply.py`); a local copy
+  or the hand-download list for each paper.
+- The papers, from each source's reference list (snapshot as of
+  2026-12-14):
+  - `shallow-circuit-learning-poly-time` (Huang 2024, [84]): Huang,
+    Kueng and Preskill, "Predicting many properties of a quantum system
+    from very few measurements", Nature Physics 16 (2020). Not in the
+    store.
+  - `vqc-qsvm-solve-k-forrelation` (Jager 2023, [26]): Aaronson and
+    Ambainis, "Forrelation: A problem that optimally separates quantum
+    from classical computing", SIAM J. Comput. 47(3) (2018). Not in the
+    store.
+  - `hva-local-hamiltonian-gradients-not-exponentially-small` (Park
+    2024, [48]): Kuwahara, Mori and Saito, "Floquet-Magnus theory and
+    generic transient dynamics in periodically driven many-body quantum
+    systems", Annals of Physics 367 (2016). Not in the store.
+  - `qelm-exponential-concentration` (Xiong 2024, [30]): Thanasilp,
+    Wang, Cerezo and Holmes, "Exponential concentration and
+    untrainability in quantum kernel methods" (arXiv:2208.11060).
+    **Already read** (`thanasilp-2024-exponential-concentration-quantum-kernel-methods`,
+    tier read): check the lemma Theorem 6 uses against its assertions;
+    no new read.
+  - `pqc-can-fit-arbitrary-labels-theorem` (Gil-Fuster 2024, [94]):
+    Mottonen, Vartiainen, Bergholm and Salomaa, "Transformation of
+    quantum states using uniformly controlled rotations"
+    (quant-ph/0407010, 2004). Not in the store.
+  - `qrc-dissipation-universality-proof` (Sannia 2024, [36], [100],
+    [101], [102]): Chen and Nurdin, "Learning nonlinear input-output
+    maps with dissipative quantum systems", QIP 18.7 (2019); Chen,
+    "Nonlinear Convergent Dynamics for Temporal Information Processing
+    on Novel Quantum and Classical Devices", PhD thesis, UNSW (2022);
+    Nigro, "On the uniqueness of the steady-state solution of the
+    Lindblad-Gorini-Kossakowski-Sudarshan equation", J. Stat. Mech.
+    (2019); Grigoryeva and Ortega, "Universal Discrete-Time Reservoir
+    Computers with Stochastic Inputs and Linear Readouts Using
+    Non-Homogeneous State-Affine Systems", JMLR 19 (2018). None in the
+    store.
+  - `quantum-perceptron-universal-approximator` (Torrontegui 2019, [43]):
+    Cybenko's universal approximation theorem, as the reviewer names it
+    (Cybenko 1989); the entry was not found in the text layer of the
+    local copy, so the reference is checked on the rendered page first.
+    Not in the store.
+- How: enter each paper (local copy, or the hand-download list where no
+  free copy exists), read it in full under F114's rules (no budget),
+  then re-read each of the 7 HIGHs against the step its paper takes.
+- Acceptance: each of the 9 new papers read and applied, or named on the
+  hand-download list with its reason; the Thanasilp check recorded; each
+  of the 7 HIGHs carries a note naming the read of its step and what it
+  found.
+- Depends on: nothing.
+
+**F170. Read the papers and sources the team lead named on 2026-12-15: 20 new papers, 1 full read brought forward, 3 other new sources (~400m [no-history]) Priority 10** (NEW 2026-12-15, team lead: "please add these papers to be read in the next sprint", then "These as well", and "can you find papers from this interaction and add them (only if not already in the papers we have)")
+- Phase: Sourcing / extraction (F114's reads)
+- Value: QAOA and quantum optimization work by Maxime Dupont and
+  co-authors (Rigetti), and IonQ's quantum fine-tuning, quantum feature
+  and distributed QAOA papers. These are near the HSBC fraud use, which
+  hsbc-qfraud-phase2 consumes.
+- Platform: `scripts/intake.py` for each new paper (each has a free
+  arXiv copy); F114's reader, review and apply
+  (`manifests/sprint21_f114_reads/READER_PROMPT.md`,
+  `scripts/f117_review.py`, `scripts/full_read_apply.py`).
+- The papers. Each identity was resolved 2026-12-15 from the arXiv
+  abstract page, the arXiv API's journal_ref, or Crossref (snapshot as of
+  that date). The team lead's list was partly an OCR text; three items
+  were resolved by inference, and are marked so:
+  - Dupont, Didier, Hodson, Moore and Reagor, "An entanglement
+    perspective on the quantum approximate optimization algorithm",
+    PRA 106, 022423 (2022), arXiv:2206.07024 (given as "PRA 706 022423").
+  - Dupont, Didier, Hodson, Moore and Reagor, "Calibrating the classical
+    hardness of the quantum approximate optimization algorithm",
+    PRX Quantum 3, 040339 (2022), arXiv:2206.06348.
+  - Dupont and Sundar, "Extending relax-and-round combinatorial
+    optimization solvers with quantum correlations", PRA 109, 012429
+    (2024), arXiv:2307.05821 (posted 2023). **Inferred** from "PRA 012429
+    (2023)": no volume was given; PRA 107 and 108 article 012429 are
+    other authors' papers, and this is the only Dupont paper with that
+    article number.
+  - Azses, Dupont, Evert, Reagor and Dalla Torre, "Navigating the
+    noise-depth tradeoff in adiabatic quantum circuits", PRB 107, 125127
+    (2023), arXiv:2209.11245 (given as "RRB 107, 725127").
+  - Maciejewski, Bach, Dupont, Lott, Sundar, Bernal Neira, Safro and
+    Venturelli, "A multilevel approach for solving large-scale QUBO
+    problems with noisy hybrid quantum approximate optimization", IEEE
+    HPEC 2024, DOI 10.1109/HPEC62836.2024.10938438, arXiv:2408.07793
+    (matched by title and authors).
+  - Dupont, Sundar, Evert, Bernal Neira, Peng, Jeffrey and Hodson,
+    "Benchmarking quantum optimization for the maximum-cut problem on a
+    superconducting quantum computer", PR Applied 23, 014045 (2025),
+    arXiv:2404.17579.
+  - Dupont, Oberoi and Sundar, "Optimization via quantum
+    preconditioning", PR Applied 24, 044013 (2025), arXiv:2502.18570.
+  - Sundar and Dupont, "Qubit-efficient quantum combinatorial
+    optimization solver", PR Applied 25, 034071 (2026), arXiv:2407.15539.
+    **Inferred** from "PRApplied 25, 034077 (2026)": no 034077 record
+    exists in Crossref, and the OCR text reads "1" as "7" in two other
+    items.
+  - Dupont, Sundar and Gowrishankar, "Self-consistent mean-field quantum
+    approximate optimization", arXiv:2603.09838 (2026).
+  - Ramesh, Sundar, Dupont and Bernal Neira, "Quantum preconditioning for
+    constrained optimization problems", arXiv:2608.28842 (2026).
+  - Dupont and Sundar, "Parisi energy before Parisi geometry in the
+    quantum approximate optimization algorithm", arXiv:2611.23645 (2026).
+    **Inferred** from the fragment "1.23645": the only Dupont arXiv id
+    that ends so.
+  - Cruz Serrallés, Ogunkoya, Kürkçüoğlu, Bornman, Tubman, Grassellino,
+    Zorzetti and Lattanzi, "Efficient floating-point arithmetic on
+    fault-tolerant quantum computers", arXiv:2510.20145 (2025).
+  - Leclerc et al. (36 authors, Pasqal), "One-to-one quantum simulation
+    of a frustrated magnet with 256 qubits", arXiv:2603.20372 (2026).
+  - Suresh, Courtney, Tao and Cao, "Formally verified harness for Shor's
+    order finding algorithm with O(n^(2+epsilon)) gate cost",
+    arXiv:2611.20342 (2026).
+  - "Measuring accuracy and energy-to-solution of quantum fine-tuning of
+    foundational AI models" (IonQ), arXiv:2605.02798 (2026).
+  - "Towards scaling quantum fine-tuning of foundational time series
+    models for classification" (IonQ), arXiv:2609.05408 (2026).
+  - Iaconis, Ray, Sekwao, Girotto and Roetteler, "Practical quantum
+    topological data analysis with applications to high-dimensional
+    feature extraction and time series analysis", arXiv:2607.27206
+    (2026).
+  - Kim et al. (ORNL, University of Tennessee, NVIDIA, IonQ), "DQAOA-GPT:
+    AI-accelerated distributed quantum optimization for combinatorial
+    problems", arXiv:2607.20225 (2026).
+  - Flores-Garrigós et al., "Quantum feature selection with higher-order
+    binary optimization on trapped-ion hardware", arXiv:2604.26834.
+    **Already in the store**
+    (`flores-garrigos-2026-quantum-feature-selection-higher-order`, 4
+    assertions, local copy in QMLPapers); its F114 full read (group g738)
+    has not run. This card brings that read forward; no new intake.
+  - Kim, Mei, Girotto, Yamada and Roetteler, "Quantum large language
+    model fine-tuning", arXiv:2504.08732. **Already read in full**
+    (`kim-2025-quantum-large-language-model-fine`, F114 group g177): no
+    new read. It is listed here only because the team lead named it.
+- The second list ("These as well", 2026-12-15), resolved the same day:
+  - Domingo, Tarpanov, Senokosov and Sagingalieva (EigenOrbit),
+    "eigenkit: A provider-neutral quantum computing library",
+    arXiv:2611.02979 (2026). New paper.
+  - `github.com/eigenorbit/eigenkit` (Apache-2.0; its README asks for
+    arXiv:2611.02979 as the citation). New repository source.
+  - `lnkd.in/p/e9PSKgqS`: J. Mancilla Montero's LinkedIn post on eigenkit
+    (simulator and hardware benchmark figures; "Code and paper in the
+    comments"). New reference source, transcribed by hand as
+    `mancilla-2026-linkedin-merlin-reproduces-18-qml-papers` was.
+  - `zenodo.org/records/19069313`: M. Wang (UCL),
+    "Quantum_Informed_Machine_Learning_for_Chaotic_Systems_with_Practical_Advantage_Code",
+    software, MIT, DOI 10.5281/zenodo.19069313 (2026-03-17). It is the
+    code of arXiv:2507.19861, which is already read
+    (`wang-2026-quantum-informed-machine-learning-predicting`). New code
+    source, linked to that paper; no new paper read.
+  - Already in the store, no new work: arXiv:2602.11092
+    (`notton-2026-merlin-discovery-engine-photonic-hybrid`, read);
+    `lnkd.in/p/es-nvegJ`
+    (`mancilla-2026-linkedin-merlin-reproduces-18-qml-papers`, read);
+    `github.com/merlinquantum/merlin` (`merlinquantum-merlin-github-repo`,
+    tier seen).
+- From the team lead's Copilot exchange (randomness, QBoost and few
+  training data in QML), 21 papers were named. 20 are already in the
+  store, all at tier read (checked 2026-12-15 by title and arXiv id,
+  for example `aaronson-2023-certified-randomness-quantum-supremacy`,
+  `caro-2022-generalization-quantum-machine-learning-few`,
+  `neven-2012-qboost-adiabatic-quantum-optimization`,
+  `loke-2026-cvqboosting-fraud-detection-smu`). One is new:
+  - Oh and Kais, "Comparison of quantum advantage experiments using
+    random circuit sampling", PRA 107, 022610 (2023); arXiv:2211.13267,
+    posted as "Race for quantum advantage using random circuit
+    sampling". New paper; the arXiv-to-journal match is from the
+    authors' Purdue publication list, and is confirmed at intake.
+- How: enter the 20 new papers from arXiv (none has a local copy as of
+  2026-12-15), read each in full under F114's rules (no budget), and
+  read g738 in full. Enter the eigenkit repository, the eigenkit
+  LinkedIn post and the Zenodo code record through `scripts/intake.py`.
+  The author lists not yet copied above are taken from each paper at
+  intake.
+- Acceptance: 20 new papers entered, read and applied; g738 read and
+  applied; the 3 other sources entered; each of the three inferred
+  identities, and the Oh and Kais title match, confirmed against the
+  paper's own journal reference at intake, or reported to the team lead
+  if it does not match.
+- Depends on: nothing. The estimate is F169's rate (about 17m a paper)
+  times 21 reads, plus intake.
 
 ## Design documents governing this repository
 

@@ -1,0 +1,95 @@
+{
+ "group": "g213-r1",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "lrqaoa-protocol-definition": [
+   "definition",
+   "Section II A, p.3: the paper defines LR-QAOA by Eq. 4 (beta_i = (1 - i/p) delta_beta, gamma_i = ((i+1)/p) delta_gamma) and says it is characterized by the ramp amplitudes and the number of layers p. The value matches."
+  ],
+  "lrqaoa-experiment-ramp-values": [
+   "setup",
+   "Section II A, p.3 states delta_beta = 0.3 and delta_gamma = 0.6 for the experimental results; Section II H, p.7 repeats it for the three technologies. Section II H, p.6 gives 0.6 and 0.6 for the ibm fez and H1-1E runs, so 'the experimental results' is the paper's own wording and is not universal."
+  ],
+  "lrqaoa-fez-h1e-ramp-values": [
+   "setup",
+   "Section II H, p.6: 'In these experiments, delta_gamma = delta_beta = 0.6, the number of samples is 1000' for the ibm fez and H1-1E runs. The paper's own setup. It differs from the 0.3 mixer value in Section II A, as the reader noted."
+  ],
+  "lrqaoa-parameter-scan-protocol": [
+   "stated limit",
+   "Section II A, p.3 and Section III A, p.7: the authors scan the amplitudes on one instance per size and reuse the best on the rest, and say 'this methodology is not optimal'. A limit on their own tuning. Its result_type should be setup, not measured."
+  ],
+  "lrqaoa-ground-state-scope": [
+   "scope",
+   "Section II C, p.5: for KP, PO and BPP with unbalanced penalization the focus is the ground state of the cost Hamiltonian, and 'there is no guarantee that the optimal solution of the original problem is encoded in the ground state'. The paper states what its metric covers."
+  ],
+  "lrqaoa-tsp-bpp-instance-setup": [
+   "setup",
+   "Section II C, p.5: 5 random instances per size; TSP 3 to 6 cities (9, 16, 25, 36 qubits); BPP 3 to 6 items (12, 20, 30, 42 qubits). Quotes match the passage. The 100-instance sets of Section III A are separate."
+  ],
+  "lrqaoa-wmaxcut-instance-setup": [
+   "setup",
+   "Section II C, p.5: simulation weights uniform in 0 to 1 with Ed = 0.7; the scaling test uses fully connected WMaxcut with weights from a discrete uniform distribution 0 to 1000 in steps of 1. Both sentences are in the passage."
+  ],
+  "lrqaoa-classical-solver-setup": [
+   "setup",
+   "Section II E, p.6: the comparison is to SA, TABU search and CPLEX's spatial B&B, and 'All the algorithms run on a MacBook Pro equipped with an Apple M1 chip'. The paper's own setup."
+  ],
+  "lrqaoa-tts-definition": [
+   "definition",
+   "Section II E, p.6, Eq. 13: TTS = T ln(1 - pd) / ln(1 - probability(x*)), with T the time per sample and pd = 0.99. The paper defines the metric."
+  ],
+  "lrqaoa-time-per-sample-model": [
+   "setup",
+   "Section II E, p.6: the paper states T = t2q(2Nq + 2)p and that a layer scales as O(2Nq + 2) on a 1D chain, citing [42] for the scheme. It is the cost model the paper uses, stated as its setup. The scheme itself is cited, not graded here."
+  ],
+  "lrqaoa-instance-selection-hardest-sa": [
+   "setup",
+   "Section III B, p.8: 'we select the 20 cases with the longest TTS for SA out of the 100 random instances generated for each problem size', after the PCC = 0.7 correlation. The paper's own selection rule."
+  ],
+  "lrqaoa-tts-gate-time-assumption": [
+   "setup",
+   "Section III B, p.9: 'For visualization, we use tg = 2.5e-9 that matches the time of TABU search at Nq = 20'. It is a parameter the paper chose for its own Figure 4(c), stated as such. Its basis is setup, not stated limit, and its result_type should be setup. The value says only what the passage says."
+  ],
+  "lrqaoa-scaling-fit-caveat": [
+   "stated limit",
+   "Section III A, p.7: 'The perceived scaling still needs to be corroborated at a larger problem size to confirm that the probability of success indeed decreases exponentially.' and 'This does not necessarily mean that the problems are hard'. A caveat the authors state on their own fit. Supplementary Note 2 repeats it (qubits <= 35)."
+  ],
+  "lrqaoa-previous-conjecture-replaced": [
+   "stated limit",
+   "Section III A, p.8: the previous version conjectured probability(x*) = 2^(-eta Nq/p) and, 'with the further evidence of this section, the model ... has changed'. Supplementary Note 3, p.20 adds 'we consider that this is not the true scaling'. The authors' own correction of an earlier claim, so a caveat on their work. The statement says only that the model changed, not which is right. Its result_type should be claim, not setup."
+  ],
+  "lrqaoa-noise-model-definition": [
+   "definition",
+   "Section II F, p.6, Eqs. 14 to 18: depolarizing channel on 2-qubit gates, same lambda for all, eps_acc = Ng lambda, p_ovl = 2^(-k0 eps_acc) with k0 a problem-dependent fit parameter. All parts of the value are in the passage."
+  ],
+  "lrqaoa-emulator-scope": [
+   "scope",
+   "Section II H, p.6: 'H1-1E is a 20-qubit emulator of the Quantinuum H1-1 QPU'; Section III C, p.9: the Fig. 6(b) results are for 5 to 15 qubit fully connected WMaxcut. The paper states what its fit covers."
+  ],
+  "lrqaoa-simulability-limit-1d": [
+   "stated limit",
+   "Section III C, p.11 (text before Fig. 8): at 109 qubits and p up to 100 the authors say exact classical simulation is no longer feasible, the 1D graph suits tensor-network approximation, and a utility claim 'remains subject to evaluation within the research community'. All three parts caveat what their own hardware run shows. Its result_type should be claim, not measured."
+  ],
+  "lrqaoa-device-sample-counts": [
+   "setup",
+   "Section II H, p.7: 'For each experiment on IBM devices, ionq aria, and quantinuum H2, we use 10000, 1000, and 50 samples, respectively.' Section III C, p.11 repeats it for the 25-qubit comparison. The fez and H1-1E runs use 1000 (p.6); the value does not cover them."
+  ],
+  "lrqaoa-fit-qubit-count-limit": [
+   "stated limit",
+   "Supplementary Note 2, p.17: 'it is important to note that the number of qubits (<= 35) is too small to draw definitive conclusions', said of the eta(p) fit. A caveat on their own fit."
+  ],
+  "lrqaoa-mitigation-obscures": [
+   "stated limit",
+   "Section II G, p.6: the Hamming distance 1 mitigation can correct readout errors but 'is also an optimization step that can completely obscure the optimization coming from the LR-QAOA algorithm', so results must be compared with a random sampler using the same mitigation. A caveat on their own method; Algorithm 1 (p.7) shows it picks the lowest-energy neighbor."
+  ]
+ },
+ "theory_low": {
+  "lrqaoa-cost-phase-rotation": "textbook, stated not proved (F129): Eqs. 6 and 7 say a diagonal cost unitary multiplies each amplitude by a phase set by its energy. This is a one-line identity with no theorem or proof. 'Explains why amplitude amplification is proportional to the energy' is the authors' interpretation. The paper's own sign (e^{+j theta}) also differs from U_C = e^{-j gamma H}.",
+  "lrqaoa-mixer-hamming-grouping": "Eq. 8 (Hamming-distance grouping) is derived in Supplementary Note 5 (Eqs. 20 to 26, p.23-24) from the tensor product of Rx, but that is a routine identity, not a stated theorem, and the note has sign slips (js vs -js, Rx(2 beta) vs U_B). The value also says the mixer 'produces an interference pattern that exploits the cost-phase rotation'. That is the authors' interpretation, shown only by Fig. 2. Graded by the weaker claim."
+ },
+ "keep_stored": {},
+ "requote": {}
+}

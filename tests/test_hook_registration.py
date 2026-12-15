@@ -100,12 +100,16 @@ def _script_path(command: str) -> Path | None:
     this guard would have turned CI red for exactly the fresh-clone audience the
     sprint was written to serve: a test asserting that hooks resolve, failing
     because it could not resolve them itself.
+
+    Since Sprint 21 Task F (F164) the interpreter is the repository's 3.14
+    venv, a quoted path (`"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe"
+    "<path>"`); the bare form is still recognised.
     """
     marker = "-File "
     if marker in command:
         tail = command.split(marker, 1)[1].strip().strip('"')
     else:
-        m = re.match(r'^\s*python[0-9.]*(?:\.exe)?\s+"([^"]+)"', command)
+        m = re.match(r'^\s*(?:"[^"]*python[0-9.]*(?:\.exe)?"|python[0-9.]*(?:\.exe)?)\s+"([^"]+)"', command)
         if not m:
             return None
         tail = m.group(1)
@@ -119,8 +123,9 @@ def test_every_registered_hook_path_resolves():
     missing: list[str] = []
     for matcher, cmd in _hook_commands():
         path = _script_path(cmd)
-        if path is None:
-            continue                      # not a -File invocation; nothing to check
+        if path is None:  # a form this test cannot read is never passed unchecked (Sprint 21 Task F: the venv
+            missing.append(f"{matcher}: no script path read from {cmd!r}")  # form returned None until taught)
+            continue
         if not path.exists():
             missing.append(f"{matcher}: {path}")
     assert not missing, (

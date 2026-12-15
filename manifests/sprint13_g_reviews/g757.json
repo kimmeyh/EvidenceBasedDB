@@ -1,0 +1,128 @@
+{
+ "group": "g757",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "grossi-table1-record-counts": [
+   "setup",
+   "Table 1, p.4, read against the text layer: Set Original/Balanced/Reduced, Label 0 1 0 1 0 1, Count 2396689 3216 1505 993 366 232, Train and Test columns match the value. The value says 'as the paper labels them'. The paper's own data-set table."
+  ],
+  "grossi-attribute-counts": [
+   "setup",
+   "Sec. II.A p.2-3 (12 transaction and 2 demographic attributes), II.B p.3 (48 attributes before pre-processing), III.B.1 p.4 (48 to 69 features after categorical treatment). All three are the paper's own data setup."
+  ],
+  "grossi-hit-rate-definition": [
+   "definition",
+   "Sec. I.B p.2 defines the hit rate in the quoted sentence. The paper calls it a monetary hit rate; the value matches the quote."
+  ],
+  "grossi-false-alarm-ratio-definition": [
+   "definition",
+   "Sec. I.B p.2 defines the false alarm ratio as false alerts to true alerts, with the 10:1 example."
+  ],
+  "grossi-modified-roc-definition": [
+   "definition",
+   "Sec. I.B p.2: the authors adapt the ROC curve with the false alarm ratio on the x axis and name it ROC*."
+  ],
+  "grossi-three-methods-compared": [
+   "setup",
+   "Sec. I.A p.2 lists the three methods on the same initial data set: rules-based model, boosted trees (Random Forest, XGBoost) and QSVM."
+  ],
+  "grossi-ibm-safer-payments-platform": [
+   "setup",
+   "Sec. I.A p.2: data loaded and behavioral features computed in IBM Safer Payments; training data for the ML and quantum models exported from it."
+  ],
+  "grossi-integration-latency-out-of-scope": [
+   "scope",
+   "Sec. I.A p.2-3: 'This is not within the scope of this paper.' The paper states its own scope."
+  ],
+  "grossi-methods-need-different-balancing": [
+   "setup",
+   "Sec. II.C p.3: the authors give this as the reason for their three data references (items 1 to 3 of that section). It is the rationale for the paper's own data-set design, stated as the authors' position, not a proved result."
+  ],
+  "grossi-chronological-split": [
+   "setup",
+   "Sec. III.A p.3, in the Rule Generator subsection: chronological split, first 1.5 million records for training, the rest for testing. Matches Table 1 original-set train count 1498434."
+  ],
+  "grossi-classical-preprocessing-steps": [
+   "setup",
+   "Sec. III.B.1 p.4 lists the four steps: correlated-feature removal, categorical treatment, train/test split, under-sampling that preserves all fraud marks. The value matches the list."
+  ],
+  "grossi-classical-tuning-setup": [
+   "setup",
+   "Sec. III.B.2 p.5: XGBoost CV package for estimators, max_depth, min_child; RandomizedSearchCV with 3-fold cross-validation over 10 combinations."
+  ],
+  "grossi-hit-rate-basis-mismatch": [
+   "stated limit",
+   "Sec. III.B.2 p.5 states the caveat on the comparison in Figure 2 (record count against amount value basis), and Sec. III.B.3 repeats it. It is a caveat the authors state on their own comparison. Its result_type should be setup or scope; it is not a measurement."
+  ],
+  "grossi-balanced-undersampling-setup": [
+   "setup",
+   "Sec. III.B.3 p.5 states 1:1000 under-sampling, a third of the fraud records, train 1500, test 1000. The paper itself is loose elsewhere (same section says a scaling factor of 500; Table 1 balanced counts are 1499 train and 999 test). The value reports what the paper states."
+  ],
+  "grossi-balanced-five-trials-split": [
+   "setup",
+   "Sec. III.B.3 p.5: split run in 5 separate trials, same fraud to genuine ratio. Table 4 shows five XGBoost trials."
+  ],
+  "grossi-pca-not-usable-categorical": [
+   "scope",
+   "Sec. IV.A p.6: the authors state they could not use PCA because the data are mostly binary or categorical. It states what the paper did not apply and why. The result_type should be setup, not measured; it is not a measurement."
+  ],
+  "grossi-qsvm-encoding-one-qubit-per-feature": [
+   "setup",
+   "Sec. IV.A p.6: the encoding of the QSVM paper [6] with one qubit per feature, and MinMaxScaler to [-1, 1] mapped as angle rotations. The paper's own setup."
+  ],
+  "grossi-zz-feature-map-quantum-kernel-setup": [
+   "setup",
+   "Sec. IV.A p.6: the QuantumKernel class with the ZZFeatureMap; objective minimization on a classical device and kernel values sampled from a quantum computer. The paper's own setup."
+  ],
+  "grossi-quantum-feature-selection-algorithm": [
+   "definition",
+   "Sec. IV.A p.7 defines the algorithm in prose; Figure 5 is its flow chart. The value follows the text: permutation over combinations from 3, best by accuracy, 3 of 69 baseline, fourth feature over 66 remaining, iterate until improvement saturates."
+  ],
+  "grossi-selection-criterion-accuracy-only": [
+   "setup",
+   "Sec. IV.A p.7: best model chosen on accuracy as the KPI; a different KPI is named as future work. The paper's own setup."
+  ],
+  "grossi-qsvm-run-configuration": [
+   "setup",
+   "Sec. IV.A p.7 gives the configuration verbatim: training size 1500, feature size 7, test size 1000, ZZ, depth 2, full entanglement, alpha 2.0, 8192 shots."
+  ],
+  "grossi-noisy-run-transpilation-setup": [
+   "setup",
+   "Sec. IV.B p.8-9: noise source analyzed for ibm_cairo, optimization_level 3, Sabre layout and routing. The paper's own setup."
+  ],
+  "grossi-circuit-depth-reduction-future-work": [
+   "stated limit",
+   "Sec. IV.B p.9: circuit depth is about 70 for the 7 features, and reducing depth and optimizing for hardware is left to future work. A limit the authors state on their own work."
+  ],
+  "grossi-limited-qubits-gate-operations": [
+   "setup",
+   "Sec. V p.9: the authors give limited qubits and gate operations as the reason for the hybrid design (classical data and function learning, quantum classification). The value is attributed to the authors and states the paper's own design rationale. The technology statement itself is a field statement, not settled here; the value does not assert it in its own voice."
+  ],
+  "grossi-quantum-computer-used-once-for-kernel": [
+   "setup",
+   "Sec. V p.9: the quantum computer computes the kernel matrix for the training set once; the dual problem is solved classically. The paper's own method setup."
+  ],
+  "grossi-metaclassifier-training-on-disagreements": [
+   "setup",
+   "Sec. V.A p.9: disagreement transactions in the balanced training set form the metaclassifier's training set; it may take any dataset feature. The paper's own setup."
+  ],
+  "grossi-metaclassifier-svm-and-logreg": [
+   "setup",
+   "Sec. V.A p.9: classical SVM with the fully optimized XGBoost, logistic regression with the unoptimized XGBoost."
+  ],
+  "grossi-simulator-only-employed-qsvm": [
+   "scope",
+   "Sec. V.B p.10: the experiments used the IBM Qiskit simulator, with accuracy and AUC measured for different use cases. The word 'successfully' is the authors' own, and the value attributes it to them. Scope is the simulator."
+  ],
+  "fraud-dataset-and-qubit-driven-reduction": [
+   "setup",
+   "Sec. II p.3: real European cross-border portfolio, about 80% debit and 20% credit, 2.4 million transactions. Sec. II.C p.3: the authors give hardware limits (qubits, error rates) as the reason to reduce dimensionality considerably, and data reference 3 is the drastically reduced set for the classical-versus-quantum comparison. The stored quotes carry the 2.4 million and the reduction rationale; the 80/20 and European detail is in the same passage. Data setup and design rationale as the authors state them."
+  ]
+ },
+ "theory_low": {},
+ "keep_stored": {},
+ "requote": {}
+}

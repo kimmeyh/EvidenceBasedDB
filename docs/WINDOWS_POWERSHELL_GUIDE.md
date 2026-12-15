@@ -13,7 +13,7 @@ PowerShell 7+ is the primary shell. Bash (Git Bash POSIX sh) is available for PO
 1. **Cmdlet failures poison the exit code even when suppressed.** `Get-ChildItem <empty-or-missing> -ErrorAction SilentlyContinue` still exits 1 (observed listing empty `datasets/` dirs). Fix: promote to terminating and swallow: `try { Get-ChildItem $p -ErrorAction Stop } catch {}` , or end the command with an expression that always succeeds (a summary string).
 2. **`Select-String` with zero matches** contributes a failure-looking result. Fix: capture to a variable and test `if ($m) {...}`; never let a possibly-empty match be the last statement of a command whose exit code matters.
 3. **NEVER edit JSON with `-replace`.** `.claude/sprint_status.json` regex-edited is fragile and ordering-dependent. Fix: `ConvertFrom-Json` round-trip, or a Python one-liner. Applies to any structured file: parse, mutate, serialize.
-4. **uv-created venvs have no pip.** `python -m pip` fails with "No module named pip". Fix: `uv pip install <pkg> --python .venv\Scripts\python.exe`.
+4. **uv-created venvs have no pip.** Running the pip module in one fails with "No module named pip". Fix: `uv pip install <pkg> --python .venv\Scripts\python.exe`. Since Sprint 21 (F164) every environment here is a uv-made Python 3.14 venv: the main one at `.venv`, filled from `requirements-dev.txt` and `requirements-batch.txt`.
 5. **Here-string closers must sit at column 0.** `'@` indented is a parse error. Git commit messages use `git commit -m @'... '@` with the closer unindented; `--%` stop-parsing token for arguments containing `%` or `@`.
 6. **Legacy vs new credentials shadowing**: user-level env vars silently override OAuth caches. One credential system per service (ADR-0002); when auth misbehaves, print key NAMES present in the environment first.
 7. **Python Unicode on the Windows console** (cp1252): set `$env:PYTHONIOENCODING = 'utf-8'` before any Python that prints non-ASCII; better, keep script output ASCII with bracketed markers ([OK]/[FAIL]) per QUALITY_STANDARDS.
@@ -64,14 +64,14 @@ The pre-commit confidentiality hook (this repo's own, `.git/hooks/pre-commit`) r
 ## Quick reference for this repo
 
 ```powershell
-# Tests
-python -m pytest -q
+# Tests (the one runner; it prints the verdict from pytest's exit code)
+.\.venv\Scripts\python.exe scripts\run_suite.py
 
 # Regenerate the export after a data change
-python scripts\regenerate_export.py
+.\.venv\Scripts\python.exe scripts\regenerate_export.py
 
 # Ingest the seed set (idempotent; skips records already present)
-python scripts\ingest_seed_set.py --promote
+.\.venv\Scripts\python.exe scripts\ingest_seed_set.py --promote
 ```
 
 ## Background python: always pass `-u`

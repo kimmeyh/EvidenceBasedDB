@@ -86,6 +86,12 @@ S20_TAG = "Sprint 20 Task A, F114 (local read)"
 S20_READER = "Claude Sonnet 5.5 (F114 local reader, manifests/sprint20_f114_reads/READER_PROMPT.md)"
 S20_GROUPS = tuple(s["brief"] for s in json.loads(
     (ROOT / "manifests" / "sprint20_reading_selection.json").read_text(encoding="utf-8"))["selected"])
+# Sprint 21 Task B (INTAKE section 89): its own tag, checked first, so a brief that an earlier selection also named
+# takes this sprint's.
+S21_TAG = "Sprint 21 Task B, F114 (local read)"
+S21_READER = "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)"
+S21_GROUPS = tuple(s["brief"] for s in json.loads(
+    (ROOT / "manifests" / "sprint21_reading_selection.json").read_text(encoding="utf-8"))["selected"])
 UNRECORDED = "Claude (F114 cloud session; the model is not in the result's commits, the launcher's default was Sonnet)"
 CHANGED = {"corrected", "narrowed", "widened", "contradicted"}
 
@@ -122,7 +128,8 @@ def stored_text(ids: list[str]) -> dict[str, tuple[str, str]]:
 
 def later_prompt(g: str) -> tuple[str, str]:
     """(tag, reader) for a read under a Sprint 15 or later local prompt (it carries figure_count), by group."""
-    return ((S20_TAG, S20_READER) if g in S20_GROUPS else (S19_TAG, S19_READER) if g in S19_GROUPS
+    return ((S21_TAG, S21_READER) if g in S21_GROUPS
+            else (S20_TAG, S20_READER) if g in S20_GROUPS else (S19_TAG, S19_READER) if g in S19_GROUPS
             else (S18_TAG, S18_READER) if g in S18_GROUPS
             else (S17_TAG, S17_READER) if g in S17_GROUPS
             else (S16_TAG, S16_READER) if g in S16_GROUPS else (S15_TAG, S15_READER))

@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "manifests" / "sprint13_g_ledger.json"
 # Every ranking that selected single papers out of ledger groups; a later sprint's ranking is added here.
 RANKINGS = (ROOT / "manifests" / "sprint19_reading_ranking.json",
-            ROOT / "manifests" / "sprint20_reading_selection.json")
+            ROOT / "manifests" / "sprint20_reading_selection.json",
+            ROOT / "manifests" / "sprint21_reading_selection.json")
 
 
 def second_reads(rankings=RANKINGS) -> set[str]:

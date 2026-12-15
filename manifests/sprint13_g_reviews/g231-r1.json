@@ -1,0 +1,93 @@
+{
+ "group": "g231-r1",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "peters-interpolation-definition": [
+   "definition",
+   "Section 1, p.1: the paper defines interpolation 'for our purposes' as choosing a model with zero training error."
+  ],
+  "peters-bandlimited-definition": [
+   "definition",
+   "Section 2.1, p.3: 'We call functions of this form band-limited with bandwidth n0/2 (that is, |k| < n0/2 ...)'. The form is Eq. (2)-(3), the integer spectrum Omega_n0. The value matches."
+  ],
+  "peters-min-norm-interpolation-setup": [
+   "setup",
+   "Section 2.1, p.4: the model class is band-limited Fourier series with enough modes to interpolate (Eq. 4), and the paper studies the minimum-l2 norm interpolating solution (Eq. 9). The paper's own setup."
+  ],
+  "peters-overparameterized-definition": [
+   "definition",
+   "Section 2.1, p.4: 'We call the model class described in Eq. (4) overparameterized when ... d >> n0', with many more frequencies than the signal holds. A definition."
+  ],
+  "peters-generalization-error-bias-variance": [
+   "proved result",
+   "Appendix A.1.2, pp.24-27: Eq. (67)-(70) give the bias-variance split, then Eq. (71)-(88) derive var and Eq. (91)-(108) derive bias^2, ending in the closed form of Eq. (19). Uniform sampling and orthonormal Fourier features are the stated conditions. Derived in the paper, step by step. Textbook OLS used as a tool."
+  ],
+  "peters-benign-overfitting-fourier-weights": [
+   "proved result",
+   "Appendix A.3.1, p.30: weights Eq. (123), n0 < n < d, c in (0,1), n0 fixed, d = n(m+1). var and bias^2 are evaluated from Eq. (88) and (108) (Eq. 125-126), then bounded as O(1/n + n/d) and O(1/n^2) (Eq. 127-128). I rechecked the scaling by hand. Vanishing needs d = omega(n)."
+  ],
+  "peters-quantum-model-setup-single-layer": [
+   "scope",
+   "Section 3, pp.9-10: V(x) is a data-independent U plus one diagonal encoding S(x); the class 'excludes schemes involving data re-uploading'; the paper calls it single-layer. The paper states its own model class and what it leaves out."
+  ],
+  "peters-min-frobenius-observable-theorem": [
+   "proved result",
+   "Appendix B, pp.33-34: the minimum-Frobenius-norm observable is derived by Cauchy-Schwarz per alias partition (Eq. 160-163), with the condition gamma_l > 0 stated, and Hermiticity checked (Eq. 166-169). Eq. (170) matches the classical form of Eq. (171). Proved in the paper. The paper's own words are 'we prove'."
+  ],
+  "peters-quantum-feature-weights-identification": [
+   "definition",
+   "Section 3, p.10, Eq. (31), and Appendix B, p.35, Eq. (172): nu_k^opt is defined by ':=' as the sum over R(k) of |gamma_i|^2|gamma_j|^2. The paper matches the optimal quantum model of Eq. (170) to the classical form of Eq. (171) after deriving M_opt in Appendix B. The value says what the paper defines and how it identified it."
+  ],
+  "peters-feature-weight-variance-scaling": [
+   "proved result",
+   "Appendix B.1, pp.36-37, Eq. (178)-(186): Var(nu_k) comes from Dirichlet moments (Eq. 181-183) and counted terms (Table 2). I rechecked Golomb: (3d^2-d-6)/(D d(d+1)) = O(d^-4) (Eq. 186) and Binary Eq. (184) sums correctly, giving <= O(d^-3) (Eq. 185). Scope is Binary and Golomb only, which the value names. Haar moments are a standard tool."
+  ],
+  "peters-quantum-benign-overfitting-example": [
+   "proved result",
+   "Appendix D, pp.45-47: Eq. (241)-(244) give the construction; bias^2 = O(1/n^2) (Eq. 245-248) and var = O(1/n + n/d) (Eq. 249-256) are bounded in steps, and I rechecked the shape. The conditions, n0 < n < d, (n0+1) mod 4 = 0, d even and d = omega(n), are quoted. n0 and a are held fixed as n grows, which the value leaves implicit."
+  ],
+  "peters-quantum-example-inductive-bias-limit": [
+   "stated limit",
+   "Appendix D, p.47: the input state of Eq. (241) 'incorporates knowledge of the target function', which 'could be considered a limitation of the approach'; it imposes an inductive bias. A limitation the paper states about its own construction."
+  ],
+  "peters-conclusion-first-step-summary": [
+   "scope",
+   "Section 4, p.16: the authors say they 'have taken a first step' and list what they derived, connected and demonstrated. A statement of what the paper covers, in its own words."
+  ],
+  "peters-code-availability-pennylane": [
+   "setup",
+   "Section 5, p.16 gives the code repository for the figures and analysis; Section 6, p.17 says circuit simulations were performed in PennyLane. The paper states its own tooling."
+  ],
+  "peters-benign-overfitting-fourier-analogy": [
+   "scope",
+   "Abstract, p.1: the authors 'derive the behavior of a classical interpolating Fourier features models for regression on noisy signals, and show how a class of quantum models exhibits analogous features'. Sections 2-3 and Appendices A-B carry it out. The paper's own scope."
+  ],
+  "peters-concrete-example": [
+   "scope",
+   "Abstract, p.1: the paper says it provides 'a concrete demonstration example of benign overfitting'. The quantum case is worked in Section 3.2 and Appendix D, so the value matches. The paper's own scope."
+  ],
+  "peters-scope-restricted": [
+   "stated limit",
+   "Section 4, p.16: 'a relatively restricted context', 'we do not consider a setting where the model is optimized with respect to a trainable circuit', and 'future work may lead to more general characterizations'. Limits the paper states about its own results."
+  ]
+ },
+ "theory_low": {
+  "peters-noise-only-test-error": "The scaling O(sigma^2/m) is Section 2.2 Case 1, p.5, and holds only for the unweighted model nu_k = 1 with d = n(m+1); the value and quotes drop these conditions. 'Near zero away from the interpolated points' is informal. Appendix A.2.1, p.28, derives a different expression, sigma^2/(n(m+1)) (Eq. 116), than the main text's O(sigma^2/m), which agrees with Eq. (88) instead. The appendix does not settle the stated scaling cleanly.",
+  "peters-signal-only-bleeding": "Appendix A.2.2, p.29, derives the O(1) error (Eq. 122) only for the unweighted model nu_k = 1 with d = n(m+1) and a single noiseless mode. The value and quotes drop the unit-weight condition, and Sections 2.3 and A.3 show the same model class generalizes with other weights. Stated as a general property of the overparameterized model, it overstates the derivation.",
+  "peters-benign-overfitting-general-conditions": "Appendix A.3.2, p.31: only an upper bound on var is derived (Eq. 135). An upper bound can give a sufficient condition, but 'omega(1) for all k' does not say it is uniform in k, which the average over n values of k needs. It cannot give a necessary condition, and the paper derives no lower bound. The condition is stated, not proved.",
+  "peters-bias-bound-necessary-condition": "Appendix A.3.2, p.32: the paper makes 'a number of simplifying assumptions' (feature weights near their alias average, Eq. 139 and after). It then bounds bias^2 from above using Cauchy-Schwarz (Eq. 144). The 'necessary condition that zeta remains relatively large' is a remark after an upper bound, and an upper bound cannot show necessity. A bound argued informally, not a proved result.",
+  "peters-quantum-feature-weights-only-after-optimum": "Section 3, pp.10-11: independence of the phases of gamma_i does follow from Eq. (29)-(31). The value also carries the claim that this 'stems from using only a single data-encoding layer'. That is a parenthetical remark by the authors, not shown. Two claims, graded by the weaker.",
+  "peters-degeneracy-controls-tradeoff": "Section 3.1, p.11: for nu_k = |R(k)|/d^2 the weights are fixed by the degeneracy, so Eq. (19) uses them. 'Completely controls the trade-off' is a prose summary, not a stated and proved result. Eq. (19) also depends on sigma^2, the target coefficients, n and d. The model also needs the restricted observable of Eq. (32) or the optimal observable of Appendix B. An authors' interpretation, not a theorem.",
+  "peters-ternary-largest-spectrum-separable": "Table 1 caption, p.12. Appendix C, p.42, shows |Omega| <= 3^n for separable H by counting differences. C.3, p.44, only sketches saturation, and the caption says 'see also Ref. [44]'. The Golomb claim, 'largest |Omega| possible for any d-dimensional H', is asserted in C.4, p.44, with no argument in the paper. The caption is a summary, and the Golomb half is not proved here. Graded by the weaker half.",
+  "peters-ternary-unique-unit-spaced-saturating": "Appendix C.3, p.44: the text says the Ternary spectrum is 'the unique choice' for unit spacing and saturating 3^n. The only argument is that d is recovered uniquely from k for the ternary weights, which shows saturation, not uniqueness. No argument for uniqueness is given, and the sense of 'unique' (up to permutation or scale) is not stated. Stated, not proved; Ref. [44] is cited.",
+  "peters-golomb-no-uniform-spacing": "Appendix C.4, p.45: 'it is straightforward to prove' that a perfect Golomb ruler cannot exist for d >= 5. The proof is not given. A known fact of Golomb-ruler theory, cited here without proof. Nondegeneracy for nonzero k follows from the Golomb property, but the quote's second claim is unproved.",
+  "peters-haar-average-feature-weights-proportional-degeneracy": "The first half is derived: Appendix B.1, p.35, Eq. (176)-(177) uses the Haar moment E|g_i|^2|g_j|^2 = (delta_ij+1)/(d(d+1)). The paper takes it 'from the literature [61]'; it is a standard tool and not the reason for LOW. The value's second half says feature weights of generic quantum models are 'dominated' by |R(k)|. Variances are computed only for Binary and Golomb (Eq. 185-186; Hamming not given, Ternary only numerical in Fig. 6). So it overgeneralizes. Graded by the weaker claim.",
+  "peters-feature-weight-design-limits-counting": "Rendered p.14. The Hamming claim, one equivalent state with nq+1 parameters, is derived in Appendix B.2, pp.39-40 (Eq. 190-198), and would be HIGH. The counting claim is a dimension count introduced by 'Clearly', not proved, and it fails to handle equality of dimensions. The value also reads the text layer's '2nq' where the page has 2^{n_q}, so the stated condition is misread. Two claims, graded by the weaker; the value is wrong on the threshold.",
+  "peters-expected-feature-weight-gradient-vanishes": "Appendix B.2.1, p.41: the expected derivative is shown to be zero for U- from a unitary 2-design (Eq. 207-214), following Ref. [23]. The value's second claim, that solving for U will be infeasible, is only 'suggesting' in the paper. A zero mean alone does not show vanishing gradients, since the barren-plateau argument needs the variance, which is not computed. Graded by the weaker claim."
+ },
+ "keep_stored": {},
+ "requote": {}
+}

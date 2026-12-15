@@ -1,0 +1,2487 @@
+{
+  "papers": [
+    {
+      "record_id": "dunjko-2026-benchmarking-quantum-algorithms-without-quantum",
+      "file": "D:\\Data\\Harold\\EvidenceBasedDB\\Papers\\2026-12_Dunjko_On-Benchmarking-Quantum-Algorithms-Without-Quantum-Computers_2612.01736.pdf",
+      "title_in_file": "On Benchmarking Quantum Algorithms Without Quantum Computers",
+      "version_note": "arXiv:2612.01736v1 [quant-ph], 1 Dec 2026, dated November 2026. The text layer holds the paper more than once; the first copy was read.",
+      "pages": 34,
+      "read_extent": "full",
+      "not_read": "",
+      "sections_read": [
+        "Abstract",
+        "Preface",
+        "1 Introduction",
+        "Scope and technical contributions",
+        "2 Setting: benchmarks, tasks and classical reproduction",
+        "2.1 Benchmarks",
+        "2.2 Generative modeling, optimization and their gold standards",
+        "2.3 Spoofing, dequantization and simulation",
+        "2.4 Inputs to the classical algorithm in this note",
+        "3 What can be benchmarked classically",
+        "3.1 Generative models with parity access: application scores and diversity",
+        "3.2 Beyond IQP",
+        "3.3 Optimization: expected quality without solutions",
+        "4 When does classical access imply classical reproduction?",
+        "4.1 Additive Fourier information has substantial limits",
+        "4.2 Adaptive access to broader tests: a statistical-query limit",
+        "4.3 Two positive routes: conditional information and known Fourier support",
+        "4.4 How the circuit description changes the answer: an IQP example",
+        "4.5 The optimization analogue: dominating samplers without simulation",
+        "5 Discussion and outlook",
+        "Acknowledgements",
+        "Disclaimer on AI use",
+        "A Technical observations and qualifications",
+        "A.1 Fourier scores, tree predictors, and finite training loss",
+        "A.2 Additive Fourier errors and total variation",
+        "A.3 Adaptive statistical-query access and exponential precision",
+        "A.4 Known Fourier support, Clifford IQP and peakedness",
+        "A.5 Mean-value estimators and noisy-output sampling",
+        "A.6 Optimization benchmarks, conditioned scores and local circuits",
+        "A.7 Spoofing and task-dependent reproduction",
+        "A.8 A caution on extrapolation",
+        "References"
+      ],
+      "figure_count": 2,
+      "figures": [
+        {
+          "figure": "Table 1",
+          "page": 6,
+          "kind": "table",
+          "shows": "Three rows (Spoofing, Dequantization, Simulation) against four columns: the notion, what the classical algorithm must do, what is then guaranteed, and the role in this note. Spoofing: match the announced benchmarks; nothing beyond those benchmarks is guaranteed; role Concern 1 (cf. [6]). Dequantization: match the task's own quality criterion; the task, but not other properties of the outputs; role optimization. Simulation: match the output law in total variation; every bounded test, announced or not; role generative models.",
+          "confirmed_by": "A classical algorithm can stand in for a quantum one in three senses, summarized in Table 1.",
+          "no_text_confirms": false
+        },
+        {
+          "figure": "Table 2",
+          "page": 16,
+          "kind": "table",
+          "shows": "Seven rows of kinds of classical access assumed, what follows, and where it is treated. All parity moments to inverse-polynomial additive error: the output law is not determined in TV, whatever the postprocessing (Sec. 4.1). Any bounded test, adaptively, to inverse-polynomial additive error, without the model description: no TV-close sampler in general (Sec. 4.2). Next-bit conditionals for every prefix, to additive O(eps/n): eps-simulation (Sec. 4.3). Parity moments and an explicit polynomial-size Fourier support: eps-simulation, Proposition 5 (Sec. 4.3). The circuit description: can turn a black-box impossibility into an exact sampler (Clifford IQP), but need not help in general (Sec. 4.4). A bound 2^n C(q) <= c on the collision probability: uniform sampling is a (kappa, c/(4 kappa))-dominating sampler (Sec. 4.5). Next-bit conditionals for all but the last O(log n) bits: a (poly(n), eps)-dominating sampler, which need not be a simulation (Sec. 4.5).",
+          "confirmed_by": "Table 2 summarizes what follows from each kind of access.",
+          "no_text_confirms": false
+        }
+      ],
+      "what_it_is": "A theory note on which performance benchmarks of a quantum algorithm (generative models and optimizers such as DQI and QAOA) can be computed classically, and which stronger kinds of classical access would instead yield a classical replacement of the quantum algorithm.",
+      "bears_on_context": "qml",
+      "why_not": "",
+      "existing": [],
+      "assertions": [
+        {
+          "id_suggestion": "dunjko26-abstract-main-finding",
+          "value": "The author states that approximate expectation values, even of very broad classes of tests, do not by themselves yield a classical sampler, whereas conditional information, known Fourier support or the circuit description sometimes do.",
+          "anchor": "Abstract, p.1",
+          "quotes": [
+            "approximate expectation values, even of very broad classes of tests, do not by themselves yield a classical sampler, whereas conditional information, known Fourier support or the circuit description sometimes do."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "The abstract's summary of the results of Section 4; the results themselves are entered separately with their conditions.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-scope-note-not-settle",
+          "value": "The author states that the note draws chiefly on established results and a few direct consequences, and does not settle the usefulness or hardness of particular trained models.",
+          "anchor": "Abstract, p.1",
+          "quotes": [
+            "This note draws chiefly on established results and a few direct consequences; it does not settle the usefulness or hardness of particular trained models."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "scope",
+          "certainty_reason": "The paper states its own scope in the abstract.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-no-efficient-replacement-claimed",
+          "value": "The author states that the elementary reductions and consequences of prior work in the note do not establish efficient classical replacements for the DQI or trained generative models considered.",
+          "anchor": "Scope and technical contributions, p.4",
+          "quotes": [
+            "These are mainly elementary reductions or consequences of prior work, and do not establish efficient classical replacements for the DQI or trained generative models considered."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states what its results do not establish.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-ai-use-extent",
+          "value": "The author states that Proposition 5 is entirely AI, and that the author asked the AI whether the result could be improved, received the proposition, and left it in the note.",
+          "anchor": "Disclaimer on AI use, p.23",
+          "quotes": [
+            "Proposition 5 is entirely AI.",
+            "I just asked it if we can do better. It gave me Proposition 5. It is correct; I am not sure how important it is yet but left it in as it may end up being."
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "The author's own account of how the proposition was produced; not checked by the reader.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "method",
+          "reader_inference": "The statement of Proposition 5 was written by an AI model and its correctness rests on the author's check; the reader did not re-prove it."
+        },
+        {
+          "id_suggestion": "dunjko26-ai-use-mistakes-author",
+          "value": "The author states that AI (OpenAI and Anthropic models) was used extensively in preparing the manuscript, and that any mistakes and misattributions are the author's.",
+          "anchor": "Disclaimer on AI use, p.22",
+          "quotes": [
+            "I used AI (OpenAI and Anthropic, mostly Astra 6, Opus 5.5, Fable 5.1 and more recently some 5.2) extensively in preparing this manuscript, but of course any mistakes, misattributions etc. are mine."
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "The author's own statement about the writing process.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "method",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-sec45-weaker-than-hoped",
+          "value": "The author states that Section 4.5 is shorter and weaker than the author would have hoped.",
+          "anchor": "Disclaimer on AI use, p.23",
+          "quotes": [
+            "Section 4.5 is shorter and weaker than I would have hoped, but it is what I have."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The author states a limit on the strength of one section of the paper.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-three-layers",
+          "value": "The author separates three layers: classically computable properties of an algorithm's outputs such as parity moments or a mean solution quality, benchmarks (task-relevant scores computed from such properties), and the gold standard.",
+          "anchor": "Section 1, p.2; p.3",
+          "quotes": [
+            "We thus keep three layers apart: (1) properties of the algorithm’s outputs that we can compute classically, such as parity moments or a mean solution quality; (2) benchmarks, the task-relevant scores computed from such properties; and",
+            "(3) the gold standard."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "definition",
+          "certainty_reason": "The paper defines its own terminology.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-two-concerns",
+          "value": "The author names two concerns: Concern 1 is that the quantum method may be matched or beaten on the chosen benchmarks themselves, and Concern 2 is that the very ability to compute the benchmarks might give a way of reproducing the quantum method's relevant capabilities, which is the main subject of the note.",
+          "anchor": "Section 1, p.3",
+          "quotes": [
+            "Concern 1 is very important from a practical perspective: it may be possible to match or beat the quantum method on the benchmarks we have chosen",
+            "Concern 2 is from a quantum information perspective the more interesting, and is the main subject of this note.",
+            "It pertains to the possibility that the very ability to compute the benchmarks might give us a way of reproducing the quantum method’s relevant capabilities"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "scope",
+          "certainty_reason": "The paper states its own scope and the question it studies.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-benchmark-definition",
+          "value": "The author uses the word benchmark to mean a task-relevant performance indicator, and for simplicity treats it as a real-valued score with larger values better.",
+          "anchor": "Section 2.1, p.4",
+          "quotes": [
+            "In this note, we mean a task-relevant performance indicator",
+            "for simplicity, think of a real-valued score, with larger values better."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "definition",
+          "certainty_reason": "The paper defines the term it uses.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "method",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-benchmark-not-device-fidelity",
+          "value": "The author states that the word benchmark is used for the quality of an algorithm on a task, not for the fidelity of a device as in randomized or cross-entropy benchmarking.",
+          "anchor": "Section 2.1, p.5",
+          "quotes": [
+            "We use the word for the quality of an algorithm on a task, not for the fidelity of a device, as in randomized or cross-entropy benchmarking."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "scope",
+          "certainty_reason": "The paper states the scope of its terminology.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "method",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-goodhart-proxy-risk",
+          "value": "The author states that Goodhart's-law concerns arise when a proxy becomes a target in its own right, and that maximizing an average predicted molecular property might simply reward repeatedly outputting one high-scoring molecule.",
+          "anchor": "Section 2.2, p.5",
+          "quotes": [
+            "Goodhart’s-law concerns [12] arise when a proxy becomes a target in its own right: maximizing an average predicted molecular property might simply reward repeatedly outputting one high-scoring molecule."
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An author's argument, with no experiment in the paper.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "method",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-attainable-threshold-definition",
+          "value": "The author defines the attainable threshold as a maximum quality threshold whose total event probability is at least a chosen inverse-polynomial repetition-scale, and states that this is not the maximum over individual strings each appearing with that probability, since every good string may have exponentially small probability.",
+          "anchor": "Section 2.2, p.6",
+          "quotes": [
+            "This is a maximum quality threshold whose total event probability is at least γ, not the maximum over individual strings each appearing with probability γ: every good string may have exponentially small probability."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "definition",
+          "certainty_reason": "The paper defines the quantity it uses for optimization benchmarks.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-three-senses-relation",
+          "value": "The author distinguishes three senses in which a classical algorithm can stand in for a quantum one (spoofing, dequantization, simulation), states that simulation implies the other two up to the simulation error, and that spoofing and dequantization are incomparable in general.",
+          "anchor": "Section 2.3, p.6; Table 1, p.6",
+          "quotes": [
+            "A classical algorithm can stand in for a quantum one in three senses, summarized in Table 1.",
+            "Simulation implies the other two, up to the simulation error.",
+            "Spoofing and dequantization are incomparable in general"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "definition",
+          "certainty_reason": "The paper defines and relates its own notions of classical reproduction.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-spoofing-definition",
+          "value": "The author defines spoofing: a classical algorithm spoofs a set of benchmarks of a quantum model if it matches or exceeds, up to a small tolerance, the model's value on each of them, with nothing implied about other properties.",
+          "anchor": "Section 2.3, p.6",
+          "quotes": [
+            "We say that a classical algorithm spoofs a set of benchmarks of a quantum model if it matches or exceeds, up to a small tolerance, the model’s value on each of them; nothing is implied about other properties."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "definition",
+          "certainty_reason": "The paper defines the term.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-spoofing-not-reproduction",
+          "value": "The author states that agreement on the specified benchmarks generally does not guarantee agreement on other properties, let alone closeness of the output distributions in total variation.",
+          "anchor": "Section 2.3, p.6; p.7",
+          "quotes": [
+            "However, agreement on the specified benchmarks generally does not guarantee agreement on other properties, let alone closeness of the output",
+            "distributions in total variation."
+          ],
+          "kind": "claimed",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A general statement made without proof in the passage.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-dequantization-definition",
+          "value": "The author uses dequantization in the task-level sense: a quantum algorithm for a task with a specified quality criterion is dequantized if a classical algorithm with the same inputs reaches comparable quality at polynomially related cost, with no requirement that its outputs resemble those of the quantum algorithm.",
+          "anchor": "Section 2.3, p.7",
+          "quotes": [
+            "a quantum algorithm for a task with a specified quality criterion is dequantized if a classical algorithm with the same inputs reaches comparable quality at polynomially related cost, with no requirement that its outputs resemble those of the quantum algorithm."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "definition",
+          "certainty_reason": "The paper defines the term it uses.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-simulation-criterion-choice",
+          "value": "The author studies, for generative models, simulation of the trained model as a deliberately stronger reproduction criterion, in which an efficient classical sampler reproduces the fixed trained quantum output law to small total-variation distance.",
+          "anchor": "Section 2.3, p.7",
+          "quotes": [
+            "For generative models we study a deliberately stronger reproduction criterion instead: simulation of the trained model",
+            "in which an efficient classical sampler reproduces the fixed trained quantum output law q to small total-variation (TV) distance,"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "setup",
+          "certainty_reason": "The paper states its own setup for generative models.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-tv-preserves-bounded-tests",
+          "value": "The author states that TV closeness preserves the expectation of every bounded output-based test, including properties that may be tested at a later stage: if the TV distance is at most epsilon, any score in [0, 1] has expectation that differs by at most epsilon.",
+          "anchor": "Section 2.3, p.7; Appendix A.7, p.30",
+          "quotes": [
+            "including properties that we may decide to test at a later stage.",
+            "If dTV(p, q) ≤ ϵ, any score g ∈ [0, 1] satisfies |Epg − Eqg| ≤ ϵ."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "A standard consequence of the TV definition, stated with its condition in Appendix A.7.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "method",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-tv-sufficient-not-necessary",
+          "value": "The author states that TV closeness is sufficient, not necessary, for equal application value, and that the paper does not assume a quantum architecture has a beneficial inductive bias.",
+          "anchor": "Section 2.3, p.7",
+          "quotes": [
+            "We do not assume that a quantum architecture has a beneficial inductive bias; that must be argued separately for each setting.",
+            "TV closeness is sufficient, not necessary, for equal application value."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "scope",
+          "certainty_reason": "The paper states the scope of its criterion.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-k-sample-tv-linear",
+          "value": "The author states that for a downstream procedure using k independent output samples the TV distance between the product laws is at most k times epsilon, and that classical postprocessing cannot increase this distance.",
+          "anchor": "Appendix A.7, p.30",
+          "quotes": [
+            "For a downstream procedure using k independent output samples, dTV(p⊗k, q⊗k) ≤ kϵ, and classical postprocessing cannot increase this distance."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "A standard fact stated with its condition in the appendix.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "method",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-dominating-sampler-definition",
+          "value": "The author defines a (kappa, epsilon)-dominating sampler: an efficiently classically samplable distribution r of q such that, for a polynomially bounded kappa independent of the instance and event and epsilon at least zero, q of E is at most kappa of n times r of E plus epsilon for every event E.",
+          "anchor": "Section 2.3, p.8",
+          "quotes": [
+            "Call an efficiently classically samplable distribution rx a (κ, ε)-dominating sampler of qx if, for a polynomially bounded κ(n) ≥ 1 independent of the instance and event, and ε ≥ 0,",
+            "qx(E) ≤ κ(n)rx(E) + ε for every event E ⊆ {0, 1}n."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "definition",
+          "certainty_reason": "The paper defines the criterion in Eq. (3).",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-dominating-sampler-kappa-one",
+          "value": "The author states that the case of multiplier equal to one is exactly TV distance at most epsilon, and that for epsilon equal to zero the criterion reduces to pointwise domination.",
+          "anchor": "Section 2.3, p.8",
+          "quotes": [
+            "The case κ = 1 is exactly TV distance at most ε (apply the inequality also to complements).",
+            "For ε = 0 this reduces to pointwise domination qx(z) ≤ κ(n)rx(z), by applying the inequality to singletons and summing."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "A short derivation from the definition stated in the same passage.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "method",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-dominating-sampler-success-preserved",
+          "value": "The author states that for any objective and threshold, if the quantum optimizer reaches the good-solution set with probability at least gamma greater than epsilon, the dominating classical sampler reaches it with probability at least (γ − ε)/κ(n), so that polynomial-time findability is preserved when gamma is inverse-polynomial and epsilon is at most gamma over two.",
+          "anchor": "Section 2.3, p.8",
+          "quotes": [
+            "if the quantum optimizer reaches the good-solution set Sx,t = {z : fx(z) ≥ t} with probability at least γ > ε, then the classical sampler reaches it with probability at least (γ − ε)/κ(n).",
+            "If γ ≥ 1/poly(n) and ε ≤ γ/2, this preserves polynomial-time findability, with at most a factor 2κ(n) in the repetition scale, provided sampling rx is efficient."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Stated with its conditions (gamma greater than epsilon, efficient sampling of r) in Section 2.3.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-dominating-sampler-limits",
+          "value": "The author states that the dominating-sampler criterion is not a guarantee of practical competitiveness or of eliminating polynomial speedups, and that it does not preserve mean scores or diversity, so it is insufficient for the distributional reproduction asked of generative models.",
+          "anchor": "Section 2.3, p.8",
+          "quotes": [
+            "This is not a guarantee of practical competitiveness or of eliminating polynomial speedups.",
+            "It does not preserve mean scores or diversity, so it is insufficient for the distributional reproduction we ask of generative models"
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states the limits of its own criterion.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-inputs-to-classical-algorithm",
+          "value": "The author states that for the generative learning case the classical sampler is not given the original training set, and may use the model's circuit description and trained classical parameters, since using these does not require a quantum computer.",
+          "anchor": "Section 2.4, p.8",
+          "quotes": [
+            "we consider classical reproduction of a fixed trained model, without giving the classical sampler the original training set.",
+            "The classical competitor may use the model’s circuit description and trained classical parameters; using these does not require a quantum computer."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "setup",
+          "certainty_reason": "The paper states its own setup for the classical competitor.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-training-loss-squared-mmd",
+          "value": "The author states that the training loss, the weighted mean squared mismatch between the parity moments of the model and those of a dataset, is the squared MMD for the stationary kernel whose Fourier spectrum is the mask distribution, and that it is computed directly from parity moments by sampling masks.",
+          "anchor": "Section 3.1, p.10",
+          "quotes": [
+            "This is the squared MMD for the stationary kernel whose Fourier spectrum is Λ; for the Gaussian kernel, Λ is a product distribution [24, 2, 9].",
+            "It is computed directly from parity moments, by sampling masks s ∼ Λ"
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to earlier work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-iqp-parity-moments-estimable",
+          "value": "The author states that for the IQP quantum circuit Born machines of the cited earlier works, certain parity expectations of the model are efficiently estimable classically.",
+          "anchor": "Section 3.1, p.9",
+          "quotes": [
+            "certain parity expectations of the model are efficiently estimable classically."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to earlier work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-loss-need-not-control-benchmark",
+          "value": "The author states that a well-optimized loss need not establish performance on independent scores or coverage, and that the loss need not control the benchmark.",
+          "anchor": "Section 3.1, p.9",
+          "quotes": [
+            "A well-optimized loss need not establish performance on independent scores or coverage",
+            "The loss need not control the benchmark."
+          ],
+          "kind": "claimed",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An author's statement, supported in the paper by a cited comparison and a norm argument in Appendix A.1.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-prop1-fourier-benchmarks",
+          "value": "The paper states Proposition 1: if every parity moment can be classically estimated to additive accuracy in polynomial time, and a quality function has an explicitly given Fourier approximation with polynomially bounded support and coefficient sum, then the expected score can be classically estimated to additive accuracy epsilon plus eta in polynomial time.",
+          "anchor": "Proposition 1, Section 3.1, p.10",
+          "quotes": [
+            "Proposition 1 (Accessible Fourier benchmarks). Suppose every qθ(s) can be classically estimated to additive accuracy δ in time poly(n, 1/δ).",
+            "then Eqθ g can be classically estimated to additive accuracy ε + η in time polynomial in n, 1/η and the stated bounds."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved in Appendix A.1 (p.23); the paper notes it is a direct consequence of earlier estimators.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-prop1-not-new-simulation",
+          "value": "The author states that the accessible-Fourier-benchmarks proposition is a direct consequence of earlier estimators and not a new IQP simulation theorem.",
+          "anchor": "Section 3.1, p.10",
+          "quotes": [
+            "This is a direct consequence of earlier estimators, not a new IQP simulation theorem; see Appendix A.1."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "scope",
+          "certainty_reason": "The paper states the scope of its own result.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-goldreich-levin-weaker-accuracy",
+          "value": "The author states that the Goldreich-Levin algorithm extracts large Fourier coefficients from black-box functions, but that the approximation is accurate on average over uniformly random inputs, which is weaker than the accuracy at every input assumed in Proposition 1.",
+          "anchor": "Section 3.1, p.10",
+          "quotes": [
+            "the approximation they give is accurate on average over uniformly random inputs, which is weaker than the accuracy at every input assumed in Proposition 1."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states the limit on a route it suggests.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "method",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-prop2-decision-tree",
+          "value": "The paper states Proposition 2: for a score computed by a binary decision tree with ell leaves, each with value in [-1, 1], and given an efficient bounded unbiased classical estimator for each requested parity moment, the expected score can be estimated to additive error eta with failure probability at most delta using a number of parity-estimator calls polynomial in the leaf count and inverse error, regardless of the tree depth.",
+          "anchor": "Proposition 2, Section 3.1, p.10",
+          "quotes": [
+            "Proposition 2 (Decision-tree benchmarks). Let g : {−1, 1}n → [−1, 1] be the score computed by a binary decision tree with ℓ leaves, each with value in [−1, 1].",
+            "Suppose each requested parity moment of qθ admits an efficient bounded unbiased classical estimator.",
+            "regardless of the tree depth."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved in Appendix A.1 (p.23); statement and conditions quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-poly-leaf-tree-benchmarkable-any-depth",
+          "value": "The author states that a polynomial-leaf decision tree is benchmarkable even at depth n, although the explicit Fourier expansion may contain exponentially many terms.",
+          "anchor": "Appendix A.1, p.23",
+          "quotes": [
+            "In particular, a polynomial-leaf tree is benchmarkable even at depth n; the explicit Fourier expansion may contain exponentially many terms."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "A consequence of the proof of Proposition 2 given in Appendix A.1.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-lemma1-polynomial-network",
+          "value": "The paper states Lemma 1: a feed-forward network of polynomial description size with polynomial activations of degree at most d in L nonlinear layers and a linear readout computing a score in [-1, 1] has Fourier degree at most min(n, d^L) (d to the power L; the text layer drops the superscript and prints \"dL\"), and for fixed L and d its Fourier coefficients, and hence the expected score given efficiently estimable parity moments, are classically accessible in polynomial time.",
+          "anchor": "Lemma 1, Section 3.1, p.11",
+          "quotes": [
+            "Lemma 1 (Polynomial-activation neural-network benchmarks). Suppose a polynomial-description-",
+            "Then g has Fourier degree at most D = min(n, dL)",
+            "For fixed L, d, these coefficients, and"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved in Appendix A.1 (p.23 to p.24); statement and conditions quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-lemma1-not-practical",
+          "value": "The author states that the polynomial-activation lemma gives a formal polynomial-time upper bound, not a guarantee of practical efficiency, and that four layers of quartic activations permit D = 256, potentially prohibitive for realistic input sizes.",
+          "anchor": "Section 3.1, p.11",
+          "quotes": [
+            "The lemma gives a formal polynomial-time upper bound, not a guarantee of practical efficiency.",
+            "four layers of quartic activations permit D = 256, potentially prohibitive for realistic input sizes."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "scope",
+          "certainty_reason": "The paper states the scope of its own lemma.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-tree-score-spoofable",
+          "value": "The author states that for a single decision-tree-type score on unrestricted bitstrings, one can optimize the benchmark itself and hence obtain a spoofer by choosing a highest-valued feasible leaf and repeatedly outputting a compatible bitstring.",
+          "anchor": "Section 3.1, p.11",
+          "quotes": [
+            "For a single such decision-tree-type score on unrestricted bitstrings, one can optimize the benchmark itself (and hence obtain a spoofer): choose a highest-valued feasible leaf and repeatedly output a compatible bitstring."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "A short constructive argument given in the passage.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-spoofer-not-simulation",
+          "value": "The author states that such a benchmark-maximizing sampler maximizes the expected score over all distributions but generally does not reproduce the trained generator's distribution in TV, nor its other possibly desirable properties.",
+          "anchor": "Section 3.1, p.11",
+          "quotes": [
+            "This maximizes Eqg over all distributions, but generally does not reproduce the trained generator’s distribution in TV, nor its other possibly desirable properties."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An author's statement made without proof in the passage.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-quadratic-network-maxcut-nphard",
+          "value": "The author states that, unlike for decision trees, even maximizing a single score from the network class of Lemma 1 can be NP-hard, because a one-hidden-layer network with quadratic activations can encode MaxCut, and that this concerns benchmark optimality, not whether a classical algorithm can beat a particular quantum generator on that score.",
+          "anchor": "Section 3.1, p.11; Appendix A.1, p.24",
+          "quotes": [
+            "even maximizing a single score from the network class of Lemma 1 can be NP-hard:",
+            "so maximizing such a network score is NP-hard, despite its low-degree Fourier representation.",
+            "This says nothing about the difficulty of merely matching the expected score of a given trained generator."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "A reduction from MaxCut given in Appendix A.1.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-prop3-collision-benchmark",
+          "value": "The paper states Proposition 3: if arbitrary parity moments of q admit uniform polynomial-time classical additive estimates, then the collision probability C(q) can be estimated to inverse-polynomial additive accuracy in classical polynomial time.",
+          "anchor": "Proposition 3, Section 3.1, p.11",
+          "quotes": [
+            "Proposition 3 (Collision and quality-weighted diversity benchmarks).",
+            "Suppose arbitrary parity",
+            "moments of q admit uniform polynomial-time classical additive estimates. Then C(q) can",
+            "be estimated to inverse-polynomial additive accuracy in classical polynomial time."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved in Appendix A.1 (p.24) from Fourier orthogonality; statement and conditions quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-prop3-quality-weighted-collision",
+          "value": "The paper states, as the second part of Proposition 3, that for a score with an explicitly computable polynomially bounded Fourier expansion and mean at least inverse-polynomial, the quality-weighted collision probability can likewise be estimated to inverse-polynomial additive accuracy in classical polynomial time.",
+          "anchor": "Proposition 3, Section 3.1, p.11; p.12",
+          "quotes": [
+            "Proposition 3 (Collision and quality-weighted diversity benchmarks).",
+            "Fourier expansion, or the controlled signed Fourier-term estimator of Proposition 2, and µ =",
+            "can likewise be estimated to inverse-polynomial additive accuracy in classical polynomial time."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved in Appendix A.1 (p.24); statement quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-collision-estimate-limits",
+          "value": "The author states that inverse-polynomial additive estimates of the collision probability can detect substantial concentration, but do not certify exponentially large effective support or meaningful chemical coverage.",
+          "anchor": "Section 3.1, p.11",
+          "quotes": [
+            "they do not certify",
+            "exponentially large effective support or meaningful chemical coverage."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states a limit on its own benchmark.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-collision-not-coverage",
+          "value": "The author states that collisions and their quality-weighted version assess repeated outputs and concentration of high-scoring proposals, and do not establish coverage of chemically distinct scaffolds or modes.",
+          "anchor": "Section 3.1, p.12",
+          "quotes": [
+            "they do not establish coverage of chemically distinct scaffolds or modes."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states a limit on its own benchmark.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-generalization-metrics-not-accessible",
+          "value": "The author states that none of the elementary extensions makes arbitrary sample-based generalization or coverage metrics classically accessible.",
+          "anchor": "Section 3.1, p.12",
+          "quotes": [
+            "None of this makes arbitrary sample-based generalization or coverage metrics classically accessible."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states a limit on its own constructions.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-bgm-shallow-2d-estimator",
+          "value": "The author states that Theorem 5 of Bravyi, Gosset and Movassagh estimates, for a depth-d nearest-neighbor circuit on a two-dimensional lattice, the expectation of a tensor product of Hermitian single-qubit factors to additive error with success probability at least 2/3, so that every parity moment is available at fixed depth.",
+          "anchor": "Section 3.2, p.12",
+          "quotes": [
+            "For example, for a depth-d nearest-neighbor circuit on a two-dimensional lattice, Theorem 5 of Bravyi, Gosset and Movassagh [7] estimates to additive error δ, with success probability at least 2/3,",
+            "Taking the factors to be I or Z supplies every parity moment to additive accuracy"
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to earlier work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-shallow-2d-exact-sampling-hard",
+          "value": "The author states that worst-case exact sampling is nevertheless hard for some shallow two-dimensional circuits under standard polynomial-hierarchy assumptions, and that this is not a constant-TV sampling-hardness result.",
+          "anchor": "Section 3.2, p.12",
+          "quotes": [
+            "Worst-case exact sampling is nevertheless hard for some such shallow two-dimensional circuits under standard polynomial-hierarchy assumptions [32, 33].",
+            "This is not a constant-TV sampling-hardness result"
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to earlier work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-gsim-lie-algebra-source",
+          "value": "The author states that the g-sim framework of Goh et al. computes expectations and gradients when the relevant observables evolve within an efficiently represented, polynomial-dimensional invariant operator space and the required initial-state expectations are accessible.",
+          "anchor": "Section 3.2, p.12",
+          "quotes": [
+            "computes expectations and gradients when the relevant observables evolve within an efficiently represented, polynomial-dimensional invariant operator space and the required initialstate expectations are accessible."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to earlier work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-estimation-not-generic-sampler",
+          "value": "The author states that efficient estimation of selected observables is not a generic output sampler, and that whether sampling remains hard for any particular benchmarkable family is a separate question.",
+          "anchor": "Section 3.2, p.12; p.13",
+          "quotes": [
+            "efficient estimation of selected observables is not a generic output sampler; whether sampling remains hard for any particular benchmarkable family is a separate question."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "scope",
+          "certainty_reason": "The paper states the scope of its observation.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-parity-weight-sorting",
+          "value": "The author states that the collision benchmarks of Proposition 3 use uniformly random masks, of typical weight n/2, so the estimator relies on parities of arbitrary weight.",
+          "anchor": "Section 3.2, p.13",
+          "quotes": [
+            "The collision benchmarks of Proposition 3 instead use uniformly random masks, of typical weight n/2, so the estimator given here relies on parities of arbitrary weight."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An author's remark on the estimator used in the proposition.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-open-benchmark-estimators",
+          "value": "The author states that which application-relevant performance measures have tractable classical estimators at useful finite sizes is a substantial open question.",
+          "anchor": "Section 3.2, p.13",
+          "quotes": [
+            "Which application-relevant performance measures have tractable classical estimators, at useful finite sizes, is a substantial open question."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states an open problem.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-training-not-hardness",
+          "value": "The author states that efficient training and benchmarking do not establish that a particular trained output distribution is classically hard to sample.",
+          "anchor": "Section 3.2, p.13",
+          "quotes": [
+            "Separately, efficient training and benchmarking do not establish that a particular trained output distribution is classically hard to sample [34, 35]."
+          ],
+          "kind": "cited",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A statement the paper attributes to cited work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-dqi-expected-score-exact",
+          "value": "The author states that, under the ideal decoding promise for the structured OPI family considered, the actual expected score of DQI has an exact finite-size expression computable from public parameters, without sampling DQI.",
+          "anchor": "Section 3.3, p.13",
+          "quotes": [
+            "Under the ideal decoding promise for the structured OPI family under consideration, the actual expected score bA(x) has an exact finite-size expression computable from public parameters, without sampling DQI"
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to earlier work on DQI.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-mean-lower-bound-threshold",
+          "value": "The author states that for a score bounded between zero and one with mean mu, the probability of a score of at least t is bounded below, for every threshold t less than mu, so that if the bound is inverse-polynomial then polynomially many shots find such a solution with high probability.",
+          "anchor": "Section 3.3, p.13",
+          "quotes": [
+            "boundedness 0 ≤ fx ≤ 1 gives",
+            "For every threshold t < µ, this is a finite-size lower bound on the fraction of runs attaining score at least t: if the right-hand side is inverse-polynomial, polynomially many shots suffice to find such a solution with high probability."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "An elementary bound for a bounded score; the condition is quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-mean-does-not-determine-attainable-threshold",
+          "value": "The author states that the accessible mean certifies thresholds below the mean but does not determine the attainable threshold, since a small mean can conceal excellent solutions appearing with inverse-polynomial probability.",
+          "anchor": "Section 3.3, p.13",
+          "quotes": [
+            "The accessible mean certifies thresholds below µ, but does not determine TA,γ: a small mean can conceal excellent solutions appearing with inverse-polynomial probability."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states a limit of the mean-based certificate.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-dqi-opi-mean-vs-prange",
+          "value": "The author states that in a balanced structured OPI regime the predicted asymptotic DQI mean is about 0.933, compared with 0.75 for a particular Prange-type classical comparator.",
+          "anchor": "Section 3.3, p.13",
+          "quotes": [
+            "In a balanced structured OPI regime, the predicted asymptotic mean is about 0.933, compared with 0.75 for a particular Prange-type classical comparator [1]."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to the DQI paper.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-folded-opi-oracle-bound",
+          "value": "The author states that a separate folded-OPI oracle lower bound excludes certain classical threshold achievements under membership-query access, and that this result is restricted to that oracle model.",
+          "anchor": "Section 3.3, p.13; p.14",
+          "quotes": [
+            "A separate folded-OPI oracle lower bound excludes certain classical threshold achievements under membership-query access [36];",
+            "this result is, however, restricted to that oracle model."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to earlier work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-benchmarkability-and-advantage-coexist",
+          "value": "The author states that, in the folded-OPI oracle model, classical benchmarkability and a provable advantage coexist, as the expected DQI score is determined by public parameters and certifies a non-negligible probability of exceeding a quality that no classical algorithm reaches with polynomially many queries except with negligible probability.",
+          "anchor": "Section 3.3, p.14",
+          "quotes": [
+            "it certifies a non-negligible probability of exceeding a quality which, on randomly drawn instances, no classical algorithm reaches with polynomially many queries, except with negligible probability.",
+            "Classical benchmarkability and a provable advantage thus coexist there."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "The author's argument combining a cited bound with the mean-based bound.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-explicit-acceptance-sets-open",
+          "value": "The author states that this is a single example and a query separation, and that whether an advantage remains when the acceptance sets are given explicitly, so that classical algorithms may exploit their structure, is open.",
+          "anchor": "Section 3.3, p.14",
+          "quotes": [
+            "This is a single example and a query separation: whether an advantage remains when the acceptance sets are given explicitly, so that classical algorithms may exploit their structure, is open."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states a limit and an open problem.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-no-wallclock-advantage",
+          "value": "The author states that neither comparison establishes a general wall-clock advantage, and that it remains possible that the practically attainable best-of-polynomially-many DQI score is better than its mean-based lower bounds indicate.",
+          "anchor": "Section 3.3, p.14",
+          "quotes": [
+            "Neither comparison establishes a general wall-clock advantage.",
+            "It remains possible that the practically attainable best-of-polynomially-many DQI score is better than its mean-based lower bounds indicate."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states the limit of its comparisons.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-qaoa-attainable-threshold-concentration",
+          "value": "The author states that at fixed QAOA depth and bounded degree the attainable threshold at inverse-polynomial success probability is determined by the mean up to order sqrt(log n)/|E|, using the one-sided dependency-graph inequality, and that these calculations concern the ideal circuit, not full-device noise.",
+          "anchor": "Section 3.3, p.14; Appendix A.6, p.30",
+          "quotes": [
+            "Thus polynomially many runs can only give an improvement of order O( log n/|E|) above the mean with nonnegligible probability.",
+            "The one-sided dependency-graph inequality [65] gives Pr[F − µ ≥ a] ≤ exp[−2|E|a2/(∆ + 1)] and the same bound for the lower tail.",
+            "These calculations concern the ideal circuit, not full-device noise."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Derived from a cited concentration inequality with its conditions in Appendix A.6; the ideal-circuit limit is quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": "The text layer dropped the square root sign, so the order is read as the square root of log n over the number of edges."
+        },
+        {
+          "id_suggestion": "dunjko26-prop4-qaoa-moments",
+          "value": "The paper states Proposition 4: for fixed depth, bounded interaction degree and any fixed integer j at least one, the j-th moment of the QAOA cut fraction is classically computable in time polynomial in n and the number of precision bits b, to additive error 2^−b (the text layer prints \"2−b\"), from the ideal QAOA circuit, assuming gate entries are computable to b bits in polynomial time.",
+          "anchor": "Proposition 4, Section 3.3, p.14",
+          "quotes": [
+            "Proposition 4 (Fixed-order QAOA score benchmarks). For fixed depth p, bounded interaction",
+            "degree and any fixed integer j ≥ 1, the moment EF j is classically computable in time polynomial in n and the requested number of precision bits b, to additive error 2−b, from the ideal QAOA circuit (assuming gate entries are"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved in Appendix A.6 (p.29); statement and conditions quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-fourth-moment-certifies-above-mean",
+          "value": "The author states that the fourth-moment inequalities follow from Hölder and Cauchy-Schwarz, and that when the computed kurtosis K is moderate they certify a non-negligible probability of scores strictly above the mean, something a mean-only lower bound cannot do.",
+          "anchor": "Section 3.3, p.14",
+          "quotes": [
+            "The fourth-moment inequalities follow from Hölder and Cauchy–Schwarz",
+            "when the computed kurtosis K is moderate, they certify a non-negligible probability of scores strictly above the mean, something a mean-only lower bound cannot do."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Derived in Appendix A.6; the condition (moderate kurtosis) is quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-moments-do-not-construct-solutions",
+          "value": "The author states that the computed moments characterize the quantum output scores without, by themselves, constructing solutions of that quality or comparing against a given classical optimizer.",
+          "anchor": "Section 3.3, p.14",
+          "quotes": [
+            "They characterize the quantum output scores without, by themselves, constructing solutions of",
+            "that quality or comparing against a given classical optimizer."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states a limit of its own certificates.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-depth-one-qaoa-mean-only-bound",
+          "value": "The author reports that for depth-one QAOA on triangle-free regular MaxCut graphs at suitable fixed angles the mean cut fraction is about 0.69245, and that the mean-only inequality gives Pr[F ≥ 0.68] ≥ 0.0389 at every allowed size, a number that can be loose and is not derived from Proposition 4.",
+          "anchor": "Section 3.3, p.15",
+          "quotes": [
+            "≃ 0.69245 [38, 39].",
+            "The simpler mean-only inequality (7) gives Pr[F ≥ 0.68] ≥ 0.0389 at every allowed size; it can be loose, and this number is not derived from Proposition 4."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A worked illustration; the mean value is taken from cited work.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-hastings-local-beats-qaoa-p1",
+          "value": "The author states that for this graph family a one-step classical local algorithm is known to achieve a higher expected cut fraction than depth-one QAOA, which is a comparison of different optimization algorithms and not a consequence of the classical accessibility of QAOA moments.",
+          "anchor": "Section 3.3, p.15",
+          "quotes": [
+            "For this particular graph family, a one-step classical local algorithm is known to achieve a higher expected cut fraction than depth-one QAOA [40].",
+            "This is a comparison of different optimization algorithms, not a consequence of the classical accessibility of QAOA moments."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to earlier work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-basso-qaoa-high-depth-evaluation",
+          "value": "The author states that Basso et al. give an iterative classical evaluation of QAOA performance at higher depth for large-girth regular MaxCut and related models, and explicitly separate predicting the quality from using a quantum computer to produce a string with that quality.",
+          "anchor": "Section 3.3, p.15",
+          "quotes": [
+            "Basso et al. [41] give an iterative classical evaluation of QAOA performance at higher depth for large-girth regular MaxCut and related models.",
+            "They explicitly separate predicting the quality from using a quantum computer to produce a string with that quality"
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to earlier work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-bqp-acceptance-estimate-bpp",
+          "value": "The author states that an efficient classical estimator of the acceptance probability of a bounded-error quantum decision algorithm, to additive error strictly below half its known completeness-soundness gap, would put the corresponding language in BPP.",
+          "anchor": "Section 4, p.15",
+          "quotes": [
+            "an efficient classical estimator of the acceptance probability of a bounded-error quantum decision algorithm, to additive error strictly below half its known completeness–soundness gap, would put the corresponding language in BPP."
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "Stated without proof in the passage.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-sec4-no-hardness-claim",
+          "value": "The author states that the statements about sampling in the fourth section concern what follows in general, and that the paper does not aim to establish sampling hardness for any particular trained generator.",
+          "anchor": "Section 4, p.15",
+          "quotes": [
+            "The statements about sampling concern what follows in general, and we do not aim to establish sampling hardness for any particular trained generator."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "scope",
+          "certainty_reason": "The paper states its own scope.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-additive-moments-not-determine-distribution",
+          "value": "The author states that even a list of all moments at inverse-polynomial additive accuracy does not determine the distribution information-theoretically, regardless of the postprocessing time, and that for any fixed inverse-polynomial tolerance polynomial-size supports already suffice for this obstruction.",
+          "anchor": "Section 4.1, p.16; Appendix A.2, p.25",
+          "quotes": [
+            "Thus even a list of all moments at inverse-polynomial additive accuracy does not determine the distribution information-theoretically, regardless of the postprocessing time.",
+            "For any fixed inverse- polynomial tolerance, polynomial-size supports already suffice for this obstruction."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved by a small-bias construction in Appendix A.2; the small-bias phenomenon is cited as standard.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "method",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-exponential-precision-suffices-tv",
+          "value": "The author states that exponentially accurate moments suffice, even by exponential-time reconstruction, to control total variation at constant accuracy, whereas inverse-polynomial additive estimates generally do not.",
+          "anchor": "Section 4.1, p.16",
+          "quotes": [
+            "Thus exponentially accurate moments suffice, even by exponential-time reconstruction, to control total variation at constant accuracy. Inverse-polynomial additive estimates generally do not."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Follows from Fourier inversion and Parseval, shown in Appendix A.2.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "method",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-weak-loss-not-useless",
+          "value": "The author states that these observations do not show that a generator trained with a weak loss is useless.",
+          "anchor": "Section 4.1, p.16",
+          "quotes": [
+            "These observations do not show that a generator trained with a weak loss is useless."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "scope",
+          "certainty_reason": "The paper states the scope of its observations.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-sq-limit-hidden-parity",
+          "value": "The author states that polynomially many adaptive bounded expectation queries with inverse-polynomial additive tolerance need not reveal the hidden string of the hidden-parity distribution, even with unlimited postprocessing, and that for distinct secrets the laws are at TV distance 1/2, so a common oracle transcript cannot determine a TV-close sampler for all of them.",
+          "anchor": "Section 4.2, p.17",
+          "quotes": [
+            "polynomially many adaptive bounded expectation queries with inversepolynomial additive tolerance need not reveal it, even with unlimited postprocessing.",
+            "for distinct secrets the laws qs are at TV distance 1/2, so a common oracle transcript compatible with many secrets cannot determine a TV-close sampler for all of them."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved by the standard statistical-query argument in Appendix A.3; setup quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-sq-limit-unrestricted-queries",
+          "value": "The author states that the statistical-query lower bound holds even for unrestricted bounded queries, so assuming that the query function is efficiently computable is not used in the information-theoretic lower bound.",
+          "anchor": "Appendix A.3, p.26",
+          "quotes": [
+            "it actually holds even for unrestricted bounded queries, so assuming that g is efficiently computable is not used in the information-theoretic lower bound."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Stated with the argument of Appendix A.3.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-sq-qualifications",
+          "value": "The author states two qualifications on the statistical-query limit: it applies to black-box expectation queries, since the hidden string is not given in the model description, and it concerns inverse-polynomial additive error.",
+          "anchor": "Section 4.2, p.17",
+          "quotes": [
+            "First, as mentioned, the bound applies to black-box expectation queries: the string s is not given in the model description.",
+            "Second, the result concerns inverse-polynomial additive error."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states the limits of its own result.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-exponential-precision-reveals-parity",
+          "value": "The author states that n suitably chosen bounded expectation queries at precision strictly below 2−(n+1) already reveal all bits of the hidden parity.",
+          "anchor": "Section 4.2, p.17; Appendix A.3, p.26",
+          "quotes": [
+            "n suitably chosen bounded expectation queries at sufficiently small precision, strictly below 2−(n+1), already reveal all bits of the hidden parity (Appendix A.3)."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Constructed explicitly in Appendix A.3.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-parity-queries-equality-test",
+          "value": "The author states that for the hidden-parity distribution even exact individual parity queries amount to an equality test for the hidden mask, so polynomially many queries need not find it among the 2n possibilities.",
+          "anchor": "Section 4.2, p.17",
+          "quotes": [
+            "Even exact individual parity queries therefore amount to an equality test for the hidden mask t: polynomially many queries need not find it among the 2n possibilities."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Follows from the Fourier support of the hidden-parity law stated in the same passage.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-point-probability-oracle-insufficient",
+          "value": "The author states that even exact probabilities of individual strings do not in general give an efficient black-box sampler, since for a point mass on an unknown marked string the probability oracle is just an equality test and sampling requires finding the mark.",
+          "anchor": "Section 4.3, p.17; Appendix A.3, p.26",
+          "quotes": [
+            "Even exact (hence multiplicatively accurate) probabilities of individual strings do not in general give an efficient black-box sampler;",
+            "a classical sampler requires Ω(2n) worst-case"
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "A simple oracle argument given in Section 4.3 and Appendix A.3.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-conditional-access-sampler",
+          "value": "The author states that if next-bit conditional probabilities can be estimated to additive O(ε/n) for every feasible prefix, then sequentially sampling the bits gives a classical distribution within O(ε) total variation of q.",
+          "anchor": "Section 4.3, p.17",
+          "quotes": [
+            "If we can estimate q(zi = 1 | z1 . . . zi−1 = u) to additive O(ε/n) for every feasible prefix u, then sequentially sampling the bits gives a classical distribution within O(ε) total variation of q [47]."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to earlier work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-conditionals-unlikely-prefix-precision",
+          "value": "The author states that conditional access is much stronger than unconditional inverse-polynomial additive marginal access, because conditioning on an exponentially unlikely prefix may demand exponentially greater absolute precision.",
+          "anchor": "Section 4.3, p.17",
+          "quotes": [
+            "This is much stronger than unconditional inverse-polynomial additive marginal access: conditioning on an exponentially unlikely prefix may demand exponentially greater absolute precision."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An author's explanation without a formal proof in the passage.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-postselected-iqp-pp",
+          "value": "The author states that postselected IQP computations capture PP, so an efficient uniform estimator for their arbitrary postselected acceptance probabilities to sufficiently small constant additive error would have implausibly strong complexity consequences, and that this concerns exponentially unlikely conditioning events, not ordinary marginals of a particular trained model.",
+          "anchor": "Section 4.3, p.17; p.18",
+          "quotes": [
+            "There are reasons not to expect such conditional estimates cheaply in general: postselected IQP",
+            "computations capture PP [19], so an efficient uniform estimator for their arbitrary postselected acceptance probabilities to sufficiently small constant additive error would have implausibly strong complexity consequences.",
+            "This concerns potentially exponentially unlikely conditioning events, not ordinary marginals of a particular trained model."
+          ],
+          "kind": "cited",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to earlier work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-conditional-access-simulable-models",
+          "value": "The author states that conditional access is available for some classically simulable models, for example product distributions, Clifford circuits, nearest-neighbour matchgate circuits and circuits with efficient matrix-product descriptions.",
+          "anchor": "Section 4.3, p.18",
+          "quotes": [
+            "For some classically simulable models conditional access is available, for example for product distributions, Clifford circuits [48], nearest-neighbour matchgate circuits [49] and circuits with efficient matrixproduct descriptions [50]."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A set of results the paper attributes to earlier work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-conditionals-not-necessary",
+          "value": "The author states that conditional access is not necessary for sampling, since already for many easy-to-sample classical models, such as a feed-forward network applied to random noise, computing these quantities is not tractable.",
+          "anchor": "Section 4.3, p.18",
+          "quotes": [
+            "We note that the condition is also not necessary: already for many classical models that are easy to sample, such as a feed-forward network applied to random noise, computing these quantities is not tractable."
+          ],
+          "kind": "claimed",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An author's statement without proof in the passage.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "ml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-prop5-known-fourier-support",
+          "value": "The paper states Proposition 5: if a distribution on n-bit strings has classically estimable parity moments to arbitrary inverse-polynomial additive accuracy, and a polynomial-size set containing every nonzero Fourier coefficient is explicitly given, then a classical algorithm can produce samples within any prescribed inverse-polynomial total variation error in polynomial time.",
+          "anchor": "Proposition 5, Section 4.3, p.18",
+          "quotes": [
+            "Proposition 5 (Known Fourier support gives a sampler). Suppose a distribution qθ on {0, 1}n has classically estimable parity moments to arbitrary inverse-polynomial additive accuracy,",
+            "and we are explicitly given a set S ⊆ Fn2 of polynomial size containing every nonzero Fourier coefficient of qθ.",
+            "Then a classical algorithm can produce samples within any prescribed inverse-polynomial total variation error in polynomial time."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved by rejection sampling in Section 4.3 and Appendix A.4 (p.26); statement and conditions quoted. The author notes the proposition was produced by AI and states it is correct.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-prop5-support-not-found",
+          "value": "The author states that the known-Fourier-support proposition does not claim that finding the Fourier support from a generic quantum circuit is easy, and that a sparse Fourier support cannot in general be found from parity queries (the hidden-parity example), so it is assumed to be given.",
+          "anchor": "Section 4.3, p.18",
+          "quotes": [
+            "The proposition does not claim that finding S from a generic quantum circuit is easy.",
+            "a sparse Fourier support cannot in general be found from parity queries (the hidden-parity example of Sec. 4.2) and is therefore assumed to be given."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states the limit of its own proposition.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-prop5-uniform-dominating",
+          "value": "The author states that the bound on point probabilities implied by the Fourier-support hypothesis already makes uniform sampling an |S|-dominating sampler, even without knowing the indices in S.",
+          "anchor": "Section 4.3, p.18",
+          "quotes": [
+            "The bound on point probabilities alone already makes uniform sampling an |S|-dominating sampler in the sense of Sec. 2.3, even without knowing the indices in S."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Follows from the point-probability bound stated in the same passage.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-poly-box-eps-simulation-gap",
+          "value": "The author states that Pashayan, Bartlett and Gross show epsilon-simulation is strictly stronger than a poly-box: under plausible complexity assumptions IQP circuits cannot be epsilon-simulated although they admit a poly-box, whereas the two notions become equivalent when the output distribution is promised to be sparse.",
+          "anchor": "Section 4.3, p.18",
+          "quotes": [
+            "They show that ε-simulation is strictly stronger: under plausible complexity assumptions IQP circuits cannot be ε-simulated although they admit a poly-box, whereas the two notions become equivalent when the output distribution is promised to be sparse [51, 18]."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to earlier work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-clifford-iqp-construction",
+          "value": "The author states that a Clifford subfamily of IQP circuits can produce the uniform distribution over the hyperplane of strings orthogonal to a nonzero string t, for odd N for every nonzero t, using only commuting CZ and Z gates between Hadamard layers.",
+          "anchor": "Section 4.4, p.19; Appendix A.4, p.26",
+          "quotes": [
+            "A Clifford subfamily of IQP circuits can produce the uniform distribution over",
+            "For odd N , this can be done for every nonzero t, using only commuting CZ and Z gates between Hadamard layers; a construction is in Appendix A.4.",
+            "Thus the circuit gives the uniform law on Ht, for arbitrary nonzero t when N is odd."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Constructed and verified algebraically in Appendix A.4; the author notes the construction was found by AI.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-clifford-iqp-given-circuit-sampler",
+          "value": "The author states that if the Clifford IQP circuit is given, stabilizer simulation or Gaussian elimination reveals the support hyperplane and provides an exact classical sampler, whereas if t is hidden the distribution is the hidden-parity statistical-query example.",
+          "anchor": "Section 4.4, p.19",
+          "quotes": [
+            "If t = (s, 1) is hidden, the resulting distribution is the hidden-parity statistical-query example above.",
+            "If the circuit is given, however, stabilizer simulation or Gaussian elimination reveals the support hyperplane and provides an exact classical sampler [48]."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "A standard stabilizer-simulation argument stated with its condition (circuit given).",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-blackbox-limit-not-lower-bound",
+          "value": "The author states that a black-box limitation for expectation queries is not a lower bound for algorithms given the model description.",
+          "anchor": "Section 4.4, p.19",
+          "quotes": [
+            "a black-box limitation for expectation queries is not a lower bound for algorithms given the model description."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Illustrated by the Clifford IQP example in the same section.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-bms-iqp-hardness-evidence",
+          "value": "The author states that individual parity moments of IQP circuits are efficiently estimable to additive precision, while the approximate-sampling hardness results of Bremner, Montanaro and Shepherd exclude a uniform polynomial-time classical sampler for their IQP families at a sufficiently small constant TV error, assuming the average-case hardness conjecture and non-collapse of the polynomial hierarchy, which is evidence for a separation given circuit descriptions, not a hardness result for an individual trained generator.",
+          "anchor": "Section 4.4, p.19",
+          "quotes": [
+            "individual parity moments of IQP circuits are efficiently estimable to additive precision",
+            "exclude a uniform polynomial-time classical sampler for their IQP families at a sufficiently small constant TV error, assuming the corresponding average-case hardness conjecture and non-collapse of the polynomial hierarchy.",
+            "This is evidence for a separation even given circuit descriptions, not a hardness result for an individual trained generator."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to earlier work, conditional on conjectures.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-low-collision-small-moments",
+          "value": "The author states that for a distribution with collision probability of order 2−n almost all parity moments are exponentially small and additive inverse-polynomial estimates need not resolve them, though this does not preclude useful benchmarks built from specially selected moments.",
+          "anchor": "Section 4.4, p.19",
+          "quotes": [
+            "For a distribution with C(q) = O(2−n), Eq. (5) gives Es∼Unif(F2n)q(s)2 = O(2−n), so by Markov's inequality the fraction of masks with |q(s)| ≥ 2−n/4 is O(2−n/2).",
+            "Thus almost all parity moments are exponentially small and additive inverse-polynomial estimates need not resolve them. This does not preclude useful benchmarks built from specially selected moments."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Follows from the collision identity and Markov's inequality, argued in the passage; the condition on the collision probability is quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-noise-suppresses-fourier-modes",
+          "value": "The author states that in certain anticoncentrated IQP families output noise suppresses high Fourier modes enough to permit approximate classical sampling at constant total variation accuracy.",
+          "anchor": "Section 4.4, p.19",
+          "quotes": [
+            "In certain anticoncentrated IQP families, output noise suppresses high Fourier modes enough to permit approximate classical sampling at constant total variation accuracy [52]."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to earlier work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-dominating-vs-tv-example",
+          "value": "The author states that the strict multiplicative criterion and TV closeness at small positive error are incomparable in general: if q is uniform over even-parity strings and r is uniform over all strings, then r is a 2-dominating sampler although the TV distance is 1/2.",
+          "anchor": "Section 4.5, p.19",
+          "quotes": [
+            "The strict multiplicative criterion (κ > 1) and TV closeness at small positive error are incomparable in general.",
+            "if qx is uniform over even-parity strings and rx is uniform over all strings, then rx is a 2-dominating sampler although dTV(qx, rx) = 1/2."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "An explicit example with its parameters quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-uniform-dominating-collision-bound",
+          "value": "The author states that if c = 2nC(qx) is polynomially bounded then, by Cauchy-Schwarz, uniform sampling is a (κ, c/(4κ))-dominating sampler, so even uniformly random classical outputs suffice to find a good solution in polynomial time whenever the quantum algorithm does, provided a good solution can be recognized efficiently.",
+          "anchor": "Section 4.5, p.20",
+          "quotes": [
+            "Suppose c = 2nC(qx) is polynomially bounded",
+            "So in this case even uniformly random classical outputs suffice to find a good solution in polynomial time whenever the quantum algorithm does (provided, of course, that we can recognize a good solution efficiently).",
+            "Thus uniform sampling is a (κ, c/(4κ))-dominating sampler"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Derived in Section 4.5 by Cauchy-Schwarz; condition quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-uniform-dominating-caveats",
+          "value": "The author states that the uniform-sampler result does not require TV-close reproduction and does not by itself rule out a polynomial or practical quantum advantage, and that Proposition 3 does not in general let one certify the assumption because the collision probability can be exponentially small, below the resolution of the additive estimates.",
+          "anchor": "Section 4.5, p.20",
+          "quotes": [
+            "This does not require TV-close reproduction and does not by itself rule out a polynomial or practical quantum advantage.",
+            "One catch is that Proposition 3 does not in general let us certify the assumption: the collision probability in question can be exponentially small, below the resolution of our additive estimates."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states the limits of its own construction.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-partial-conditionals-dominating",
+          "value": "The author states that exact next-bit conditionals for the first n minus k bits, with k = O(log n), followed by a uniform suffix, construct a (2^k, 0)-dominating (2 to the power k; the text layer prints \"2k\") sampler even though it need not allow TV sampling.",
+          "anchor": "Section 4.5, p.20",
+          "quotes": [
+            "but only for the first m = n − k bits, where k = O(log n).",
+            "Thus exact partial conditional access constructs a (2k, 0)-dominating sampler, even though it need not allow TV sampling."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved in Section 4.5 and Appendix A.6 from Eq. (10); setup quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-partial-conditionals-tv-example",
+          "value": "The author states that if the last k bits are always zero, the constructed sampler has dTV(qx, rx) = 1 − 2−k, so a dominating sampler need not be TV-close.",
+          "anchor": "Section 4.5, p.20",
+          "quotes": [
+            "For example, if the last k bits are always zero, the constructed sampler has dTV(qx, rx) = 1 − 2−k."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "An explicit example with its parameters quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-partial-conditionals-additive-error",
+          "value": "The author states that additive conditional estimates to accuracy ε/m suffice for a (2^k, ε)-dominating (2 to the power k; the text layer prints \"2k\") sampler, because they produce a prefix distribution within ε TV of the true marginal and the uniform suffix then gives the bound.",
+          "anchor": "Section 4.5, p.20",
+          "quotes": [
+            "More importantly, additive conditional estimates to accuracy ε/m suffice for a (2k, ε)-dominating sampler: they produce a prefix distribution within ε TV of"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved in Appendix A.6 (p.28) by sequential coupling.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-partial-conditionals-not-claimed-dqi",
+          "value": "The author states that the partial-conditional construction is a modest saving in conditional access intended to illustrate the distinction rather than provide a new simulation algorithm, and that the paper does not claim that DQI or QAOA supplies these conditionals.",
+          "anchor": "Section 4.5, p.20",
+          "quotes": [
+            "This is a modest saving in conditional access",
+            "(only O(log n) bits), intended to illustrate the distinction rather than provide a new simulation",
+            "We do not claim that DQI or QAOA supplies these conditionals."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states the limit of its own construction.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-task-dependent-suffix-enumeration",
+          "value": "The author states that, for a specified efficiently evaluable objective, enumerating the possible suffixes after sampling the prefix preserves or improves all threshold-success probabilities for that objective, but unlike the uniform-suffix construction it does not preserve arbitrary events independently of the objective.",
+          "anchor": "Section 4.5, p.20",
+          "quotes": [
+            "This preserves or improves all threshold-success probabilities for that objective, but unlike the",
+            "uniform-suffix construction it does not preserve arbitrary events independently of the objective."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Stated with its conditions (exact prefix sampling, efficiently evaluable objective) in Section 4.5.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-no-efficient-dqi-optimizer",
+          "value": "The author states that the prefix-based construction does not give an efficient classical DQI optimizer unless the required prefix distribution can itself be sampled efficiently.",
+          "anchor": "Section 4.5, p.20",
+          "quotes": [
+            "This does not give an efficient classical DQI optimizer unless the required prefix",
+            "distribution can itself be sampled efficiently."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states the limit of its own construction.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-sec33-methods-lack-prefix-access",
+          "value": "The author states that the methods of Section 3.3 estimate global DQI and QAOA performance statistics and do not establish efficient access to the prefix conditionals required by the dominating-sampler construction, and that the paper does not attempt to characterize either form of reproduction for DQI or QAOA.",
+          "anchor": "Section 4.5, p.21",
+          "quotes": [
+            "The methods in Sec. 3.3 estimate global DQI and QAOA performance statistics; they do not establish efficient access to the prefix conditionals required by this construction.",
+            "We do not attempt to characterize either form of reproduction for DQI or QAOA."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states the limits of its own results.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-score-histogram-not-witness",
+          "value": "The author states that even a complete score histogram need not reveal which strings attain the scores, since ideal DQI histograms count outputs by quality.",
+          "anchor": "Section 4.5, p.21",
+          "quotes": [
+            "Even a complete score histogram need not reveal which strings attain the scores: ideal DQI histograms count outputs by quality"
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An author's statement supported by a cited oracle separation.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-qaoa-sampling-hardness-not-optimization",
+          "value": "The author states that sampling-hardness results for particular QAOA families concern the stronger task of reproducing output distributions, do not establish hardness of finding comparably good solutions, and some such constructions have trivially optimizable cost functions.",
+          "anchor": "Section 4.5, p.21",
+          "quotes": [
+            "sampling-hardness results for particular QAOA families [54, 55] concern the stronger task of reproducing output distributions; they do not establish hardness of finding comparably good solutions, and some such constructions have trivially optimizable cost functions."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An author's characterization of cited results.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-boundary-is-kind-of-information",
+          "value": "The author states that, for the strong notions of reproduction, the findings place the boundary in the kind of information accessed, not in the number or variety of benchmarks.",
+          "anchor": "Section 5, p.21",
+          "quotes": [
+            "our findings place the boundary in the kind of information accessed, not in the number or variety of benchmarks."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "The author's summary conclusion of the note.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-global-expectations-do-not-fix-distribution",
+          "value": "The author states that global expectation information at additive precision, even for arbitrary bounded tests chosen adaptively, does not fix the output distribution.",
+          "anchor": "Section 5, p.21",
+          "quotes": [
+            "Such information, even for arbitrary bounded tests chosen adaptively, does not fix the output distribution."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "The author's summary of Sections 4.1 and 4.2, which carry the conditions.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-finer-information-gives-sampler",
+          "value": "The author states that finer information crosses the boundary: conditional probabilities, or moments together with a known small Fourier support, give a classical sampler.",
+          "anchor": "Section 5, p.21",
+          "quotes": [
+            "What crosses the boundary is finer information: conditional probabilities, or moments together with a known small Fourier support, give a classical sampler"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "The author's summary of Section 4.3, which carries the conditions.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-optimization-log-bits-conditionals",
+          "value": "The author states that for optimization, conditionals for all but logarithmically many bits already preserve the ability to find good solutions.",
+          "anchor": "Section 5, p.21",
+          "quotes": [
+            "for optimization, conditionals for all but logarithmically many bits already preserve the ability to find good solutions."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "The author's summary of Section 4.5, which carries the conditions.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-no-general-incompatibility",
+          "value": "The author states that the paper knows of no general reason why useful classical benchmarking and quantum advantage should be incompatible, that in one oracle setting they provably coexist, and that under sampling-hardness assumptions for IQP circuits or boson sampling with the TV criterion they are compatible as well, though the quality and spoofability of the benchmarks call for further analysis.",
+          "anchor": "Section 5, p.21",
+          "quotes": [
+            "We therefore know of no general reason why useful classical benchmarking and quantum advantage should be incompatible.",
+            "In one oracle setting they provably coexist [36]",
+            "although there the quality of the benchmarks and their spoofability call for further analysis."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "The author's conclusion; the oracle result is cited and the IQP/boson-sampling compatibility is attributed to a companion paper.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-weaker-notions-differ",
+          "value": "The author states that for weaker notions of replacement, such as matching only the announced benchmarks, the picture can differ.",
+          "anchor": "Section 5, p.21",
+          "quotes": [
+            "For weaker notions, such as matching only the announced benchmarks, the picture can differ [6]."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A pointer to the companion paper, with no result in this paper.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-appendix-relative-moments",
+          "value": "The author states that a strong relative guarantee on every signed moment would give a different conclusion, but that such relative accuracy is demanding, including the requirement of exact zero estimates for zero-valued moments.",
+          "anchor": "Appendix A.2, p.25",
+          "quotes": [
+            "A strong relative guarantee on every signed moment would give a different conclusion",
+            "Such relative accuracy is demanding, including the requirement of exact zero estimates for zero-valued moments."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "The conditions of the relative-error bound are in a formula whose text layer is garbled, so the statement could not be quoted in full.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "method",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-appendix-all-bounded-tests-tv",
+          "value": "The author states that if answers to every bounded test in [0, 1] agreed within delta, the variational formula would instead imply TV distance at most delta, and that restricting to efficiently computed tests does not in general furnish the optimal TV discriminator.",
+          "anchor": "Appendix A.2, p.25",
+          "quotes": [
+            "If answers to every bounded test in [0, 1] agreed within δ, the variational formula would instead",
+            "Restricting to efficiently computed tests does not in general furnish the optimal TV discriminator"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "The variational formula for TV distance, stated with its condition.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "method",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-appendix-shallow-2d-parities-not-sampler",
+          "value": "The author states that efficient additive estimation of all individual parities does not by itself give an efficient exact sampler for shallow two-dimensional circuits under standard polynomial-hierarchy assumptions, and that some shallow random 2D circuit ensembles admit efficient approximate classical samplers.",
+          "anchor": "Appendix A.4, p.26",
+          "quotes": [
+            "Thus efficient additive estimation of all individual parities does not by itself give an efficient exact sampler under these assumptions.",
+            "indeed, some shallow random 2D circuit ensembles admit efficient approximate classical samplers [33]."
+          ],
+          "kind": "cited",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "Rests on cited hardness results and a cited simulation result.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-appendix-peaked-not-sparse-fourier",
+          "value": "The author states that a peaked distribution, with a large probability on a small number of output strings, can support different sampling and verification strategies and is not equivalent to sparse Fourier support.",
+          "anchor": "Appendix A.4, p.26",
+          "quotes": [
+            "Such probability-space concentration can support different sampling and verification strategies; it is not equivalent to sparse Fourier support [57, 58]."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A statement the paper attributes to cited work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-prop6-strong-noise-sampler",
+          "value": "The paper states Proposition 6: for a depth-d circuit of two-qubit gates on a product-state input, the output distribution after independent bit flips of probability (1 − t)/2 admits classical polynomial-time sampling to any prescribed inverse-polynomial total variation error for fixed d, when t is at most the inverse of a constant multiple of a product of two light-cone parameters.",
+          "anchor": "Proposition 6, Appendix A.5, p.27",
+          "quotes": [
+            "Proposition 6 (Strong output noise gives a classical sampler). Let U be a depth-d circuit of two-qubit gates on a product-state input,",
+            "the output distribution q(1−t)/2 obtained after independent bit flips of probability (1 − t)/2 admits classical polynomial-time sampling to any prescribed inverse-polynomial total variation error, for fixed d."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved in Appendix A.5 by sequential conditioning with relative-error estimates from cited work; the noise range is stated in the proposition.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-prop6-concerns-noisy-law",
+          "value": "The author states that the result of the strong-noise proposition concerns strong output noise, not a TV approximation of the unsmoothed distribution.",
+          "anchor": "Appendix A.5, p.27",
+          "quotes": [
+            "The result concerns strong output noise, not a TV approximation of the unsmoothed distribution."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states the limit of its own proposition.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-percolation-larger-noise-regime",
+          "value": "The author states that an elementary percolation argument gives a larger sufficient noise regime, with the sufficient t of order 2−2d, rather than the much smaller sufficient bound in Proposition 6, so Proposition 6 is an illustration of the general relative-prefix reduction and not the best sampling method in this noise regime.",
+          "anchor": "Appendix A.5, p.27",
+          "quotes": [
+            "In fact an elementary percolation argument gives a larger sufficient noise regime",
+            "The sufficient t is now of order 2−2d, rather than the much smaller sufficient",
+            "bound in Proposition 6. The proposition is therefore an illustration of the general relative-prefix",
+            "reduction, not the best sampling method in this noise regime."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "An argument given in full in Appendix A.5.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-noise-finite-size-qualification",
+          "value": "The author states that, for the illustrative d = 2 and β = 2 with conservative light-cone estimates, t is at most 1/122880 and the displayed TV bound for the uniform sampler is below 0.041 at n = 108 as the text layer prints it, which the rendered page shows as ten to the eighth, so the sequential-sampling reduction is mathematically valid but its extra power over trivial sampling appears only at very large sizes or demanding target precision.",
+          "anchor": "Appendix A.5, p.28",
+          "quotes": [
+            "Hence even the uniform sampler, without using Theorem 1, already gives a small TV error over an enormous finite-size range.",
+            "For illustration, take d = 2, β = 2 and the conservative light-cone estimates ℓ1 ≤ 4, ℓ4 ≤ 256.",
+            "Then t ≤ 1/122880, and the displayed bound is below 0.041 at n = 108 (and smaller for fewer bits)."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states a finite-size limit on the practical value of its own reduction; the numbers are a computed illustration.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-dominating-sampler-multiplicative-assumption",
+          "value": "The author states that the strict multiplicative guarantee is an explicit assumption of the estimator, including on rare prefixes, and that no assertion is made about its availability for the quantum optimizers discussed.",
+          "anchor": "Appendix A.6, p.28",
+          "quotes": [
+            "The multiplicative guarantee is an explicit",
+            "assumption of the estimator, including on rare prefixes; no assertion is made about its availability",
+            "for the quantum optimizers discussed here."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The paper states the limit of its own guarantee.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-dqi-xorsat-comparisons",
+          "value": "The author states that in the max-XORSAT examples of the DQI paper DQI outperforms some general-purpose heuristics at matched budgets while a tailored classical heuristic can do better, and that the Markov-chain methods of a later work match the target quality on studied cases although their observed OPI scaling remains exponential.",
+          "anchor": "Appendix A.6, p.28",
+          "quotes": [
+            "In the max-XORSAT examples of Ref. [1], DQI outperforms some general-purpose heuristics at matched budgets, while a tailored classical heuristic can do better.",
+            "The Markov-chain methods of Ref. [37] match the target quality on studied cases, although their observed OPI scaling remains exponential."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "Results the paper attributes to earlier work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-qaoa-degree-three-sampling-hardness",
+          "value": "The author states that particular degree-three, depth-one QAOA families were shown hard to sample with multiplicative error 2ns for fixed s < 1 under polynomial-hierarchy assumptions, that their cost functions are trivially optimizable, and that the results do not prove constant-TV hardness or an optimization advantage for the triangle-free MaxCut example.",
+          "anchor": "Appendix A.6, p.28",
+          "quotes": [
+            "particular degree-three, depth-one families were shown hard to sample with multiplicative error 2ns for fixed s < 1, under polynomial-hierarchy assumptions [55].",
+            "Their cost functions are trivially optimizable",
+            "the results do not prove constant-TV hardness or an optimization advantage"
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to earlier work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-dqi-histogram-counts-not-identities",
+          "value": "The author states that the score histogram of the ideal DQI polynomial-state law is information about the numbers of outputs of each score, not their identities, and that Marwaha et al. give efficient evaluation of individual DQI output probabilities and a BPPNP sampling procedure, neither of which is a general polynomial-time classical optimizer.",
+          "anchor": "Appendix A.6, p.28",
+          "quotes": [
+            "It is information about the numbers of outputs of each score, not their identities.",
+            "neither of which is a general polynomial-time classical optimizer."
+          ],
+          "kind": "cited",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "Partly an author's remark and partly a result attributed to cited work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-dqi-conditional-mean-prefix-independent",
+          "value": "The author states that for ideal OPI the conditional mean is independent of the chosen prefix whenever 2ℓ + 1 + k ≤ n, and that this is a sufficient degree-range statement, not a general algorithm for computing prefix-conditioned means.",
+          "anchor": "Appendix A.6, p.29",
+          "quotes": [
+            "The conditional mean is therefore still independent of the chosen prefix whenever 2ℓ + 1 + k ≤ n.",
+            "This is a sufficient degree-range statement, not a general algorithm for computing prefix-conditioned means."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "The OPI setup (equal acceptance sets, fixed polynomial degree) is stated on the previous page and the derivation is a short sketch.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-conditional-expectation-derandomization",
+          "value": "The author states that if one can identify which child prefixes have nonzero probability and estimate the mean score conditioned on each such prefix to accuracy η, one can choose the feasible branch with the largest estimated mean at each step and find a solution with score at least Ef − 2nη.",
+          "anchor": "Appendix A.6, p.29",
+          "quotes": [
+            "on each such prefix to accuracy η, one can choose the feasible branch with the largest estimated",
+            "mean at each step and find a solution with score at least Ef − 2nη [64]."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "The paper attributes the method of conditional expectations to cited work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-search-to-decision-gap-dqi",
+          "value": "The author states that the usual search-to-decision reduction does not follow from DQI's global performance guarantee, because restricting variables can degrade the code distance and the certified score threshold, and that this does not show efficient classical DQI optimization is impossible.",
+          "anchor": "Appendix A.6, p.29",
+          "quotes": [
+            "restricting variables can degrade the code distance and the certified score threshold, and the required efficient decoder need not be preserved.",
+            "This observation does not show that efficient classical DQI optimization is"
+          ],
+          "kind": "cited",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to cited work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-variance-only-bound",
+          "value": "The author states that boundedness of the cut fraction gives an elementary variance-only inequality, and that the further certified excess above the mean depends on assumptions about the variance and kurtosis that are not automatic.",
+          "anchor": "Appendix A.6, p.29",
+          "quotes": [
+            "boundedness 0 ≤ F ≤ 1 gives the elementary variance-only inequality",
+            "These assumptions are not automatic."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "The text layer garbles the formula and the order of the excess, so the statement could not be quoted in full.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qc",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-benchmark-optimization-tree-easy",
+          "value": "The author states that benchmark optimization for a polynomial-size decision tree is easy, by taking a consistent root-to-leaf path with maximum score, and can be much harder with other scores, constraints or families of benchmarks.",
+          "anchor": "Appendix A.7, p.30",
+          "quotes": [
+            "That is easy for a polynomial-size decision tree: take a consistent root-to-leaf path with maximum score. It can be much harder with other scores, constraints or families of benchmarks."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "A short constructive argument stated in the passage.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-spoofing-not-used-here",
+          "value": "The author states that the paper does not use spoofing as its notion of reproduction, and leaves the complexity questions of benchmark optimization and model-informed benchmark spoofing, including for IQP generators, to companion work.",
+          "anchor": "Appendix A.7, p.30",
+          "quotes": [
+            "We do not use spoofing as the notion of reproduction in the present note."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "scope",
+          "certainty_reason": "The paper states its own scope.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-extrapolation-caution",
+          "value": "The author states that, without structural assumptions, data restricted to a fixed size cutoff cannot guarantee a unique extrapolation, since two uniform algorithm families can agree below the cutoff and differ above it, and that increasing the bond dimension of a matrix-product-state surrogate gives no general certificate that it continues to track the full circuit without additional assumptions or error control.",
+          "anchor": "Appendix A.8, p.31",
+          "quotes": [
+            "Without structural assumptions, data restricted to a fixed size cutoff cannot guarantee a unique extrapolation: two uniform algorithm families can agree below the cutoff and differ above it.",
+            "increasing the bond dimension of a matrix-product-state surrogate gives no general certificate that it continues to track the full circuit without additional assumptions or error control."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A black-box observation stated without a formal proof in the passage.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "method",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "dunjko26-mps-surrogate-extrapolation-footnote",
+          "value": "The author states that controlling the faithfulness of a proxy model, for example by controlling the bond dimension of a matrix-product-state surrogate to extrapolate the true quantum performance value, requires an assumption that such an extrapolation can be made reliably, which in general may be unjustified.",
+          "anchor": "Section 1, footnote 1, p.2",
+          "quotes": [
+            "but this then requires an assumption that such an extrapolation can be made reliably, which in general may be unjustified."
+          ],
+          "kind": "claimed",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An author's argument in a footnote, without proof.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "method",
+          "reader_inference": ""
+        }
+      ]
+    }
+  ]
+}

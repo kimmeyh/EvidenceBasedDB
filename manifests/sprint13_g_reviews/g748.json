@@ -1,0 +1,108 @@
+{
+ "group": "g748",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "gfe-thm1-finite-sample-expressivity": [
+   "proved result",
+   "Theorem 1, Section II.E, p.8: stated with its conditions (N in O(poly(n)), W well-conditioned) and proved constructively in Appendix A, p.15 (solve Wz = y, take M = sum z_k rho_k). The poly(n) depth is asserted, not separately derived, but the exact-expectation construction is proved."
+  ],
+  "gfe-thm1-needs-query-access": [
+   "stated limit",
+   "Section II.E, p.8: the authors say the construction requires query access to the input states at every execution and that the theorem falls short for PQCs. A limit on their own theorem."
+  ],
+  "gfe-def1-distinguishability-condition": [
+   "definition",
+   "Definition 1, Section II.E, p.8: the paper defines the condition with its three requirements."
+  ],
+  "gfe-thm2-needs-classical-description": [
+   "stated limit",
+   "Section II.E, p.9: the authors state that Theorem 2 requires an efficient classical description of the states and give two reasons. A requirement and limit of their own theorem."
+  ],
+  "gfe-def-memorization-overfitting": [
+   "definition",
+   "Section II.A, p.3: the paper defines memorization and overfitting as it uses them."
+  ],
+  "gfe-def-uniform-generalization-bound": [
+   "definition",
+   "Section II.D, p.7: the paper names bounds of its generic template uniform generalization bounds because they are equal for all f in F."
+  ],
+  "gfe-setup-qcnn-phase-classification": [
+   "setup",
+   "Section II.C, p.4: the QCNN and the four-phase classification of generalized cluster Hamiltonian ground states, as the paper states its setup."
+  ],
+  "gfe-setup-data-sampling-test-set": [
+   "setup",
+   "Section II.C, pp.4-5: j1, j2 sampled uniformly in [-4, 4]; test set of 1000 points in all experiments."
+  ],
+  "gfe-setup-optimizer-cmaes": [
+   "setup",
+   "Section IV.A, p.10: random parameter initialization and CMA-ES, as the paper states."
+  ],
+  "gfe-setup-bond-dimension-40": [
+   "setup",
+   "Section IV.A, p.10: bond dimension 40 for the 16- and 32-qubit QCNN simulations (matrix product state backend)."
+  ],
+  "gfe-setup-random-label-experiment": [
+   "setup",
+   "Section II.C, a. Random labels, p.5: n in {8, 16, 32}, N in {5, 8, 10, 14, 20}, random and real labels, trained individually per (n, N). Matches Fig. 3 caption."
+  ],
+  "gfe-setup-corrupted-label-experiment": [
+   "setup",
+   "Section II.C, b. Corrupted labels, p.5: N in {4, 6, 8}, n = 8, r from 0 to 1 in steps of 1/N."
+  ],
+  "gfe-setup-random-states-experiment": [
+   "setup",
+   "Section II.C, c. Random states, pp.5-6: new Gaussian amplitudes from the mean and variance of the original amplitudes, then normalized; n in {8, 10, 12}, N in {5, 8, 10, 14, 20}."
+  ],
+  "gfe-not-claiming-bounds-wrong": [
+   "scope",
+   "Section III, p.9: the authors state what they do not claim (bounds wrong, prior results false) and what they do claim. Scope of their own claim."
+  ],
+  "gfe-experiments-do-not-study-generalization-capacity": [
+   "scope",
+   "Section I, p.2: the authors state their experiments do not study the generalization capacity of state-of-the-art QML and their contributions do not explain why QML generalizes."
+  ],
+  "gfe-def-finite-sample-expressivity": [
+   "definition",
+   "Section II.E, p.8: the paper defines finite sample expressivity."
+  ],
+  "gfe-analytic-scope-sufficient-conditions": [
+   "scope",
+   "Section II.E, p.8: the authors state the goal is sufficient conditions, not a worst-case guarantee."
+  ],
+  "gfe-alg1-output-weights-or-zero": [
+   "definition",
+   "Algorithm 1 and text, Section IV.B, p.11: the paper specifies its own algorithm and its two outputs (0 or the weights alpha). A specification, not a correctness claim; correctness is Theorem 3."
+  ],
+  "gfe-thm1-proof-construction": [
+   "proved result",
+   "Appendix A, p.15: the constructive proof (solve Wz = y, unique because W is well-conditioned; M = sum z_k rho_k; tr(rho_i M) = y_i in eqs. A7 to A9) is complete. The value does not claim the depth bound."
+  ],
+  "gfe-code-data-zenodo": [
+   "setup",
+   "Code and data availability, p.12: the paper states its code and data are in the Zenodo database (Ref. [91])."
+  ],
+  "pqc-can-fit-arbitrary-labels-theorem": [
+   "proved result",
+   "kept HIGH at the team lead's decision: as stored (q9 = c, the team lead's decision at Sprint 21 Manual Validation, 2026-12-14); the paper the proof takes its step from is targeted for a read in Sprint 22"
+  ],
+  "scope-tested-regime-no-good-generalization-ban": [
+   "stated limit",
+   "Section II.E, p.8: 'Our empirical findings are restricted to the number of qubits and training samples we tested.' Abstract and Section III, p.9: results do not preclude good generalization with few training data. Both are limits the authors state on their own results."
+  ]
+ },
+ "theory_low": {
+  "gfe-thm2-pqc-finite-sample-expressivity-statement": "Theorem 2, p.9, proof in Appendix B, pp.16-17: the proof takes the amplitude-encoding step (the poly depth, efficient parameter map) from the arbitrary state preparation protocol of Ref. [94], a specific cited paper's result. Per the rule, a proof that uses a specific other paper's result as a step is LOW. Cited result: Ref. [94], arbitrary state preparation protocol.",
+  "gfe-thm3-conditioning-as-convex-program": "Theorem 3, p.11: the proof is brief and has gaps. The bound ||W-hat|| <= N needs all entries in [0, 1], but alpha ranges over all of R^{Nm}, so the entries of W-hat are not bounded that way. The proof also writes kappa I <= W-hat <= N I as a positive semi-definite constraint on a matrix that is not symmetric in general, and eq. (23) has the inequality reversed. The polynomial-time claims rest on cited SDP and interior-point results. Not a full proved result.",
+  "gfe-thm3-norm-bound-gershgorin": "Proof of Theorem 3, p.11: the step needs entries of W-hat in [0, 1], which holds only if the weights alpha keep W-hat entries in range. alpha is any real vector, so the premise is not shown. Gershgorin bounds eigenvalues, and W-hat is not shown symmetric. The step is not proved as stated.",
+  "gfe-alg1-failure-case-outputs-zero": "Section IV.B, p.12: a one-sentence worked case with no derivation. That no alpha makes W-hat well conditioned when every sigma is |0><0| is asserted, not proved (it would need a rank argument), and it relies on Theorem 3, which is not fully proved.",
+  "gfe-thm1-estimator-error-linear": "Appendix A, pp.15-16: stated without a derivation. The claim that error decreases linearly with the number of repetitions is also doubtful for a sampling estimator, where 1/sqrt(M) is standard. Not proved.",
+  "gfe-thm2-proof-two-registers": "Appendix B, pp.16-18: the amplitude encoding step relies on Ref. [94]'s arbitrary state preparation protocol, a specific cited paper's result, used as a step (p.17). LOW by the rule. Cited result: Ref. [94].",
+  "gfe-thm2-proof-rescale-by-one-norm": "Appendix B, p.18: the closing step completes a proof that depends on Ref. [94] (amplitude encoding). The 1-norm rescaling is a classical post-processing factor outside the PQC, so the conclusion that PQCs learn arbitrary labelings is stated more strongly than the construction shows. LOW with the Theorem 2 proof."
+ },
+ "keep_stored": {},
+ "requote": {}
+}

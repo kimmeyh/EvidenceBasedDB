@@ -12,13 +12,13 @@ typed; `tests/test_doc_counts.py` fails when it no longer matches the store.
 The counts in the dated sections below are snapshots as of their own dates.
 
 <!-- doc_counts: begin (written by scripts/doc_counts.py; do not edit by hand) -->
-Counts from the store as of 2026-12-08, printed by `scripts/doc_counts.py` (never typed):
+Counts from the store as of 2026-12-15, printed by `scripts/doc_counts.py` (never typed):
 
-- Assertions: 47,440 (HIGH 14,365, MODERATE 139, LOW 32,933, VERY-LOW 1, UNGRADED 2).
-- HIGH by the basis it started from: the paper's own setup 4,570; the paper's own definition 3,106; the paper's own stated limit 2,582; the paper's own proved result 1,852; the paper's own scope 1,725; a result proved in the paper 358; other 172.
-- LOW by the basis it started from: an empirical result from one study 9,830; the authors' own claim 9,562; a claim the source cites from other work 7,061; a theoretical result 4,890; vendor primary documentation of its own product 1,022; a statement about the field 404; the authors' own claim or a claim they cite 124; other 40.
-- Papers and other sources: 2,375 (read 1,855, seen 520).
-- Ledger groups: 971; with a read file 265; with a review file 252.
+- Assertions: 51,562 (HIGH 15,754, MODERATE 150, LOW 35,655, VERY-LOW 1, UNGRADED 2).
+- HIGH by the basis it started from: the paper's own setup 5,145; the paper's own definition 3,381; the paper's own stated limit 2,778; the paper's own proved result 2,073; the paper's own scope 1,870; a result proved in the paper 335; other 172.
+- LOW by the basis it started from: an empirical result from one study 10,824; the authors' own claim 10,393; a claim the source cites from other work 7,577; a theoretical result 5,248; vendor primary documentation of its own product 1,028; a statement about the field 423; the authors' own claim or a claim they cite 124; other 38.
+- Papers and other sources: 2,379 (read 1,859, seen 520).
+- Ledger groups: 975; with a read file 282; with a review file 269.
 <!-- doc_counts: end -->
 
 ## 1. The one rule
@@ -5545,3 +5545,337 @@ precision samples. It runs with the venv at
 - **No map has run.** Whether one runs, and at what size, is q6 in
   `docs/sprints/SPRINT_20_DECISIONS.md`. No grade changes before the
   ADR-0004 amendment the card names.
+
+## 89. F114 at 60 papers: 4 new list papers and 56 from the list (Sprint 21 Task B)
+
+Every count is a snapshot as of 2026-12-12. This section is written
+before any of its manifests is applied, and is added to as the release
+runs.
+
+- **Step 1**: no PDF in `Papers\` newer than 2026-12-01 that no record
+  names (checked 2026-12-11).
+- **Step 2, Christophe Pere's list** (head bc7e127e19, 2026-12-07): 4
+  papers, none in the store. Each fetched once from arxiv.org on
+  2026-12-12 into `Papers\` (named `YYYY-MM_Author_Title_<arXiv id>.pdf`,
+  SHA-256 in each record's evidence) and entered at `seen` by
+  `manifests/sprint21_f114_list_papers.json`, context `qml`:
+  `dunjko-2026-benchmarking-quantum-algorithms-without-quantum` (34
+  pages), Kurkin, Molteni and Dunjko's paper on quantum advantage in
+  generative modeling (g973, 37), `montgomery-2026-interpretability-quantum-machine-learning` (12)
+  and `lee-2026-quantum-kernel-methods-functional-data` (60). They join
+  the ledger (`scripts/sprint19_f114_ledger.py --write`) and count inside
+  the 60, read first.
+- **The space-logistics page (g853) is skipped again**, with section
+  86's reason: its saved page holds the site's menus and no article, and
+  its one linked document is a version of
+  `bahengam-2025-quantum-assisted-space-logistics-mission`, read in full.
+  So the 56 from the list are places 2 to 57 on 2026-12-12.
+- **Changed 2026-12-12, when the selection ran**: the 4 new papers are
+  places 1 to 4 (the ranking manifest's `first` list), so g853 is place
+  5. Three papers in the next places are skipped by the rule Sprint 20
+  used, not read again as the plan said: perlin-2021 (g230),
+  pelofske-2023 (g230) and herbert-2022 (g156) each have a reader file
+  from F144's Batch API reads that is written and not applied. The 56
+  are places 6 to 63. Perrier 2021 (QDataset) is among them because Task
+  A gave it a count of 77.
+- **Dunjko's Quantum Views page (g725) has no content images.** Its 12
+  `<img>` tags are the journal's logo, a mail icon and ten sponsor and
+  index logos; its `<svg>` elements are share buttons; its one PDF link
+  is a later work that cites it. So nothing is fetched, no bundle is
+  built, and it is read from its saved HTML (section 85's rule is met:
+  every image was looked at and none is part of the article).
+- **The selection** (`scripts/sprint21_f114_local.py`, saved in
+  `manifests/sprint21_reading_selection.json`): 60 papers, briefs
+  written. **Prompts**: `manifests/sprint21_f114_reads/READER_PROMPT.md`
+  and `REVIEW_PROMPT.md`, Sprint 20's unchanged.
+- **Coordinator value fixes** (2026-12-12), each after a reviewer
+  rendered the page: where the text layer lost a superscript, the value
+  says so, as section 47 did. g972: Lemma 1's degree bound min(n, d^L),
+  the (2^k, 0) and (2^k, eps)-dominating samplers, n = 10^8 (in words,
+  since the number check reads only the quotes' digits), and
+  Proposition 4's condition "assuming gate entries are computable to b
+  bits in polynomial time", added with its quote. g974: the noise
+  variance 0.5 squared; and `lee-fqk-bike-assumptions-not-verified`'s
+  result type set to theoretical (a scope limit, not a measurement).
+  g227-r1: `hva-setup-gradient-sampling-210-circuits` says the circuit
+  count is two to the tenth, as the rendered page shows (the text layer
+  prints 210); its review decision set to high on setup, with a
+  coordinator note. Each group's full check: 0 problems after the fix.
+- **Two fixes to the tooling, each with a guard proven red**:
+  `scripts/f117_review.py` had no Sprint 21 tag, so the reviews would
+  have named Sprint 15's reader; `scripts/part_groups.py` did not read
+  the Sprint 21 selection, so g157-r1 (one paper of g157) was taken for
+  a re-entry and finalize refused every re-entry-named group.
+- **A review with no basis**: g928's reviewer graded
+  `quantum-perceptron-numerical-only-hardware-cited` "HIGH on stated
+  limit" in its why but left `basis` empty; the coordinator filled the
+  basis from the why.
+- **More coordinator fixes** (2026-12-13): g916's reviewer graded
+  `th-competing-interests-affiliations` HIGH; finalize refused it as a
+  vendor's own claim (QC Ware and Itau employ the authors). The reviewer
+  reported a rewrite that did not land, so the coordinator set the one
+  decision low with that reason. g157-r1's reviewer skipped pp.10 and 11;
+  the coordinator read both and found only the reference list. g161-r3's
+  reader left Lemmas 27, 30, 31 (in part) and 32 and Facts 1, 2 and 5
+  out; it was sent back, entered them from the rendered pages, and every
+  later reader prompt says to enter every theorem, lemma and fact.
+  g263-r1's reader entered Table S1 only as a figure entry, since its
+  numbers cannot be quoted from the text layer.
+- **Certainty changes, applied as recommended** (2026-12-13, under the
+  team lead's standing rule of 2026-11-22; each reversible by one letter,
+  `docs/sprints/SPRINT_21_DECISIONS.md` q9 to q13): 23 stored grades the
+  reviewers would change, in 16 groups. q9: 7 HIGHs whose proof takes a
+  step from an unread paper set MODERATE, as Sprint 20 q10's answer did.
+  q10: 3 values split, the stated-limit half kept HIGH and the other half
+  a new LOW (`belis-nq4-quantum-kernel-worse`,
+  `quantum-perceptron-contains-classical-limit-claim`,
+  `zhang-generalization-1-over-n-agrees-classical`). q11: 11 HIGHs that
+  are the authors' claim or an unfinished proof regraded LOW; the 10 the
+  reader confirmed keep their stored value and quotes, and only the grade
+  and its reason change. q12: `obppp-complexity`'s value corrected (any
+  truncation error; Case 2's polynomial bound needs delta and a finite
+  ||O||/epsilon, p.4) and kept HIGH on proved result. q13:
+  `quantum-perceptron-numerical-only-hardware-cited` HIGH on stated limit.
+- **The apply** (`scripts/full_read_apply.py --apply --telemetry`,
+  2026-12-13): the 60 reviews, held outside the repository until then,
+  were moved into `manifests/sprint13_g_reviews/` and entered in one run.
+  The dry run checked 4,176 quotes against their papers and refused none
+  (after 4 refusals were fixed: confirmed rows regraded LOW must take the
+  team-lead-set form, which keeps their stored quotes). Written: 4,122
+  new assertions (1,399 HIGH, 2,723 LOW), 54 stored assertions updated,
+  14 grades changed on confirmed rows, a full read row for each of the 60
+  sources, and the 4 list papers moved to `read` with context `qml`.
+  Backup
+  `D:\Data\Harold\EvidenceBasedDB\store\backups\evidence-20261213T071514643741-sprint21-sprint-13-task-g-f113-and-sprint-14-task.db`
+  (verified). A second apply wrote nothing (45,806 rows exist; 0 quotes
+  checked).
+
+## 90. F167: how often F146's audit calls a part-held value "held" (Sprint 21 Task C)
+
+Every count is a snapshot as of 2026-12-12. No store write.
+
+- **Why**: in Sprint 20 (section 87, q8) F157's readers, with each paper
+  open, found 12 of the 38 "held" controls not held. A wrong "held" hides
+  a value from every later requote batch.
+- **The draw** (`scripts/sprint21_f167_audit.py draw`, seed
+  `F167-sprint21-2026-12-12`): 100 of the 7,769 items F146's audit called
+  "held", spread across the audit's runs, after leaving out 46 that F153
+  or F157 drew or used as controls, 17 the store has changed since, and
+  the 2 computed values. Four runs of 25, each with 3 hidden controls.
+- **Three passes over the same items**: a truth pass, each item read
+  against its paper (`manifests/sprint21_f167/TRUTH_PROMPT.md`, F157's
+  prompt with the reader not told the audit's verdict); the Sprint 18
+  audit prompt run again as it stands, its paths only pointed at
+  `work\f167\audit\`; and a new prompt,
+  `manifests/sprint21_f167/AUDIT_PROMPT.md`, written after the first two
+  are read. Every item was drawn because the Sprint 18 audit called it
+  "held", so "before" is the old prompt run again the same day, never the
+  Sprint 18 verdicts: a second audit would call fewer of them "held" by
+  chance alone.
+- **Controls**, per run: a value from another paper (truth "value says
+  more than the source", audit "not held"); a Sprint 20 batch 1 item with
+  the quotes it had before its requote (truth "quotes too short", audit
+  "held in part"); a batch 1 item with its requoted quotes, which the
+  Sprint 20 re-check called "held" (truth "quotes hold it", audit "held").
+- **The truth pass** (4 runs, every check 0 problems, every control
+  right): of the 100 items, 65 "quotes hold it", 33 "quotes too short",
+  1 "value says more than the source" (its quote is from another paper)
+  and 1 "cannot tell" (no local file). **The Sprint 18 audit's wrong
+  "held": 34 of 99, 95% interval 26% to 44%**: of its 7,832 "held" items,
+  about 2,015 to 3,456 are in doubt.
+- **The shared cause**, read from the truth pass's `why` on the 34: a
+  value with several parts (a named case, a unit, a condition, a count, a
+  method name, a second clause) whose quotes state only some, or a quote
+  cut off before the part the value needs. The old prompt judged the
+  value whole.
+- **Old against new, same 100 items, same day**:
+  - the Sprint 18 prompt run again: 81 "held", 19 "held in part"; wrong
+    "held" 17 of 80 (95% interval 14% to 31%); 2 of the 65 truly held
+    items called "held in part";
+  - the new prompt, which names a stored quote for each part of a "held"
+    value (`check new` refuses a part whose quote is not the item's own):
+    59 "held", 41 "held in part"; wrong "held" 4 of 59 (95% interval 3%
+    to 16%); 10 of the 65 truly held items called "held in part".
+  The new prompt cuts the wrong "held" by about three quarters, at the
+  price of more false "held in part". A false "held in part" costs a
+  requote that finds the quotes already hold the value; a wrong "held"
+  hides a value from every later batch. Task D's re-check uses the new
+  prompt.
+- **Guards**: `tests/test_sprint21_f167_audit.py`: the wrong-"held"
+  count, the parts check (each proven red by injection), and the prompt
+  rule, whose second assertion fails on the Sprint 18 prompt. The gate
+  found the new prompt without the Write-tool-only sentence
+  (`tests/test_reader_prompts.py`) after its four runs; the sentence was
+  added then. The runs wrote with the Write tool.
+- **Not done**: the store is unchanged. The 2,015 to 3,456 in doubt are
+  F157's work; F167's card records the count.
+
+## 91. F157 batch 2: 470 more "held in part" items requoted (Sprint 21 Task D)
+
+Every count is a snapshot as of 2026-12-12.
+
+- **The script**: `scripts/sprint21_f157_batch2.py` runs batch 1's code
+  (`scripts/sprint20_f157_requotes.py`, section 87) on its own copy of
+  that module, with three things changed: the folder
+  (`work\f157b2`), the seed (`F157-sprint21-batch2-2026-12-12`) and the
+  date. Batch 1's module is never edited, so it still draws, checks and
+  applies what it did (`tests/test_sprint21_f157_batch2.py`, proven red).
+  The plan said "add a batch and seed parameter" to the Sprint 20
+  script; a wrapper does the same without touching batch 1's code.
+- **The draw**: 470 items from a pool of 4,047, after leaving out 593
+  (F153's, batch 1's items, controls and re-read run s001, and F167's
+  items and controls) and 32 changed since the audit. 19 runs (18 of 28
+  and one of 26 with its controls), every item with a local file. No
+  item or control is one batch 1 or F167 used.
+- **The prompt**: `manifests/sprint21_f157_batch2/REQUOTE_PROMPT.md`,
+  batch 1's with its paths and check changed and, from F167, the reader
+  lists each part of the value and makes sure a quote states it.
+- **The re-check** after the apply uses F167's audit prompt
+  (`recheck-draw`, `recheck-check`).
+- **Controls the readers got "wrong"**: a "held" control is an item
+  F146's audit called "held", and F167 found about a third of those are
+  not. Where a reader answered one "quotes too short", the coordinator
+  read the value, its quotes and the new quote; where the reader is
+  right, the control is listed in the script's `AGREED_CONTROLS` with
+  the reason, its run's check passes, and it is not applied here: each
+  goes to the team lead, as Sprint 20's q8 did. All 19 runs checked,
+  18 agreed controls: r018's `li2024-device-g-and-q`, r019's
+  `f151-hgb-default-l2-zero-unstable-at-extreme-imbalance` (whose stored
+  quote "Leading alternative not ruled out: a larger
+  `min_samples_leaf`" is not verbatim in its source, which bolds the
+  first words; for the team lead with the controls), r017's
+  `experiment-simplified-ansatz-p1`, r013's `babu-split-and-platform` and
+  `qrnn-qubit-count-formula`, r014's `facial-key-lemma`, r015's
+  `gbqhd-experiment-setup`, r016's `qhd-cd-heavy-edge-coarsening`, r001's `cha-section33-simulation-strategy`, r002's
+  `pulsed-sim-setup`, r004's `rbf-baseline-setup`, r005's
+  `ippdt-theorem-4-16-gap-fidelity`, r008's
+  `framework-contribution-scope`, r009's
+  `qtransformer-survey-two-paradigms`, r010's
+  `lemma4-orthogonal-state-opposite-expectation` and
+  `microheaters-and-tm-mode-design`, r011's `qtc-pipeline-setup`, and
+  r012's `reshqcnn-synthetic-data`. In each, the value names a part
+  (a reason, a qualifier such as "TF-IDF" or "noise-free", a
+  computation) that no stored quote states: the part-by-part miss F167
+  measured.
+- **The report and apply** (2026-12-12): of the 470 items, 462 "quotes
+  too short", 5 "value says more", 2 "cannot tell" and 1 "quotes hold
+  it". `apply --apply` wrote the 462 new quotes after a verified backup
+  (`evidence-20261213T021834856298-sprint21-sprint-20-f157-requotes.db`);
+  a second apply wrote 0. The 5 "value says more"
+  (`certrand-lemmas-5-5-to-5-7`, `def-quantum-volume`,
+  `qci-photons-page-is-overview`, `shao-sample-complexity`,
+  `shmueli-gap-loss-gaussian`) each carry a cut value, and the 2 "cannot
+  tell" (`cao26-lemma-16-moment-generating`,
+  `cao26-propositions-21-25-training`) are left as they are; all 7 go to
+  the team lead.
+- **The re-check** (2026-12-13; `recheck-draw`, 19 runs `c001` to
+  `c019`, each by a fresh reader on F167's part-by-part prompt, each
+  checked clean by `recheck-check`; totals by `recheck-report`, which
+  refuses while a run is missing or has a problem): of the 462 requoted
+  items, 394 are now "held" (85.3%, 95% interval 81.8% to 88.2%), 68
+  "held in part" and 0 "not held". Before the requote all 462 were
+  "held in part". The reasons the readers gave for the "held in part"
+  items they named are mostly a formula the text layer garbles (a lost
+  square root, a lost exponent, a cut-off bound) or a quote that stops
+  before a qualifier; for those, a reread from the rendered page is the
+  next step, not another text requote. Three runs needed a second
+  write: c005, c011 and c016 each named a part quote that was not
+  verbatim (a private-use glyph, a dropped space, "=" read as "is"), and
+  c011 also had a stray key; the check caught each.
+- **Task B's finalized reviews** wait outside the repository
+  (`work\f114\review\held_s21\`) until the apply: the live re-apply tests
+  (`tests/test_full_read_apply.py`) take every review in
+  `manifests/sprint13_g_reviews` as applied already, and two went red
+  while seven reviews were finalized and not applied.
+- **Applied as recommended** (2026-12-13, `decided --apply`, the team
+  lead's standing "do as recommended"; SPRINT_21_DECISIONS.md q4 to q8,
+  each one letter to reverse): q4 = a, the 5 cut values; q5 = a, the 18
+  agreed controls' quotes; q7 = a, f151's quote split into two verbatim
+  pieces. 23 written after a verified backup
+  (`evidence-20261213T032047968861-sprint21-sprint-21-f157-batch-2-decided-q4-q5-q7.db`);
+  a second apply wrote 0. q6 = a and q8 = a need no write now.
+
+## 92. F165: a cross-encoder rerank of each assertion's nearest 20, measured (Sprint 21 Task E)
+
+Every count is a snapshot as of 2026-12-13.
+
+- **The script**: `scripts/sprint21_f165_rerank.py`, run with the F154
+  venv's Python (fastembed 0.9.1). `near` lists each assertion's nearest
+  20 from papers it does not share, from F154's vectors embedded again
+  first (47,440 assertions; the plan's 752,010 pairs had grown to
+  822,229 distinct pairs). `score` reads each pair with
+  `Xenova/ms-marco-MiniLM-L-6-v2` (q3), in 42 resumable chunks with a
+  heartbeat: 118.2 minutes on the CPU, about 116 pairs a second. The
+  scores are stored in `work\f165\scores_all.json` with the resolver,
+  the source (the values of both sides), a SHA-256 of that source and
+  the date (`scores.json`). No store write.
+- **Recall on the 24 known relations** (`recall`): the rerank does not
+  lift them. At each assertion's top 1: reranked 4 of 24 (95% interval
+  7% to 36%), the embedding order 5 of 24. Top 5: 6 and 6. Top 10: 8
+  and 6. Top 20: 11 and 11 (the rerank only reorders the 20). 13 of the
+  24 are in no assertion's nearest 20, so no rerank of the 20 can find
+  them; most of those are Cyc or cross-topic relations whose two claims
+  share few words. By score: at 4 or more, 3 of 24 and 24,256 pairs; at
+  6 or more, 2 of 24 and 3,110 pairs.
+- **Precision** (`sample 300 --min 4.0`, 3 map runs of 100 with 3
+  controls each, Sprint 18's map prompt, each checked clean by `check`
+  and every control answered right): 97 of 300 related (32%; per run 35,
+  32 and 30), 73 of them from independent papers. F154's coordinator
+  sample (section 88) found 7 of 30 related at the nearest neighbor and
+  19 of 30 at a cosine of 0.9 or more.
+- **Forecast for F166** (`forecast`): at a score of 4 or more, 24,256
+  pairs, 243 runs, about 40 subagent hours, at about a third related; at
+  6 or more, 3,110 pairs, 32 runs, about 5.2 subagent hours. The known
+  relations show either threshold misses most of what a reader would
+  call related, so the rerank buys precision, not recall.
+- **Tests**: `tests/test_sprint21_f165_rerank.py` (the Wilson interval,
+  the score order, the best rank from either side, a fixed draw), each
+  proven red by injection.
+
+## 93. Sprint 21 Manual Validation: the answers, and five standing permissions
+
+Team lead, 2026-12-14. Every count below is a snapshot as of that date.
+
+- **Answers that differ from the recommendation, and what was written:**
+  - **q9 = c** ("c and target the unread papers for the next sprint"):
+    the 7 stored HIGHs whose proof takes a step from another paper stay
+    HIGH, as stored. Each escalation decision is now `["high", "proved
+    result", ...]`; the 7 reviews were finalized again against a copy of
+    the pre-apply backup (`f117_review.py finalize <g> 2026-12-12 --store
+    <copy>`). The apply wrote 3 of them; the other 4 are confirmed rows
+    the apply does not rewrite, written by
+    `scripts/sprint21_mv_q9_grades.py` (certainty and its reason only,
+    quotes checked). The papers their steps come from are card F169.
+    The values narrowed this sprint (3 of the 7) are kept: each adds only
+    the paper's own conditions.
+  - **q11 = b**: the 11 HIGHs that are the authors' claim, or a proof the
+    paper does not finish, are MODERATE, not LOW. The decision is the
+    team-lead-set form (`{"grade": "moderate", ...}`) in each escalation;
+    8 reviews finalized again; the apply wrote them.
+  - **q8 = c**: the 68 requoted items still "held in part" stay as they
+    are.
+  - **q14 = c**: the 2 changed local copies are left; card F168 is
+    withdrawn.
+  - Backups: `evidence-20261214T001409168619-...`,
+    `evidence-20261214T001514301523-...` (the q9 script) and
+    `evidence-20261214T001726515859-...` (the apply), each verified. A
+    second apply writes nothing. The 18 rows read back with the new
+    grades and only the new decision in their reasons.
+- **Standing permissions** (q4, q5, q7, q10, q11: "you can make these
+  changes per your recommendation without consulting me in the future").
+  These classes are written as recommended, after a verified backup, and
+  reported in the sprint's decisions file as decided, not asked:
+  - a value that says more than its paper, cut to what the paper holds,
+    with verbatim quotes (q4);
+  - a "held" control that a reader found short, with the coordinator
+    agreeing, given the reader's quotes (q5);
+  - a stored quote not verbatim in its source, replaced by verbatim
+    pieces (q7);
+  - a value with one stated-limit half and one weaker half, split: the
+    stated-limit half HIGH, the other a new LOW (q10);
+  - a stored HIGH that is the authors' claim, or a proof the paper does
+    not finish, set MODERATE (q11, at the team lead's answer b).
+- **Not covered, still asked**: a stored HIGH whose proof takes a step
+  from another paper (q9's class). Sprint 20 q10 answered MODERATE and
+  Sprint 21 q9 answered keep HIGH and read the cited paper, so the next
+  such item is asked, with the latest answer as its recommendation.

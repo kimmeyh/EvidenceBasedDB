@@ -1,5 +1,5 @@
 {
-  "_comment": "Project settings for EvidenceBasedDB. Hooks seeded 2026-09-14 from hsbc-quantum-fraud-2026, then converted from PowerShell to Python 2026-09-14 (QUALITY_STANDARDS.md amendment, same date) so they run unmodified on any OS. Command strings use FORWARD slashes only -- both python and ${CLAUDE_PROJECT_DIR} accept them on Windows, which removes the doubled-backslash JSON-escape hazard test_hook_registration.py was written to catch; that test still runs against whatever separator style is present. The three hooks guarding hsbc's frozen submission artifacts were deliberately NOT carried; they guard files that do not exist here.",
+  "_comment": "Project settings for EvidenceBasedDB. Hooks seeded 2026-09-14 from hsbc-quantum-fraud-2026, then converted from PowerShell to Python 2026-09-14 (QUALITY_STANDARDS.md amendment, same date) so they run on any OS. Command strings use FORWARD slashes only -- both python and ${CLAUDE_PROJECT_DIR} accept them on Windows, which removes the doubled-backslash JSON-escape hazard test_hook_registration.py was written to catch; that test still runs against whatever separator style is present. The three hooks guarding hsbc's frozen submission artifacts were deliberately NOT carried; they guard files that do not exist here. Since Sprint 21 Task F (F164, 2026-12-13) every hook runs under the repository's uv-made Python 3.14 venv, .venv/Scripts/python.exe; when that interpreter is missing (exit 127: a fresh clone, a venv being rebuilt, Linux or macOS), the same hook runs under the global python, so the guard stays on and no tool is locked out. Only 127 falls back: a hook that already ran has read its input, and every other exit code passes through as before (tests/test_sprint21_f164_python314.py). A first version ended each command '|| exit 2'; a fresh-eyes review found that a missing venv then blocked every tool, the repair included, and that a crashing Stop hook looped.",
   "hooks": {
     "PreToolUse": [
       {
@@ -7,42 +7,42 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_carry_forward_stash.py\"",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_carry_forward_stash.py\"; r=$?; if [ $r -eq 127 ]; then python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_carry_forward_stash.py\"; else exit $r; fi",
             "timeout": 15
           },
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_branch_from_develop.py\"",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_branch_from_develop.py\"; r=$?; if [ $r -eq 127 ]; then python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_branch_from_develop.py\"; else exit $r; fi",
             "timeout": 15
           },
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_unraw_escape.py\"",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_unraw_escape.py\"; r=$?; if [ $r -eq 127 ]; then python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_unraw_escape.py\"; else exit $r; fi",
             "timeout": 15
           },
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_shell_metachar_expansion.py\"",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_shell_metachar_expansion.py\"; r=$?; if [ $r -eq 127 ]; then python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_shell_metachar_expansion.py\"; else exit $r; fi",
             "timeout": 15
           },
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_sibling_repo_writes.py\"",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_sibling_repo_writes.py\"; r=$?; if [ $r -eq 127 ]; then python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_sibling_repo_writes.py\"; else exit $r; fi",
             "timeout": 15
           },
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_missing_sprint_cards.py\"",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_missing_sprint_cards.py\"; r=$?; if [ $r -eq 127 ]; then python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_missing_sprint_cards.py\"; else exit $r; fi",
             "timeout": 15
           },
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_commit_during_mutation.py\"",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_commit_during_mutation.py\"; r=$?; if [ $r -eq 127 ]; then python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_commit_during_mutation.py\"; else exit $r; fi",
             "timeout": 15
           },
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_commit_with_piped_tests.py\"",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_commit_with_piped_tests.py\"; r=$?; if [ $r -eq 127 ]; then python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_commit_with_piped_tests.py\"; else exit $r; fi",
             "timeout": 15
           }
         ]
@@ -52,7 +52,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_sibling_repo_writes.py\"",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_sibling_repo_writes.py\"; r=$?; if [ $r -eq 127 ]; then python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_sibling_repo_writes.py\"; else exit $r; fi",
             "timeout": 15
           }
         ]
@@ -62,7 +62,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_env_secret_reads.py\"",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_env_secret_reads.py\"; r=$?; if [ $r -eq 127 ]; then python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_env_secret_reads.py\"; else exit $r; fi",
             "timeout": 15
           }
         ]
@@ -72,7 +72,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_worktree_add.py\"",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_worktree_add.py\"; r=$?; if [ $r -eq 127 ]; then python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_worktree_add.py\"; else exit $r; fi",
             "timeout": 15
           }
         ]
@@ -82,7 +82,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_ask_user_question.py\"",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_ask_user_question.py\"; r=$?; if [ $r -eq 127 ]; then python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_ask_user_question.py\"; else exit $r; fi",
             "timeout": 15
           }
         ]
@@ -94,12 +94,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/verify_closeout_complete.py\"",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/verify_closeout_complete.py\"; r=$?; if [ $r -eq 127 ]; then python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/verify_closeout_complete.py\"; else exit $r; fi",
             "timeout": 20
           },
           {
             "type": "command",
-            "command": "python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_procedural_question_stop.py\"",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_procedural_question_stop.py\"; r=$?; if [ $r -eq 127 ]; then python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block_procedural_question_stop.py\"; else exit $r; fi",
             "timeout": 15
           }
         ]

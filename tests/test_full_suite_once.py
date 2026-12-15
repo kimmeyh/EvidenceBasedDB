@@ -35,5 +35,7 @@ def test_no_place_says_the_full_suite_runs_twice_and_each_says_once():
 
 def test_the_workflow_names_changed_as_the_gate_after_the_hand_over():
     workflow = PLACES[0].read_text(encoding="utf-8")
-    assert re.search(r"After the hand-over, every commit[^\n]*is gated by `python scripts/run_suite.py --changed`",
+    # The interpreter is the 3.14 venv since Sprint 21 Task F (F164).
+    assert re.search(r"After the hand-over, every commit[^\n]*is gated by "
+                     r"`\.venv/Scripts/python\.exe scripts/run_suite\.py --changed`",
                      workflow), "F150: after the hand-over the gate is `run_suite.py --changed`"
