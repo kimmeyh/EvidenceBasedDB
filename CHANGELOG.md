@@ -13,8 +13,13 @@ this project keeps having to replace with a step.
 
 ## [Unreleased]
 
-### 2026-12-09 (Sprint 21, in progress)
+### 2026-12-09 to 2026-12-15 (Sprint 21, in progress)
 
+- **fix**: A quoted paper title keeps its exact spelling (team lead, 2026-12-15). `scripts/us_english_fix.py` gains
+  `QUOTED`: a span in double quotes (straight or curly), inside one paragraph and at most 400 characters, is neither
+  flagged by `tests/test_us_english.py` nor rewritten by the fixer. A regex cannot tell a title from another verbatim
+  quote, so every quoted span is exempt, as CLAUDE.md already exempts text "quoted or cited verbatim". Two new tests,
+  each proven red by injection. F170's IonQ title "Towards scaling quantum fine-tuning..." is restored in full.
 - **docs**: New card F170, Priority 10, ~400m [no-history] (`docs/ALL_SPRINTS_MASTER_PLAN.md`): the papers and
   sources the team lead named on 2026-12-15 for the next sprint. 20 new papers (12 by Maxime Dupont and co-authors
   on QAOA and quantum optimization, 4 from IonQ, eigenkit, Oh and Kais 2023, and 2 more), each resolved from arXiv,

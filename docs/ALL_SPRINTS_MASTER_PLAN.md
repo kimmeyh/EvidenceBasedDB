@@ -1206,10 +1206,8 @@ the card text is in git.
     arXiv:2611.20342 (2026).
   - "Measuring accuracy and energy-to-solution of quantum fine-tuning of
     foundational AI models" (IonQ), arXiv:2605.02798 (2026).
-  - "... scaling quantum fine-tuning of foundational time series models
-    for classification" (IonQ), arXiv:2609.05408 (2026); the title's
-    first word is left out here because it is a British spelling, which
-    `tests/test_us_english.py` refuses even in a quoted title.
+  - "Towards scaling quantum fine-tuning of foundational time series
+    models for classification" (IonQ), arXiv:2609.05408 (2026).
   - Iaconis, Ray, Sekwao, Girotto and Roetteler, "Practical quantum
     topological data analysis with applications to high-dimensional
     feature extraction and time series analysis", arXiv:2607.27206
