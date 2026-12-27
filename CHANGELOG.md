@@ -13,7 +13,13 @@ this project keeps having to replace with a step.
 
 ## [Unreleased]
 
-### 2026-12-09 to 2026-12-26 (Sprint 21, in progress)
+### 2026-12-09 to 2026-12-27 (Sprint 21, in progress)
+
+- **process**: The team lead's answers to the Sprint 21 retrospective improvements (2026-12-27): "i1. c i2. a i3.
+  a". i1 is taken out: `tests/test_changelog_currency.py` restored to its version before e12fc96 (no
+  `reference_day`); it is tracked, and raised again if a CHANGELOG heading passes the gate and fails CI. i2 (the
+  validation runner's refusal) and i3 (card F171) stay. Answers recorded in `SPRINT_21_DECISIONS.md`; the
+  retrospective, the summary and the master plan's Sprint 21 entry updated.
 
 - **docs**: The Copilot review of PR #206 (2026-12-26), 4 findings. One holds: F165 scored each pair in one
   orientation set by the ids (`pair_key`, `_texts`), and a cross-encoder is not symmetric; recorded as a limit in

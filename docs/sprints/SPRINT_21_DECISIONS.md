@@ -664,6 +664,11 @@ The rules:
   - **c.** Skip, track.
     - Pro: no work.
     - Con: the next sprint past five days fails on CI again.
+- **Answer** (team lead, 2026-12-27): "i1. c i2. a i3. a"
+- Changed since asked (2026-12-27): option a had been applied as
+  recommended in e12fc96; it was taken out at this answer (the test
+  restored to its version before e12fc96). Tracked: if a CHANGELOG
+  heading passes the gate and fails CI again, this item is raised again.
 
 ## i2. The validation-step runner refuses a spot-check, a test run or a dry run
 - Asked: 2026-12-26 (Sprint 21 Phase 7, retrospective)
@@ -703,6 +708,7 @@ The rules:
   - **c.** Skip, track.
     - Pro: no work.
     - Con: the shape the team lead rejected stays the template.
+- **Answer** (team lead, 2026-12-27): "i1. c i2. a i3. a"
 
 ## i3. One tool for a team lead's regrade at Manual Validation
 - Asked: 2026-12-26 (Sprint 21 Phase 7, retrospective)
@@ -735,3 +741,4 @@ The rules:
   - **c.** Skip, track.
     - Pro: no work.
     - Con: a fourth one-off script is likely.
+- **Answer** (team lead, 2026-12-27): "i1. c i2. a i3. a"

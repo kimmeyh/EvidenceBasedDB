@@ -117,15 +117,16 @@ answered 2026-12-14 (q4 to q14). Counts are a snapshot as of the date each names
 - **Product Owner**: none
 - **Scrum Master**: none
 - **Lead Developer**: none
-- **Claude Code Development Team**: none open; i1 to i3 applied as recommended.
+- **Claude Code Development Team**: none open; i1 to i3 applied as recommended, then answered 2026-12-27 (i1 = c, skipped and tracked; i2 = a; i3 = a).
 
 ## Improvement Decisions
 
 Applied 2026-12-26 under the team lead's do-as-recommended rule (2026-11-22); each is stored in full in
-`docs/sprints/SPRINT_21_DECISIONS.md` and reported in full, so one letter can reverse it.
+`docs/sprints/SPRINT_21_DECISIONS.md` and reported in full, so one letter can reverse it. The team lead answered
+2026-12-27: "i1. c i2. a i3. a". i1 was taken out (the test restored) and is tracked.
 
 | # | Title | Source | Type | Effort | Decision (now/backlog/skip) |
 |---|---|---|---|---|---|
-| i1 | The CHANGELOG date guard also measures against today, at the desk | Dev Team, categories 1 and 2 | Test | 15m | Now (a): `reference_day` in `tests/test_changelog_currency.py`, proven red |
+| i1 | The CHANGELOG date guard also measures against today, at the desk | Dev Team, categories 1 and 2 | Test | 15m | Skip, track (c), team lead 2026-12-27; the e12fc96 change taken out |
 | i2 | The validation-step runner refuses a spot-check, a test run or a dry run | Dev Team, categories 1 and 6 | Script + test | 25m | Now (a): `own_check` in `scripts/validation_steps.py`, proven red; the docstring example changed |
 | i3 | One tool for a team lead's regrade at Manual Validation | Dev Team, categories 1 and 14 | Card | 5m | Backlog (a): F171, Priority 40 |

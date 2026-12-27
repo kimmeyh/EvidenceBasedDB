@@ -76,8 +76,8 @@ python only when the venv is missing (F164). Store (snapshot 2026-12-26):
 47,440 -> 51,562 assertions (14,365 -> 15,754 HIGH); 2,379 papers.
 Manual Validation: q4 to q14 (q9 = c, q11 = b; five standing
 permissions); F169 and F170 carded. Retrospective: team lead all "Very
-Good"; i1 (the CHANGELOG guard measures against today at the desk), i2
-(the validation runner refuses spot-checks), F171 carded (i3). Full
+Good"; i2 (the validation runner refuses spot-checks), F171 carded (i3);
+i1 (the CHANGELOG guard at the desk) skipped and tracked. Full
 detail: `docs/sprints/SPRINT_21_SUMMARY.md`.
 
 ### Sprint 20: 60 Papers, Two Resolvers, a Current Check Date, Requotes, and a Meaning-Based Pair Screen (2026-12-01 to 2026-12-08, PR #199, merged to develop and to main via PR #205 on 2026-12-09; tagged sprint-20)

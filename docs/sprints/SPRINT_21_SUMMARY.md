@@ -37,8 +37,9 @@ retrospective (`SPRINT_21_RETROSPECTIVE.md`), `.claude/sprint_status.json`, and 
   your recommendation without consulting me in the future". The 10 view.py steps were accepted as Claude's checks:
   "These are not 'Manual Validation Steps'."
 - Retrospective (2026-12-26): "Very Good" in every rated category; "none" for minor updates, backlog updates and
-  open questions. i1 (the CHANGELOG guard measures against today at the desk), i2 (the validation runner refuses
-  spot-checks, test runs and dry runs) and i3 (F171 carded) applied as recommended.
+  open questions. i1 to i3 applied as recommended, then answered 2026-12-27 ("i1. c i2. a i3. a"): i1 (the
+  CHANGELOG guard measures against today at the desk) taken out and tracked; i2 (the validation runner refuses
+  spot-checks, test runs and dry runs) and i3 (F171 carded) kept.
 
 Store (2026-12-26): 53,941 records, 51,562 assertions (15,754 HIGH, 150 MODERATE, 35,655 LOW, 1 VERY LOW, 2
 ungraded); 2,379 papers (read 1,859). At the end of Sprint 20 (2026-12-08): 47,440 assertions, 14,365 HIGH.
