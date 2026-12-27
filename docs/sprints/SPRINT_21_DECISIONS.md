@@ -625,3 +625,113 @@ The rules:
     - Con: 2 records cite text that may have changed, and the next drift
       is found only by chance.
 - **Answer** (team lead, 2026-12-14): "q14. c"
+
+## i1. The CHANGELOG date guard also measures against today, at the desk
+- Asked: 2026-12-26 (Sprint 21 Phase 7, retrospective)
+- What it is: `tests/test_changelog_currency.py` measures the newest
+  CHANGELOG heading date against the later of the newest commit and
+  today's date, when it runs off CI. On CI it measures against the
+  newest commit only, as now.
+- What it prevents and/or catches: it catches, in the gate before a
+  commit, a heading the commit itself makes too old. The gate measures
+  against the last commit, but the commit being made carries today's
+  date, so the gate passed and CI failed.
+- Prevention or control: control (it finds the stale heading before
+  the push, not after).
+- Long-term value: a sprint that runs past five days on one CHANGELOG
+  heading fails at the desk, every time, not on CI.
+- Evidence: the gate passed at 2026-12-15 08:3x with 774de8f
+  (2026-12-14) as the newest commit: heading 2026-12-09, a gap of 5.
+  Commit 3b4a8f5 (2026-12-15) made the gap 6, and CI run 49554742014
+  failed: "the newest CHANGELOG entry is 2026-12-09 but the newest
+  commit is 2026-12-15, a gap of 6 days". Cost: one red push, a second
+  gate (about 5 minutes), and the fix in 546fba9.
+- Extends: F70's currency guard; Sprint 20 retrospective i2 (every
+  SUITE line names the branch's last CI result).
+- Effort: a. about 15m, one test file; run cost under 1 s per gate and
+  per CI run. b. about 5m, one line. c. 0.
+- Options:
+  - **a. (Recommendation)** Now: the test uses the later of the newest
+    commit and today when the `CI` environment variable is not set;
+    proven red with a heading 6 days before today.
+    - Pro: the gate fails before the commit, on the cause CI found.
+    - Con: a CI run started again days later still measures against the
+      commit, as now, so CI cannot catch it alone.
+  - **b.** A line in the workflow: widen the heading's range on each
+    commit day.
+    - Pro: 5 minutes.
+    - Con: nothing enforces it; the rule is one more thing to remember.
+  - **c.** Skip, track.
+    - Pro: no work.
+    - Con: the next sprint past five days fails on CI again.
+
+## i2. The validation-step runner refuses a spot-check, a test run or a dry run
+- Asked: 2026-12-26 (Sprint 21 Phase 7, retrospective)
+- What it is: `scripts/validation_steps.py` fails a step whose command
+  runs `scripts/view.py`, pytest, `scripts/run_suite.py`, or carries
+  `--dry-run`, with the reason: these are Claude's checks, reported in
+  one line, never a Manual Validation step. Its docstring example, a
+  `view.py` step, becomes a decision step's shape.
+- What it prevents and/or catches: it prevents a hand-over whose steps
+  are Claude's own checks. The script's own example showed a `view.py`
+  step, so each sprint's file copied that shape.
+- Prevention or control: prevention for the example (the template no
+  longer shows the wrong shape); control for the refusal.
+- Long-term value: Manual Validation holds only end-user functions and
+  the team lead's decisions, as the workflow says, without the team
+  lead having to say so again.
+- Evidence: every step of Sprints 19, 20 and 21's validation files is a
+  `view.py` look, `gh pr view` or a version print (checked 2026-12-26).
+  Team lead, 2026-12-14: "These are not 'Manual Validation Steps'. If
+  you ran them and they worked without error, they are are accepted."
+  The rule was already in `docs/SPRINT_EXECUTION_WORKFLOW.md` ("a data
+  spot-check is never a Manual Validation step").
+- Extends: Sprint 19 retrospective i1 (`validation_steps.py`); the
+  workflow's "What Manual Validation is, and is not".
+- Effort: a. about 25m, the script and its test; run cost none (it runs
+  once per sprint). b. about 5m, the docstring only. c. 0.
+- Options:
+  - **a. (Recommendation)** Now: the refusal and the new example, with a
+    test proven red without the refusal.
+    - Pro: the wrong shape fails when the file is run, before the
+      hand-over.
+    - Con: a pattern list cannot see every spot-check (for example a
+      `python -c` that reads the store).
+  - **b.** Change the docstring example only.
+    - Pro: 5 minutes.
+    - Con: nothing stops the next `view.py` step.
+  - **c.** Skip, track.
+    - Pro: no work.
+    - Con: the shape the team lead rejected stays the template.
+
+## i3. One tool for a team lead's regrade at Manual Validation
+- Asked: 2026-12-26 (Sprint 21 Phase 7, retrospective)
+- What it is: a card for one script that writes a team lead's grade
+  decision to named confirmed rows (certainty and its reason only,
+  quotes checked, verified backup first), driven by a small JSON file,
+  in place of a new one-off script each sprint.
+- What it prevents and/or catches: it prevents a new script, with its
+  own test, each time a Manual Validation answer regrades rows the
+  apply does not rewrite.
+- Prevention or control: prevention.
+- Long-term value: a regrade answer is written in minutes, by one
+  tested path.
+- Evidence: three one-off scripts in three sprints:
+  `scripts/sprint17_q29_q31_grades.py`, `scripts/sprint18_q7_grades.py`
+  (80 lines), `scripts/sprint21_mv_q9_grades.py` (94 lines), each with
+  its own test. Sprint 21's took about 20 minutes, and the apply's dry
+  run had to be read twice to find the rows it would not write.
+- Extends: `sync_decided_assertion`, `require_verbatim`,
+  `backup_before_write`.
+- Effort: a. about 5m now (the card); about 90m in a later sprint. b.
+  about 90m now. c. 0.
+- Options:
+  - **a. (Recommendation)** Card it as F171, Priority 40.
+    - Pro: no change to this sprint's scope; the cost is paid once.
+    - Con: the next regrade before it is built needs one more script.
+  - **b.** Build it now.
+    - Pro: ready for Sprint 22's Manual Validation.
+    - Con: about 90 minutes added after the hand-over.
+  - **c.** Skip, track.
+    - Pro: no work.
+    - Con: a fourth one-off script is likely.

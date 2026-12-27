@@ -44,6 +44,7 @@ test. Sprint 4 retrospective improvement 2.
 """
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 from datetime import date
@@ -94,9 +95,32 @@ def _newest_commit() -> date | None:
     return date(int(y), int(m), int(d))
 
 
+def reference_day(commit: date, today: date, on_ci: bool) -> date:
+    """The day the newest entry is measured against.
+
+    Sprint 21 retrospective i1 (2026-12-26): at the desk the gate runs BEFORE
+    the commit it guards, and that commit carries today's date. The gate
+    measured against the previous commit (2026-12-14, a gap of 5) and passed;
+    3b4a8f5 (2026-12-15) made the gap 6 and CI run 49554742014 failed. Off CI
+    the later of the newest commit and today is used. On CI only the commit
+    counts, so a run started again days later does not fail on the calendar.
+    """
+    return commit if on_ci else max(commit, today)
+
+
+def test_the_desk_measures_against_today_when_it_is_later():
+    """Proven red 2026-12-26: with reference_day returning `commit` alone
+    (INJECTED), the desk case measured 5 days and passed a heading 6 days old."""
+    commit, today = date(2026, 12, 14), date(2026, 12, 15)
+    assert reference_day(commit, today, on_ci=False) == today
+    assert reference_day(commit, today, on_ci=True) == commit
+    assert reference_day(today, commit, on_ci=False) == today
+
+
 @pytest.mark.skipif(not CHANGELOG.exists(), reason="no CHANGELOG.md")
 def test_the_changelog_is_not_badly_stale():
-    """The newest entry must be within MAX_LAG_DAYS of the newest commit."""
+    """The newest entry must be within MAX_LAG_DAYS of the newest commit (off
+    CI: of the newest commit or today, whichever is later)."""
     entry = _newest_entry()
     assert entry is not None, (
         "CHANGELOG.md holds no `### YYYY-MM-DD` entry at all")
@@ -104,11 +128,13 @@ def test_the_changelog_is_not_badly_stale():
     commit = _newest_commit()
     if commit is None:
         pytest.skip("git log unavailable (shallow clone or no git)")
+    commit = reference_day(commit, date.today(), on_ci=bool(os.environ.get("CI")))
 
     lag = (commit - entry).days
     assert lag <= MAX_LAG_DAYS, (
-        f"the newest CHANGELOG entry is {entry} but the newest commit is "
-        f"{commit}, a gap of {lag} days. Workflow 8.1.1 reconciles the "
+        f"the newest CHANGELOG entry is {entry} but the newest commit (or, at "
+        f"the desk, today) is {commit}, a gap of {lag} days. Widen the heading's "
+        f"range to today. Workflow 8.1.1 reconciles the "
         f"CHANGELOG before backlog refinement, every delivery cycle. The lapse "
         f"this guard exists for ran to eight days across seven sprints and cost "
         f"about ninety minutes to reconstruct.")

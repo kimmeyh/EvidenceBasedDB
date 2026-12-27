@@ -13,7 +13,16 @@ this project keeps having to replace with a step.
 
 ## [Unreleased]
 
-### 2026-12-09 to 2026-12-15 (Sprint 21, in progress)
+### 2026-12-09 to 2026-12-26 (Sprint 21, in progress)
+
+- **process**: Sprint 21 retrospective (2026-12-26): the team lead's feedback recorded verbatim ("Very Good" in every
+  rated category; "none" for 13, 14 and 16), `docs/sprints/SPRINT_21_RETROSPECTIVE.md` and
+  `docs/sprints/SPRINT_21_SUMMARY.md` (with Actuals) written, the master plan rolled (row 21, Last Completed Sprint).
+  Improvements applied as recommended (stored in `SPRINT_21_DECISIONS.md`): i1, `tests/test_changelog_currency.py`
+  measures against the later of the newest commit and today off CI (`reference_day`; the gate passed 3b4a8f5 and CI
+  failed), proven red; i2, `scripts/validation_steps.py` fails a step that is a `view.py` look, a test run or a dry
+  run (`own_check`), its example changed, a line in the workflow, proven red; i3, card F171 (one regrade tool,
+  Priority 40). The paper the team lead named on 2026-12-21 never arrived and is skipped (team lead, 2026-12-26).
 
 - **fix**: A quoted paper title keeps its exact spelling (team lead, 2026-12-15). `scripts/us_english_fix.py` gains
   `QUOTED`: a span in double quotes (straight or curly), inside one paragraph and at most 400 characters, is neither

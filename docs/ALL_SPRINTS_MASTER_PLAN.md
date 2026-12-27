@@ -58,10 +58,27 @@ repository exists. No other F# from either source repository applies here.
 | 18 | docs/sprints/SPRINT_18_SUMMARY.md | [OK] Complete | 2026-11-13 to 2026-11-23 |
 | 19 | docs/sprints/SPRINT_19_SUMMARY.md | [OK] Complete | 2026-11-24 to 2026-11-30 |
 | 20 | docs/sprints/SPRINT_20_SUMMARY.md | [OK] Complete | 2026-12-01 to 2026-12-08 |
+| 21 | docs/sprints/SPRINT_21_SUMMARY.md | [OK] Complete | 2026-12-09 to 2026-12-26 |
 
 ## Last Completed Sprint
 
-Sprint 20 is below; Sprint 19 follows it for continuity.
+Sprint 21 is below; Sprint 20 follows it for continuity.
+
+### Sprint 21: 60 Papers, Citation Counts, a Fixed Quote Audit, a Second Requote Batch, a Reranked Pair Screen, and Python 3.14 (2026-12-09 to 2026-12-26, PR #206)
+
+Six tasks, six issues (#207-#212). **Reading**: 60 papers read in full
+and applied (F114; 4,122 new assertions); 6 citation counts (F160).
+**Audit**: F146's wrong "held" measured and a part-by-part prompt cut it
+from 34 of 99 to 4 of 59 (F167); requote batch 2, 394 of 462 held (F157).
+**Screen**: the rerank measured; it does not lift the known relations
+(F165). **Python**: 3.14 in uv-made venvs; hooks fall back to the global
+python only when the venv is missing (F164). Store (snapshot 2026-12-26):
+47,440 -> 51,562 assertions (14,365 -> 15,754 HIGH); 2,379 papers.
+Manual Validation: q4 to q14 (q9 = c, q11 = b; five standing
+permissions); F169 and F170 carded. Retrospective: team lead all "Very
+Good"; i1 (the CHANGELOG guard measures against today at the desk), i2
+(the validation runner refuses spot-checks), F171 carded (i3). Full
+detail: `docs/sprints/SPRINT_21_SUMMARY.md`.
 
 ### Sprint 20: 60 Papers, Two Resolvers, a Current Check Date, Requotes, and a Meaning-Based Pair Screen (2026-12-01 to 2026-12-08, PR #199, merged to develop and to main via PR #205 on 2026-12-09; tagged sprint-20)
 
@@ -1272,6 +1289,25 @@ the card text is in git.
   if it does not match.
 - Depends on: nothing. The estimate is F169's rate (about 17m a paper)
   times 21 reads, plus intake.
+
+**F171. One tool for a team lead's regrade at Manual Validation (~90m [no-history]) Priority 40** (NEW 2026-12-26, Sprint 21 retrospective i3, applied as recommended)
+- Phase: Process (the apply path)
+- Value: a Manual Validation answer that regrades confirmed rows the
+  apply does not rewrite is written in minutes, by one tested path,
+  without a new script and test each sprint.
+- Platform: `store.ingest.sync_decided_assertion`, `require_verbatim`,
+  `backup_before_write`; the pattern of `scripts/sprint18_q7_grades.py`
+  and `scripts/sprint21_mv_q9_grades.py`.
+- How: one script reads a small JSON file (record id, certainty, reason,
+  the decision and its date) and writes certainty and its reason only,
+  after a verified backup, with each reason's quotes checked; a dry run
+  by default. The three one-off scripts stay as history.
+- Acceptance: the script and its test, proven red by injection; Sprint
+  21's q9 rows written by it to a copy of the store match what
+  `sprint21_mv_q9_grades.py` wrote.
+- Depends on: nothing. Evidence: three one-off scripts in three sprints
+  (`sprint17_q29_q31_grades.py`, `sprint18_q7_grades.py`,
+  `sprint21_mv_q9_grades.py`), each with its own test.
 
 ## Design documents governing this repository
 

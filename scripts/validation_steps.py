@@ -6,8 +6,13 @@ presenting as manual validation?" Step 3 of Sprint 19's hand-over was never run 
 step 2 was run, but "NOT upgraded Set LOW" went unseen. Each step's command and the exact phrases its "Expect" line
 promises are stored in `docs/sprints/SPRINT_N_VALIDATION.json`:
 
-    {"steps": [{"step": 1, "title": "...", "command": ["python", "scripts/view.py", "assertion", "x"],
-                "expect": ["Certainty:  moderate", "..."]}]}
+    {"steps": [{"step": 1, "title": "Search the store for a term", "command": ["python", "scripts/<end-user tool>.py", "..."],
+                "expect": ["<a phrase the end user sees>", "..."]}]}
+
+A step exercises a function delivered to an end user. A look at a stored row (`scripts/view.py`), a test run (pytest,
+`scripts/run_suite.py`) or a dry run (`--dry-run`) is Claude's own check, reported in one line, and this script fails
+such a step (Sprint 21 retrospective i2; team lead, 2026-12-14: "These are not 'Manual Validation Steps'. If you ran
+them and they worked without error, they are are accepted."). Every step of Sprints 19 to 21 was a `view.py` look.
 
 This script runs each command from the repository root and prints PASS or FAIL per step, with each missing phrase.
 Exit 1 when any step fails. A phrase list checks presence, not meaning: the output is still read whole. The
@@ -38,12 +43,30 @@ def current_sprint(root: Path = ROOT) -> int:
                ["current_sprint"]["number"])
 
 
+def own_check(command: list[str]) -> str:
+    """The reason a command is Claude's own check, not a Manual Validation step; empty when it is not one."""
+    words = [c.replace("\\", "/") for c in command]
+    if any(w.endswith("scripts/view.py") for w in words):
+        return "a look at a stored row (scripts/view.py) is a spot-check"
+    if any(w.endswith("scripts/run_suite.py") or w == "pytest" or w.endswith(("/pytest", "/pytest.exe"))
+           for w in words):
+        return "a test run is Claude's check"
+    if "--dry-run" in words:
+        return "a dry run is Claude's check"
+    return ""
+
+
 def check(steps: list[dict], root: Path = ROOT) -> list[tuple[dict, list[str], str]]:
     """(step, missing phrases, error) for each step; an empty list and no error is a pass."""
     out = []
     for s in steps:
         if not s.get("command") or not s.get("expect"):
             out.append((s, [], "a step needs a command and at least one expected phrase"))
+            continue
+        reason = own_check(s["command"])
+        if reason:
+            out.append((s, [], f"not a Manual Validation step: {reason}; run it, then report it in one line "
+                               "(docs/SPRINT_EXECUTION_WORKFLOW.md, \"What Manual Validation is, and is not\")"))
             continue
         cmd = [sys.executable if c == "python" else c for c in s["command"]]
         try:
