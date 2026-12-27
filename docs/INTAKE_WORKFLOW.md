@@ -5831,6 +5831,15 @@ Every count is a snapshot as of 2026-12-13.
 - **Tests**: `tests/test_sprint21_f165_rerank.py` (the Wilson interval,
   the score order, the best rank from either side, a fixed draw), each
   proven red by injection.
+- **Limit found after the measure** (2026-12-26, the Copilot review of
+  PR #206): each pair was scored in ONE orientation. `pair_key` sorts the
+  two ids, `_texts` feeds the cross-encoder the lower id's value as the
+  query, and `ranked` uses that one score for both sides' lists. A
+  cross-encoder's score is not symmetric, so the figures above are for
+  an orientation set by the ids, not by meaning. They are kept as
+  measured. F166's card now asks for both orientations, the higher
+  score kept, and the recall on the 24 measured again before a
+  threshold is chosen (about 118 more minutes of CPU).
 
 ## 93. Sprint 21 Manual Validation: the answers, and five standing permissions
 

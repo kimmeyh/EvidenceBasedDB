@@ -15,6 +15,15 @@ this project keeps having to replace with a step.
 
 ### 2026-12-09 to 2026-12-26 (Sprint 21, in progress)
 
+- **docs**: The Copilot review of PR #206 (2026-12-26), 4 findings. One holds: F165 scored each pair in one
+  orientation set by the ids (`pair_key`, `_texts`), and a cross-encoder is not symmetric; recorded as a limit in
+  `docs/INTAKE_WORKFLOW.md` section 92 (the figures kept as measured), and F166's card gains a first step: both
+  orientations, the higher score, the recall measured again. Three do not hold: the hook wrappers run on the
+  PowerShell tool path (a `-WhatIf` probe to a sibling path was blocked by `block_sibling_repo_writes.py` the same
+  day); `SPRINT_21_VALIDATION.json` is the hand-over's frozen record, which the new runner rightly refuses; the 3
+  Zenodo counts in `manifests/sprint19_reading_ranking.json` belong to records that are the Zenodo deposits
+  themselves (each record's provenance names its Zenodo DOI).
+
 - **process**: Sprint 21 retrospective (2026-12-26): the team lead's feedback recorded verbatim ("Very Good" in every
   rated category; "none" for 13, 14 and 16), `docs/sprints/SPRINT_21_RETROSPECTIVE.md` and
   `docs/sprints/SPRINT_21_SUMMARY.md` (with Actuals) written, the master plan rolled (row 21, Last Completed Sprint).

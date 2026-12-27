@@ -1063,6 +1063,11 @@ and in git. Remaining items below.
   rule's grading path (F154's card named it; that card is in git before
   2026-12-09), written through `sync_decided_assertion` with a verified
   backup.
+- First step (added 2026-12-26, the Copilot review of PR #206; intake
+  section 92): F165 scored each pair in one orientation, set by the
+  ids. Score both orientations, keep the higher score, and measure the
+  recall on the 24 again before a threshold is chosen (about 118 more
+  minutes of CPU, the F154 venv). F165's forecast may change with it.
 - Depends on: F165.
 
 **F167. Measure and fix why F146's audit calls a part-held value "held" (~120m) Priority 30** (NEW 2026-12-08, Sprint 20 Task D, the coordinator's follow-up named in the sprint's work; the priority is Claude's proposal, for the team lead to set at refinement)
