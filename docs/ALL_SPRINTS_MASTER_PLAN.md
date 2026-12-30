@@ -64,7 +64,7 @@ repository exists. No other F# from either source repository applies here.
 
 Sprint 21 is below; Sprint 20 follows it for continuity.
 
-### Sprint 21: 60 Papers, Citation Counts, a Fixed Quote Audit, a Second Requote Batch, a Reranked Pair Screen, and Python 3.14 (2026-12-09 to 2026-12-26, PR #206)
+### Sprint 21: 60 Papers, Citation Counts, a Fixed Quote Audit, a Second Requote Batch, a Reranked Pair Screen, and Python 3.14 (2026-12-09 to 2026-12-26, PR #206, merged to develop and to main via PR #213 on 2026-12-29; tagged sprint-21)
 
 Six tasks, six issues (#207-#212). **Reading**: 60 papers read in full
 and applied (F114; 4,122 new assertions); 6 citation counts (F160).
@@ -457,21 +457,20 @@ F25 D1-D3 so it measures adjudication of corrected records.
 
 ## Current sprint
 
-**Sprint 21** (branch `feature/20261209_Sprint_21`, cut 2026-12-09 at the
-Sprint 20 carry-forward, after PR #199 merged to develop and PR #205 merged
+**Sprint 22** (branch `feature/20261229_Sprint_22`, cut 2026-12-29 at the
+Sprint 21 carry-forward, after PR #206 merged to develop and PR #213 merged
 develop to main).
 
-- **Scope** (DEFINED, team lead, 2026-12-11, Phase 1.4): F114 (60
-  papers), F160 (one sprint's share), F157 (one requote batch), F165,
-  F167 and F164. Not selected: F166, F161, F162 and F39; F138 and F90 stay
-  on HOLD.
-- **q1 = a** (team lead, 2026-12-10): the UnderwriteBench leaderboard is
-  not entered; F163 is closed and its card removed by hand. Its history
-  is in git before 2026-12-10.
+- **Scope**: not yet selected (Phase 1.4). Sprint 21's scope and answers
+  are in `docs/sprints/SPRINT_21_SUMMARY.md`.
 
 ## Next Sprint Candidates
 
-Refined 2026-12-09 after Sprint 20 (Sprint 21 Phase 1.2); Sprint 20's
+Refined 2026-12-29 after Sprint 21 (Sprint 22 Phase 1.2); Sprint 21's
+shipped cards F164, F165 and F167 pruned BY HAND (Edit tool, card by
+card). F114, F157 and F160 stay: each runs a share every sprint. F169,
+F170 and F171 were carded during Sprint 21. Refined 2026-12-09 after
+Sprint 20 (Sprint 21 Phase 1.2); Sprint 20's
 shipped cards F154 (closed as measured, q6 = b), F156 and F159 pruned BY
 HAND (Edit tool, card by card). F163 was cut to its one open step, the
 UnderwriteBench leaderboard (q1); its read shipped in Sprint 20. q1 = a
@@ -509,7 +508,7 @@ release shipped there, and the card stays for the rest); F115, F116,
 F124 to F130 and the released copies F131 to F133 (Sprint 15); F51,
 F134 to F137 and F139 (Sprint 16); F140 to F143 (Sprint 17); F144 to F149
 (Sprint 18); F150 to F153, F155 and F158 (Sprint 19); F154, F156 and
-F159 (Sprint 20); F57, folded into
+F159 (Sprint 20); F164, F165 and F167 (Sprint 21); F57, folded into
 F114 (Sprint 19 q7 = a). F121 (a spike
 carded 2026-10-30) merged into F118 the same day, team lead: "Update
 card F118 and sit this in sprint 14 after F117 completes". F39 is
@@ -686,6 +685,14 @@ and in git. Remaining items below.
   paper is still g853 (skipped, section 86's reason), then the three
   F144 reader files written and not applied (g230 twice, g156).
   INTAKE_WORKFLOW.md section 89.
+- **Snapshot as of 2026-12-29** (Sprint 22 Phase 1.2): step (1), the
+  only PDFs saved into `Papers\` after 2026-12-09 are the 4 list papers
+  Sprint 21 read (Dunjko, Kurkin, Lee, Montgomery), so none is new. Step
+  (2), the list is still at bc7e127e19 (2026-12-07): no new paper.
+  `python scripts/reading_list.py` lists 1,134 papers not read in full,
+  unchanged since 2026-12-13; g853 first, then perlin, pelofske and
+  herbert (written, not applied). F169's 9 and F170's 21 papers are read
+  under this card's rules on their own cards.
 - **Changed 2026-11-05 (team lead, Sprint 16 scope selection)**: "combine
   F95 and F98 into F114 and default to 30 total papers per sprint (but
   only 20 for this sprint in order to test out the new reading updates)
@@ -888,6 +895,13 @@ and in git. Remaining items below.
   more than the paper), its agreed short "held" controls, and a stored
   quote that is not verbatim in its source are written as recommended,
   after a verified backup, and reported, not asked.
+- **From F167** (shipped Sprint 21 Task C; its card removed 2026-12-29
+  and kept in git; snapshot as of 2026-12-12, intake section 90): the
+  Sprint 18 audit called about 1 in 3 part-held values "held", so about
+  2,015 to 3,456 of its 7,832 "held" items are in doubt. Section 90
+  names them this card's work. None is drawn into a batch yet; a batch
+  that draws from them is re-audited with F167's part-by-part prompt
+  (`manifests/sprint21_f167/AUDIT_PROMPT.md`).
 
 **F160. A citation count and an abstract for each paper on the list that has none, so it is ranked by relevance (~25m a sprint, 4 sprints) Priority 20** (NEW 2026-11-25, team lead at Sprint 19 q5 = b; carded 2026-12-01, Sprint 20 Phase 1.2, because Sprint 19 Task D step 5 did not write it)
 - Phase: Sourcing / extraction (F114's ranking)
@@ -958,96 +972,6 @@ and in git. Remaining items below.
 
 ### Carded during Sprint 20 (2026-12-03 onward)
 
-**F164. Move this repository from Python 3.12 to Python 3.14, every script, hook, test, package and virtual environment checked (~240m [no-history]) Priority 50** (NEW 2026-12-04, team lead at Sprint 20 Phase 3.7: "add to backlog - upgrade from python 3.12 to python 3.14 - needs to be very thorough and may need updates to other packages used"; the priority is Claude's proposal, for the team lead to set at refinement)
-- Phase: Process / platform
-- Value: the repository runs on a supported Python with current
-  packages, and the move is proven by the full suite, not assumed.
-- Platform: `C:\Python314` (installed), the requirements files,
-  `.claude/settings.json` hook commands, `.github/workflows/ci.yml`,
-  `D:\Data\Harold\EvidenceBasedDB\ocr-venv`, `scripts/run_suite.py`.
-- Snapshot as of 2026-12-04:
-  - `python` on the PATH is 3.12.10 (`C:\python312`); the `py` launcher's
-    default is already 3.14 (`C:\Python314\python.exe`, 3.14.10); 3.9,
-    3.10, 3.11 and 3.13 are also installed.
-  - The 3.12 interpreter holds 129 packages (`pip list`), installed
-    globally with `uv pip install --system` (`requirements-batch.txt`,
-    `requirements-dev.txt`).
-  - `D:\Data\Harold\EvidenceBasedDB\ocr-venv` is built on 3.12.10
-    (`requirements-ocr.txt`: rapidocr 3.10.0, onnxruntime 1.31.1).
-  - CI pins `python-version: "3.12"` (`.github/workflows/ci.yml`).
-  - Every hook in `.claude/settings.json` runs as `python ...`, so the
-    PATH decides which interpreter the hooks use.
-- How:
-  1. Inventory: every import in `scripts/`, `store/`, `tests/` and
-     `.claude/hooks/`, mapped to its package and version; each package's
-     3.14 wheel and support checked against its own release notes (primary
-     source, with the date).
-  2. Read the Python 3.13 and 3.14 "What's New" removals and deprecations
-     and search the code for each one used (for example, modules removed
-     in 3.13 by PEP 594).
-  3. Install the packages into 3.14 (or a 3.14 virtual environment, a
-     decision for the team lead at planning), the global 3.12 left as it
-     is until the move is proven.
-  4. Run the full suite, every hook's own tests, and one dry run of each
-     write-shaped script under 3.14; rebuild `ocr-venv` on 3.14 and run
-     the OCR tests.
-  5. Switch the PATH or the hook commands, CI's `python-version`, and the
-     requirements files; record each package version changed and why.
-- Acceptance: the full suite passes under 3.14 locally and on CI; each
-  hook is proven to fire under 3.14 (one injected block each); the
-  OCR environment runs on 3.14; a list of every package version changed,
-  with its reason, in the CHANGELOG; 3.12 stays installed as a fallback
-  until the team lead removes it.
-- Depends on: nothing. Risk: a package with no 3.14 wheel (checked in
-  step 1 before anything is installed).
-- Done in Sprint 21 Task F (snapshot as of 2026-12-13; q2 = c, with uv):
-  every package installed on 3.14.11 from a wheel (uv resolved and
-  installed each, 2026-12-12 and 2026-12-13); the 3.13 and 3.14 removals
-  read (docs.python.org) and none used here; three uv-made 3.14 venvs
-  (main `.venv`, `ocr-venv`, the F154 venv), the 3.12 ones kept as
-  `-312`; the 14 hooks on `.venv/Scripts/python.exe` and failing closed;
-  CI on setup-uv and 3.14; current instructions on the venv, guarded by
-  `tests/test_sprint21_f164_python314.py`. The plan counted 43
-  documented commands in 20 files; the rule used instead (current
-  instructions only, never dated history or script docstrings) found 25
-  in 8 files (pip and `--system` install lines included), each changed. The full suite under 3.14 is the sprint's
-  one full run, at Phase 5. CHANGELOG lists every version change. The
-  card is removed at Sprint 22's Phase 1.2 sweep.
-
-**F165. Rerank each assertion's nearest 20 with a local cross-encoder, and measure it on the 24 known relations and a judged sample, before any agreement map (~240m) Priority 30** (NEW 2026-12-08, Sprint 20 q6 = b, team lead: "b for next sprint"; the order with F166 is q15, taken as recommended)
-- Phase: Reading (cross-paper analysis)
-- Value: F154's meaning screen finds 5 of the 24 known relations at each
-  assertion's nearest neighbor but 11 of 24 in its nearest 20; a stronger
-  judge over those 20 may lift them to the top, so the map judges the
-  pairs most likely to be related.
-- Platform: `scripts/sprint20_f154_screen.py` (its `embed`, `recall`,
-  `sample`), the venv at `D:\Data\Harold\EvidenceBasedDB\work\f154\venv`
-  (fastembed's `TextCrossEncoder`), `scripts/f146_checks.py map` for the
-  judged sample. No API spend.
-- Snapshot as of 2026-12-08 (`docs/sprints/SPRINT_20_DECISIONS.md` q15):
-  the nearest 20 are 752,010 pairs, 11 of 24 known relations (13 of 24
-  with only pairs that share a context). A 2,000-pair spike on the CPU:
-  `Xenova/ms-marco-MiniLM-L-6-v2` 103 pairs a second (about 2.0 h for
-  all), `BAAI/bge-reranker-base` 16 a second (about 12.7 h). Speed only.
-- How: embed again first (the vectors are stale since the Sprint 20 apply,
-  and `recall` refuses them); rerank the nearest 20; measure recall on
-  the 24 at the reranked top 1, 2, 3 and 5 and at score thresholds; judge
-  a sample of about 300 reranked pairs in 3 map runs (with controls) for
-  precision; record each count as a snapshot with its date.
-- Acceptance: recall and precision recorded by threshold, with 95%
-  intervals; a forecast for F166 (pairs, runs, subagent hours) at the
-  threshold proposed; the vectors and scores stored with their resolver,
-  source, fingerprint and date (ADR-0004 A11).
-- Depends on: nothing.
-- **Done, Sprint 21 Task E (snapshot as of 2026-12-13,
-  `docs/INTAKE_WORKFLOW.md` section 92)**: 822,229 pairs scored in 118
-  minutes. The rerank does not lift the known relations: top 1 finds 4
-  of 24 (the embedding order 5), top 20 finds 11 of 24, and 13 are in no
-  nearest 20. At a score of 4 or more, 24,256 pairs, 97 of 300 judged
-  related (73 from independent papers); F166 at that threshold is about
-  243 runs and 40 subagent hours; at 6 or more, 3,110 pairs and about
-  5.2 hours.
-
 **F166. The agreement map on the pairs F165 keeps (~60m of coordinator checking per 10 runs; the number of runs is set by F165) Priority 40** (NEW 2026-12-08, Sprint 20 q6, team lead: "also card c"; made to depend on F165 by q15, taken as recommended)
 - Phase: Reading (cross-paper analysis)
 - Value: agreement and conflict between papers that word one finding
@@ -1068,39 +992,12 @@ and in git. Remaining items below.
   ids. Score both orientations, keep the higher score, and measure the
   recall on the 24 again before a threshold is chosen (about 118 more
   minutes of CPU, the F154 venv). F165's forecast may change with it.
-- Depends on: F165.
-
-**F167. Measure and fix why F146's audit calls a part-held value "held" (~120m) Priority 30** (NEW 2026-12-08, Sprint 20 Task D, the coordinator's follow-up named in the sprint's work; the priority is Claude's proposal, for the team lead to set at refinement)
-- Phase: Reading (quote audit)
-- Platform: `manifests/sprint18_f146/AUDIT_PROMPT.md`,
-  `scripts/f146_checks.py`, the F157 source pass
-  (`scripts/sprint20_f157_requotes.py`); Sonnet 5.5 subagents.
-- Value: the audit is the check that tells which HIGH values their
-  quotes hold. A "held" it gives wrongly hides a value from every later
-  requote batch.
-- Evidence (snapshot as of 2026-12-08, `docs/INTAKE_WORKFLOW.md` section
-  87, SPRINT_20_DECISIONS q8): F157's readers, with each paper open, found
-  12 of the 38 "held" controls not held (about 1 in 3; the coordinator
-  agreed on each). In the other direction, F146's prompt called 17 of 459
-  requotes "held in part"; read again with the paper open, 2 of them were
-  held.
-- How: draw about 100 items the audit called "held"; read each against
-  its paper as F157 does; measure the wrong "held" rate with its 95%
-  interval; read the wrong ones for a shared cause (for example a value
-  with several parts where the quotes hold only some); change the audit
-  prompt (for example, name the quote that holds each part of the value)
-  and measure again on the same items.
-- Acceptance: the wrong "held" rate before and after, each with its
-  interval; the prompt change tested by `tests/test_reader_prompts.py`'s
-  pattern; the count of stored "held" items the rate puts in doubt,
-  recorded with its date.
-- Depends on: nothing.
-- Done in Sprint 21 Task C (snapshot as of 2026-12-12, INTAKE_WORKFLOW.md
-  section 90): the Sprint 18 audit's wrong "held" is 34 of 99 (26% to
-  44%), about 2,015 to 3,456 of its 7,832 "held" items in doubt. The
-  Sprint 18 prompt run again: 17 of 80 (14% to 31%); the new prompt
-  (`manifests/sprint21_f167/AUDIT_PROMPT.md`, a quote for each part):
-  4 of 59 (3% to 16%). The card is removed at Sprint 21's Phase 1.2 sweep.
+- F165's result (shipped Sprint 21 Task E; its card removed 2026-12-29
+  and kept in git; snapshot as of 2026-12-13, intake section 92): at a
+  rerank score of 4 or more, 24,256 pairs, 97 of 300 judged related;
+  about 243 runs and 40 subagent hours. At 6 or more, 3,110 pairs, about
+  5.2 subagent hours.
+- Depends on: F165 (shipped in Sprint 21).
 
 F168 (check the 2 local source copies whose SHA-256 changed) was carded
 2026-12-13 as Sprint 21 q14's recommendation and withdrawn 2026-12-14 at

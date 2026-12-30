@@ -13,7 +13,16 @@ this project keeps having to replace with a step.
 
 ## [Unreleased]
 
-### 2026-12-09 to 2026-12-27 (Sprint 21, in progress)
+### 2026-12-29 (Sprint 22, in progress)
+
+- **docs**: Sprint 22 Phase 1 (2026-12-29). PR #206 merged to develop and PR #213 merged develop to main; tag
+  `sprint-21` pushed on abff0c2; branch `feature/20261229_Sprint_22` cut from Sprint 21's branch. Phase 1.1: every
+  Sprint 21 commit day (2026-12-10 to 2026-12-15, 2026-12-26, 2026-12-27) already has an entry; the heading below is
+  closed. Phase 1.2: issues #207 to #212 closed, the docs triad present, the master plan rolled; Sprint 21's shipped
+  cards F164, F165 and F167 pruned BY HAND (F114, F157 and F160 stay, each a share per sprint). Phase 1.3: no file
+  under `store/` or `docs/adr/` changed in Sprint 21; `probe_reference_fields.py --due` lists 0 records due.
+
+### 2026-12-09 to 2026-12-27 (Sprint 21, PR #206, merged to develop 2026-12-29 and to main via PR #213 the same day; tagged sprint-21)
 
 - **process**: The team lead's answers to the Sprint 21 retrospective improvements (2026-12-27): "i1. c i2. a i3.
   a". i1 is taken out: `tests/test_changelog_currency.py` restored to its version before e12fc96 (no
