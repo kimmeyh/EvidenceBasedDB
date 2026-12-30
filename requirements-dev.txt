@@ -1,5 +1,13 @@
-# The local test runner's own dependencies (scripts/run_suite.py). CI installs pytest directly and does not read this
-# file. pytest-xdist runs the suite on 16 workers (F140 q4, team lead 2026-11-07; trial: 1641 passed in 6m51s against
-# 37m48s serial). Without it, run_suite runs serially and says so.
-pytest
+# The main environment: the test runner's own dependencies (scripts/run_suite.py) and what the tests import. Since
+# Sprint 21 Task F (F164, q2 = c) it is a Python 3.14 virtual environment at <repository>\.venv (ignored by git), made
+# and filled by uv, never pip or --system (team lead, 2026-12-12: "we should be using uv with venv for python
+# packages"):
+#   uv venv --python 3.14 .venv
+#   uv pip install --python .venv\Scripts\python.exe -r requirements-dev.txt -r requirements-batch.txt
+# CI makes its own .venv the same way from this file (.github/workflows/ci.yml).
+# pytest-xdist runs the suite on 16 workers (F140 q4, team lead 2026-11-07; trial: 1641 passed in 6m51s against
+# 37m48s serial). numpy: tests/test_sprint20_f154_screen.py and the F165 test import it; 2.5.5 is the version the
+# 3.14 trial ran with (1,654 non-live tests passed, 2026-12-13), where the global 3.12 had 1.26.2.
+pytest==8.4.1
 pytest-xdist==3.8.0
+numpy==2.5.5

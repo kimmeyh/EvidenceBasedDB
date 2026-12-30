@@ -1,0 +1,89 @@
+{
+ "group": "g880",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "qrc-diss-fn-baseline-model": [
+   "setup",
+   "Section 1, p.2: the paper names the FN erase-and-write model as its baseline and describes it (unitary evolution, then reset of one qubit); Section 2, Eq. (2), p.3 gives the map. Its comparison in Section 4 uses this model."
+  ],
+  "qrc-diss-cd-model-definition": [
+   "definition",
+   "Section 1, p.2 defines the CD paradigm (engineered losses on each spin node at all times, input by a tuned magnetic field); Section 2, Eqs. (4) to (6), p.3 and Figure 1 give the same model."
+  ],
+  "qrc-diss-cd-uniform-local-loss-scope": [
+   "scope",
+   "Section 2, p.3: 'the simplest kind of dissipation we can introduce consists of adding local, uniform losses' (gamma_i = gamma). Section 6, p.9: non-local and non-Markovian dissipation are named as other things to explore. The paper states what it did and did not cover. The value says 'calls for exploring'; the text says 'can be explored', which is close enough."
+  ],
+  "qrc-diss-necessary-conditions-defined": [
+   "definition",
+   "Section 2, p.2: the paper states the echo state property (disappearance of the dependence on the initial condition) and fading memory as the conditions a reservoir must meet, and formalizes them in Appendix B.1 and B.2. It is the paper's own statement of the terms it uses; the citations [58], [59] are sources of the definitions, not the claim."
+  ],
+  "qrc-diss-setup-five-spins-readout": [
+   "setup",
+   "Section 4, p.4: N = 5 spins; readout of Pauli strings of length one and two over a = x, y, z; 'the output layer is made of 45 nodes'. The count checks: 15 single-site plus 30 two-site strings."
+  ],
+  "qrc-diss-washout-train-test-lengths": [
+   "setup",
+   "Section 4, pp.4 to 5: 1000 steps of washout, 1000 points to train, the next 1000 to evaluate. Figure 2 caption, p.5 repeats it. The paper's own protocol."
+  ],
+  "qrc-diss-hyperparameter-search-protocol": [
+   "setup",
+   "Section 4.1, p.5: h, Delta t and gamma each from {0.01, 0.1, 1, 10}; 100 random coupling sets and input sequences per combination; the combination with the best average performance is optimal. The paper's own search protocol."
+  ],
+  "qrc-diss-narma-setup-rescale": [
+   "setup",
+   "Section 4.1, p.5, after Eq. (7): the input is rescaled to [0, 0.02] to prevent divergences up to delay order 20. The paper's own task setup."
+  ],
+  "qrc-diss-parity-setup-multiplexing": [
+   "setup",
+   "Section 4.1, p.6: time multiplexing with V = 15 virtual nodes in both models; observables collected at V equidistant times in each Delta t. The paper's own task setup."
+  ],
+  "qrc-diss-mackey-glass-setup": [
+   "setup",
+   "Section 4.2, p.6: Eq. (8) with tau = 17 (chaotic regime), sampled at time resolution 3, one-step-ahead training, then autonomous running with each prediction fed back as the input. The paper's own task setup."
+  ],
+  "qrc-diss-finite-samples-gaussian-model": [
+   "setup",
+   "Section 5.1, p.7: the finite-sample estimate is drawn from a Gaussian with the ideal mean (central limit theorem, Ns >> 1, max standard deviation 1/sqrt(Ns)), and the effect is assessed 'in the case of the STM task'. The value states a modelling protocol and its coverage, not a measured result and not a stated limit. The reader's basis 'stated limit' is wrong; the basis is setup, with scope for the STM-only coverage. The result_type 'measured' should be 'setup'."
+  ],
+  "qrc-diss-sampling-perf-model-specific": [
+   "stated limit",
+   "Section 5.1, p.8: the paper states that the measurement-performance relationship 'is specific to the model being considered' and that predicting how precision translates into task performance 'cannot be done in general'. A limit the authors state on their own measured result."
+  ],
+  "qrc-diss-open-problem-weak-measurement": [
+   "stated limit",
+   "Section 5.1, p.8: 'The relationship between continuous dissipation models and weak measurement schemes is an issue to be addressed in the future.' The paper states it does not cover this. The result_type 'setup' fits poorly; it is a scope statement."
+  ],
+  "qrc-diss-lemma1-distinct-stationary-states": [
+   "proved result",
+   "Appendix B.4, p.12: Lemma 1 is stated and proved in the paper. The proof expands the stationary state in Pauli strings, uses the dissipator action on single-qubit Paulis and Eq. (14) to reduce Eq. (13) to gamma/2^N = 0, which fails for gamma not 0. It cites no outside theorem. I checked that the commutator [sum sigma^x, rho] = 0 does force the single-site y and z terms and the y-x two-site term to zero. The condition gamma not 0 sits in the proof, not in the lemma's statement."
+  ],
+  "qrc-diss-universality-definition": [
+   "definition",
+   "Section 3, p.4: 'A reservoir computing model is universal if it exhibits these properties' (echo state property, fading memory, input separability), and universality is explained as approximating any map in a larger class with arbitrary precision. The paper defines the term it uses."
+  ],
+  "qrc-diss-training-lapack-svd": [
+   "setup",
+   "Appendix D, pp.14 to 15: independent training for each sampled coupling; least-squares objective; solved with LAPACK by singular value decomposition. The paper's own training method."
+  ],
+  "qrc-dissipation-universality-proof": [
+   "proved result",
+   "kept HIGH at the team lead's decision: as stored (q9 = c, the team lead's decision at Sprint 21 Manual Validation, 2026-12-14); the paper the proof takes its step from is targeted for a read in Sprint 22"
+  ]
+ },
+ "theory_low": {
+  "qrc-diss-fn-lindblad-equivalence": "Appendix A, p.10, Eq. (9): an approximate equality (the paper uses the approximate-equal sign), with the conditions only 'determined' by the idea of a strong loss. No derivation of the conditions is given. Figure 5 (p.10) checks the distance numerically. A theoretical claim that is not proved here.",
+  "qrc-diss-esp-holds-for-long-evolution-time": "Appendix B.1, p.11: the unique stationary state of the model is taken from 'Theorem 2 [101]', a cited paper, and strict contractivity as a sufficient condition for the ESP is 'Theorem 2.2 in Ref. [100]'. The step to a finite mixing time rests on those two cited results. Not proved in this paper.",
+  "qrc-diss-fading-memory-continuity": "Appendix B.2, p.11: the proof reduces fading memory to continuity 'according to [36] (Lemma 3)' and needs Delta t above the mixing time that ensures the ESP (cited Theorem 2 [101]). The commutator bound is stated as provable by expansion, not shown. The conclusion rests on a specific cited lemma, so it is not a proved result here.",
+  "qrc-diss-lemma2-distance-decreasing": "Appendix B.4, p.12: the proof states that g is strictly decreasing for each rho 'as a consequence of the already mentioned strict contractivity', which in Appendix B.1 rests on cited Theorem 2 [101] (unique stationary state) and Theorem 2.2 [100] (contractivity). The lift from each state to the maximum over states is also stated, not argued. Not self-contained.",
+  "qrc-diss-input-separability-proved": "Appendix B.4, p.13: an informal argument ('We can in this way conclude') from Lemma 1 and Lemma 2. Lemma 2 rests on cited results (see its decision), so by the weaker part this is not a proved result. The argument also leaves the choice of Delta t as 'a sufficiently long value' without a bound.",
+  "qrc-diss-polynomial-algebra-multiplexing": "Appendix B.5, p.13: the multiplexed reservoirs 'satisfy the fading memory condition according to [36] (Lemma 5)', a cited lemma. Closure of the family under products for the Stone-Weierstrass subalgebra is asserted, not shown. Not a proved result in this paper.",
+  "qrc-diss-universality-general-conditions": "Appendix B.5, p.13 and Section 3, p.4: the paper states that the proof 'does not hold only for Eq. (6)' and lists three conditions. The proof steps (continuity in B.2, Lemma 1 in B.4) are written for Eq. (6) only, and the whole chain depends on cited results [36], [99] to [102]. The generalization is stated, not proved for a general generator.",
+  "qrc-diss-conclusion-three-conditions-analytic": "Section 6, p.9: a summary claim of the authors ('we have analytically shown ... proving that it forms a class of universality'). The underlying proofs in Appendix B rest on cited results ([36] Lemmas 3 and 5, [101] Theorem 2, [100] Theorem 2.2, [102] Lemma 2). An authors' claim, not a proved result here."
+ },
+ "keep_stored": {},
+ "requote": {}
+}

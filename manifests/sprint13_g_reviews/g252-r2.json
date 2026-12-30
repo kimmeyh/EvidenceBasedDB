@@ -1,0 +1,140 @@
+{
+ "group": "g252-r2",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "pce-definition": [
+   "definition",
+   "Section A, p.2: the paper defines the PCE in Eq. (1) with m <= 4^n - 1 traceless Pauli strings and x_i = sgn of the expectation."
+  ],
+  "pce-m-order-nk-with-n-qubits": [
+   "scope",
+   "Abstract p.1 and Section A, p.2: the paper states the scope of its own solver, m = O(n^k) variables on n qubits, k an integer of the authors' choice."
+  ],
+  "pce-three-measurement-settings": [
+   "setup",
+   "Section A, p.3 and Fig. 1 caption: Pi^(k) is built from X-only, Y-only and Z-only strings, three mutually commuting sets, so three settings suffice. Its own construction, as it states it."
+  ],
+  "pce-quadratic-compression-sqrt-m-qubits": [
+   "definition",
+   "Fig. 1 caption, p.2 and Section A, p.3: m = 3*C(n,k) for the chosen set, so k = 2 gives n = O(m^(1/2)). A counting consequence of the paper's own encoding, stated by the paper."
+  ],
+  "bm-comparison-single-optimization-asymmetry": [
+   "setup",
+   "Section B, p.4, and SI 'Details on the comparison with Burer-Monteiro', p.14: the paper states what each method runs (single optimization plus one-bit swap against re-optimizations plus one- and two-bit swaps)."
+  ],
+  "sufficient-condition-correlator-magnitude-1-over-m": [
+   "proved result",
+   "SI 'Sufficient conditions for the encoding', pp.11-12: Eqs. (6)-(8) build rho = (1/m) sum of rho_i, show it is a valid density matrix with Tr[rho Pi_i] = x_i/m, and the text states it finishes the proof. Short and complete. The state is mixed (see the next item), and the paper says the condition is sufficient, not necessary."
+  ],
+  "sufficient-condition-state-is-mixed": [
+   "stated limit",
+   "SI p.12: the paper states a caveat about its own construction (the state is mixed; purification needs n extra qubits). Purification is textbook background. The text calls it Eq. (8); the state is Eq. (7), a typo only."
+  ],
+  "loss-function-tanh-relaxation-with-alpha": [
+   "definition",
+   "Section A, p.3: Eq. (2) defines the loss, with tanh replacing the sign, the regularization term L(reg), and the factor alpha > 1 introduced and explained."
+  ],
+  "beta-half-hyperparameter": [
+   "setup",
+   "Methods F 'Regularization term', p.7: the paper states beta as a free hyperparameter that it set to 1/2 from numerics on random graphs. A parameter setting of its own solver."
+  ],
+  "sample-complexity-bound-hoeffding": [
+   "proved result",
+   "SI 'Sample complexity', p.13: derived step by step in Eqs. (9)-(13) under stated conditions (MaxCut, beta < 1, per-correlator error eta with confidence 1 - delta). It uses the Taylor theorem, the triangle inequality, and a union bound with Hoeffding, which are textbook tools. The derivative bound is introduced with 'one can show' but it is consistent with the sum in Eq. (11)."
+  ],
+  "training-runtime-open-question": [
+   "stated limit",
+   "Conclusions, p.6: the authors state that the run-time of experimentally training the model, and the number of measurements to estimate the loss, are open and challenging. A limit of their own work."
+  ],
+  "loss-variance-needs-full-haar-for-exact": [
+   "stated limit",
+   "Section C, pp.4-5 and SI p.17: the authors state that with only a 4-design the higher-order terms cannot be bounded, that full Haar is assumed, and that they only expect the terms to vanish as n grows. A limit of their own proof. The 'expect' and 'suspect' parts are conjecture, and the value labels them as such."
+  ],
+  "quadratic-loss-variance-4-design-exponential": [
+   "proved result",
+   "SI p.16, Eqs. (21)-(26): the 4th-moment calculation is shown (permutation classes, vanishing odd cycles, double transpositions) for the simplified quadratic loss under a 4-design, with the standard Weingarten tools. The leading term is |E|/d^2 for unweighted MaxCut. The O(1/d^4) remainder was not fully checked (a 4-cycle term may be O(1/d^3)), but the stated O(1/2^(2n)) suppression does not depend on it. This is L(qua), not the actual loss."
+  ],
+  "variance-decay-still-superpolynomial": [
+   "stated limit",
+   "Section C, p.5: the authors state that the barren-plateau mitigation still leaves a super-polynomial decay in m. A caveat on their own result. The quote carries only the caveat. The first clause of the value is context that rests on the Haar formula."
+  ],
+  "hardware-devices-iona-quantinuum": [
+   "setup",
+   "Methods H 'Hardware details', p.7: the paper states the devices it ran on, their sizes, ion species and connectivity."
+  ],
+  "hardware-pretrained-offline": [
+   "setup",
+   "Section D, p.5: the paper states its protocol, offline classical training and deployment of the pre-trained circuit."
+  ],
+  "hardware-two-qubit-gate-budget-90": [
+   "setup",
+   "Section D, p.5: the authors state the gate budget they chose for IonQ and that Quantinuum used the same count. Table II shows 90, 36, 36 and 88 two-qubit gates for the four runs, so '90' is the IonQ choice, not the count in every run. The value reports the authors' statement."
+  ],
+  "table1-gset-instance-sizes": [
+   "setup",
+   "Table I, p.7: rows G23 (2000, 19990, 1), G35 (2000, 11778, 1) and G60 (7000, 17148, 1), as the table lists them."
+  ],
+  "benchmark-instances-gset-dimacs-use": [
+   "setup",
+   "Methods G 'Choice of instances', p.7: the paper states which of the 6 graphs it used for Fig. 2 (right) and for the experiments. It agrees with the 'Use' column of Table I."
+  ],
+  "random-instances-post-selection-rule": [
+   "setup",
+   "Methods G, p.7: the paper states the post-selection rule for its random instances."
+  ],
+  "optimizers-and-stopping-criteria": [
+   "setup",
+   "Methods G p.7 and Methods H 'Resource analysis' p.8: the paper states SLSQP or Adam, the Adam stop rule (50 steps, 0.01) and the relaxed 150-step rule for the hardware instances."
+  ],
+  "simulation-libraries-qibo-tensorly": [
+   "setup",
+   "Methods G 'Quantum-circuit simulations', p.7: the paper states Qibo for state vectors up to 23 qubits and Tensorly-Quantum for larger systems."
+  ],
+  "approximation-ratio-estimated-vs-best-known": [
+   "stated limit",
+   "Section B, pp.3-4 and Methods G 'Best solutions known': the authors state that the exact optimum is unknown, so r is relative to the best known value (a caveat on what their ratios mean). It is also how they define r."
+  ],
+  "no-error-mitigation-raw-data": [
+   "setup",
+   "Conclusions, p.6: the authors state that the experimental results are raw data with no error mitigation."
+  ],
+  "open-questions-entanglement-and-classical-generative": [
+   "stated limit",
+   "Conclusions, p.6: the authors name these as open questions of their own work."
+  ],
+  "classical-generative-benchmark-out-of-scope": [
+   "scope",
+   "SI 'Classical analogues of our algorithm', p.12: the authors state that benchmarking against classical generative models is beyond their scope."
+  ],
+  "parent-hamiltonian-compression-limited-by-connectivity": [
+   "stated limit",
+   "SI p.15, end of 'Approximate parent Hamiltonian': the authors state this as the first of two caveats of their own construction, with fully connected graphs as the limiting case."
+  ],
+  "bit-swap-search-single-round-complexity": [
+   "setup",
+   "Methods G 'Classical bit-swap search', p.7: the paper states its post-processing step and derives its cost (Theta(m) flips, Theta(d(i)) edges each, sum = 2|E|, so Theta(|E|))."
+  ],
+  "hardware-circuit-size-limited-by-gate-infidelity": [
+   "stated limit",
+   "Section D, p.5: the authors state a constraint on their own experiments, that circuit size is limited by gate infidelities, and the next sentences give the gate budget they chose. It is a caveat stated by the paper, not a number measured by it. The result type should be 'claim' (or 'setup'), not 'measured'."
+  ]
+ },
+ "theory_low": {
+  "sample-complexity-k2-k3-and-cubic-overhead": "SI p.13 and Section B, p.4. Eq. (13) is derived for any alpha, but the O(m (6|E|+m)^2) and O(m^3) forms use alpha = O(n^floor(k/2)) = O(m^(1/2)). SI 'Choice of alpha' (p.12) says that scaling is an observed optimum from numerics, not derived. For k = 3, n = O(m^(1/3)), so the 'coincide' is a loose upper bound. The bound rests on an empirical input.",
+  "loss-variance-haar-formula": "Section C, p.5 and SI pp.16-17. The Haar condition is stated and the quadratic-loss case is worked out, but for the tanh loss the key step, Eq. (30) (asymptotic Weingarten, 'see, e.g., Ref. [67]', 'it can be shown'), is asserted. The remainder over the infinite tanh series is not bounded. The authors themselves say exactness needs full Haar. A sketch resting on a cited formula, not a full proof.",
+  "gradient-decay-heights-by-encoding": "Introduction, p.1: an author summary about gradient 'heights' 2^-Theta(m) to 2^-Theta(m^(1/k)). The SI proves a variance of the loss L (not of its gradient), only under Haar, and only to O(alpha^6/d^3). The gradient claim is not proved in the paper.",
+  "parent-hamiltonian-proposition": "SI p.14-15: the construction 'closely follows Proposition 1 of Ref. [26]'. The qubit count n = O(deg(G) m^(1/k)) and the O(m log m + m deg(G)) time both come from the large-degree-first coloring algorithm of Ref. [65], cited, not proved here. A proof that uses a cited result as a step is LOW (cited: Welsh and Powell, Ref. [65], and Proposition 1 of Ref. [26]).",
+  "barren-plateau-mitigation-proof": "The narrowed value is right by Section C, pp.4-5: the claim is for Haar-random circuits, concerns the variance of L, is relative to single-qubit encodings, and the decay stays super-polynomial. The stored text ('we analytically prove ... mitigation') drops these conditions. The grade is LOW because the variance formula it rests on is not fully proved for the tanh loss (see loss-variance-haar-formula: Eq. (30) is asserted). This lowers the stored HIGH, which is the team lead's decision."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "barren-plateau-mitigation-proof": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 21 Manual Validation (q11 = b), 2026-12-14: the authors' claim, or a proof the paper leaves incomplete; the reviewer's reason is the base of the stored reason"
+  ]
+ }
+}

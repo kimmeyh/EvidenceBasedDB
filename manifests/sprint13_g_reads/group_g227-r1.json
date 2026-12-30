@@ -1,0 +1,1793 @@
+{
+  "papers": [
+    {
+      "record_id": "park-2024-hamiltonian-variational-ansatz-without-barren",
+      "file": "D:\\Data\\Harold\\EvidenceBasedDB\\QMLPapers\\2023\\Park-Killoran_2023_Hamiltonian-variational-ansatz-without-barren-plateaus__2302.08529.pdf",
+      "title_in_file": "Hamiltonian variational ansatz without barren plateaus",
+      "version_note": "arXiv:2302.08529v2, 24 Jan 2024, the version accepted in Quantum 2024-01-22. Matches the record.",
+      "pages": 25,
+      "read_extent": "full",
+      "not_read": "",
+      "sections_read": [
+        "Abstract",
+        "1 Introduction",
+        "2 Preliminaries",
+        "3 Magnitudes of gradients in Hamiltonian dynamics",
+        "3.1 Gradient scaling for short-time evolution",
+        "3.2 Gradient scaling for long-time evolution",
+        "4 Approximating HVA to local Hamiltonian evolution",
+        "5 Numerical comparison between initialization methods",
+        "5.1 Scaling of gradients",
+        "5.2 Full simulation of variation quantum eigensolver",
+        "5.3 Long-time evolution with repeated parameters",
+        "6 Conclusion",
+        "Acknowledgements",
+        "References",
+        "A Big-O and related notations",
+        "B Long-time average of the variance of gradients in the Hamiltonian dynamics",
+        "C Generating random Hamiltonians",
+        "D Approximation of the HVA from the truncated Floquet-Magnus expansion (D.1, D.2)",
+        "E Proof of Theorem 1 (E.1, E.2, E.3)",
+        "F Vanishing gradient after a finite time evolution",
+        "image on p.9: the shaded background of Figure 4, decoration, not entered"
+      ],
+      "figure_count": 7,
+      "figures": [
+        {
+          "figure": "Figure 1",
+          "page": 2,
+          "kind": "block diagram",
+          "shows": "Left: a stack of orange boxes labeled exp[-iH(1) theta_1], exp[-iH(2) theta_2], up to exp[-iH(l) theta_l], one per HVA layer. Right: a single large blue box labeled exp[-iHt]. An approximately-equal sign joins them. No numbers are marked.",
+          "confirmed_by": "We find a parameter constraint such that layers of Hamiltonian evolution in the HVA (left) approximate to the time evolution under a single local Hamiltonian (right).",
+          "no_text_confirms": false
+        },
+        {
+          "figure": "Figure 2",
+          "page": 5,
+          "kind": "line plot",
+          "shows": "Lower bound F_H (y, log scale, about 1 to about 40 in the main panel) against number of qubits N (x, 6 to 16), one series per k = 2, 3, 4, for random k-local Hamiltonians without time-reversal symmetry (main panel) and with it (inset). Main panel: the k = 2 series stays high and rises slightly, from about 20 at N = 6 to about 30 at N = 16; the k = 3 series falls from about 12 to about 5; the k = 4 series falls from about 8 to about 1.5. Inset: the k = 2 series rises from about 15 to about 80; the k = 3 series rises slightly from about 6 to about 13; the k = 4 series stays near about 3.",
+          "confirmed_by": "We plot the result in Fig. 2 up to N = 16 for random Hamiltonians without (main figure) and with (inset) the time-reversal symmetry.",
+          "no_text_confirms": false
+        },
+        {
+          "figure": "Figure 3",
+          "page": 8,
+          "kind": "line plot",
+          "shows": "Two log-scale panels of the averaged squared gradient against system size, for constrained (solid, triangles), small (dashed) and random (dotted) initialization. (a) 1D Heisenberg-XYZ model, N from 8 to 24, three depths p = 16, 32, 64 (orange, green, navy). Constrained curves stay roughly flat between about 0.05 and about 0.2 for all N. Random curves fall straight down on the log scale to about 0.0005 at N = 24. Small curves fall like random up to about N = 18, then flatten at about 0.003 to about 0.03 depending on p. (b) 2D model, lattices 4x2 to 4x7. Constrained curves stay between about 0.2 and about 1 with an odd-even oscillation in Ly. Random curves fall to about 0.0001 at 4x7. Small curves fall, then flatten at about 0.003 (p = 32) and about 0.02 (p = 16).",
+          "confirmed_by": "for N ≤ N0 ≈ 18, but it decays slower after that.",
+          "no_text_confirms": false
+        },
+        {
+          "figure": "Figure 4",
+          "page": 9,
+          "kind": "line plot",
+          "shows": "Averaged squared gradient (y, log scale, 0.0001 to 1) against epsilon (x, 0.0 to 1.0) for the 1D XYZ model with p = 16, one curve per N from 10 (top, pink) to 24 (bottom, dark navy). All curves fall from about 0.5 at epsilon near 0 and then flatten. The N = 10 curve flattens at about 0.3; the N = 24 curve flattens at about 0.0002 for epsilon above about 0.8. The saturation point moves right as N grows. A shaded region marks epsilon above epsilon_0(N). Inset: the same data against epsilon / log(N), x from 0.0 to about 0.3, curves saturate after a dashed vertical line.",
+          "confirmed_by": "We observe that there is a value ϵ0(N ) such that the gradient decays exponentially with N only for ϵ > ϵ0(N ) (colored region).",
+          "no_text_confirms": false
+        },
+        {
+          "figure": "Figure 5",
+          "page": 10,
+          "kind": "line plot",
+          "shows": "Energy error <H> - E_GS (y, log scale) against iteration (x) for three initializations: random (navy), constrained (green, with shaded band of one standard deviation), and theta_ij = pi (orange). (a) 1D Heisenberg, N = 20, 0 to 200 iterations: random stays flat at about 30 (never trained); constrained falls from about 30 to about 0.15; the pi curve falls with large wiggles in the first 100 iterations and ends at about 0.2. (b) 2D Heisenberg, 4x6, 0 to 300 iterations: random stays flat at about 60; constrained falls to about 0.015; the pi curve falls more slowly and ends at about 0.04.",
+          "confirmed_by": "which shows that our initialization scheme outperforms other initialization schemes.",
+          "no_text_confirms": false
+        },
+        {
+          "figure": "Figure 6",
+          "page": 11,
+          "kind": "scatter plot",
+          "shows": "Converged energy error <H> - E_GS (y, log scale, about 0.003 to 0.1) against number of shots per expectation value (x, 2^7 to 2^17, six values), for 16 VQE runs each, for theta_ij = pi (orange crosses) and constrained initialization (green diamonds), 1D Heisenberg with N = p = 16. Both fall as shots grow, from about 0.08 at 2^7 shots to about 0.004 at 2^17 shots for the constrained runs. The constrained points form a tight cluster at each shot count; the pi points scatter more, with outliers up to about 0.08 at 2^15 and about 0.03 at 2^15 and 2^17.",
+          "confirmed_by": "While the results show that the best-converged energies from our constrained initialization scheme and θij = π are similar, the deviations between instances from our initialization scheme are much smaller.",
+          "no_text_confirms": false
+        },
+        {
+          "figure": "Figure 7",
+          "page": 12,
+          "kind": "line plot",
+          "shows": "Averaged squared gradient (y, log scale, about 0.003 to about 30) against N (x, 4 to 24) for the repeated ansatz with parameter constraint (solid navy) and without (dotted orange). Constrained: stays between about 10 and about 30 for all N. Random: about 20 at N = 4, then falls to about 0.005 at N = 24.",
+          "confirmed_by": "shows that the gradient does not decay when the",
+          "no_text_confirms": false
+        }
+      ],
+      "what_it_is": "A theory and simulation paper that proves large gradients for the Hamiltonian variational ansatz (HVA) under a small parameter-sum constraint, and proposes an initialization and a repeated ansatz based on it.",
+      "bears_on_context": "qml",
+      "why_not": "",
+      "existing": [
+        {
+          "id": "hva-incoherent-noise-not-considered",
+          "verdict": "confirmed",
+          "note": "The paper states both sentences in the Conclusion on p.13.",
+          "value": "The authors state that the paper did not consider incoherent noise, which prevails in noisy quantum devices, and that how noise strength, circuit depth and initialization schemes interplay requires a separate study.",
+          "anchor": "Section 6 Conclusion, p.13",
+          "quotes": [
+            "This paper did not consider incoherent noise, which prevails in noisy quantum devices.",
+            "Still, how the strength of the noise, the circuit depth, and the initialization schemes interplay in general is another big question that requires a separate study."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "scope",
+          "certainty_reason": "The paper states its own scope in the Conclusion.",
+          "result_type": "setup",
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id": "hva-local-hamiltonian-gradients-not-exponentially-small",
+          "verdict": "narrowed",
+          "note": "The abstract sentence is broader than the body. The rigorous result (Proposition 1) covers short-time evolution only. For long-time evolution the paper gives numerical evidence and a conjecture (Conjecture 1). The approximation of the HVA by local Hamiltonian evolution holds only when the parameters are small (Proposition 3, Theorem 1).",
+          "value": "The paper proves the non-exponentially-small gradient for a circuit given by local Hamiltonian evolution only in the short-time regime (Proposition 1). For long-time evolution it gives numerical evidence and a conjecture. The HVA is shown to be approximated by local Hamiltonian evolution only when the parameters are small.",
+          "anchor": "Abstract, p.1; Section 3, p.3-6; Section 4, p.7; Section 6, p.13",
+          "quotes": [
+            "Proposition 1 (Quantum speed limit of gradients).",
+            "For the short-time regime, we provided a rigorous proof based on the rate of the gradient evolution, while we showed numerical evidence based on quantum thermalization",
+            "The above bound tells us that UR,L can be approximated by local Hamiltonian evolution when tR,L are small."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "Part of the support is numerical evidence and a conjecture, not a proof.",
+          "result_type": "theoretical",
+          "context": "qml",
+          "reader_inference": "The abstract's unqualified wording reads as proved for all times; the body proves it for short times only."
+        },
+        {
+          "id": "hva-proof-short-time-numerics-long-time",
+          "verdict": "confirmed",
+          "note": "Confirmed. The 28-qubit figure matches the 4x7 lattice in Figure 3(b). The long-time Hamiltonian-level numerics (Figure 2) stop at N = 16.",
+          "value": "The conclusion states that for the short-time regime the authors give a rigorous proof, while for long-time evolution the support is numerical evidence based on quantum thermalization, with extensive numerics for up to 28 qubits.",
+          "anchor": "Section 6 Conclusion, p.13",
+          "quotes": [
+            "For the short-time regime, we provided a rigorous proof based on the rate of the gradient evolution, while we showed numerical evidence based on quantum thermalization",
+            "We further supported our arguments with extensive numerics for up to 28 qubits"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "scope",
+          "certainty_reason": "The Conclusion states the paper's own scope of proof and evidence.",
+          "result_type": "setup",
+          "context": "qml",
+          "reader_inference": ""
+        }
+      ],
+      "assertions": [
+        {
+          "id_suggestion": "hva-abstract-claims-initialization-and-constrained-ansatz",
+          "value": "The authors state that, based on their result, they propose an initialization scheme for variational quantum algorithms and a parameter-constrained ansatz free from barren plateaus.",
+          "anchor": "Abstract, p.1",
+          "quotes": [
+            "Based on this result, we propose an initialization scheme for the variational quantum algorithms and a parameter-constrained ansatz free from barren plateaus."
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "The authors' own summary claim.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-initialization-no-extra-resources-claim",
+          "value": "The authors state that their initialization scheme simply adds a constraint to the parameters and is free from additional computational resources, unlike pre-training based methods.",
+          "anchor": "Section 1, p.2",
+          "quotes": [
+            "In contrast, our initialization scheme simply adds a constraint to the parameters and is free from additional computational resources."
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An author statement of a benefit.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-typical-barren-plateau-variance-scaling",
+          "value": "The paper states that in the typical barren plateau scenario the gradient variance becomes close to the inverse square of the Hilbert space dimension D, the value evaluated under the assumption that UR or UL is a unitary 2-design.",
+          "anchor": "Section 2, p.2",
+          "quotes": [
+            "In the typical barren plateau scenario [15, 16], this quantity becomes close to O(1/D2)",
+            "which is the value evaluated under the assumption that UR or UL is a unitary 2-design."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to other work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-prior-numerics-gradients-decay-exponentially",
+          "value": "The paper states that some numerical studies have observed that the HVA gradients decay exponentially with the system size, although they are larger than for a unitary 2-design.",
+          "anchor": "Section 2, p.3",
+          "quotes": [
+            "Some numerical studies have observed that the gradients decay exponentially with the system size [31, 32]",
+            "although the magnitudes of gradients of the HVA are larger than one expects from a unitary 2design [31]."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "Attributed to other studies.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-scope-k-local-lattice-hamiltonians",
+          "value": "The paper restricts the Hamiltonian terms to be k-local in a given lattice for a constant k, so that each term acts on at most k geometrically nearby sites.",
+          "anchor": "Section 2, p.3",
+          "quotes": [
+            "Throughout the paper, we restrict H(j) to be a k-local Hamiltonian in a given lattice for a constant k, i.e., each term in the Hamiltonian acts on at most k geometrically nearby sites in a given lattice."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "scope",
+          "certainty_reason": "The paper states its own scope.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-proposition-1-quantum-speed-limit",
+          "value": "The paper proves Proposition 1 (Quantum speed limit of gradients): if the gradient component is nonzero when the circuit is the identity, and UL and UR are time evolutions under local Hamiltonians HL and HR, then the gradient magnitude stays at least half its identity-circuit value for total evolution times tR + tL up to tc, defined as that identity-circuit magnitude divided by 4KC, with K and C the operator-norm maxima defined in the statement.",
+          "anchor": "Proposition 1, Section 3.1, p.3; proof p.4",
+          "quotes": [
+            "Proposition 1 (Quantum speed limit of gradients).",
+            "Assume that the gradient component, ∂n,mC, is non-zero when the circuit is identity, i.e., | Tr[ρ0[H(m), O]]| > 0,",
+            "for tR + tL ≤ tc := | Tr[ρ0[H(m), O]]|/(4KC), where K = max{∥HR∥, ∥H(m)∥}, C = max{∥[H(m), O]∥, ∥[HL, O]∥}, and ∥ · ∥ is the op-"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved on p.4 with the conditions quoted from the statement on p.3.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-short-time-tc-scales-inverse-n",
+          "value": "The paper states that, for k-local H(m), HL and HR and a local operator O, the time tc in Proposition 1 is of order one over N when the initial gradient is of constant order.",
+          "anchor": "Section 3.1, p.4",
+          "quotes": [
+            "Under this assumption, which is the case we consider in this paper, we have tc = Θ(1/N ) when | Tr[ρ0[H(m), O]]| = Θ(1)."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "The paper derives it on p.4 from the norm bounds, with the locality assumption quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-short-time-extends-to-hypergraph-hamiltonians",
+          "value": "The authors state that their result can be extended to Hamiltonians defined on a general hypergraph, for example fermionic Hamiltonians translated to spin Hamiltonians, which can have a smaller tc.",
+          "anchor": "Section 3.1, p.4",
+          "quotes": [
+            "While we mostly consider geometrically local Hamiltonians in this paper (i.e., local in a finite-dimensional lattice), our result can be extended to Hamiltonians defined on a general (hyper)graph."
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "Stated without a full proof beyond the one example.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-all-site-pauli-strings-tc-inverse-n-squared",
+          "value": "For a Hamiltonian whose terms are Pauli strings acting non-trivially on all sites, the paper states that the norm of the commutator with a local operator is of order N, so that applying Proposition 1 yields tc of order one over N squared instead of one over N.",
+          "anchor": "Section 3.1, p.4-5",
+          "quotes": [
+            "where each hi is a Pauli string acting non-trivially on all sites, i.e., hi ∈ {X, Y, Z}⊗N .",
+            "Thus, applying Proposition 1 to this Hamiltonian yields tc = Θ(1/N 2) instead of Θ(1/N )."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "A worked example with its condition quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-cited-otoc-scaling-2design-vs-local-hamiltonian",
+          "value": "The paper states, citing Huang et al., that the out-of-time correlator scales inverse exponentially with N when U forms a 2-design, but only inverse polynomially for local Hamiltonian evolution.",
+          "anchor": "Section 3.2, p.5",
+          "quotes": [
+            "When our unitary operator U forms a 2-design, we obtain",
+            "Namely, OTOC(Oi, Oj) scales inverse exponentially with N in this case.",
+            "On the other hand, OTOC(Oi, Oj) scales only inverse polynomially with the system size for local Hamiltonian evolution"
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to other work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-proposition-2-long-time-average-lower-bound",
+          "value": "The paper states Proposition 2: if HL satisfies the non-degenerate energy-gap condition, the long-time average of the squared first gradient element for evolution under HL is lower bounded by a function F_HL of the initial state, the first-layer generator and O, given in terms of the energy-eigenbasis components.",
+          "anchor": "Proposition 2, Section 3.2, p.5; proof in Appendix B, p.17-18",
+          "quotes": [
+            "Proposition 2. Assume that HL satisfies the",
+            "non-degenerate energy-gap condition. Then the long-time average of"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved in Appendix B; the condition is quoted from the statement.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-proposition-2-proof-step-imaginary-term",
+          "value": "In the appendix proving Proposition 2 the authors state that the subtracted term is purely imaginary, which gives the last inequality of the bound.",
+          "anchor": "Appendix B, p.17-18",
+          "quotes": [
+            "In this appendix, we prove Proposition 2, which gives the lower bound of a long-time average of the squared gradient",
+            "As ⟨ψ|[G, O˜]|ψ⟩ is purely imaginary, we obtain the last inequality."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "A step of the proof in Appendix B.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-eth-suggests-subtracted-term-exponentially-small",
+          "value": "The authors note that the eigenstate thermalization hypothesis suggests the subtracted term in the proof of Proposition 2 is exponentially small in N.",
+          "anchor": "Appendix B, p.18",
+          "quotes": [
+            "We also note that the eigenstate thermalization hypothesis [38, 39, 40] suggests that the last term, ⟨ψ|[G, O˜]|ψ⟩2, is exponentially small in N ."
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A remark resting on a hypothesis, not proved in the paper.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-lower-bound-fh-numerics-random-hamiltonians",
+          "value": "The authors report, for random Hamiltonians up to N = 16, that the lower bound F_H does not decay at all for k = 2 with or without time-reversal symmetry, and decreases with N for k = 3 and 4 for Hamiltonians without time-reversal symmetry.",
+          "anchor": "Section 3.2, p.6; Figure 2, p.5",
+          "quotes": [
+            "We plot the result in Fig. 2 up to N = 16 for random Hamiltonians without (main figure) and with (inset) the time-reversal symmetry. For k = 2, we observe that the lower bound FH does not decay at all in both cases.",
+            "For k = 3, 4, FH decreases with N for the Hamiltonians without the time-reversal symmetry."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result from one numerical study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": "Figure 2 inset shows no decrease for k = 3 and 4 with time-reversal symmetry, which the text implies by restricting the decrease to the other case."
+        },
+        {
+          "id_suggestion": "hva-fh-decay-rate-inconclusive-limit",
+          "value": "The authors state that it is not conclusive from the Figure 2 plot what the exact decay rate of F_H is, and that they strongly believe it is not exponential from the universality of thermalization dynamics for non-integrable models.",
+          "anchor": "Section 3.2, p.6",
+          "quotes": [
+            "Even though it is not conclusive to tell the exact decaying rate of FH from this plot, we strongly believe that it is not exponential from the universality of thermalization dynamics for non-integrable models"
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The authors state the limit of their own measured result.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-figure-2-fh-by-k-read-from-figure",
+          "value": "Read from Figure 2: for random k-local Hamiltonians without time-reversal symmetry, F_H for k = 2 rises slightly from about 20 to about 30 across the plotted range of N, for k = 3 falls from about 12 to about 5, and for k = 4 falls from about 8 to about 1.5; in the inset with time-reversal symmetry the k = 4 series stays near about 3.",
+          "anchor": "Figure 2, p.5",
+          "quotes": [
+            "Figure 2: The lower bound FH (|ψ⟩ , H(1), O) for |ψ⟩ = |+⟩⊗N , H(1) = i Yi, and O = i Zi averaged over 210 randomly generated k-local Hamiltonians.",
+            "For k = 3, 4, FH decreases with N for the Hamiltonians without the time-reversal symmetry."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "Values read by eye from a plot.",
+          "result_type": "measured",
+          "from_figure": true,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-conjecture-1-polynomial-gradient-over-hamiltonian-space",
+          "value": "The authors state Conjecture 1: for a vector space V of local Hamiltonians, any initial state, any G in V and a local operator O, the average over V of the squared expectation of the commutator is one over a polynomial in N. They describe it as their version of a conjecture of Ref. [32], supported by their numerical results.",
+          "anchor": "Conjecture 1, Section 3.2, p.6",
+          "quotes": [
+            "We also recall Ref. [32], which conjectured that the variance of gradients only scales inverse polynomially with the dimension of the dynamical Lie",
+            "We explicitly write down our version of the conjecture, which is also supported by our numerical results, as follows:",
+            "Conjecture 1. Let V be a vector space of local Hamiltonians."
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A conjecture, not proved in the paper.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-cited-lie-algebra-dimension-conjecture",
+          "value": "The paper states that Ref. [32] conjectured that the variance of gradients scales only inverse polynomially with the dimension of the dynamical Lie algebra spanned by the gate generators.",
+          "anchor": "Section 3.2, p.6",
+          "quotes": [
+            "We also recall Ref. [32], which conjectured that the variance of gradients only scales inverse polynomially with the dimension of the dynamical Lie algebra"
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A conjecture the paper attributes to other work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-random-hamiltonian-space-dimension-argument",
+          "value": "The authors argue that, since the dimension of k-local random Hamiltonians is of order N, the conjecture with a slightly relaxed condition would also indicate that the gradient does not decay exponentially.",
+          "anchor": "Section 3.2, p.6",
+          "quotes": [
+            "As the dimension of k-local random Hamiltonians is Θ(N ), the conjecture with a slightly relaxed condition would also indicate that the gradient does not decay exponentially."
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An author argument resting on a conjecture.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-setup-conditions-c1-c3-commuting-pauli-strings",
+          "value": "The paper's approximation results assume each H(j) satisfies three conditions: (C1) it is a sum of commuting Pauli strings, (C2) it is k-local, and (C3) each Pauli string uniquely supports a subset of sites.",
+          "anchor": "Section 4, p.6",
+          "quotes": [
+            "(C1) H(j) is a sum of commuting Pauli strings, (C2) H(j) is k-local (each term acts on at most k nearby qubits in a given lattice),",
+            "(C3) each Pauli string of H(j) uniquely supports a subset X ⊂ Λ"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "setup",
+          "certainty_reason": "The paper's own statement of the conditions its results use.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-setup-parameters-positive",
+          "value": "The paper assumes that all parameters in the HVA are larger than zero in its approximation results.",
+          "anchor": "Section 4, p.7",
+          "quotes": [
+            "We further assume that all parameters {θi,j} in the HVA are larger than 0."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "setup",
+          "certainty_reason": "The paper's own statement of its setup.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-proposition-3-local-hamiltonian-approximation",
+          "value": "The paper proves Proposition 3: for the HVA composed of H(j) satisfying C1 to C3, the subcircuit UR is within an explicit two-term operator-norm error bound of evolution under a Hamiltonian HR(n) acting on at most (n + 1)k-local sites, for all n up to n0 = ⌊1/(32kJtR)⌋, and likewise UL by HL(n). The first term of the bound is exponentially small in the floor of one over 32kJ times the evolution time.",
+          "anchor": "Proposition 3, Section 4, p.6-7; Appendix D.2, p.21",
+          "quotes": [
+            "Proposition 3. For the HVA composed of H(j),",
+            "Then, there is a Hamiltonian HR(n) acting on at most (n + 1)k-local sites such that",
+            "with tR = θ1,1 + · · · + θi,j−1 for all n ≤ n0 = ⌊1/(32kJtR)⌋.",
+            "6Hmax 2−⌊1/(32kJ tR )⌋ tR",
+            "(C1) H(j) is a sum of commuting Pauli strings, (C2) H(j) is k-local (each term acts on at most k nearby qubits in a given lattice),"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved in Appendix D from the truncated Floquet-Magnus expansion of Ref. [48]; conditions quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-proposition-3-error-small-for-short-times",
+          "value": "The authors state that, in the bound of Proposition 3, when tR is of order one over N and n is a constant, the first term is exponentially small in N and the second term is of order one over N to the power n plus one.",
+          "anchor": "Section 4, p.7",
+          "quotes": [
+            "Proposition 3. For the HVA composed of H(j),",
+            "For example, when tR = O(1/N ) and for a constant n, the first term in the bound is exponentially small in N and the second term is O(1/N n+1)."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "A direct consequence of the bound with its condition quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-theorem-1-constant-gradients-below-tau0",
+          "value": "The paper proves Theorem 1: for the HVA and a local observable O acting on at most O(1) sites, if an initial state gives g = | Tr[ρ0[H(m), O]]| of constant order regardless of N, then there is τ0 of order one over N such that every gradient component has magnitude at least g/4 whenever the sum of all parameters is at most τ0.",
+          "anchor": "Theorem 1, Section 4, p.7; proof in Appendix E, p.22-24",
+          "quotes": [
+            "Theorem 1. For the HVA [Eq. (5)] and for a",
+            "local observable O acting on at most O(1) sites,",
+            "assume that there exists an initial state ρ0 = |ψ0⟩ ⟨ψ0| which gives g := | Tr[ρ0[H(m), O]]| = Θ(1) regardless of N . Then, there is τ0 = Θ(1/N ) such that",
+            "| Tr{URρ0UR† [H(m), UL† OUL]}| ≥ g/4 under this condition."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved in Appendix E with the conditions quoted from the statement.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-theorem-1-explicit-threshold-nmin",
+          "value": "The paper states that, for the constant c fixed in Eq. (E.42), the gradient lower bound of g/4 holds for all N at least Nmin = max{128γckJ, 32rβ(c)∥O∥/g} if tR + tL is at most c/N, with r, l and s constants from the properties of the H(m) and µ = 65/64.",
+          "anchor": "Appendix E.3, p.24",
+          "quotes": [
+            "where r, l, s are constants obtained from the properties of {H(m)}, and µ = 65/64.",
+            "Then for Nmin = max{128γckJ, 32rβ(c)∥O∥/g},",
+            "is satisfied for all N ≥ Nmin if tR + tL ≤ c/N .",
+            "| Tr{URρ0UR† [H(m), UL† OUL]}| ≥ g/4 under this condition."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "The paper's finite-N version of Theorem 1 with its threshold quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-theorem-1-cannot-exceed-pi-over-4",
+          "value": "The authors state that if any constraint tilde-τ0 gives a gradient component bounded below by a constant for all parameter sums up to tilde-τ0, then tilde-τ0 is at most π/4, so the theorem can be improved at most to τ0 of constant order in the current set-up.",
+          "anchor": "Remark after Theorem 1, Section 4, p.7",
+          "quotes": [
+            "can be improved at most τ0 = Θ(1) in our current set-up.",
+            "then τ˜0 ≤ π/4."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Shown by the explicit example of Appendix F.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-appendix-f-gradient-vanishes-at-pi-over-4",
+          "value": "In an example HVA for the Ising model with transverse and longitudinal fields, the authors show that with θi,2 = θi,1 = 0 for all i and the parameter sum equal to π/4, the gradient component for θp,3 is zero.",
+          "anchor": "Appendix F, p.25",
+          "quotes": [
+            "We now consider a parameter set with θi,2 = θi,1 = 0 for all i.",
+            "Thus for Υ = π/4, we obtain ∂p,3C = −2 ⟨y; +|⊗N X1 |y; +⟩⊗N = 0.",
+            "This implies that we do not expect that the condition of the theorem is relaxed to τ0 ≥ π/4 = Θ(1)."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "An explicit calculation with its parameter condition quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-theorem-1-second-remark-second-moment-constant",
+          "value": "The authors state that the theorem implies the averaged squared gradient is of constant order for any probability distribution over nonnegative parameters whose sum is at most τ0, which they call much stronger than the non-exponential decay of gradients.",
+          "anchor": "Remark after Theorem 1, Section 4, p.7",
+          "quotes": [
+            "Second, the theorem implies that for any prob-",
+            "which is much stronger than the non-exponential decay of gradients."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "A direct consequence of the theorem with its condition quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-possible-relaxed-constraint-open",
+          "value": "The authors state that they open up the possibility that a constraint with τ1 of constant order exists under which the averaged squared gradient is one over a polynomial in N for all parameters with sum up to τ1.",
+          "anchor": "Section 4, p.7",
+          "quotes": [
+            "Namely, we open up the possibility that a constraint with τ1 = Ω(1) exists such that"
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A stated possibility, not a result.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-tau0-exact-value-hard-to-obtain-limit",
+          "value": "The authors state that the exact value of τ0 for the theorem is difficult to obtain or can be unrealistically small.",
+          "anchor": "Section 5, p.8",
+          "quotes": [
+            "Still, the exact value of τ0 for the Theorem is difficult to obtain or can be unrealistically small."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The authors state a limit of their own theorem.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-setup-three-initialization-methods",
+          "value": "The paper tests three initialization methods: (1) random, all parameters uniform on [0,2π]; (2) constrained, the sum of parameters in each layer set to T = c/N; (3) small, each parameter uniform on [0,ϵ] with small ϵ independent of N.",
+          "anchor": "Section 5, p.8",
+          "quotes": [
+            "(1) Random: complete uniformly random initialization, such that all parameters are from U[0,2π],",
+            "(2) Constrained: the sum of parameters in each layer is constrained to be T = c/N with a constant c",
+            "(3) Small: θi,j ∼ U[0,ϵ] for a small ϵ independent to N"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "setup",
+          "certainty_reason": "The paper's own description of its numerical setup.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-setup-heisenberg-xyz-1d-2d-models",
+          "value": "The numerical tests use the HVA for the one-dimensional and two-dimensional spin-1/2 Heisenberg-XYZ models, with a ring of N spins in one dimension and a torus in two dimensions.",
+          "anchor": "Section 5, p.8",
+          "quotes": [
+            "We use the HVA for the one-dimensional (1D) and two-dimensional (2D) spin-1/2 HeisenbergXYZ models",
+            "We use N spins in the periodic boundary condition (a ring) for the one-dimensional model."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "setup",
+          "certainty_reason": "The paper's own description of its numerical setup.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-setup-gradient-sampling-210-circuits",
+          "value": "For Figure 3 the authors compute the squared gradient for 210 parameter samples from each distribution as the text layer prints it, which the rendered page shows as two to the tenth and average over all samples and gradient components.",
+          "anchor": "Figure 3 caption, Section 5, p.8",
+          "quotes": [
+            "We compute (∂i,jC)2 for 210 parameters samples from each distribution and plot the averaged results over all samples and gradient components (i, j)."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "setup",
+          "certainty_reason": "The paper's own statement of its sampling setup.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-constrained-init-c-pi-over-2-constant-gradient-claim",
+          "value": "The authors state that for the constrained method a relatively large value of c = π/2 already gives gradient magnitudes of constant order.",
+          "anchor": "Section 5, p.8",
+          "quotes": [
+            "For method (2), we show that a relatively large value of c = π/2 already gives Θ(1) gradient magnitudes."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result from one numerical study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-constrained-init-gradients-do-not-decay-with-n",
+          "value": "The authors report that the 1D model shows the squared gradient magnitudes do not decay with N for the constrained initialization, using T = π/(2N), consistent with Theorem 1.",
+          "anchor": "Section 5.1, p.9; Figure 3(a), p.8",
+          "quotes": [
+            "We here use T = π/(2N ).",
+            "model clearly shows that the magnitudes of gra-",
+            "dients do not decay with N , i.e., (∂i,jC)2 ≈ Θ(1),",
+            "for the constrained initialization, which is consis-",
+            "tent with Theorem 1."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result from one numerical study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-random-init-gradients-decay-exponentially",
+          "value": "The authors report that the gradient magnitudes decay exponentially with N when the complete random initialization is used with p in [16, 32].",
+          "anchor": "Section 5.1, p.9; Figure 3(a), p.8",
+          "quotes": [
+            "gradient magnitudes decay exponentially with N",
+            "when the complete random initialization is used",
+            "with p ∈ [16, 32]."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result from one numerical study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-small-init-decay-then-slower-n0-18",
+          "value": "The authors report that with small initialization (θ uniform on [0,ϵ], ϵ = 0.2) the gradient decays exponentially up to some N0, about 18, and decays slower after that.",
+          "anchor": "Section 5.1, p.9; Figure 3(a), p.8",
+          "quotes": [
+            "compared to small parameters θi,j ∼ U[0,ϵ] with ϵ = 0.2 as well as complete random parameters",
+            "In this case, the gradient decays exponentially up to some N0, i.e.,",
+            "for N ≤ N0 ≈ 18, but it decays slower after that."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result from one numerical study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-small-init-regime-depends-on-p-and-epsilon-claim",
+          "value": "The authors state that there is a value N0 depending on p and ϵ such that the gradient magnitudes decay exponentially for N < N0 whereas they only decay polynomially for N > N0, suggesting another parameter regime of the HVA without barren plateaus.",
+          "anchor": "Section 5, p.8",
+          "quotes": [
+            "There is a value N0 depending on p and ϵ such that the gradient magnitudes decay exponentially for N < N0 whereas they only decay polynomially for N > N0.",
+            "This observation suggests that there can be another parameter regime in the HVA that does not have barren plateaus."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical observation from numerics; the polynomial decay beyond N0 is not proved.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-random-init-p16-n24-slower-decay-signature",
+          "value": "The authors report that the slower-decay signature can already be seen for the complete random initialization when p = 16 and N = 24, where the averaged gradient magnitudes are larger than for p in [32, 64].",
+          "anchor": "Section 5.1, p.9",
+          "quotes": [
+            "complete random initialization when p = 16 and",
+            "N = 24, where the averaged gradient magnitudes",
+            "are larger than that from p ∈ [32, 64]."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result from one numerical study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-2d-model-odd-even-ly-fluctuation",
+          "value": "The authors report that for the 2D model the results fluctuate between odd and even Ly because the 2D Neel initial state violates the symmetry of the Hamiltonian for odd Ly.",
+          "anchor": "Figure 3 caption, p.8",
+          "quotes": [
+            "We also see that the results fluctuate for odd and even Ly because the 2D"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical observation with an author explanation.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-relative-std-1d-p64-n24",
+          "value": "The authors report relative standard deviations r of the averaged squared gradient over circuit instances, for the 1D model with p = 64 and N = 24, of 0.20, 0.53 and 0.13 for the constrained, small and random initialization respectively.",
+          "anchor": "Figure 3 caption, p.8",
+          "quotes": [
+            "The values of r for the 1D model with p = 64 and N = 24 are given by 0.20, 0.53, and 0.13 for the contained, small, and random initialization, respectively."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result from one numerical study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": "The caption says contained; the three methods are in the order constrained, small, random."
+        },
+        {
+          "id_suggestion": "hva-relative-std-2d-p64-4x7",
+          "value": "The authors report relative standard deviations r for the 2D model with p = 64 and a 4 × 7 lattice of about 0.39 (constrained), 1.02 (small) and 0.11 (random).",
+          "anchor": "Figure 3 caption, p.8",
+          "quotes": [
+            "For the 2D model with p = 64 and Lx × Ly = 4 × 7, we obtained r ≈ 0.39 (constrained), 1.02 (small), 0.11 (random), respectively."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result from one numerical study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-figure-3-gradient-vs-n-read-from-figure",
+          "value": "Read from Figure 3(a): for the 1D model the constrained-initialization squared gradient stays roughly flat between about 0.05 and about 0.2 across the plotted range of N at each depth p, while the random-initialization curves fall to about 0.0005 at the largest N.",
+          "anchor": "Figure 3, p.8",
+          "quotes": [
+            "Figure 3: (a) Scaling of the gradient square (∂i,jC)2 from the HVA for the 1D Heisenberg-XYZ model with different depths p (see main text for details).",
+            "Plots show results from the constrained (solid), small (dashed), and completely random (dotted) parameter initializations."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "Values read by eye from a plot.",
+          "result_type": "measured",
+          "from_figure": true,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-small-init-epsilon-saturation-exponentially-small",
+          "value": "The authors report, for the 1D XYZ model with p = 16, that the averaged squared gradient saturates to an exponentially small value as ϵ increases, and that the point ϵ0(N) where it saturates also increases with N.",
+          "anchor": "Section 5.1, p.9; Figure 4, p.9",
+          "quotes": [
+            "that the magnitudes of gradients saturate to",
+            "an exponentially small value as ϵ increases, but the",
+            "point it saturates, ϵ0(N ), also increases with N .",
+            "The HVA for the 1D XYZ model with p = 16 is used."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result from one numerical study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-small-init-no-exponential-decay-below-epsilon0",
+          "value": "The authors report that for ϵ below ϵ0(N) the gradient does not decay exponentially, which they say confirms there can be another parameter regime free from barren plateaus.",
+          "anchor": "Section 5.1, p.9; Figure 4, p.9",
+          "quotes": [
+            "For ϵ < ϵ0(N ), we observe that the gradient does not decay exponentially.",
+            "This fact also confirms that there can be another parameter regime beyond the one we mainly considered in this paper, which is also free from barren plateaus."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result from one numerical study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-epsilon0-scales-as-log-n-suggestion",
+          "value": "The authors report that plotting against ϵ/log(N) shows the gradient magnitudes saturate once that ratio exceeds a constant, which suggests that ϵ0(N) is proportional to log N.",
+          "anchor": "Section 5.1, p.9; Figure 4 caption, p.9",
+          "quotes": [
+            "The plot shows that the gradient magnitudes saturate when ϵ/ log(N ) is larger than a constant, which suggests that ϵ0(N ) ∝ log N ."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical suggestion from one numerical study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-figure-4-epsilon-saturation-read-from-figure",
+          "value": "Read from Figure 4: the averaged squared gradient for the 1D XYZ model with p = 16 starts near about 0.5 at ϵ near zero for every N; the smallest-N curve flattens at about 0.3, and the largest-N curve keeps falling to about 0.0002 at ϵ about 0.8 and above.",
+          "anchor": "Figure 4, p.9",
+          "quotes": [
+            "Figure 4: Averaged magnitudes of gradients",
+            "The HVA for the 1D XYZ model with p = 16 is used."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "Values read by eye from a plot.",
+          "result_type": "measured",
+          "from_figure": true,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-small-parameter-sum-vs-random-circuit-depth-expectation",
+          "value": "The authors state that they expect a relation between the parameter sum in the HVA for a 2-local Hamiltonian and a random local circuit with depth proportional to that sum, which would explain the observed behavior.",
+          "anchor": "Section 5.1, p.9",
+          "quotes": [
+            "In general, we expect that there is a relation between Υ := i,j θi,j (which is ∝ pϵ in this case) in the HVA for a 2-local Hamiltonian and a random local circuit with depth ∝ Υ."
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An author expectation, not proved.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-cited-1d-random-circuit-log-depth-threshold",
+          "value": "The paper states, citing Ref. [16], that a 1D random local circuit requires depth larger than of order log N to show exponential decay of gradient magnitudes when the cost is the expectation value of a local observable.",
+          "anchor": "Section 5.1, p.9",
+          "quotes": [
+            "1D random local circuit requires its depth larger than Θ(log(N )) to show exponential decay of gradient magnitudes when the cost function is given by the expectation value of a local observable [16]."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to other work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-small-init-complex-hamiltonians-unclear-limit",
+          "value": "The authors state that it is less clear whether the small constant parameter initialization gives the same quantitative behavior for HVAs with more complex Hamiltonians.",
+          "anchor": "Section 5.1, p.9",
+          "quotes": [
+            "We still note that it is less clear whether a small constant parameter initialization [method (3)] gives the same quantitative behavior for the HVAs with more complex Hamiltonians"
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The authors state a limit of their own measured result.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-constrained-init-expected-dimension-independent",
+          "value": "The authors state that they expect gradient magnitudes of constant order regardless of the lattice dimension with their constrained initialization (method 2).",
+          "anchor": "Section 5.1, p.9",
+          "quotes": [
+            "we expect to have Θ(1) gradient magnitudes regardless of the dimension with our initialization method [method (2)]."
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An author expectation, not tested beyond one and two dimensions.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-vqe-setup-heisenberg-adam-exact-gradients",
+          "value": "The full VQE simulations use the Heisenberg model with Jx = Jy = Jz = 1, the Hamiltonian expectation value as the cost, and the Adam optimizer; exact gradients come from the adjoint method in PennyLane.",
+          "anchor": "Section 5.2, p.10",
+          "quotes": [
+            "variational quantum eigensolver (VQE) using the Heisenberg model (Jx = Jy = Jz = 1).",
+            "We define the Hamiltonian expectation values as the cost function (C = ⟨ψ(θ)|H|ψ(θ)⟩) and train the circuit using the Adam optimizer [53].",
+            "For our simulation, we use the adjoint method [54] implemented in PennyLane [55]."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "setup",
+          "certainty_reason": "The paper's own description of its simulation setup.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-vqe-1d-setup-n20-p20-lr-0025",
+          "value": "For the 1D VQE learning curves the authors use N = 20, p = 20 and the Adam optimizer with learning rate 0.025, averaging random and constrained initializations over 32 initial parameter sets.",
+          "anchor": "Figure 5 caption, p.10",
+          "quotes": [
+            "Figure 5: (a) Learning curves from different initialization schemes for the 1D Heisenberg model with N = 20. We use the circuit ansatz with p = 20 and the Adam optimizer with the learning rate α = 0.025.",
+            "the curves for random and constrained initializations show the averaged results over 32 different initial parameters."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "setup",
+          "certainty_reason": "The paper's own description of its simulation setup.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-vqe-2d-setup-4x6-p24-lr-0005",
+          "value": "For the 2D VQE learning curves the authors use a 4 × 6 lattice, p = 24 and the Adam optimizer with learning rate 0.005, averaging random and constrained initializations over 16 initial parameter sets with exact gradients.",
+          "anchor": "Figure 5 caption, p.10",
+          "quotes": [
+            "(b) The same result for the 2D Heisenberg model with Lx × Ly = 4 × 6 lattice. The circuit ansatz with p = 24 and the Adam optimizer with learning rate α = 0.005 are used.",
+            "Results for random and constrained initializations are averaged over 16 different initial parameters."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "setup",
+          "certainty_reason": "The paper's own description of its simulation setup.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-vqe-constrained-outperforms-other-inits",
+          "value": "The authors report that learning curves for the one-dimensional Heisenberg VQE with exact gradients show their constrained initialization scheme outperforming the other initialization schemes.",
+          "anchor": "Section 5.2, p.10; Figure 5(a), p.10",
+          "quotes": [
+            "which shows that our initialization scheme outperforms other initialization schemes."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result from one simulation study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": "In the plot the constrained and theta = pi curves end close together by the last iterations."
+        },
+        {
+          "id_suggestion": "hva-vqe-random-init-fails-to-find-ground-state",
+          "value": "The authors report that the completely random parameter initialization fails to find the ground state, which they say is expected from the presence of barren plateaus.",
+          "anchor": "Section 5.2, p.10; Figure 5, p.10",
+          "quotes": [
+            "The completely random parameter initialization fails to find the ground state.",
+            "This is an expected behavior from the presence of the barren plateaus."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result from one simulation study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-vqe-pi-init-works-but-large-fluctuations",
+          "value": "The authors report that initializing all parameters to π works but is subject to large initial fluctuations, and state that such initialization without randomness is generally prone to local minima.",
+          "anchor": "Section 5.2, p.10",
+          "quotes": [
+            "works but is subject to large initial fluctuations.",
+            "Generally speaking, such an initialization without randomness is prone to local minima [56]."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result and a cited general statement.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-vqe-2d-similar-behavior",
+          "value": "The authors report that they found a similar behavior for the two-dimensional Heisenberg model, shown in Figure 5(b).",
+          "anchor": "Section 5.2, p.10; Figure 5(b), p.10",
+          "quotes": [
+            "We also found a similar behavior for the 2D Heisenberg model, shown in Fig. 5(b)."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result from one simulation study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-vqe-random-init-loss-stays-at-initial-value",
+          "value": "The authors state that in the two-dimensional case the loss for the random initialization is not trained at all for most instances and stays near its initial value ⟨H⟩ ≈ 0, which they attribute to the circuit forming a 2-design for the random initialization.",
+          "anchor": "Figure 5 caption, p.10",
+          "quotes": [
+            "This is because the loss function, ⟨H⟩, is not trained at all for most instances. Thus, the loss function preserves its initial value ⟨H⟩ ≈ 0, which is from the fact that the circuit forms a 2-design for the random initialization."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result with an author explanation.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-figure-5-learning-curves-read-from-figure",
+          "value": "Read from Figure 5(a): for the one-dimensional Heisenberg model the random-initialization energy error stays flat at about 30 over all plotted iterations, while the constrained and theta = pi curves end near about 0.15 and about 0.2. Read from Figure 5(b): for the two-dimensional model the random curve stays at about 60, the constrained curve ends near about 0.015 and the pi curve near about 0.04.",
+          "anchor": "Figure 5, p.10",
+          "quotes": [
+            "Figure 5: (a) Learning curves from different initialization schemes for the 1D Heisenberg model with N = 20.",
+            "The ground state energy EGS is obtained using the exact diagonalization."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "Values read by eye from a plot.",
+          "result_type": "measured",
+          "from_figure": true,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-finite-shot-sample-counts-per-gradient",
+          "value": "In the finite-shot VQE the authors state that each energy estimate uses 3 nshot samples, each gradient component 6 nshot samples, and each iteration 18 N p nshot samples in total.",
+          "anchor": "Section 5.2, p.11",
+          "quotes": [
+            "Thus, f = ⟨H⟩ for each set of parameters is estimated using 3nshot samples, and each gradient component is estimated using 6nshot samples.",
+            "18N pnshot samples are used for each iteration to estimate all gradient components."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "setup",
+          "certainty_reason": "The paper's own description of its shot-noise setup.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-finite-shot-constrained-vs-pi-spread",
+          "value": "The authors report, for the one-dimensional HVA with N = p = 16 and the number of iterations printed as 103, that the best converged energies from the constrained initialization and θij = π are similar, but the deviations between instances are much smaller for the constrained initialization.",
+          "anchor": "Section 5.2, p.11; Figure 6, p.11",
+          "quotes": [
+            "For the HVA with N = p = 16 [see Eq. (33)], we plot the converged energies after 103 iterations from the VQE simulations",
+            "While the results show that the best-converged energies from our constrained initialization scheme and θij = π are similar, the deviations between instances from our initialization scheme are much smaller."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result from one simulation study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-finite-shot-worst-instance-nshot-215",
+          "value": "The authors report that for nshot = 215 the worst-performing instance gives ⟨H⟩ − EGS ≈ 3 × 10−2 when all parameters are initialized with π, but ≈ 6 × 10−3 from the constrained initialization (exponents printed flat in the text layer).",
+          "anchor": "Section 5.2, p.11",
+          "quotes": [
+            "For example, the worst-performing instance for nshot = 215 gives ⟨H⟩ − EGS ≈ 3 × 10−2 when all parameters are initialized with π, but that from our initialization is ≈ 6 × 10−3."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result from one simulation study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-figure-6-energy-error-vs-shots-read-from-figure",
+          "value": "Read from Figure 6: the converged energy error for the constrained runs falls from about 0.08 at the smallest shot count to about 0.004 at the largest, and the theta = pi runs scatter more widely at each shot count, with an outlier near about 0.08 at one of the larger shot counts.",
+          "anchor": "Figure 6, p.11",
+          "quotes": [
+            "Figure 6: Converged energies from the VQE for the onedimensional Heisenberg model with N = p = 16 as a function of the number of shots.",
+            "For the initialization θij = π, the shot noise is the only source of the randomness."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "Values read by eye from a plot.",
+          "result_type": "measured",
+          "from_figure": true,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-constrained-ansatz-limited-expressivity-limit",
+          "value": "The authors state that the constraint-imposed ansatz may not be useful for solving complex problems, because it requires pT to be small.",
+          "anchor": "Section 5.2, p.12",
+          "quotes": [
+            "Still, the constraint-imposed ansatz may not",
+            "be useful for solving complex problems, as we re-",
+            "quire pT to be small."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The authors state a limit of their own ansatz.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-constrained-ansatz-short-depth-approximation-claim",
+          "value": "The authors state that, by Suzuki-Trotter decomposition, a constrained circuit with large depth can always be approximated by a short-depth circuit with depth polynomial in pT, polynomial in one over N, so the ansatz has a small approximate circuit complexity.",
+          "anchor": "Section 5.2, p.12",
+          "quotes": [
+            "approximated by a short-depth circuit, i.e., there is",
+            "another circuit with depth d = poly(pT ) =",
+            "poly(1/N ) that can express our constrained HVA"
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "Stated by appeal to Suzuki-Trotter without a proof in the paper.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-repeated-ansatz-approximated-by-local-hamiltonian",
+          "value": "The authors state that the repeated ansatz can be approximated by evolution under a local Hamiltonian K when the product of block count and per-block parameter sum is inverse polynomial in N, following from Proposition 3 and a norm inequality for powers of unitaries.",
+          "anchor": "Section 5.3, p.12",
+          "quotes": [
+            "This ansatz can be approximated by",
+            "when p˜T is inverse polynomial",
+            "fact follows from Proposition 3 and"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "Stated as following from Proposition 3 without a separate formal proof.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-repeated-ansatz-polynomial-gradient-expectation",
+          "value": "The authors state that they expect the gradients of the repeated ansatz to scale polynomially with N, from Conjecture 1, when the total evolution is long enough to equilibrate the system.",
+          "anchor": "Section 5.3, p.12",
+          "quotes": [
+            "We then further expect that the gradients scale",
+            "polynomially with N from Conjecture 1 when"
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An author expectation resting on a conjecture.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-repeated-ansatz-ergodicity-assumption",
+          "value": "The authors state that the polynomial gradient scaling for the repeated ansatz also requires an ergodicity assumption: the resulting Hamiltonians are uniformly distributed over the vector space for random parameters.",
+          "anchor": "Section 5.3, footnote 3, p.12",
+          "quotes": [
+            "Precisely, one also require an ergodicity assumption that resulting Hamiltonians (Ks) are uniformly distributed over the vector space for random parameters θi,j."
+          ],
+          "kind": "shown",
+          "claim_type": "absence",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "stated limit",
+          "certainty_reason": "The authors state a condition their expectation needs.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-repeated-ansatz-gradient-does-not-decay-n24",
+          "value": "The authors report, for the repeated ansatz with r = N squared over 4, p̃ = 16 and T = π/(2N) on the 1D XYZ model, that the gradient does not decay when the parameters are constrained and decays exponentially otherwise.",
+          "anchor": "Section 5.3, p.12; Figure 7, p.12",
+          "quotes": [
+            "The HVA is for the 1D XYZ model with O = Y0Y1 with p˜ = 16 and r = N 2/4.",
+            "shows that the gradient does not decay when the",
+            "ponentially otherwise.",
+            "and T = π/(2N ) using the HVA for the one-"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An empirical result from one numerical study.",
+          "result_type": "measured",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-figure-7-repeated-ansatz-read-from-figure",
+          "value": "Read from Figure 7: with the constraint the averaged squared gradient stays between about 10 and about 30 across the plotted range of N, and without it falls from about 20 at the smallest N to about 0.005 at the largest N.",
+          "anchor": "Figure 7, p.12",
+          "quotes": [
+            "Figure 7: Scaling of the averaged squared gradients (∂i,jC)2 from the repeated ansatz Eq. (41) with (solid) and without (dotted) a parameter constraint."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "Values read by eye from a plot.",
+          "result_type": "measured",
+          "from_figure": true,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-long-time-evolution-believed-needs-large-depth",
+          "value": "The paper states that it is commonly believed that simulating the long-time evolution of a general local Hamiltonian requires a large depth circuit.",
+          "anchor": "Section 5.3, p.12",
+          "quotes": [
+            "It is commonly believed that simulating the long-time",
+            "evolution of a general local Hamiltonian requires"
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A belief the paper attributes to other work.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-repeated-ansatz-approximates-time-evolution-trotter",
+          "value": "The authors argue, using first-order Suzuki-Trotter decomposition, that the repeated ansatz with T of order one over N can approximate the time evolution e^(-iHt) for H a sum of αj Hj, with error of order one over N.",
+          "anchor": "Section 5.3, p.12-13",
+          "quotes": [
+            "Thus the approximation has an error O(1/N ) if we use t0 =",
+            "As the right-hand side is nothing but Eq. (41) with T = j αjt0, the ansatz with T = Θ(1/N ) can approximate e−iHt."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An argument stated in the text, not given as a numbered theorem.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-conclusion-gradient-scaling-summary",
+          "value": "The authors state that they demonstrated the gradient magnitudes scale as constant order when the circuit is short-time evolution and as one over a polynomial in N when it is long-time evolution.",
+          "anchor": "Section 6, p.13",
+          "quotes": [
+            "We demonstrated that the gradient magnitudes scale as Θ(1) when the circuit is given by shorttime evolution and 1/poly(N ) when it is given by long-time evolution."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "The authors' conclusion; the long-time part rests on numerics and a conjecture.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": "The long-time scaling is not proved in the paper (see Conjecture 1 and Section 3.2)."
+        },
+        {
+          "id_suggestion": "hva-conclusion-integrable-mbl-expectation",
+          "value": "The authors state that they expect a different parameter condition may exist under which parameterized circuits approximate integrable or many-body localized systems and are also free from barren plateaus.",
+          "anchor": "Section 6, p.13",
+          "quotes": [
+            "we expect that there could be a different parameter condition that parameterized quantum circuits approximate to integrable or many-body localized systems, which are also free from barren plateaus."
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An author expectation for future work.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-cited-xxz-small-dynamical-lie-algebra",
+          "value": "The paper states that Ref. [32] showed the dynamical Lie algebra generated by the HVA for the XXZ model can have a small dimension, and that the authors believe a fundamental connection exists between a low-dimensional dynamical Lie algebra, integrability and large gradients.",
+          "anchor": "Section 6, p.13",
+          "quotes": [
+            "Ref. [32] showed that the dynamic Lie algebra G generated by the HVA for the XXZ model (Jx = Jy) can have a small dimension",
+            "we believe that a fundamental connection exists between the low-dimensional dynamical Lie algebra, the integrability of the system, and large gradients."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A cited result plus an author belief.",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-conclusion-short-circuits-help-with-noise-belief",
+          "value": "The authors state that when the circuit is short enough they believe their initialization schemes can help compensate for the vanishing gradients from incoherent noise.",
+          "anchor": "Section 6, p.13",
+          "quotes": [
+            "When the circuit is short enough, we believe that our initialization schemes can help compensate for the vanishing gradients from the incoherent noises."
+          ],
+          "kind": "claimed",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "An author belief, not tested.",
+          "result_type": "claim",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-appendix-c-random-hamiltonian-generation",
+          "value": "The random k-local Hamiltonians are built from translation-invariant sums of Pauli-string terms with coefficients drawn from a normal distribution with mean 0 and variance 1; time-reversal symmetric ones are made by removing purely imaginary terms, those with an odd number of Pauli-Y operators.",
+          "anchor": "Appendix C, p.18",
+          "quotes": [
+            "where the coefficients cs are samples from the normal distribution N (0, 1) and T is the translation",
+            "We also generate random time-reversal symmetric Hamiltonians (H∗ = H) using",
+            "the same method but removing purely imaginary operators (that contain odd numbers of Pauli-Y s)"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "setup",
+          "certainty_reason": "The paper's own description of its numerical setup.",
+          "result_type": "setup",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-fm-expansion-diverges-for-many-body",
+          "value": "The authors state that the Floquet-Magnus expansion diverges for a many-body Hamiltonian unless the time also scales with N.",
+          "anchor": "Appendix D.1, p.19",
+          "quotes": [
+            "Indeed, the FM expansion diverges for a many-body Hamiltonian unless τ also scales with N ."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A remark following from the cited expansion bound, not a stated theorem.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-theorem-d1-truncated-floquet-magnus-cited",
+          "value": "The paper restates Theorem D.1 (Theorem 1 in Ref. [48]): under the condition τ ≤ 1/(4λ), time evolution under the time-dependent Hamiltonian is close to evolution under the truncated Floquet Hamiltonian, with operator-norm error at most 6V0τ 2−n0 (exponent printed flat).",
+          "anchor": "Appendix D.1, p.19",
+          "quotes": [
+            "Theorem D.1 (Theorem 1 in Ref. [48]). With our parameters in Eq. (D.8) and additional condition",
+            "τ ≤ 1/(4λ), the time evolution under the time-dependent Hamiltonian H(t) = H0 + V (t) is close to",
+            "∥e−iHF τ − e−iHF(n0)τ ∥ ≤ 6V0τ 2−n0 ."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to Ref. [48].",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-corollary-d1-fixed-order-truncation-cited",
+          "value": "The paper restates Corollary D.1 (Corollary 1 in Ref. [48]): under the same condition, for arbitrary n up to n0, the error of the order-n truncated Floquet Hamiltonian has the bound given in the corollary, which keeps the Hamiltonian k′-local for a fixed n.",
+          "anchor": "Appendix D.1, p.20",
+          "quotes": [
+            "Corollary D.1 (Corollary 1 in Ref. [48]). Under the same condition, we have",
+            "∥e−iHF τ − e−iHF(n)τ ∥ ≤ 6V0τ 2−n0 + Ωn+1τ n+2,"
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to Ref. [48].",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-lemma-1-nested-commutator-bound-cited",
+          "value": "The paper states Lemma 1 (a consequence of Lemma 3 in Ref. [48]): for k-local H(j) with the interaction-strength bound J, the norm of an n-fold nested commutator with an operator O supported on k sites is at most n factorial times 2kJ to the power n times the norm of O.",
+          "anchor": "Lemma 1, Appendix D.2, p.21",
+          "quotes": [
+            "Lemma 1 (Consequence of Lemma 3 in Ref. [48]). Let {H(j)} be k-local and X:X∋i ∥h(Xj)∥ ≤ J for all j.",
+            "∥[H(in), [H(in−1), · · · , [H(1), O] · · · ]]∥ ≤ (n!)(2kJ )n∥O∥."
+          ],
+          "kind": "cited",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "A result the paper attributes to Ref. [48].",
+          "result_type": "cited",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-approximating-hamiltonians-inherit-symmetries",
+          "value": "The paper states that HR and HL share any symmetries that the H(j) have, so that if all H(j) are translationally invariant, HR and HL are also translationally invariant.",
+          "anchor": "Appendix D.2, p.21",
+          "quotes": [
+            "Furthermore, HR and HL share any symmetries that {H(j)} have, which follows from the property of the commutator",
+            "invariant, the resulting Hamiltonians HR and HL are also translationally invariant."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "exact",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved in Appendix D.2 from the commutator property.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-appendix-e1-fm-error-bound-over-n-squared",
+          "value": "The paper shows that for tR and tL at most c/N and N at least 128γckJ there are 2k-local Hamiltonians HR and HL with operator-norm error at most β(c)/N squared, where β(c) = 8c3r(2kJ)2/9 (exponents printed flat).",
+          "anchor": "Appendix E.1, p.23",
+          "quotes": [
+            "As N1 ≥ N0, we have ϵ ≤ β(c)/N 2 for all N ≥ max{N0, N1} = 128γckJ with β(c) = 8c3r(2kJ)2/9.",
+            "there are 2k-local Hamiltonians HR, HL such that ∥UR,L − e−iHR,LtR,L∥ ≤ β(c)/N 2 if tR, tL ≤ c/N for"
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Derived in Appendix E.1 from Proposition 3 and Lemma 2, with its conditions quoted.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-lemma-2-exponential-plus-polynomial-bound",
+          "value": "The paper states Lemma 2: for given κ1, κ2 and α positive and N1 defined in Eq. (E.28), a sum of an exponentially small term and a κ2 over N squared term is at most twice the second term for all N at least N1.",
+          "anchor": "Lemma 2, Appendix E.1, p.22",
+          "quotes": [
+            "Lemma 2. For a given κ1, κ2, α > 0 and",
+            "the inequality is satisfied for all N ≥ N1."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "low",
+          "high_basis": "",
+          "certainty_reason": "The inequality itself is garbled in the text layer, so its statement could not be quoted in full.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        },
+        {
+          "id_suggestion": "hva-lemma-3-expectation-error-propagation",
+          "value": "The paper states Lemma 3: for a density matrix, Hermitian A and tilde-A and unitaries U and tilde-U, the difference of the two expectation values is bounded by the norm of A times the unitary distance, plus the distance between A and tilde-A, plus the norm of tilde-A times the distance of the adjoints.",
+          "anchor": "Lemma 3, Appendix E.3, p.24",
+          "quotes": [
+            "Lemma 3. For a density matrix ρ ≥ 0 and Tr[ρ] = 1, Hermitian operators A, A˜, and unitary operators U , and U˜ ,",
+            "Tr[U ρU †A] − Tr[U˜ ρU˜ †A˜] ≤ ∥A∥∥U − U˜ ∥ + ∥A − A˜∥ + ∥A˜∥∥U † − U˜ †∥."
+          ],
+          "kind": "shown",
+          "claim_type": "positive",
+          "fidelity": "scoped",
+          "certainty_suggestion": "high",
+          "high_basis": "proved result",
+          "certainty_reason": "Proved directly under the quoted conditions.",
+          "result_type": "theoretical",
+          "from_figure": false,
+          "context": "qml",
+          "reader_inference": ""
+        }
+      ]
+    }
+  ]
+}

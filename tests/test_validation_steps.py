@@ -39,6 +39,22 @@ def test_a_failing_command_or_an_empty_step_fails(tmp_path):
     assert "needs a command" in results[1][2]
 
 
+def test_a_spot_check_a_test_run_or_a_dry_run_is_refused(tmp_path):
+    """Sprint 21 retrospective i2: the team lead rejected 10 view.py looks as Manual Validation steps (2026-12-14).
+    Proven red 2026-12-26: with check() not calling own_check (INJECTED), the four steps ran instead."""
+    v = _script()
+    steps = [
+        {"step": 1, "command": ["python", "scripts/view.py", "assertion", "x"], "expect": ["x"]},
+        {"step": 2, "command": ["python", "-m", "pytest", "tests/test_x.py"], "expect": ["passed"]},
+        {"step": 3, "command": ["python", "scripts\\run_suite.py", "--changed"], "expect": ["PASSED"]},
+        {"step": 4, "command": ["python", "scripts/f117_review.py", "finalize", "--dry-run"], "expect": ["x"]},
+        {"step": 5, "command": ["python", "-c", "print('an end-user result')"], "expect": ["an end-user result"]},
+    ]
+    errors = [error for _, _, error in v.check(steps, tmp_path)]
+    assert all(e.startswith("not a Manual Validation step") for e in errors[:4]), errors
+    assert errors[4] == ""
+
+
 def test_main_exits_1_on_a_failed_step_and_on_a_missing_file(tmp_path, monkeypatch, capsys):
     v = _script()
     monkeypatch.setattr(v, "ROOT", tmp_path)

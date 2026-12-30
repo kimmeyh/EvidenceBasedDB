@@ -77,5 +77,5 @@ not by a test double.
 ```
 
 ```bash
-python -m pytest -q     # full suite (POSIX)
+.venv/Scripts/python.exe -m pytest -q     # full suite (Git Bash; CI on Linux uses .venv/bin/python)
 ```

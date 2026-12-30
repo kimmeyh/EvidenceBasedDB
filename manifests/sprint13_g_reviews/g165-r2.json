@@ -1,0 +1,112 @@
+{
+ "group": "g165-r2",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "innocenti-qelm-state-to-probability-linear": [
+   "proved result",
+   "Section II.B, p.3: eq. (3) states the linearity and eq. (4) derives it from p_b = Tr[mu_b Lambda(rho)] = Tr[Lambda^dagger(mu_b) rho]. A short derivation in the paper, not a bare citation."
+  ],
+  "innocenti-qelm-regression-view": [
+   "proved result",
+   "Section I p.1 states it; Section II.B eq. (5) and II.C eqs. (7)-(10) derive it: the training condition is the linear system <O,rho_tr> = W <mu~,rho_tr>, which the paper calls a standard linear regression problem."
+  ],
+  "innocenti-qelm-model-definition": [
+   "definition",
+   "Section II.A, p.3, with Table I: the paper defines the QELM model as W applied to the outcome-probability vector p_{Lambda,mu}(rho)."
+  ],
+  "innocenti-qelm-effective-povm-reframing": [
+   "proved result",
+   "Section II.B, p.3: eq. (4) derives Tr[mu_b Lambda(rho)] = Tr[Lambda^dagger(mu_b) rho] = Tr[mu~_b rho], with Lambda^dagger defined as the adjoint."
+  ],
+  "innocenti-qelm-retrievable-observables-iff": [
+   "proved result",
+   "Section II.B, p.3, eqs. (5)-(6): any linear post-processing gives y_k = Tr[O~_k rho] with O~_k a real combination of the mu~_b, so retrievability holds iff O is in span_R{mu~_b}. The condition is written out, and the known-mu~ assumption is stated. The 'only if' step is implicit (it relies on states spanning the operator space) and not argued separately."
+  ],
+  "innocenti-qelm-known-povm-assumption": [
+   "setup",
+   "Section II.B, p.3: the paper states the assumption that mu~ (so Lambda and mu) is known for the criterion, and that the condition is then verifiable. It also notes training does not need mu~."
+  ],
+  "innocenti-qelm-informationally-complete": [
+   "proved result",
+   "Section II.B, p.3: follows directly from eq. (6) with the definition 'iff {mu~_b} spans the space of Hermitian operators', stated in the same sentence."
+  ],
+  "innocenti-qelm-pseudoinverse-solution": [
+   "setup",
+   "Section II.C, p.4, eq. (11): the paper states the pseudoinverse as its solution method for eq. (10)."
+  ],
+  "innocenti-qelm-goal-any-w": [
+   "scope",
+   "Section II.D, p.4-5 (also II.C, p.3): the paper states its own goal and the measure it uses, any W giving accurate test expectation values."
+  ],
+  "innocenti-qelm-singular-value-truncation": [
+   "setup",
+   "Section II.D, p.5: the paper states truncating singular values beyond the N_input-th and says 'We will employ this strategy for our simulations'."
+  ],
+  "innocenti-qelm-single-injection-scope": [
+   "scope",
+   "Section III, p.5: the paper states it considers single-qubit inputs and focuses on unitary evolutions, random unitary or isometric, not a specific Hamiltonian."
+  ],
+  "innocenti-qelm-ideal-mse-zero-almost-always": [
+   "stated limit",
+   "Footnote 37, p.10: the authors qualify their zero-MSE result, saying it holds almost always for random unitaries and that unitaries making reconstruction impossible exist. A caveat about their own result. The reader's type 'measured' is not exact; it is a caveat on a theoretical/simulated claim."
+  ],
+  "innocenti-qelm-fig3-setup": [
+   "setup",
+   "Fig. 3 caption, p.7: M_tr = 100, M_test = 1000, 6-qubit reservoir, N_train = N_test = 10^4 samples, as stated."
+  ],
+  "innocenti-qelm-multi-injection-output-form": [
+   "proved result",
+   "Section IV.A, p.8: eq. (26) rewrites n injections as Phi~(rho^{(x)n} (x) eta_0), and the argument of Section II (eqs. 3-6) gives the output form of eq. (27)."
+  ],
+  "innocenti-qelm-purity-two-injections": [
+   "proved result",
+   "Section IV.A, p.8: Tr rho^2 = Tr[SWAP (rho (x) rho)], then eq. (27) with n = 2 gives retrievability when SWAP is in the span of the mu~_b. The condition is in the quote. The paper gives a sufficient condition."
+  ],
+  "innocenti-qelm-no-cloning-footnote": [
+   "setup",
+   "Footnote 38, p.10: the paper states how its multiple injections are realized, by preparing the state repeatedly, not cloning."
+  ],
+  "innocenti-qelm-fig5-ideal-probabilities": [
+   "scope",
+   "Section IV.B, p.8: 'We focus on the number of injections ... and thus assume ideal training and target probabilities.' The paper's own scope for Fig. 5."
+  ],
+  "innocenti-qelm-fig6-setup": [
+   "setup",
+   "Fig. 6 caption, p.11: random qubit states, random three-outcome unit-rank POVM, N = 100 samples, as stated."
+  ],
+  "innocenti-qelm-open-problems": [
+   "stated limit",
+   "Section V, p.9: the authors list time-trace signals for dynamical QRCs and POVM optimality as future work, which states what this analysis does not cover."
+  ],
+  "innocenti-qelm-effective-measurement": [
+   "proved result",
+   "Abstract p.1 claim is derived in Section II.B: eq. (4) gives the single effective measurement, and eq. (6) gives the exact retrievable information. The sentence is also scope of what the paper presents."
+  ]
+ },
+ "theory_low": {
+  "innocenti-qelm-quantum-reservoir-linear-vs-classical": "Two claims. The quantum half (linear map on the input density matrix) is derived in Section II.B. The classical half (classical reservoir 'intrinsically nonlinear') is a field premise, and Section II.A says only 'generally nonlinear'. Graded by the weaker.",
+  "innocenti-qelm-w-is-dual-operators": "Two claims. W = <O, mu~*> (eqs. (12)-(15), Section II.C, p.4) is derived from the dual frame, whose existence is taken from Ref. [33]. 'We retrieve a partial description of the measurement process itself' is the authors' interpretation; the paper elsewhere says W need not be unique. Graded by the weaker.",
+  "innocenti-qelm-multi-injection-dimension-bound": "Section IV.A, p.8, eq. (28): the dimension d_{n,m} is given by a counting argument (degrees of freedom of a symmetric tensor), and 'at least d_{n,m} independent components' follows by an informal sentence. No proof; an informally argued bound.",
+  "innocenti-qelm-nonlinearity-from-encoding": "The linear-map argument (Section II.B) holds for a single injection. Section IV (p.8) and the Conclusions (p.9) show nonlinear functionals of rho retrieved through the reservoir with multiple injections, and tie them to channel memory. 'Only possible source' overstates what is derived; it is also the authors' interpretation in the Introduction. The team lead decides this change.",
+  "innocenti-qelm-training-analogy": "The abstract states an analogy, which is the authors' interpretation. Section II.C eq. (15) gives W = <O, mu~*> only as 'a general solution', and the paper says W need not be unique. Not a theorem or definition. The team lead decides this change."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "settled": {
+  "innocenti-qelm-nonlinearity-from-encoding": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 21 Manual Validation (q11 = b), 2026-12-14: the authors' claim, or a proof the paper leaves incomplete; the reviewer's reason is the base of the stored reason"
+  ],
+  "innocenti-qelm-sampling-noise": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 21 Manual Validation (q11 = b), 2026-12-14: the authors' claim, or a proof the paper leaves incomplete; the reviewer's reason is the base of the stored reason"
+  ],
+  "innocenti-qelm-training-analogy": [
+   "moderate",
+   "Set MODERATE, the team lead's decision at Sprint 21 Manual Validation (q11 = b), 2026-12-14: the authors' claim, or a proof the paper leaves incomplete; the reviewer's reason is the base of the stored reason"
+  ]
+ }
+}

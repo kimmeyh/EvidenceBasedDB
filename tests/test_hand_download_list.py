@@ -105,7 +105,7 @@ def test_the_skill_runs_the_script():
     skill naming scripts/hand_download.py, this test went red."""
     skill = (ROOT / ".claude" / "skills" / "hand-download-list" / "SKILL.md").read_text(encoding="utf-8")
     assert skill.startswith("---\nname: hand-download-list\n")
-    assert "python scripts/hand_download_list.py" in skill
+    assert ".venv/Scripts/python.exe scripts/hand_download_list.py" in skill  # the 3.14 venv since F164
     assert (ROOT / "scripts" / "hand_download_list.py").exists()
 
 

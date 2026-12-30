@@ -1,0 +1,127 @@
+{
+ "group": "g797",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "kyriienko-ap-metric-definition": [
+   "definition",
+   "Section II, p.2: the paper defines AP as its chosen metric in its own words, quotes verbatim and in context."
+  ],
+  "kyriienko-accuracy-avoided": [
+   "setup",
+   "Section II, p.2: the authors state their own metric choice and reason (492 frauds in 284,807, highly imbalanced). It is their stated protocol, not a result."
+  ],
+  "kyriienko-28-features-only": [
+   "scope",
+   "Section II, p.2: 'For simplicity, we only consider the 28 anonymized features'; time and amount are left out, as the paper states."
+  ],
+  "kyriienko-selective-subsampling": [
+   "setup",
+   "Section II, p.2: the paper states its sub-sampling and selective sampling, then 500 samples with 25 frauds."
+  ],
+  "kyriienko-pca-scaling-preprocessing": [
+   "setup",
+   "Section II, p.2: standard scaling then PCA to the first N components, as stated."
+  ],
+  "kyriienko-classical-models-and-libraries": [
+   "setup",
+   "Section II, pp.2-3: LogReg, SVC, OC-SVM, RBF kernel and scikit-learn are all stated as the paper's own classical setup."
+  ],
+  "kyriienko-ocsvm-labels-not-used-building": [
+   "setup",
+   "Section II, p.3: stated protocol for OC-SVM model building. Note the same section says labels are used in hyperparameter tuning; the item says only 'building', which matches the quote."
+  ],
+  "kyriienko-validation-labels-common-practice": [
+   "stated limit",
+   "Section II, p.3: the authors state the caveat that tuning with labels is troublesome in an unsupervised setting and that they adopt it for the classical benchmarks. A caveat on their own benchmark procedure. The quote is cut at 'in the' but the passage completes it."
+  ],
+  "kyriienko-ocsvm-default-nu": [
+   "setup",
+   "Section II, p.3: OC-SVM used default values, gamma = 1/(N Var[X]) and nu = 0.1, as stated. The text also says tuning C and gamma gave no significantly different results."
+  ],
+  "kyriienko-iqp-d3-choice": [
+   "setup",
+   "Section III, pp.4-5: the paper states it uses IQP circuits with d = 3 re-uploads. The 'expressive, yet not overfitted' rationale is given as the authors' design intent, and the item reports it as such."
+  ],
+  "kyriienko-qubits-equal-features": [
+   "setup",
+   "Section III, p.4: one qubit uploads one feature, qubits equal features. Stated encoding."
+  ],
+  "kyriienko-feature-map-caption-structure": [
+   "definition",
+   "Figure 3(a) caption, p.3: defines the feature map (Hadamards, Z-basis rotations, ZZ gates, twice repeated, up to d = 3). Note the p.5 text says rotations about the X axis; see the IQP text item."
+  ],
+  "kyriienko-no-trainable-parameters": [
+   "setup",
+   "Section III, p.5: 'We do not include any trainable parameters in the quantum circuit.' Stated setup."
+  ],
+  "kyriienko-feature-scaling-eta": [
+   "setup",
+   "Section III, p.5: each feature scaled by eta = 0.1 for the quantum runs, as stated."
+  ],
+  "kyriienko-pennylane-jax-a100": [
+   "setup",
+   "Section III, p.5: Pennylane with JAX interface and an NVIDIA A100 40 GB GPU, as stated."
+  ],
+  "kyriienko-simulation-only-up-to-20-qubits": [
+   "scope",
+   "Section V, p.7: simulations ranged from a few to 20 qubits on an A100 GPU; Section III says state vector simulation. Scope of the paper's own runs."
+  ],
+  "kyriienko-platform-analysis-method": [
+   "scope",
+   "Section IV, p.6: the authors state their hardware analysis uses best and median performance from physical limits, not concrete devices. States what the analysis covers."
+  ],
+  "kyriienko-quantum-cost-definition": [
+   "definition",
+   "Section IV, p.6: the paper defines its quantum cost as runtime tau times Nshots."
+  ],
+  "kyriienko-reduced-dataset-gram-size": [
+   "setup",
+   "Section IV, p.6: stated sizes for its estimates (500 samples, Gram size ~100,000, large case ~100,000 samples). The paper's own inputs. Note: 500 samples would give about 250,000 entries, not ~100,000; the item reports the paper's wording, so the value is faithful, but the figure itself is the paper's."
+  ],
+  "kyriienko-ion-platform-assumptions": [
+   "setup",
+   "Section IV, p.6: the paper states the trapped-ion parameters it assumes for its estimate (1 us gate, runtime optimistically 100 us, 10 kHz). They are the paper's stated inputs, framed as 'optimistically'. The 1 us gate time cites [81, 82]; the item says 'assume', which matches."
+  ],
+  "kyriienko-photonic-clock-assumption": [
+   "setup",
+   "Section IV, p.6: the paper states, as a hypothetical, the 100 ps photon-lifetime clock it assumes for the optical estimate. It is framed as hypothetical, which the value keeps."
+  ],
+  "kyriienko-limit-quadratic-training-scaling": [
+   "stated limit",
+   "Section V, p.7: the authors state that full-Gram quadratic training scaling is a limitation to be lowered, worse on slow quantum hardware. Matches their Section IV analysis of weeks to years."
+  ],
+  "kyriienko-limit-shot-count-open": [
+   "stated limit",
+   "Section V, p.7: the authors state that the shot count is not yet established. A limit on what their hardware estimates settle."
+  ],
+  "kyriienko-hsbc-disclaimer": [
+   "scope",
+   "Disclaimer, p.7: the paper states it is for information purposes and is not an HSBC product."
+  ],
+  "dataset-and-simulation-setup": [
+   "setup",
+   "Section II p.2 (Kaggle dataset, 492 of 284,807, 500 samples with 25 frauds), Figure 1 caption p.1 (Ns = 525), Section III p.5 (state vector simulation). The 500 against 525 difference is carried in the value."
+  ],
+  "labels-used-for-tuning": [
+   "setup",
+   "Section II, p.3: random search on cross-validation AP, the stated caveat about labels, the adoption for benchmarks, and the OC-SVM defaults with nu = 0.1 are all in the passage. The new value is wider than the stored one and says only what the passage says. The tuning procedure and the caveat are both the paper's stated protocol."
+  ]
+ },
+ "theory_low": {
+  "kyriienko-gram-matrix-quadratic-cost": "Section IV, p.5: the O(Ns^2) cost is stated in passing with no derivation. It is a standard counting fact (all pairs), but the paper does not prove it, so no 'proved result' basis.",
+  "kyriienko-gram-update-cost-linear": "Section IV, p.5: O(Ns) update cost stated with no derivation. No proof in the paper.",
+  "kyriienko-inference-cost-ndns": "Section IV, pp.5-6: O(Nd Ns) kernel evaluations stated with no derivation. No proof in the paper.",
+  "kyriienko-sc-training-100s": "Section IV, p.6: a hardware time estimate from assumed rates and shots, arithmetic not shown. Not a proved result.",
+  "kyriienko-sc-training-28h": "Section IV, p.6: a hardware time estimate from assumed rates and shots. Not a proved result.",
+  "kyriienko-sc-inference-time": "Section IV, p.6: a hardware time estimate from assumed rates ('close to real time' is an interpretation). Not a proved result.",
+  "kyriienko-sc-full-gram-16-weeks": "Section IV, p.6: a hardware time estimate from assumed rates. Not a proved result.",
+  "kyriienko-ion-training-3h-17wk": "Section IV, p.6: a hardware time estimate from assumed rates and shots. Not a proved result.",
+  "kyriienko-ion-large-dataset-30-years": "Section IV, p.6: a hardware time estimate from assumed rates. Not a proved result.",
+  "kyriienko-photonic-training-times": "Section IV, p.6: a hardware time estimate from a hypothetical clock rate. Not a proved result."
+ },
+ "keep_stored": {},
+ "requote": {}
+}
