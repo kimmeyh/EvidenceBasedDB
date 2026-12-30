@@ -1,0 +1,157 @@
+{
+ "group": "g254-r1",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "obppp-method-scope": [
+   "scope",
+   "Section I, p.1: the authors state the method and the gate set it covers (Pauli rotation gates, H, S, CNOT) in their own words. The words 'polynomial-scale' name the method, and the proofs back them only under the conditions of Theorem 1."
+  ],
+  "obppp-circuit-structure": [
+   "setup",
+   "Section II, p.2: each layer U_i holds R_i rotation gates and C_i Clifford gates on mutually disjoint qubits. The paper defines its own circuit model."
+  ],
+  "obppp-noise-model": [
+   "setup",
+   "Section II, p.2: single-qubit Pauli noise N before each layer and before O, with probabilities px, py, pz. The channel N is written out in the paper."
+  ],
+  "obppp-prerequisites": [
+   "stated limit",
+   "Section V, p.5: the authors list the three prerequisites OBPPP relies on. The Clifford-transformed rotation words in item (2) are in the passage. It is a limit the authors state on their own method."
+  ],
+  "obppp-path-integral-definition": [
+   "definition",
+   "Supplement Material III, p.9: the cost function is written as a sum over Pauli paths of f, defined in Eq. (III2) and verified in Eqs. (III8) to (III10). The paper defines this object itself."
+  ],
+  "obppp-lemma-1-noise-factor": [
+   "proved result",
+   "Lemma 1, Section III p.3, proved in Supplement Material V p.14-15 (Eqs. V3 to V6): the single-qubit channel acts on each normalized Pauli as a scalar, so each path picks up the product of the factors. The paper calls it an extension of a lemma in [29] but proves it in full here. Conditions match the quotes."
+  ],
+  "obppp-lemma-1-depolarizing": [
+   "proved result",
+   "Supplement Material V, p.15, Eq. (V7): the depolarizing case px=py=pz=lambda/4 is substituted into the proved Eq. (V6), giving (1 - lambda) to the Pauli weight |s|."
+  ],
+  "obppp-proposition-1-layer-cost": [
+   "proved result",
+   "Proposition 1, Section III p.3, proved in Supplement Material VI p.15-16 (Eqs. VI3 to VI7, 'These complete the proof of Eq. (VI1)'). The equality is proved. The O(n) cost follows from the factorization over disjoint qubit sets and is not counted separately in the proof."
+  ],
+  "obppp-case-weights": [
+   "definition",
+   "Supplement Material IV, p.11, and Section III p.3: the paper defines the truncation weight in Case 1 (Hamming weight) and Case 2 (count of the two other operators; the supplement takes px as the non-zero one). Depolarizing and dephasing examples are in the text."
+  ],
+  "obppp-truncation-rule": [
+   "definition",
+   "Section III, p.3: OBPPP sums the contributions of all Pauli paths with |s| <= M to define the approximate noisy cost function. The paper defines its own truncation."
+  ],
+  "obppp-lemma-2-truncation-bound": [
+   "proved result",
+   "Lemma 2, Section III p.3, proved in Supplement Material VII p.16-17 (Eqs. VII1 to VII7), using Lemma 3 (proved in Supplement VIII) and Lemma 1. Two weak points, so flag them. (a) The distribution of theta behind E_theta is never stated in the lemma. The proofs use E sin = E cos = 0, and only Supplement X implies a uniform law. (b) The step bounding each noise factor by (1 - 2*gamma) is not argued, and it fails at the edge px+py=1 with pz=0. Graded high because the paper states and proves it with the conditions its quotes carry."
+  ],
+  "obppp-lemma-3-uncorrelated-paths": [
+   "proved result",
+   "Lemma 3, stated in Supplement Material VII p.16 and proved in Supplement VIII p.18-21 through Lemmas 4, 5 and 6, all proved there; 'This finished the proof of Lemma 3' is on p.21. Lemma 6 uses the von Neumann bicommutant theorem [71], a textbook tool. The paper notes an equivalent proof in [24] but does not rely on it. The theta distribution (E sin = E cos = 0) is not stated in the lemma; flag it."
+  ],
+  "obppp-definition-split": [
+   "definition",
+   "Definition 1, Supplement Material VIII, p.18: the paper defines 'B is split by A' and explains it in the remark that follows."
+  ],
+  "obppp-lemma-4-commutation": [
+   "proved result",
+   "Lemma 4, Supplement Material VIII p.18-19: stated and proved with the sign relation P sigma_i sigma_c = +/- sigma_c P sigma_i, for the commuting case and the anticommuting case. The proof is short and correct."
+  ],
+  "obppp-lemma-5-split-uncorrelated": [
+   "proved result",
+   "Lemma 5, Supplement Material VIII p.19-21: the proof runs in two parts (sL = sL' when the rotation words split O's word set, then si = si' for all i), using Proposition 1, Lemma 4 and E sin = E cos = E sin cos = 0. Stated with its split condition; the theta law is implicit."
+  ],
+  "obppp-lemma-6-split-generate": [
+   "proved result",
+   "Lemma 6, Supplement Material VIII p.21: both directions proved. The 'generate implies split' direction is a commutator argument. The converse uses the von Neumann bicommutant theorem [71], a textbook tool. Terse but complete."
+  ],
+  "obppp-theorem-1-statement": [
+   "proved result",
+   "Theorem 1, Section III p.3, proved in Supplement Material IX p.22: Lemma 2, then Markov's inequality (Eqs. IX2 to IX4), then the algorithm analysis of Supplement IV. Space O(Poly(n)+nL) comes from Eq. (IV4). The value gives conditions (Eq. 2, sparse O and rho, fixed gamma) and leaves out the time bound; for Case 2 the time is only quasi-polynomial in 1/epsilon and 1/delta, per the statement and Supplement IX. It also rests on Lemmas 2 and 3, which share the unstated theta law."
+  ],
+  "obppp-case1-path-count": [
+   "proved result",
+   "Supplement Material IV, p.11-12, Eqs. (IV2) to (IV5): per s_L, at most 2^{|s_1|H+...+|s_L|H} <= 2^M paths by a chain of inequalities, and time Poly(n) O(L) 2^M. This is part of the proof of Theorem 1. It is an algorithm analysis, not a labeled lemma, but the argument is explicit. The quote 'Poly(n)O(L)2M = Poly(n)O(L)' is a truncated line."
+  ],
+  "obppp-case2-path-count": [
+   "proved result",
+   "Supplement Material IV, p.13-14: induction on M gives at most (nL)^M paths per s_L, enumeration time Poly(n) O((nL)^{M+1}), space O(Poly(n)+nL), Eq. (IV6). It is part of the proof of Theorem 1. The induction is terse (cases M=0, 1, 2, then general), but it is explicit."
+  ],
+  "obppp-per-path-cost": [
+   "proved result",
+   "Supplement Material IV, p.12 (Case 1) and p.14 (Case 2): the cost O(nL)+Poly(n) per path follows from Proposition 1 (O(n) per layer, L layers), Tr{O sL} in O(n) and Tr{s0 rho} in Poly(n), the last two shown in Supplement II p.8. It is a derivation within the proof of Theorem 1."
+  ],
+  "obppp-case2-quasi-polynomial": [
+   "stated limit",
+   "Supplement Material IX, p.22: the authors say that for Case 2 the dependence on n, L, epsilon, delta and ||O|| is non-polynomial, so only a quasi-polynomial bound can be derived. It is a limit they state on their own bound. Section III p.4 adds that it is polynomial for fixed delta and ||O||/epsilon."
+  ],
+  "obppp-corollary-1": [
+   "proved result",
+   "Corollary 1, Supplement Material VII p.18: proof by Lemma 2 (M = (1/4gamma) ln(||O||^2/nu)) and the algorithm cost of Supplement IV, giving Eq. (VII10) for Case 1 and Eq. (VII11) for Case 2. Stated for fixed gamma. Same theta-law and edge-case flags as Lemma 2."
+  ],
+  "obppp-proposition-2-slow-noise-poly": [
+   "proved result",
+   "Proposition 2 part 1, Section III p.4, proved in Supplement Material X p.22 (Eqs. X1, X2): for gamma = Omega(1/log L), M ~ 1/gamma = O(log L), so the runtime Poly(n) O(L) 2^M is Poly(n, L). It is an upper bound for the authors' own method, stated for Case 1 with Eq. (2) and fixed ||O||. It rests on Lemma 2."
+  ],
+  "obppp-proposition-2-fast-noise-exp": [
+   "proved result",
+   "Proposition 2 part 2, Section III p.4, proved by one explicit example in Supplement Material X p.23-24: the MSE of truncation at |s| <= L is (1-lambda)^{2(L+1)} = Omega(1) (Eqs. X9 to X12), all non-zero paths have weight L+1, and the paper counts about 2^{L-1} of them by listing them. It claims the existence of a situation, as stated."
+  ],
+  "obppp-counterexample-truncation": [
+   "proved result",
+   "Supplement Material X, p.24 (page rendered): Eqs. (X9) to (X12) show the truncation |s| <= L leaves MSE Omega(1). The text says the count of weight L+1 paths is 'about 2^{L-1}' and the exponent reads 2^{L-1} on the rendered page. The count is given by listing the allowed words, not derived in detail; part of the proof of Proposition 2 part 2."
+  ],
+  "obppp-eagle-setup": [
+   "setup",
+   "Section IV, p.4: the authors simulate IBM's 127-qubit Eagle experiment [47] with a depth-first search on 56 cores of Xeon CPU. The Figure 2 caption says two Xeon 6330 CPUs of 28 cores each. It is their own computational setup."
+  ],
+  "obppp-eagle-circuits": [
+   "setup",
+   "Supplement Material XII, p.29-30: N=5, depth 20 for panels (a) to (c); N=5 plus a final RX layer, depth 21 for (d); N=20, depth 80 for (e). Table I p.30 agrees."
+  ],
+  "obppp-eagle-benchmark-model": [
+   "setup",
+   "Supplement Material XII, p.28-29: the benchmark circuits are the Trotterized 2D transverse-field Ising model built to mirror the Eagle topology, with one RX layer and three RZZ layers per step, and initial state |0><0| on 127 qubits. This is the setup of the circuits the authors simulate. Fig. 15 and Eq. (XII2) agree."
+  ],
+  "obppp-noise-fit-method": [
+   "setup",
+   "Supplement Material XII, p.29, Eq. (XII3): lambda is the least-squares fit of the noisy cost function to the IBM dataset, found with the SLSQP optimizer from scipy [76]. It is the paper's own fitting procedure."
+  ],
+  "obppp-m-vs-scale-setup": [
+   "setup",
+   "Supplement Material XI, p.25: hardware-efficient ansatz, MaxCut observable, depolarizing noise, 100 random parameter sets, minimal M with relative difference at most 0.1% on all 100 points, depth 4D+2 and 2D+2 parameters. The text names Fig. 8 for the ansatz where Fig. 10 shows it; the value does not repeat that slip."
+  ],
+  "obppp-nonunital-limit": [
+   "stated limit",
+   "Supplement Material XIV p.33 and Section V p.5: the authors say they could not give a general classical easiness result like Theorem 1 for non-unital noise, and that general non-unital and correlated noise remain challenging. It is a limit on their own results."
+  ],
+  "obppp-complexity": [
+   "proved result",
+   "kept HIGH at the team lead's decision: Theorem 1 (Section III, p.3) proved in Supplement IX; the value corrected by the coordinator: any truncation error, and Case 2's polynomial bound needs delta and a finite ||O||/epsilon (p.4) (Sprint 21 q12 = a, applied as recommended under the team lead's standing rule of 2026-11-22, 2026-12-13)"
+  ],
+  "obppp-limits": [
+   "stated limit",
+   "Section V, p.5: the authors say their research focuses primarily on single-qubit Pauli noise and that current findings lack rigorous proof about the noise's effect on model training performance. Both are limits on their own work."
+  ]
+ },
+ "theory_low": {
+  "obppp-path-bifurcation": "A remark after Proposition 1, not a stated and proved result. The remark's rules are derived from Eq. (VI1), but the paper says 'splits into two' here and 'at most two' in Supplement Material IV p.11. The value sets the stronger form with no separate proof.",
+  "obppp-single-pauli-observable-split": "A remark on p.21, given with no proof and not a stated and proved result. It follows from Definition 1 because a one-element set has no two distinct elements, but the paper does not say so.",
+  "obppp-theorem-2-unital-noise": "Supplement Material XIV, p.32-33. The proof is a sketch. It moves the unitaries V and U into the observable Q and the initial state V^dagger rho V. It does not show that the new initial state stays sparse, and it calls the s0 term a 'constant factor' although V s0 V^dagger expands over the non-identity qubits of s0. It does not re-check Eq. (2) for the transformed circuit. An informal argument, not a stated and proved result.",
+  "obppp-amplitude-damping-factor": "Supplement Material XIV, p.33: a discussion argument that amplitude damping at most K positions costs a factor 2^K because N(I) = I + gamma Z creates a branch. It is not stated as a theorem. It does not re-derive the truncation bound or the cross-term argument for a non-Pauli channel. The 'K = 12' is a figure-caption instance."
+ },
+ "keep_stored": {},
+ "requote": {},
+ "value_replace": {
+  "obppp-complexity": "The authors state that they proved the method's time complexity is Poly (n, L) for single-qubit Pauli noise. Theorem 1 holds when Eq. (2) is satisfied, O and rho are sparse and the minimal noise rate gamma is fixed, for an arbitrary truncation error epsilon. When only one Pauli noise rate is non-zero (Case 2), the time stays Poly(n, L) only once delta and a finite ||O||/epsilon are given; in general the supplement derives only a quasi-polynomial relationship for that case."
+ },
+ "extra_quotes": {
+  "obppp-complexity": [
+   "For Case 2, the time complexity remains Poly(n, L) once given"
+  ]
+ }
+}

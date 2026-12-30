@@ -1,0 +1,98 @@
+{
+ "group": "g175-r1",
+ "reviewed_on": "2026-12-12",
+ "tag": "Sprint 21 Task B, F114 (local read)",
+ "reader": "Claude Sonnet 5.5 (F114 local reader, manifests/sprint21_f114_reads/READER_PROMPT.md)",
+ "coordinator_note": "",
+ "graded_high": {
+  "khan-qlstm-datasets": [
+   "setup",
+   "Section 5.1 p.5 says the study employs two datasets; Table 1 p.5 names the India Kaggle data, the NREL 200 MW plant and the full year 2006. Note: the paper later says it employs the 2006 NREL dataset (p.9) and Figure 3 shows 2006 data, so the India data may not be used in the results. The item states only what the paper says it uses."
+  ],
+  "khan-qlstm-realdata-period": [
+   "setup",
+   "Table 1 p.5 lists May 15, 2020 - June 17, 2020 (34 days) at 15-minute intervals. The value attributes it to Table 1 only. Figure 2 p.6 says Jan 2019 to Dec 2020, so the paper disagrees with itself; the item is true as a statement of Table 1."
+  ],
+  "khan-qlstm-split-80-20": [
+   "setup",
+   "Section 5.2.4 p.7 states the 80-20 split, 0 to 1 min-max scaling, shuffled training data and chronological test data, in one bullet and the windowing bullet."
+  ],
+  "khan-qlstm-window-8": [
+   "setup",
+   "Section 5.2.4 p.7: 8 preceding time steps as predictors, the next step as target, batch size 32. Stated as the paper's own forecasting setup."
+  ],
+  "khan-qlstm-simulators-used": [
+   "setup",
+   "Section 5.3 p.8 states DefaultQubit (mainly CPU) as the main simulator and that lightning.gpu was tried. Both quotes are in the same paragraph. Simulation only; no hardware."
+  ],
+  "khan-qlstm-lstm-arch": [
+   "setup",
+   "Section 5.4 p.8 and Table 2 p.9: two recurrent layers, dropout 0.2 between layers, and dropout 0.2 between the QLSTM layers. Matches the value."
+  ],
+  "khan-qlstm-four-nodes": [
+   "setup",
+   "Section 5.4 p.8, Core QLSTM Cell Components: four quantum nodes for the forget, input, update and output gates. Appendix A.2 p.18 and Figure 9 add VQC5 and VQC6 (output and post-processing), so the two statements are compatible: four gate circuits inside a six-circuit cell."
+  ],
+  "khan-qlstm-six-vqcs": [
+   "setup",
+   "Appendix A.2 p.18 states 6 VQCs per QLSTM cell; Figure 9 p.19 draws six (VQC1 to VQC6). Section 5.4 p.8 names four gate nodes, which is consistent (gates plus output and post-processing circuits)."
+  ],
+  "khan-qlstm-optimizer-loss": [
+   "setup",
+   "Section 5.4 p.9: both models converge at a linear output layer; optimization uses ADAM to minimize MSE. The quote and the value match."
+  ],
+  "khan-qlstm-encoding-angles": [
+   "definition",
+   "Section 5.5.1 p.9 defines ry_params as arctan(feature) and rz_params as arctan(feature squared). The text layer drops the superscript (arctan(feature2)); Figure 8 p.19 shows Rz(arctan(x_i squared)), which confirms it."
+  ],
+  "khan-qlstm-encoding-gates": [
+   "definition",
+   "Section 5.5.1 p.9 lists Hadamard, then RY with ry_params, then RZ with rz_params per qubit, then the variational circuit with CNOT entanglers and learnable RX, RY, RZ repeated n_qlayers times. Matches the value. Figure 8 p.19 shows the same order."
+  ],
+  "khan-qlstm-tuning-lstm": [
+   "setup",
+   "Section 5.6 p.10: over 180 Optuna trials with the Tree-Parzen Estimator sampler, chosen window 8, batch 32, learning rate 0.001, 20 epochs. The paper's own tuning protocol and chosen values. The search ranges (window 5 to 50 and others) are in the same paragraph."
+  ],
+  "khan-qlstm-tuning-qlstm": [
+   "setup",
+   "Section 5.6 p.10: over 150 QLSTM trials with the stated ranges for qubits (2 to 8), layers (1 to 4), learning rate, batch size and epochs. The paper's own tuning protocol."
+  ],
+  "khan-qlstm-first-epoch-vs-20": [
+   "setup",
+   "Section 6.2 p.11 states that the Figure 3 QLSTM predictions come after the first epoch and the LSTM after 20 epochs. The paper's own comparison condition. p.13 repeats it."
+  ],
+  "khan-qlstm-validation-limit": [
+   "stated limit",
+   "Section 7 p.15, Validation and Generalization: 'Another key limitation of our study lies in the scope of the datasets employed', and further validation is warranted. A limit the authors state on their own work. The result_type 'measured' should be 'setup' or 'scope'; the item is still a stated limit."
+  ],
+  "khan-qlstm-tuning-limit": [
+   "stated limit",
+   "Section 7 p.15, Thorough Hyperparameter Tuning: the study optimized only specific hyperparameters and architectural variations, and a more comprehensive exploration is essential. The authors state what their tuning did not cover."
+  ],
+  "khan-qlstm-metrics-scaled": [
+   "setup",
+   "Appendix B.2 p.20: metrics were computed on scaled predictions against scaled actual values for the training and test sets. Consistent with min-max scaling in Section 5.2.4. Errors in Table 5 are therefore in scaled units."
+  ],
+  "khan-qlstm-ttest-method": [
+   "setup",
+   "Appendix B.2 p.20 states a paired t-test on RMSE values. Note: Appendix B.1 p.19 to 20 gives a pooled-standard-deviation (unpaired) formula, which does not match 'paired'. The item is true as a statement of what the authors say they did."
+  ],
+  "khan-qlstm-cohen-d-scale": [
+   "definition",
+   "Appendix B.1 p.20 states the reading scale it uses: small 0.2, medium 0.5, large 0.8. The paper's own interpretation convention (Cohen's), stated as a definition of the scale, not as a result."
+  ],
+  "khan-qlstm-data-availability": [
+   "scope",
+   "Declaration p.17: 'Data is available upon request.' The paper's own statement of availability. No repository or link is given."
+  ],
+  "khan-qlstm-no-noise": [
+   "stated limit",
+   "Section 7, Scalability and Noise Resilience, p.15: 'our simulations did not account for the potential impact of quantum noise, such as decoherence and gate errors'. The authors state what their simulations omit. Section 5.3 p.8 confirms noiseless simulators."
+  ]
+ },
+ "theory_low": {
+  "khan-qlstm-encoding-complexity": "Section 5.5.2 p.10: an informal gate count. The simplification to O(n_qubits^2 * n_qlayers) rests on the phrase 'in most practical scenarios' and the claim that qubits and layers 'typically dominate'. No proof, no stated assumption on n_features, n_vrotations or n_qlayers. It counts gates, not simulation cost. A bound argued informally."
+ },
+ "keep_stored": {},
+ "requote": {}
+}

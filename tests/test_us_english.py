@@ -14,6 +14,9 @@ WHAT IS DELIBERATELY EXEMPT, and the exemption matters more than the rule:
   - Every sprint doc under `docs/sprints/` (plan, retrospective, summary):
     same reasoning -- a point-in-time record of what was decided or
     found, never rewritten after the fact.
+  - A span in double quotes, in any file (team lead, 2026-12-15): a
+    quoted paper title keeps its exact spelling. `QUOTED` in the script
+    holds the rule; a blank line or 400 characters end a span.
   - `docs/adr/README.md` and `docs/adr/template.md` stay IN SCOPE: they
     are living process docs about how to write an ADR, not ADRs
     themselves.
@@ -143,6 +146,7 @@ def test_no_british_spellings(path: Path):
 
     for span in PROTECTED:
         text = text.replace(span, " " * len(span))
+    text = _FIXER.blank_quoted(text)
 
     offenders = []
     for lineno, line in enumerate(text.splitlines(), 1):
@@ -230,3 +234,32 @@ def test_fixer_never_rewrites_frozen_documents_even_with_apply(tmp_path):
     assert (repo / "docs/sprints/SPRINT_9_PLAN.md").read_text(encoding="utf-8") == BRITISH_LINE
     assert (repo / "README.md").read_text(encoding="utf-8") == "The color of the behavior.\n"
     assert "2 replacements across 1 files" in proc.stdout
+
+
+QUOTED_TITLE = (
+    'Read "Towards scaling quantum fine-tuning of\n'
+    'foundational models" (IonQ) for its colour.\n'
+    '\n'
+    'An unpaired " quote does not reach\n'
+    '\n'
+    'the colour here, before "a later quote".\n'
+)
+
+
+def test_quoted_title_keeps_its_spelling_in_the_check():
+    """Team lead, 2026-12-15: a quoted paper title keeps its exact spelling.
+    The quoted title (across a line break) is not an offender; the colour
+    outside it is, and so is the one after a blank line, where an unpaired
+    quote must stop. Proven red by injection (2026-12-15): with QUOTED
+    matching nothing, "Towards" is found; with the blank-line stop removed
+    from QUOTED, the unpaired quote pairs with the later one and the last
+    "colour" is missed."""
+    text = _FIXER.blank_quoted(QUOTED_TITLE)
+    found = [(n, m.group(0)) for n, line in enumerate(text.splitlines(), 1) for m in PATTERN.finditer(line)]
+    assert found == [(2, "colour"), (6, "colour")], found
+
+
+def test_fixer_keeps_a_quoted_title_and_fixes_the_rest(tmp_path):
+    proc, repo = _run_fixer_in_temp_repo(tmp_path, ["--apply"], {"NOTES.md": QUOTED_TITLE})
+    assert proc.returncode == 0, proc.stderr
+    assert (repo / "NOTES.md").read_text(encoding="utf-8") == QUOTED_TITLE.replace("colour", "color")

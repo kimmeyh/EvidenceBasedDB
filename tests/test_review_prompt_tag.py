@@ -30,6 +30,15 @@ def test_every_sprint19_brief_names_sprint19s_prompt():
         assert tag == R.S19_TAG and "sprint19_f114_reads" in reader, g
 
 
+def test_every_sprint21_brief_names_sprint21s_prompt():
+    """Sprint 21 Task B. Proven red 2026-12-12: with the S21_GROUPS branch taken out of later_prompt (INJECTED),
+    g972, the first, came back as Sprint 15's tag."""
+    assert len(R.S21_GROUPS) == 60 and R.S21_GROUPS[0] == "g972"
+    for g in R.S21_GROUPS:
+        tag, reader = R.later_prompt(g)
+        assert tag == R.S21_TAG and "sprint21_f114_reads" in reader, g
+
+
 def test_every_sprint18_group_names_sprint18s_prompt():
     """Sprint 19 q10 = a (2026-11-29): Sprint 18's 28 groups, re-finalized, name Sprint 18's prompt, and each signed
     review file names it too (corrected by scripts/sprint19_q10_reader_correction.py, the old tag kept under
