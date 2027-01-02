@@ -15,6 +15,12 @@ this project keeps having to replace with a step.
 
 ### 2026-12-29 to 2027-01-01 (Sprint 22, in progress)
 
+- **docs**: Sprint 22 scope selected by the team lead (2027-01-01): F174 and F175 (Decisions and Improvements, and
+  Backlog Refinement, from the team lead's two files with proposed exceptions), F173 (the F39 release), F172, F170,
+  F169, F114 (60 papers, the 31 named inside), F160, F157 and F171. F173 to F175 carded. `SPRINT_22_PLAN.md` drafted:
+  8 tasks, about 1,304 minutes plus reading in the background; cut line F171, then F157; 17 exceptions proposed
+  (X1 to X9, Y1 to Y8). Phase 2: 0 open issues; 12 packages behind, no advisory named; Dependabot alerts disabled.
+
 - **docs**: Card F172 (2027-01-01, team lead: "add fro this sprint new qml paper"): DeepMind's "Discovering formally
   verified quantum programs with AI" (arXiv:2611.09822), its blog post and its Lean repository
   (`google-deepmind/formal-quantum-computation`); none in the store. Priority 10, for Sprint 22's slate.

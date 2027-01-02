@@ -461,8 +461,17 @@ F25 D1-D3 so it measures adjudication of corrected records.
 Sprint 21 carry-forward, after PR #206 merged to develop and PR #213 merged
 develop to main).
 
-- **Scope**: not yet selected (Phase 1.4). Sprint 21's scope and answers
-  are in `docs/sprints/SPRINT_21_SUMMARY.md`.
+- **Scope** (DEFINED, team lead, 2027-01-01, Phase 1.4): "Sprint 22
+  Scope should include the below items": F174 (Decisions and
+  Improvements) and F175 (Backlog Refinement), both carded from the team
+  lead's two files "with minor exceptions you propose"; F173 (the F39
+  release); F172, F170, F169; F114 (60 papers, the 31 named counted
+  inside); F160 (share 2); F157 (batch 3); F171. The two process items
+  were introduced as "Minor function updates that need to be added to
+  the backlog and target for next sprint"; read as Sprint 22 scope,
+  because the message's first line says "Sprint 22 Scope should include
+  the below items". Not selected: F166, F161, F162; F138 and F90 stay on
+  HOLD.
 
 ## Next Sprint Candidates
 
@@ -1245,6 +1254,85 @@ the card text is in git.
   the repository entered; a second apply writes nothing.
 - Depends on: nothing. The estimate is F169's rate (about 17m a paper)
   plus intake of three sources.
+
+### Carded at Sprint 22 scope selection (2027-01-01)
+
+**F173. F39 release for Sprint 22: verify the available models and update the model-assignment heuristics (~30m) Priority 70** (NEW 2027-01-01, the released copy of permanent item F39, selected by the team lead for Sprint 22)
+- Phase: Process (recurring)
+- Value: this prevents Sprint 22's readers and reviewers running on a
+  model tier the heuristics name from a release before newer models
+  existed.
+- Platform: `.claude/model_assignment_heuristics.json`,
+  `docs/SPRINT_PLANNING.md` (team roles table),
+  `tests/test_model_assignment_heuristics.py`; Anthropic's models page.
+- Snapshot as of 2027-01-01: the heuristics name claude-opus-5-5,
+  claude-sonnet-5-5, claude-haiku-5-5 and claude-fable-5-1; this
+  environment lists Opus 5.6, Sonnet 5.6 and Fable 5.2 (unverified until
+  the release reads Anthropic's page).
+- Acceptance: F39's "Acceptance per release", once: every tier's facts
+  verified on Anthropic's pages that day; outcomes since the last
+  release logged; each rule change names its evidence; its test proven
+  red by injection.
+- Depends on: nothing.
+
+**F174. Questions, Decisions, Improvements and Requests: one method document, one register shape, a reply parser and a resume display (~360m [no-history]) Priority 20** (NEW 2027-01-01, team lead at Sprint 22 scope selection: "Please implement updates to Decisions, Improvements... as outlined in \"D:\Data\Temp\Downloads\IMPLEMENT_DECISIONS_AND_IMPROVEMENTS.v2.md\" with minor exceptions you propose for differences in this repository/solution/application")
+- Phase: Process (decisions)
+- Value: this enables a busy team lead to answer any open item in one
+  line after a restart, with each item's evidence, value over 20 sprints
+  and limits of approval in one reading, and keeps a lasting change's
+  cause and prevention with it.
+- Platform: a new `docs/DECISIONS_AND_IMPROVEMENTS.md` (the one
+  authoritative method), `docs/SPRINT_RETROSPECTIVE.md` (its
+  "Presenting improvements, questions and decisions" section becomes a
+  pointer), `CLAUDE.md`, `docs/SPRINT_EXECUTION_WORKFLOW.md`,
+  `docs/SPRINT_PLANNING.md`, the `backlog-refinement` skill,
+  `.claude/hooks/block_procedural_question_stop.py`, a new
+  `scripts/decisions_register.py`, the memory files on question shape.
+- The source: the team lead's file
+  `D:\Data\Temp\Downloads\IMPLEMENT_DECISIONS_AND_IMPROVEMENTS.v2.md`
+  (352 lines, read 2027-01-01). Read only; never copied into this
+  public repository, and its external example links are not carried.
+- Scope: Decision (dN), Improvement (iN) and Request (rN) items, keys
+  qualified by sprint (S22-d1); the register `SPRINT_N_DECISIONS.md`
+  gains an index table, `### S22-d1` headings and END markers; the fixed
+  option letters (a now, b backlog, c/d second approach, e to i other,
+  j measure, k skip and track, l close); Y/N Assumptions; the value
+  comparison over 20 sprints; Feasible and "Prepared and verified" notes;
+  the accepted reply forms and the "Read as" echo; the resume display
+  ("Blocks now", "Blocks later"); the statuses (Open, Answered,
+  Implemented, Verified; Requested, Done, Verified; Deferred, Tracked,
+  Skipped, Superseded, Withdrawn).
+- Acceptance: the method document and its templates and local examples
+  exist, linked from every entry point; the Stop hook accepts the new
+  shape and still accepts the Sprint 19 to 21 q entries unchanged; a
+  test for each case in the source's section 10 list, each new guard
+  proven red by injection; the checks left to a person named.
+- Depends on: nothing.
+
+**F175. Backlog refinement: the whole backlog shown, execution groups, nine detail fields, a saved display and estimate anchors (~300m [no-history]) Priority 22** (NEW 2027-01-01, team lead at Sprint 22 scope selection: "Please implement updates to Backlog Refinement as outlined in \"D:\Data\Temp\Downloads\IMPLEMENT_BACKLOG_REFINEMENT.v2.md\" with minor exceptions you propose for differences in this repository/solution/application")
+- Phase: Process (refinement)
+- Value: this enables the team lead to change scope and priorities from
+  one display, with the whole backlog and each item's readiness and
+  dependencies in it, and gives estimates a measured base per task kind.
+- Platform: `docs/BACKLOG_REFINEMENT.md`, the `backlog-refinement`
+  skill, `docs/ALL_SPRINTS_MASTER_PLAN.md` (every open card),
+  `tests/test_backlog_cards.py`, a new `scripts/refinement_display.py`
+  check, a new estimate log and `scripts/estimate_anchors.py`.
+- The source: the team lead's file
+  `D:\Data\Temp\Downloads\IMPLEMENT_BACKLOG_REFINEMENT.v2.md` (247
+  lines, read 2027-01-01). Read only; never copied into this repository.
+- Scope: reconciliation reported before the candidates; the display in
+  three parts (Recommendation in numbered execution groups, all backlog
+  items, details with nine fields), saved to
+  `docs/sprints/SPRINT_N_REFINEMENT.md`; placement rules; the
+  always-included class; readiness states; the scope-reply forms
+  ("approve 1-4", pasted lines); estimate anchors per task kind.
+- Acceptance: the refinement document, skill and a local worked example;
+  every open card carries the new fields; the display check and the
+  estimate anchors with tests, each proven red by injection (the
+  source's "Verify and hand off" list); the checks left to a person
+  named.
+- Depends on: F174 (its Decisions, Requests and resume display).
 
 ## Design documents governing this repository
 
