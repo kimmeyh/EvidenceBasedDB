@@ -1211,6 +1211,41 @@ the card text is in git.
   (`sprint17_q29_q31_grades.py`, `sprint18_q7_grades.py`,
   `sprint21_mv_q9_grades.py`), each with its own test.
 
+**F172. Read the paper the team lead named on 2027-01-01: DeepMind's formally verified quantum programs, and enter its Lean repository (~40m [no-history]) Priority 10** (NEW 2027-01-01, team lead at Sprint 22 Phase 1.4: "add fro this sprint new qml paper - https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification")
+- Phase: Sourcing / extraction (F114's reads)
+- Value: this enables the store to hold a verified-by-proof result on
+  quantum algorithm cost (Lean-checked programs found by AI agents), next
+  to F170's formally verified Shor harness (arXiv:2611.20342).
+- Platform: `scripts/intake.py`; F114's reader, review and apply
+  (`manifests/sprint21_f114_reads/READER_PROMPT.md`,
+  `scripts/f117_review.py`, `scripts/full_read_apply.py`).
+- Resolved 2027-01-01 from the blog page and the arXiv abstract page
+  (snapshot as of that date):
+  - Paper: Shirobokov, Jaderberg, Hristova, Tsoukalas, Bausch, Wieser,
+    Heras, Rubin, Low, Racanière, Tomašev, Zhang, Watson, Khattar,
+    Albarghouthi, Jain, Khan, Sarra, Senior, Broughton, Masoom, Boixo,
+    Babbush, Chaudhuri and Kohli (Google DeepMind and Google Quantum AI),
+    "Discovering formally verified quantum programs with AI",
+    arXiv:2611.09822 (v1 2026-11-06, v3 2026-11-16), CC BY 4.0, no
+    journal reference.
+  - Blog: "Finding faster quantum algorithms with agents and formal
+    verification" (2026-11-23, Shirobokov, Jaderberg and Babbush). A
+    reference source; its figures are checked against the paper (the
+    blog's "11.8x" fusion figure against the abstract's "12x").
+  - Code: `github.com/google-deepmind/formal-quantum-computation` (the
+    Lean library, problem specifications and verified solutions). New
+    repository source; its claims are read from its paper (F162's rule).
+  - None of the three is in the store (checked 2027-01-01 by arXiv id,
+    title, author and repository name); no local copy.
+- How: enter the paper from arXiv, the blog as a reference and the
+  repository through `scripts/intake.py`; read the paper in full under
+  F114's rules (no budget), every theorem and verified result with its
+  statement quoted.
+- Acceptance: the paper entered, read in full and applied; the blog and
+  the repository entered; a second apply writes nothing.
+- Depends on: nothing. The estimate is F169's rate (about 17m a paper)
+  plus intake of three sources.
+
 ## Design documents governing this repository
 
 - `docs/adr/0004-evidence-based-db.md` -- ACCEPTED, early-innovation, does NOT

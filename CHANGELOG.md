@@ -13,7 +13,14 @@ this project keeps having to replace with a step.
 
 ## [Unreleased]
 
-### 2026-12-29 (Sprint 22, in progress)
+### 2026-12-29 to 2027-01-01 (Sprint 22, in progress)
+
+- **docs**: Card F172 (2027-01-01, team lead: "add fro this sprint new qml paper"): DeepMind's "Discovering formally
+  verified quantum programs with AI" (arXiv:2611.09822), its blog post and its Lean repository
+  (`google-deepmind/formal-quantum-computation`); none in the store. Priority 10, for Sprint 22's slate.
+
+- **chore**: 283db98 (2026-12-29) set the status to Phase 1.4, the Sprint 22 slate presented. It was committed
+  without this entry and without the gate; `test_changelog_currency.py` caught it at the next gate.
 
 - **docs**: Sprint 22 Phase 1 (2026-12-29). PR #206 merged to develop and PR #213 merged develop to main; tag
   `sprint-21` pushed on abff0c2; branch `feature/20261229_Sprint_22` cut from Sprint 21's branch. Phase 1.1: every
