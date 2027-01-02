@@ -13,7 +13,29 @@ this project keeps having to replace with a step.
 
 ## [Unreleased]
 
-### 2026-12-09 to 2026-12-27 (Sprint 21, in progress)
+### 2026-12-29 to 2027-01-01 (Sprint 22, in progress)
+
+- **docs**: Sprint 22 scope selected by the team lead (2027-01-01): F174 and F175 (Decisions and Improvements, and
+  Backlog Refinement, from the team lead's two files with proposed exceptions), F173 (the F39 release), F172, F170,
+  F169, F114 (60 papers, the 31 named inside), F160, F157 and F171. F173 to F175 carded. `SPRINT_22_PLAN.md` drafted:
+  8 tasks, about 1,304 minutes plus reading in the background; cut line F171, then F157; 17 exceptions proposed
+  (X1 to X9, Y1 to Y8). Phase 2: 0 open issues; 12 packages behind, no advisory named; Dependabot alerts disabled.
+
+- **docs**: Card F172 (2027-01-01, team lead: "add fro this sprint new qml paper"): DeepMind's "Discovering formally
+  verified quantum programs with AI" (arXiv:2611.09822), its blog post and its Lean repository
+  (`google-deepmind/formal-quantum-computation`); none in the store. Priority 10, for Sprint 22's slate.
+
+- **chore**: 283db98 (2026-12-29) set the status to Phase 1.4, the Sprint 22 slate presented. It was committed
+  without this entry and without the gate; `test_changelog_currency.py` caught it at the next gate.
+
+- **docs**: Sprint 22 Phase 1 (2026-12-29). PR #206 merged to develop and PR #213 merged develop to main; tag
+  `sprint-21` pushed on abff0c2; branch `feature/20261229_Sprint_22` cut from Sprint 21's branch. Phase 1.1: every
+  Sprint 21 commit day (2026-12-10 to 2026-12-15, 2026-12-26, 2026-12-27) already has an entry; the heading below is
+  closed. Phase 1.2: issues #207 to #212 closed, the docs triad present, the master plan rolled; Sprint 21's shipped
+  cards F164, F165 and F167 pruned BY HAND (F114, F157 and F160 stay, each a share per sprint). Phase 1.3: no file
+  under `store/` or `docs/adr/` changed in Sprint 21; `probe_reference_fields.py --due` lists 0 records due.
+
+### 2026-12-09 to 2026-12-27 (Sprint 21, PR #206, merged to develop 2026-12-29 and to main via PR #213 the same day; tagged sprint-21)
 
 - **process**: The team lead's answers to the Sprint 21 retrospective improvements (2026-12-27): "i1. c i2. a i3.
   a". i1 is taken out: `tests/test_changelog_currency.py` restored to its version before e12fc96 (no
